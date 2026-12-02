@@ -9,7 +9,7 @@ try {
 
 async function main() {
   const args = process.argv.slice(2);
-  const targetFilter = args[0]?.toUpperCase() || 'PR-08';
+  const targetFilter = args[0]?.toUpperCase() || 'ALL';
   const apiKey = process.env.GEMINI_API_KEY;
 
   console.log('===========================================================');

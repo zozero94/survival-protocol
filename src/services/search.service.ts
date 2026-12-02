@@ -26,7 +26,7 @@ export interface SearchDocument {
   materialsChosung?: string;// 재료 초성
   steps: string;            // 단계별 제목 및 본문 결합
   deepDives: string;        // 스티치 딥다이브 뱃지 및 과학적 원리
-  thumbnailUrl?: string;    // "/svgs/pr01-outcome.svg" 또는 "/images/pr08-outcome.jpg"
+  thumbnailUrl?: string;    // "/svgs/pr01-outcome.svg" 또는 "/images/pr01-outcome-diagram.webp"
   timeRequired?: string;    // "30분"
   successRate?: string;     // "90%"
 }

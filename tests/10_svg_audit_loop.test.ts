@@ -413,7 +413,6 @@ describe('🔬 [Suite 10: 벡터 도면 검수 에이전트 & 무한루프 방�
       '01-water-purification',
       '02-friction-fire',
       '03-debris-hut-insulation-shelter',
-      '08-figure-four-deadfall',
       '27-emergency-whistle-heliograph',
       '33-burn-bowl-stone-boiling',
       '34-solar-water-bottle-light',

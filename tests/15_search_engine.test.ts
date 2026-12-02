@@ -94,10 +94,10 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     assert.ok(resultsWater.length > 0, '결과가 최소 1건 이상이어야 함');
     assert.equal(resultsWater[0].id, 'PR-01', '정수기 검색 1순위는 PR-01이어야 함');
 
-    // 2) "바위" 또는 "덫" 검색 시 PR-08(숫자 4 모양 돌 덫)이 1순위여야 함
-    const resultsDeadfall = SearchService.search(slimDocs, '바위');
-    assert.ok(resultsDeadfall.length > 0);
-    assert.equal(resultsDeadfall[0].id, 'PR-08', '바위 검색 1순위는 PR-08이어야 함');
+    // 2) "통발" 검색 시 PR-11(버드나무 깔때기 통발)이 1순위여야 함
+    const resultsTrap = SearchService.search(slimDocs, '통발');
+    assert.ok(resultsTrap.length > 0);
+    assert.equal(resultsTrap[0].id, 'PR-11', '통발 검색 1순위는 PR-11이어야 함');
 
     // 3) "숯가마" 검색 시 PR-09(지하 숯가마)가 1순위여야 함
     const resultsKiln = SearchService.search(slimDocs, '숯가마');
@@ -106,7 +106,7 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
   });
 
   // =========================================================================
-  // 4. 한국어 초성 검색(ㅈㅅㄱ, ㅂㅇ, ㅅㄱㅁ) 검증
+  // 4. 한국어 초성 검색(ㅈㅅㄱ, ㅌㅂ, ㅅㄱㅁ) 검증
   // =========================================================================
   test('SearchService.search는 한글 초성 쿼리를 감지하여 해당 프로토콜을 즉시 탐색해야 한다', () => {
     const slimDocs = SearchService.buildSlimIndex(masterProtocols, 'ko');
@@ -116,10 +116,10 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     assert.ok(resPet.length > 0, 'ㅈㅅㄱ 초성 검색 성공해야 함');
     assert.equal(resPet[0].id, 'PR-01', 'ㅈㅅㄱ 검색 1순위는 PR-01이어야 함');
 
-    // 'ㅂㅇ' -> 바위 (PR-08)
-    const resDeadfall = SearchService.search(slimDocs, 'ㅂㅇ');
-    assert.ok(resDeadfall.length > 0, 'ㅂㅇ 초성 검색 성공해야 함');
-    assert.equal(resDeadfall[0].id, 'PR-08', 'ㅂㅇ 검색 1순위는 PR-08이어야 함');
+    // 'ㅌㅂ' -> 통발 (PR-11)
+    const resTrap = SearchService.search(slimDocs, 'ㅌㅂ');
+    assert.ok(resTrap.length > 0, 'ㅌㅂ 초성 검색 성공해야 함');
+    assert.equal(resTrap[0].id, 'PR-11', 'ㅌㅂ 검색 1순위는 PR-11이어야 함');
 
     // 'ㅅㄱㅁ' -> 숯가마 (PR-09)
     const resKiln = SearchService.search(slimDocs, 'ㅅㄱㅁ');

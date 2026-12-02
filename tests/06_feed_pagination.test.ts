@@ -95,15 +95,15 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.equal(html.includes('user-scalable=no'), false, '모바일 접근성(WCAG 1.4.4)을 위해 핀치 줌을 차단해서는 안 됩니다.');
     assert.equal(html.includes('.replace(/D/g'), false, '정규식 이스케이프 손상(/D/g)이 빌드 결과물에 존재해서는 안 됩니다.');
 
-    // 카드 순서 검증: PR-08(최신)이 PR-01(초기)보다 먼저 렌더링되어야 함
-    const p08Idx = html.indexOf('data-protocol-card="PR-08"');
+    // 카드 순서 검증: PR-09(최신)이 PR-01(초기)보다 먼저 렌더링되어야 함
+    const p09Idx = html.indexOf('data-protocol-card="PR-09"');
     const p01Idx = html.indexOf('data-protocol-card="PR-01"');
-    assert.ok(p08Idx !== -1 && p01Idx !== -1, 'PR-08 및 PR-01 카드가 존재해야 합니다.');
-    assert.ok(p08Idx < p01Idx, 'PR-08(최신)이 PR-01보다 앞에 위치해야 합니다.');
+    assert.ok(p09Idx !== -1 && p01Idx !== -1, 'PR-09 및 PR-01 카드가 존재해야 합니다.');
+    assert.ok(p09Idx < p01Idx, 'PR-09(최신)이 PR-01보다 앞에 위치해야 합니다.');
 
     // 상세 페이지에 createdAt 날짜 배지가 탑재되어야 함
-    const p08Html = fs.readFileSync(path.join(publicDir, 'protocol-08.html'), 'utf-8');
-    assert.ok(p08Html.includes('data-proto="createdAt"'), '상세 히어로에 data-proto="createdAt" 배지가 존재해야 합니다.');
+    const p09Html = fs.readFileSync(path.join(publicDir, 'protocol-09.html'), 'utf-8');
+    assert.ok(p09Html.includes('data-proto="createdAt"'), '상세 히어로에 data-proto="createdAt" 배지가 존재해야 합니다.');
   });
 
   test('getFeedRuntimeScript vm.Script 구문 검증 및 5종 정렬·타이브레이커·__refreshFeedSort__ 실제 런타임 실행 검증', () => {

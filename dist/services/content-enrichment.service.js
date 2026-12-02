@@ -120,13 +120,6 @@ const PROTOCOL_DEPENDENCY_CATALOG                        = [
     rationale: '열효율을 높이고 연기를 줄이는 밀폐형 진흙 화덕 구축 프로토콜과 연결됩니다.',
   },
   {
-    protocolId: 'PR-08',
-    url: '/protocol-08',
-    defaultLabelKo: '4자형 낙하 돌덫(Figure-4 Deadfall)',
-    keywords: /(4자형\s*덫|돌덫|인계철선|사냥\s*함정|deadfall\s*trap|figure-4)/i,
-    rationale: '수면 중 칼로리를 자동으로 확보하는 원시 물리 함정 프로토콜과 연결됩니다.',
-  },
-  {
     protocolId: 'PR-09',
     url: '/protocol-09',
     defaultLabelKo: '지하 흙구덩이 참나무 숯가마',
