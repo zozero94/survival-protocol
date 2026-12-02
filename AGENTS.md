@@ -21,7 +21,7 @@ AI 에이전트가 탐색할 때 무차별 검색(`grep/find`) 대신 아래 경
 | **지식 그래프 트리** | [content/knowledge-tree.json](file:///home/antigravity/zozero94/survival-protocol/content/knowledge-tree.json) | 6대 도메인(WATER, FIRE, SHELTER, TOOLS, FOOD, MEDICINE) 및 프로토콜 ID 색인 |
 | **전체 기술 명세서** | [PROJECT_SPEC.md](file:///home/antigravity/zozero94/survival-protocol/PROJECT_SPEC.md) | 아키텍처, 4대 품질 심사 체계, 5대 카테고리 규격, 코딩 컨벤션 |
 | **차기 작업 큐** | [NEXT_TOPIC_PROMPT.md](file:///home/antigravity/zozero94/survival-protocol/NEXT_TOPIC_PROMPT.md) | 다음에 제작할 차기 프로토콜 기획서 및 프롬프트 |
-| **전체 배포 인덱스** | [README.md](file:///home/antigravity/zozero94/survival-protocol/README.md) | 39개 전 프로토콜 발행 현황표 및 카테고리 색인 |
+| **전체 배포 인덱스** | [README.md](file:///home/antigravity/zozero94/survival-protocol/README.md) | 38개 전 프로토콜 발행 현황표 및 카테고리 색인 |
 | **사이트 메타 & 환경** | [src/site.config.ts](file:///home/antigravity/zozero94/survival-protocol/src/site.config.ts) | 도메인, PWA 경로, AdSense, Firebase 설정 |
 | **타입 인터페이스** | [src/types/protocol.types.ts](file:///home/antigravity/zozero94/survival-protocol/src/types/protocol.types.ts) | `Protocol`, `ProtocolStep`, `MaterialItem` 등 강타입 SSOT |
 | **다국어 사전** | [src/i18n/ui-strings.ts](file:///home/antigravity/zozero94/survival-protocol/src/i18n/ui-strings.ts) | 7개국어 UI 텍스트 사전 (`UI_STRINGS`) |
@@ -89,8 +89,8 @@ npm run typecheck
    - 새로운 작업이나 기능 개발, 프로토콜 발행 등 작업 착수 전, 반드시 원격 저장소(`origin/main`)에 pull할 내용이 있는지 확인하고(`git pull --ff-only origin main`), 최신 상태로 업데이트한 뒤 작업을 진행하십시오.
 2. **내부 링크 클린 URL 준수 (No `.html` in Markdown Links)**:
    - 본문 크로스링크는 반드시 `[텍스트](/protocol-XX)` 형식이어야 합니다. `.html` 확장자를 붙이지 마십시오 (Vercel 308 리디렉션 방지).
-3. **매듭(Knot) 주제 영구 제외**:
-   - 정적 도면만으로 시공간 조작 전달이 불가능한 매듭법은 다루지 않습니다 (PR-07은 아카이브 격리됨).
+3. **매듭(Knot) 및 복잡 조립 덫 주제 영구 제외**:
+   - 정적 도면만으로 시공간·기계 조립 조작 전달이 불가능한 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 다루지 않습니다 (`PR-07`은 아카이브 격리, `PR-08`은 삭제 및 301 리디렉션 처리).
 4. **5대 SSOT 카테고리 강타입 준수**:
    - `FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` 외의 임의 카테고리는 허용되지 않습니다.
 5. **초등학생(11~13세) 눈높이 문체·직관적 제목 & 무도구 원칙**:

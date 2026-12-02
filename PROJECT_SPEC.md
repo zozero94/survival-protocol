@@ -20,11 +20,11 @@
   - `contact.html`: 비상 통신 및 야전 기술 제보 레지스트리, PGP 암호화 서신, 공식 GitHub 이슈/PR, 긴급 텔레그램 채널, 야전 정오표(Errata) 보고서 양식
 - **클라이언트 인메모리 초고속 검색 & 초성 탐색 엔진**:
   - `Fuse.js` 및 순수 유니코드 연산 초성 분해 엔진(`hangul.util.ts`) 탑재로 0ms 초고속 반응 속도 구현
-  - 한글 자음 초성(`ㅅㅅ` -> 식수, `ㅂㅇ` -> 바위, `ㅈㅅㄱ` -> 정수기) 및 완성형 키워드 하이브리드 퍼지 매칭
+  - 한글 자음 초성(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기) 및 완성형 키워드 하이브리드 퍼지 매칭
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js`) 분리로 페이지당 HTML 275KB 감축 및 PWA SW 영구 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (15개 스위트 / 202개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (15개 스위트 / 201개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -77,10 +77,10 @@ flowchart TD
 ```text
 primitive-survival/
 ├── content/                     # [Content Layer] 순수 데이터
-│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-40, 총 39편)
+│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
-│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06-*-diagram.webp 30종 등 PR-01~06 6/39 전환) & 3D 실물/식생 식별 에셋(총 147종)
-│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (219개 SVG 도면, 활성 감사 195종: 스텝 156 + 결과 39, 보존 24종)
+│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06-*-diagram.webp 30종 등 PR-01~06 6/38 전환) & 3D 실물/식생 식별 에셋(총 141종)
+│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (219개 SVG 도면, 활성 감사 190종: 스텝 152 + 결과 38, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
 ├── src/
 │   ├── types/                   # [Type Layer] TypeScript 엄격 규격 단일 SSOT
@@ -131,7 +131,7 @@ primitive-survival/
 ├── api/                         # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js              # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
 ├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML, {about,privacy,terms,contact}.html, assets/search-index.js, sw.js)
-├── tests/                       # [Quality Audit] 15개 테스트 스위트 (202/202 단위 테스트 100% PASS)
+├── tests/                       # [Quality Audit] 15개 테스트 스위트 (201/201 단위 테스트 100% PASS)
 ├── scripts/                     # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts 등
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -140,7 +140,7 @@ primitive-survival/
 1. **Option A+ 도면 시각 QA 및 레거시 정적 에셋 검수 (`read_file` · `SvgAuditService` · `06_feed_pagination.test.ts`)**:
    - **Option A+ 시각 QA (신규/전환 표준)**: 생성된 모든 `.jpg`/`.webp` 도면에 대해 `read_file` 직접 시각 검수 필수 (이미지 내 텍스트·단위 0자, 청록 원형 숫자 핀 `1..N` ↔ 하단 `svgLabels` 1:1 매칭, Track A/B 고증 위반 0건, `cwebp` 800px/1024px 압축).
    - **7개국어 HTML 범례 핫스왑 바인딩**: `StepCard.ts` · `OutcomePreview.ts` (`renderDiagramLegendHtml`)와 `locale.state.ts` 간 `data-svg-legend-*` 1:1 일치 및 `tests/06_feed_pagination.test.ts` 미바인딩 한글 0건 검증.
-   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(219종, 활성 감사 195종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
+   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(219종, 활성 감사 190종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
 2. **수석 기계공학 벡터 축 및 비전 감수 (SvgDesignAuditorService & `svg-design-auditor`)**:
    - 기계공학 유클리드 기하학 공차 검증: 상단 힌지 결합 이격 거리 $\le 2.0\text{px}$, 하단 걸림턱 결합 이격 거리 $\le 2.0\text{px}$, 빗장대 지지각 $45^\circ \pm 5^\circ$.
    - 고해상도(1000px) SVG-to-PNG 렌더링 기반 제미나이 멀티모달 비전 정밀 감수 및 자가 치유(Self-Healing) 좌표 교정.
