@@ -171,5 +171,9 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
   test('Option A+ 넘버링 도면(PR-10 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
     assertOptionAProtocolIntegrity('PR-10', 'protocol-10.html', '10-pine-resin-pitch-glue', 'pr10', 4, 7);
   });
+
+  test('Option A+ 넘버링 도면(PR-11 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-11', 'protocol-11.html', '11-willow-funnel-fish-trap', 'pr11', 4, 7);
+  });
 });
 

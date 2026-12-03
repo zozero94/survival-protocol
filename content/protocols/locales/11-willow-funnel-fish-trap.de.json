@@ -102,7 +102,16 @@
             "fieldUse": "Lockköder für Fischreusen, Angelköder, abgekochte Notnahrung"
           }
         ]
-      }
+      },
+      "imageFileName": "pr11-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // GRADUATED HOOP RINGS: 4 Abgestufte Weiden-Stützringe",
+        "Großer Front-Eingangsring (1,5 Spannen / ~25 cm) gleichmäßig aus bleistiftdickem lebenden Weidenzweig gebogen",
+        "Zwei mittlere Übergangsringe (~20 cm und ~15 cm) für die verjüngende Kegelform des Korbs",
+        "Kleiner hinterer Endring (~10 cm / eine Faustbreite) als stabile Basis für die Entnahmeöffnung",
+        "Zoom-Detail: ~4 cm überlappende Ringenden mit 10+ festen Windungen gedrehter Kudzu-Bastschnur abgebunden",
+        "[Schritt 1 Kernpunkt] Trockenes Holz bricht splitternd — nur frische grüne Weiden verwenden und 1 Spanne (~15 cm) abmessen"
+      ]
     },
     {
       "stepNumber": "02",
@@ -121,7 +130,16 @@
         "badge": "FIELD MECHANICS",
         "title": "Reduzierung des Strömungswiderstands durch konische Gitter",
         "text": "Ein Längsgitter mit 1–1.5cm Spaltweite lässt die Flussströmung nahezu ungehindert passieren, reduziert den Strömungsdruck (Drag) um **über 70%** und hält dennoch jeden Fisch ab **2cm** Körperbreite sicher zurück."
-      }
+      },
+      "imageFileName": "pr11-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // CONICAL WICKER BODY: Längsgeflecht-Kegelkorb & Zugknoten-Heck",
+        "30–40 gerade Weidenruten außen um die 4 Ringe im engen Abstand von einer Fingerbreite (~1–1,5 cm) angelegt",
+        "Durchgehende Bastschnur-Kreuzwicklung sichert jeden Kreuzungspunkt von Längsrute und Innenring",
+        "Stromlinienförmiger Kegelkorb — senkt den Strömungswiderstand im Flussbett um über 70 %",
+        "Zusammengeführte Heckspitzen mit lösbarem Zugknoten zum raschen Entleeren der gefangenen Fische",
+        "[Schritt 2 Kernpunkt] Spaltmaß strikt unter einer Fingerbreite (~1,5 cm) halten, sonst schlüpfen Fische seitlich durch"
+      ]
     },
     {
       "stepNumber": "03",
@@ -140,7 +158,16 @@
         "badge": "FIELD PHYSICS",
         "title": "Elastische Kragarm-Rückschlagventil-Geometrie",
         "text": "Schwimmt ein Fisch vorwärts in den Trichter, drückt sein stromlinienförmiger Kopf die federnden Weidenspitzen leicht auseinander. Im Fangraum angekommen, verfängt sich jeder Rückwärtsversuch an den spitz zusammenlaufenden Rutenenden."
-      }
+      },
+      "imageFileName": "pr11-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // ONE-WAY INVERTED FUNNEL: Elastisches Einweg-Trichterventil",
+        "Außenrand des Trichters bündig mit wasserfester Bastschnur direkt an den vorderen 25-cm-Ring genäht",
+        "16–20 dünne federnde Weidenzweiglein nach innen zu einem schlanken Kegel ins Korbinnere verjüngt",
+        "Ungebundene elastische Rutenspitzen bilden eine drei Finger breite innere Kehle (~5–6 cm)",
+        "Einweg-Rückschlagzone: Beim Einschwimmen geben die Spitzen nach, beim Rückwärtsversuch sperren sie den Ausgang",
+        "[Schritt 3 Kernpunkt] Innere Öffnung nie breiter als drei Finger (~5–6 cm) lassen — sonst schwimmen Fische wieder hinaus"
+      ]
     },
     {
       "stepNumber": "04",
@@ -159,7 +186,16 @@
         "badge": "FIELD ECOLOGY",
         "title": "Positive Rheotaxis und Duftspur-Verfolgung bei Flussfischen",
         "text": "Süßwasserfische zeigen **positive Rheotaxis**: Sie stellen sich instinktiv mit dem Kopf gegen die Strömung, um die Kiemenatmung zu optimieren und abtreibende Nahrung aufzunehmen. Treibt der Schneckenduft aus der Reuse stromabwärts, folgen die Fische der Spur direkt in den Trichter."
-      }
+      },
+      "imageFileName": "pr11-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // STREAM ANCHORING & BAIT PLUME: Ballast, Schneckenköder & Uferpflöcke",
+        "2 faustgroße Fluss-Ballaststeine und ein durchstochenes Laubblatt mit zerdrückten Flussschnecken im Inneren",
+        "Stromaufwärts gerichtete Korböffnung leitet einströmendes Wasser und Duftfahne gezielt flussabwärts",
+        "4 tief ins Kiesbett geschlagene Holzpflöcke plus seitliche Stützsteine gegen das Wegrollen bei Nacht",
+        "Flussfische folgen der stromabwärtigen Aminosäure-Duftspur flussaufwärts direkt in den Trichter",
+        "[Schritt 4 Kernpunkt] Morgens Zugknoten am Heck öffnen; Süßwasserfische wegen Parasiten immer vollständig durchgaren"
+      ]
     }
   ],
   "fatalMistake": {
@@ -175,9 +211,19 @@
   "outcome": {
     "svgFileName": "pr11-outcome.svg",
     "title": "Fertige Einweg-Weidenreuse & Unterwasser-Querschnitt in der Strömungsrinne",
-    "description": "Längsschnitt durch die 4 abgestuften Ringe, das 1cm-Weidengitter, den 5cm-Rückschlagtrichter, 2 Ballaststeine, Schneckenköderbeutel und 4 Bodenpflöcke mit gefangenem Fisch."
+    "description": "Längsschnitt durch die 4 abgestuften Ringe, das 1cm-Weidengitter, den 5cm-Rückschlagtrichter, 2 Ballaststeine, Schneckenköderbeutel und 4 Bodenpflöcke mit gefangenem Fisch.",
+    "imageFileName": "pr11-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-11 OUTCOME // Fertige Weiden-Fischreuse mit Einweg-Trichter im Fluss-Querschnitt",
+      "4-Ring-Kegelkorb aus Weidenruten: 30–40 Längsstreben mit 1–1,5 cm Abstand reduzieren den Wasserdruck um 70 %",
+      "Einweg-Rückschlagtrichter (Zoom): Elastische ungebundene Zweigspitzen öffnen bei Eintritt und sperren den Rückweg",
+      "Ballaststeine & Schneckenköder-Beutel: 2 Flusssteine beschweren den Korb, zerdrückte Schnecken locken 3+ Std. an",
+      "4-Pflock- & Felsverankerung: Eingeschlagene Holzpflöcke und Seitensteine sichern die Reuse stabil in der Strömung",
+      "Schnellöffnender Heck-Zugknoten: Lösbare Bastschnur-Schleife am schmalen Ende für mühelose morgendliche Entnahme",
+      "[Endkontrolle] 1–1,5 cm Rutenabstand, 3-Finger-Trichterhals, 2 Ballaststeine & 4 Pflöcke prüfen · Fang stets durchgaren"
+    ]
   },
   "createdAt": "2026-10-16T13:38:00.000Z",
-  "contentHash": "9924bec425027f83",
-  "updatedAt": "2026-11-09T08:43:31Z"
+  "contentHash": "de7bc8fde714e95c",
+  "updatedAt": "2026-12-03T23:22:05.377Z"
 }
