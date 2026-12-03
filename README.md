@@ -19,7 +19,7 @@
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 8/38)
+## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 9/38)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -31,7 +31,7 @@
 | **SHELTER** | [비바람 막고 열기 가두는 진흙 화덕 만드는 법](public/protocol-06.html) | `pr06-outcome-diagram.webp` | 5단계 (Option A+ 넘버링 도면 5종 + HTML 원형 범례) | 7개국어 완비 | ✅ 라이브 |
 | **MATERIALS** | [흙구덩이 숯가마로 단단한 숯 굽는 법](public/protocol-09.html) | `pr09-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례) | 7개국어 완비 | ✅ 라이브 |
 | **MATERIALS** | [송진으로 상처 연고와 방수 접착제 만드는 법](public/protocol-10.html) | `pr10-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 식생 실사 2종) | 7개국어 완비 | ✅ 라이브 |
-| **FOOD** | [낚싯대 없이 통발 엮어 물고기 잡는 법](public/protocol-11.html) | `pr11-outcome.svg` | 4단계 (FIG 01~04 + 식생·미끼 실사 2종) | 7개국어 완비 | ✅ 라이브 |
+| **FOOD** | [낚싯대 없이 통발 엮어 물고기 잡는 법](public/protocol-11.html) | `pr11-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 식생·미끼 실사 2종) | 7개국어 완비 | ✅ 라이브 |
 | **SHELTER** | [연기 없이 물 끓이는 간이 화덕 만드는 법](public/protocol-12.html) | `pr12-outcome.svg` | 4단계 (FIG 01~04 + 폐자재 실사 2종) | 7개국어 완비 | ✅ 라이브 |
 | **MEDICINE** | [감염 막는 천연 살균 잿물 비누 만드는 법](public/protocol-13.html) | `pr13-outcome.svg` | 4단계 (FIG 01~04) | 7개국어 완비 | ✅ 라이브 |
 | **TOOLS** | [야생에서 찢어진 옷과 신발 꿰매는 법](public/protocol-14.html) | `pr14-outcome.svg` | 4단계 (FIG 01~04 + 생체자재 실사 2종) | 7개국어 완비 | ✅ 라이브 |
@@ -72,7 +72,7 @@ primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
 │   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~10-*-diagram.webp 40종 등 PR-01~06·09~10 전환, 8/38) & 3D 실물/식생 식별 에셋(총 151종)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~11-*-diagram.webp 45종 등 PR-01~06·09~11 전환, 9/38) & 3D 실물/식생 식별 에셋(총 156종)
 │   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 219종: 활성 190종[스텝 152 + 결과 38], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
 ├── src/
@@ -123,7 +123,7 @@ primitive-survival/
 ├── api/                   # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js        # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
 ├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, assets/fuse.basic.min.js, assets/search-index.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 15대 테스트 스위트 (203/203 PASS)
+└── tests/                 # [Quality Audit] 15대 테스트 스위트 (204/204 PASS)
 ```
 
 ---
@@ -152,7 +152,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(203개 전수 테스트: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~10 Option A+ 도면/범례 검증, 5) 5개 페이징 & 피드, 6) PWA 오프라인 캐시, 7) 텔레그램 봇 인가 제어, 8) 자동 생성 파이프라인, 9) SEO & AdSense 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성)*
+*(204개 전수 테스트: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~11 Option A+ 도면/범례 검증, 5) 5개 페이징 & 피드, 6) PWA 오프라인 캐시, 7) 텔레그램 봇 인가 제어, 8) 자동 생성 파이프라인, 9) SEO & AdSense 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash
