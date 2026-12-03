@@ -54,7 +54,15 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Massa térmica subterrânea e retenção convectiva de calor",
         "text": "Fornos subterrâneos reduzem a perda de calor para o ambiente através do isolamento térmico da terra. A geometria cônica em V concentra as correntes de convecção no centro, mantendo o cozimento anaeróbico **acima de 400°C** por **mais de 3 horas**."
-      }
+      },
+      "imageFileName": "pr09-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // PIT EXCAVATION & PRE-DRYING: Escavação Cônica e Secagem Prévia do Solo",
+        "Borda circular superior (~60 cm) aberta em solo firme e seco, livre de enxurradas ou poças",
+        "Parede cônica inclinada (~50 cm de fundo até ~30 cm na base) concentrando o calor no centro",
+        "Cama de gravetos acesos e brasas no fundo irradiando calor para secar totalmente a umidade da terra",
+        "[Chave Passo 1] Seque bem toda a umidade do fundo antes de empilhar a madeira para o fogo não apagar"
+      ]
     },
     {
       "stepNumber": "02",
@@ -73,7 +81,15 @@
         "badge": "FIELD PYROLYSIS",
         "title": "Empilhamento denso e mecânica de pirólise anaeróbica",
         "text": "Minimizar os vazios de ar consome o oxigênio interno rapidamente e interrompe a queima com chama aberta. O calor intenso evapora a umidade e alcatrões voláteis, consolidando uma matriz cristalina de **carbono amorfo** que forma o carvão vegetal denso."
-      }
+      },
+      "imageFileName": "pr09-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // DENSE VERTICAL TIMBER STACK: Empilhamento Vertical Denso de Carvalho",
+        "Toras secas de carvalho da grossura do pulso posicionadas em pé até nivelar com a borda do poço",
+        "Detalhe ampliado: visão de cima com gravetos finos encravados como cunhas em cada fresta entre toras",
+        "Camada de brasas vivas sob a base das toras enviando calor uniforme para cima",
+        "[Chave Passo 2] Preencha todas as frestas com gravetos para eliminar bolsões de ar e gerar carvão bem firme"
+      ]
     },
     {
       "stepNumber": "03",
@@ -88,6 +104,15 @@
         "2 entradas de ar base (grossura de dedo)",
         "Chaminé central de exaustão (punho)",
         "[CHAVE] Combustão incompleta sem 95% de oxigênio"
+      ],
+      "imageFileName": "pr09-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // MULTI-LAYER ANAEROBIC SEAL: Grade de Galhos e Cúpula de Barro Vedada",
+        "Grade cruzada de galhos firmes coberta por folhas largas impedindo que a terra caia entre as toras",
+        "Cúpula espessa (~10 cm) de barro úmido e torrões de grama bloqueando 95% do ar e retendo o calor",
+        "Furo lateral inferior da grossura de um dedo na borda do solo para entrada controlada de oxigênio",
+        "Chaminé circular central do tamanho de um punho no topo para liberar vapor e fumaça para cima",
+        "[Chave Passo 3] Vede na hora qualquer fresta soltando fumaça na cúpula de barro para a madeira não virar cinza"
       ]
     },
     {
@@ -108,7 +133,16 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Prevenção de labareda explosiva e estabilização térmica",
         "text": "Ao terminar a carbonização, a câmara está superaquecida e sem oxigênio. Aberturas repentinas puxam ar fresco e inflamam os gases aquecidos (refluxo explosivo). Lacrar hermeticamente e resfriar lentamente por **mais de 6 horas** estabiliza o carbono de alta densidade sem perdas."
-      }
+      },
+      "imageFileName": "pr09-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SMOKE PHASE & CHARCOAL HARVEST: Leitura da Fumaça, Vedação Total e Colheita",
+        "Fase 1: Fumaça branca densa saindo forte pela chaminé enquanto toda a umidade da madeira evapora",
+        "Fase 2: Fio fino e claro de fumaça azulada sinalizando que o carvão está pronto para ser vedado",
+        "Tampões espessos de barro úmido vedando 100% da chaminé central e das entradas inferiores de ar",
+        "Pedaços duros de carvão de carvalho já frios com anéis visíveis e leve brilho metálico prateado",
+        "[Chave Passo 4] Vede ao surgir fumaça azul e aguarde 6+ horas até esfriar totalmente para não pegar fogo ao abrir"
+      ]
     }
   ],
   "fatalMistake": {
@@ -124,9 +158,19 @@
   "outcome": {
     "svgFileName": "pr09-outcome.svg",
     "title": "Corte transversal da trincheira de carvão e especificações",
-    "description": "Vista técnica do forno subterrâneo cônico com 95% de restrição de oxigênio, produzindo carvão vegetal poroso de carvalho para calor sem fumaça e filtragem de emergência."
+    "description": "Vista técnica do forno subterrâneo cônico com 95% de restrição de oxigênio, produzindo carvão vegetal poroso de carvalho para calor sem fumaça e filtragem de emergência.",
+    "imageFileName": "pr09-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-09 OUTCOME // Forno Subterrâneo Cônico Finalizado e Carvão Duro de Carvalho",
+      "Poço Cônico Seco: Paredes de terra pré-aquecidas retendo mais de 400°C sobre as brasas do fundo",
+      "Carga Vertical Compacta: Toras de carvalho e cunhas de gravetos virando carbono puro sem excesso de ar",
+      "Cobertura Tripla Vedada: Grade de galhos, folhas largas e 10 cm de barro úmido com grama cortando 95% do ar",
+      "Fluxo de Tiragem Controlado: Entrada inferior mínima guiada até a chaminé superior com fumaça azul-clara",
+      "Carvão de Carvalho Pronto: Peças densas com som metálico para calor sem fumaça e filtragem de água",
+      "[Checagem Final] Vede tudo ao notar fumaça azul-clara · espere esfriar por 6+ horas antes de colher o carvão"
+    ]
   },
   "createdAt": "2026-10-15T05:30:00.000Z",
-  "contentHash": "38e35885b34ecf14",
-  "updatedAt": "2026-10-26T11:47:13+09:00"
+  "contentHash": "291ff7f40ec44f69",
+  "updatedAt": "2026-12-03T13:18:58.053Z"
 }

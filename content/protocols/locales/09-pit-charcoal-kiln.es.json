@@ -54,7 +54,15 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Masa térmica subterránea y retención de calor convectivo",
         "text": "Los hornos de pozo subterráneos reducen la pérdida de calor al exterior gracias al aislamiento natural de la tierra. Su geometría cónica en V enfoca las corrientes térmicas en el núcleo, manteniendo temperaturas de horneado anaeróbico **superiores a 400°C** durante **más de 3 horas**."
-      }
+      },
+      "imageFileName": "pr09-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // PIT EXCAVATION & PRE-DRYING: Pozo Cónico y Secado Previo del Suelo",
+        "Boca circular superior (~60 cm de ancho) excavada en terreno firme y seco donde no se acumule agua",
+        "Pared inclinada de tierra (~50 cm de profundidad) que se estrecha hasta ~30 cm para concentrar el calor",
+        "Cama de ramas secas y brasas rojas en el fondo secando toda la humedad de las paredes internas",
+        "[Clave Paso 1] Evapore por completo la humedad de la tierra; un pozo húmedo apaga la cocción y daña el carbón"
+      ]
     },
     {
       "stepNumber": "02",
@@ -73,7 +81,15 @@
         "badge": "FIELD PYROLYSIS",
         "title": "Apilado denso y mecánica de pirólisis anaeróbica",
         "text": "Minimizar los huecos de aire agota rápidamente el oxígeno interno y frena la combustión abierta. El intenso calor ambiental evapora la humedad y los alquitranes volátiles, cristalizando una resistente matriz de **carbono amorfo** que produce carbón vegetal de alta densidad."
-      }
+      },
+      "imageFileName": "pr09-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // DENSE VERTICAL TIMBER STACK: Apilado Vertical Compacto de Roble",
+        "Leños secos de roble del grosor de la muñeca colocados verticalmente al ras del borde del pozo",
+        "Detalle ampliado: vista superior con ramitas finas encajadas como cuñas en cada hueco entre leños",
+        "Lecho de brasas rojas bajo la base de los troncos irradiando calor constante hacia arriba",
+        "[Clave Paso 2] Rellene cada espacio con ramitas; a menor aire atrapado, más duro y metálico sale el carbón"
+      ]
     },
     {
       "stepNumber": "03",
@@ -88,6 +104,15 @@
         "2 tomas de aire base (grosor de dedo)",
         "Chimenea central de tiro (puño)",
         "[CLAVE] Combustión incompleta sin 95% de oxígeno"
+      ],
+      "imageFileName": "pr09-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // MULTI-LAYER ANAEROBIC SEAL: Reja de Ramas y Domo Sellado con 95% Sin Aire",
+        "Enrejado cruzado de ramas gruesas cubierto con hojas anchas para que la tierra no caiga entre la leña",
+        "Cúpula gruesa (~10 cm) de barro húmedo y tepes de césped que bloquea el 95% del aire y retiene el calor",
+        "Orificio inferior del grosor de un dedo al borde del suelo para entrada mínima controlada de aire",
+        "Chimenea circular central del tamaño de un puño en la cima para evacuar vapor y humo hacia arriba",
+        "[Clave Paso 3] Tape de inmediato cualquier grieta del barro por donde escape humo para evitar que arda en llamas"
       ]
     },
     {
@@ -108,7 +133,16 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Prevención de llamarada explosiva y estabilización lenta",
         "text": "Al completarse la carbonización, la cámara del horno es un reservorio térmico sin oxígeno. Una apertura abrupta aspira aire fresco e inflama los gases calientes (retroceso de llama). Sellar herméticamente y enfriar lentamente durante **más de 6 horas** estabiliza la estructura de carbono sin pérdidas."
-      }
+      },
+      "imageFileName": "pr09-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SMOKE PHASE & CHARCOAL HARVEST: Lectura del Humo, Sellado Hermético y Cosecha",
+        "Fase 1: Humo blanco espeso y denso saliendo con fuerza mientras se evapora la humedad de la madera",
+        "Fase 2: Hilo fino y translúcido de humo azul pálido que indica que la madera ya se convirtió en carbón",
+        "Sellado hermético con tapones gruesos de barro húmedo sobre la chimenea y los orificios inferiores",
+        "Trozos duros de carbón de roble frío con fractura nítida de anillos y brillo metálico plateado",
+        "[Clave Paso 4] Selle al ver humo azul y espere 6+ horas hasta enfriar por completo; abrir antes quema todo a ceniza"
+      ]
     }
   ],
   "fatalMistake": {
@@ -124,9 +158,19 @@
   "outcome": {
     "svgFileName": "pr09-outcome.svg",
     "title": "Corte transversal del horno de pozo y especificaciones del carbón",
-    "description": "Vista técnica del horno subterráneo cónico operando con restricción de oxígeno al 95%, produciendo carbón vegetal poroso de roble ideal para calor sin humo y purificación de agua."
+    "description": "Vista técnica del horno subterráneo cónico operando con restricción de oxígeno al 95%, produciendo carbón vegetal poroso de roble ideal para calor sin humo y purificación de agua.",
+    "imageFileName": "pr09-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-09 OUTCOME // Horno Subterráneo Cónico de Carbón Terminado y Carbón Duro de Roble",
+      "Pozo Cónico Horneado: Paredes secas en tierra que concentran más de 400°C sobre la cama de brasas",
+      "Carga Vertical Compacta: Leños de roble y cuñas de ramitas convirtiéndose sin aire en carbono puro y denso",
+      "Cubierta Anaeróbica Triple: Enrejado de ramas, hojas anchas y cúpula de barro y césped que bloquea 95% de aire",
+      "Tiro Controlado: Mínima entrada inferior conectada a la chimenea superior expulsando humo azul pálido",
+      "Carbón de Roble Terminado: Trozos duros con sonido metálico, combustión sin humo y aptos para filtros de agua",
+      "[Control Final] Selle todos los orificios al surgir humo azul pálido · enfríe más de 6 h antes de abrir el pozo"
+    ]
   },
   "createdAt": "2026-10-15T05:30:00.000Z",
-  "contentHash": "38e35885b34ecf14",
-  "updatedAt": "2026-10-26T11:47:13+09:00"
+  "contentHash": "291ff7f40ec44f69",
+  "updatedAt": "2026-12-03T13:18:58.053Z"
 }

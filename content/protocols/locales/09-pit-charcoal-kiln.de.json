@@ -54,7 +54,15 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Unterirdische Wärmemasse und konvektive Hitzespeicherung",
         "text": "Unterirdische Grubenmeiler minimieren den Wärmeverlust durch natürliche Erddämmung. Die nach unten verjüngte V-Geometrie bündelt die aufsteigende Wärmekonvektion im Meilerkern und hält die anaerobe Backtemperatur **über 3 Stunden** stabil **über 400°C**."
-      }
+      },
+      "imageFileName": "pr09-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // PIT EXCAVATION & PRE-DRYING: Kegelgrube Ausheben & Bodentrocknung",
+        "Oberer Grubenrand (~60 cm Durchmesser) in festem, trockenem Boden abseits von Regenrinnen",
+        "Schräg zulaufende Erdwand (~50 cm tief bis ~30 cm Boden) zur Bündelung der Strahlungshitze",
+        "Glühendes Reisig- und Glutbett am Grubenboden trocknet die Restfeuchte aus den Erdwänden",
+        "[Schritt 1 Kern] Bodenfeuchte restlos austreiben — feuchte Erde erstickt die Glut und verdirbt die Holzkohle"
+      ]
     },
     {
       "stepNumber": "02",
@@ -73,7 +81,15 @@
         "badge": "FIELD PYROLYSIS",
         "title": "Dichte Schichtung und anaerobe Pyrolyse-Mechanik",
         "text": "Das Beseitigen von Luftlücken verbraucht den Restsauerstoff rasch und stoppt die offene Verbrennung. Die intensive Hitze treibt Feuchtigkeit und flüchtige Teere aus, sodass ein widerstandsfähiges Gitter aus **amorphem Kohlenstoff** entsteht, das dichte Stückkohle liefert."
-      }
+      },
+      "imageFileName": "pr09-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // DENSE VERTICAL TIMBER STACK: Dichtes Senkrechtes Eichenholz-Paket",
+        "Handgelenkdicke trockene Eichenscheite dicht senkrecht aufrecht bis bündig zum Grubenrand gestellt",
+        "Lupe: Draufsicht mit fingerdicken Zweigkeilen in jeder Dreieckslücke zwischen den stehenden Scheiten",
+        "Glühendes Glutbett unter den Holzenden verteilt gleichmäßige Aufstiegshitze durch den Stapel",
+        "[Schritt 2 Kern] Jeden Hohlraum mit Zweigkeilen schließen — hohe Packdichte verhindert Veraschen und schafft harte Kohle"
+      ]
     },
     {
       "stepNumber": "03",
@@ -88,6 +104,15 @@
         "2 Zuluftöffnungen (fingerdick)",
         "Zentraler Rauchkamin (faustgroß)",
         "[KERN] Unvollständige Verbrennung bei 95% Luftmangel"
+      ],
+      "imageFileName": "pr09-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // MULTI-LAYER ANAEROBIC SEAL: Astgitter & Luftdichte Lehm-Soden-Kuppel",
+        "Gekreuztes Astgitter mit dichter Laubschicht über den Stämmen verhindert Herabrieseln von Erde",
+        "Dicke (~10 cm) Kuppel aus nassem Lehm und Grassoden sperrt 95 % der Außenluft aus und hält die Hitze",
+        "Fingerdicker unterer Zuluftkanal am Grubenrand steuert eine minimale Luftzufuhr zur Glut",
+        "Faustgroßer zentraler Abzugskamin im Scheitel der Lehmkuppel lässt Dampf und Rauch entweichen",
+        "[Schritt 3 Kern] Jede Nebenundichtigkeit sofort mit nassem Lehm zuschmieren — Luft darf nur durch Einlass und Kamin"
       ]
     },
     {
@@ -108,7 +133,16 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Verpuffungsschutz und langsame thermische Stabilisierung",
         "text": "Nach Abschluss der Verkohlung ist die Meilerkammer sauerstofffrei und extrem heiß. Ein plötzlicher Lufteintritt entzündet heiße Holzgase explosionsartig (Backdraft). Durch vollständiges Abdichten und langsames Abkühlen über **mehr als 6 Stunden** stabilisiert sich der Kohlenstoffkörper verlustfrei."
-      }
+      },
+      "imageFileName": "pr09-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SMOKE PHASE & CHARCOAL HARVEST: Rauchfarbe Lesen, Vollverschluss & Ernte",
+        "Phase 1: Dichter weißer Dampf und Rauch steigt kräftig aus dem Kamin, während Holzfeuchte entweicht",
+        "Phase 2: Dünner, klarer blassblauer Rauchfaden meldet fertige Verkohlung — Signal zum sofortigen Abdichten",
+        "Luftdichte Lehmpfropfen verschließen den oberen Kamin sowie alle unteren Luftlöcher zu 100 %",
+        "Kalt geerntete feste Eichenholzkohle mit klarer Jahresring-Struktur und silbrig-metallischem Glanz",
+        "[Schritt 4 Kern] Bei blauem Rauch sofort abdichten und 6+ Stunden völlig auskühlen lassen — frühes Öffnen verascht alles"
+      ]
     }
   ],
   "fatalMistake": {
@@ -124,9 +158,19 @@
   "outcome": {
     "svgFileName": "pr09-outcome.svg",
     "title": "Querschnitt des Erdgrubenmeilers & Holzkohle-Kenndaten",
-    "description": "Technische Schnittdarstellung des anaeroben 50cm Erdmeilers mit 95% Luftdrosselung zur Gewinnung poröser Eichenholzkohle für rauchfreie Hitze und Trinkwasserfilterung."
+    "description": "Technische Schnittdarstellung des anaeroben 50cm Erdmeilers mit 95% Luftdrosselung zur Gewinnung poröser Eichenholzkohle für rauchfreie Hitze und Trinkwasserfilterung.",
+    "imageFileName": "pr09-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-09 OUTCOME // Fertiger Unterirdischer Kegel-Kohlemeiler & Feste Eichenholzkohle",
+      "Gebrannte Kegelgrube: Vorgetrocknete Erdwände bündeln über 400°C Glutwärme tief im Erdreich",
+      "Dicht gepackte Eichenladung: Senkrechte Scheite und Zweigkeile verkohlen gleichmäßig ohne Lufttaschen",
+      "3-Lagen-Dichtdach: Astgitter, Laubmatte und 10 cm nasse Lehm-Soden-Kuppel blockieren 95 % Sauerstoff",
+      "Gesteuerter Thermikzug: Minimaler Bodeneinlass führt kontrollierten Zug hinauf zum blauen Rauchkamin",
+      "Fertige Eichenholzkohle: Metallisch klingende Stücke für rauchfreie Glutwärme und Trinkwasser-Filterung",
+      "[Endkontrolle] Bei blassblauem Rauch sofort komplett abdichten · über 6 Std. bis zur Kälte ruhen lassen"
+    ]
   },
   "createdAt": "2026-10-15T05:30:00.000Z",
-  "contentHash": "38e35885b34ecf14",
-  "updatedAt": "2026-10-26T11:47:13+09:00"
+  "contentHash": "291ff7f40ec44f69",
+  "updatedAt": "2026-12-03T13:18:58.053Z"
 }
