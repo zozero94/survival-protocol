@@ -97,7 +97,16 @@
             "fieldUse": "Amarre ignífugo de doble pared, parrilla cruzada para olla, biomasa sin humo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr12-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF: Latas de Acero, Alambre Pelado y Quemado de Epoxi",
+        "Lata exterior grande de acero corrugado — cuerpo rígido con nervaduras horizontales y borde grueso capaz de resistir hasta 1.500 °C sin deformarse",
+        "Espacio anular entre paredes — holgura de un dedo (1,5–2 cm) entre la pared exterior y la cámara interior para el flujo de aire ascendente",
+        "Alambre recuperado y cuchilla de piedra — núcleo metálico de cobre y acero libre de plástico tras retirar el aislante con filo de piedra",
+        "Detalle de quemado previo — quema al aire libre de 5 minutos sobre hojas secas que elimina el recubrimiento epoxi tóxico hasta dejar acero mate",
+        "[Clave Paso 1] Jamás use latas finas de aluminio (se funden a 660 °C); elija solo acero corrugado y queme antes el barniz interno"
+      ]
     },
     {
       "stepNumber": "02",
@@ -116,7 +125,16 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Diseño de Rejilla de Pirólisis Primaria y Toberas de Combustión Secundaria",
         "text": "Los orificios pequeños del fondo aportan el aire primario justo para gasificar la madera y dejan caer la ceniza. Las toberas superiores de 10–12mm inyectan aire secundario sobrecalentado directamente sobre el monóxido de carbono y metano ascendentes, transformando el humo en fuego limpio."
-      }
+      },
+      "imageFileName": "pr12-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // INNER CHAMBER PERFORATION: Rejilla Primaria Inferior y Toberas Secundarias Superiores",
+        "Orificios primarios en la base — 12 a 15 perforaciones del grosor de un meñique (8 mm) para entrada de aire primario y caída de ceniza",
+        "Anillo superior de toberas secundarias — 8 a 10 orificios de ancho de pulgar (10–12 mm) a un dedo (1,5 cm) bajo el borde superior",
+        "Clavo recuperado y piedra martillo — un bloque de madera y tierra compactada sujetan la lata por dentro para evitar abolladuras al perforar",
+        "Detalle de rebaba aplanada — bordes afilados doblados hacia dentro martillados contra el canto de una piedra para evitar cortes",
+        "[Clave Paso 2] Haga las toberas superiores anchas (grosor de un pulgar) para inyectar oxígeno precalentado y quemar el humo"
+      ]
     },
     {
       "stepNumber": "03",
@@ -135,7 +153,16 @@
         "badge": "STRUCTURAL MECHANICS",
         "title": "Por Qué el Alambre Metálico Recuperado Supera a las Cuerdas Vegetales a 850°C",
         "text": "Las fibras vegetales se carbonizan y rompen por encima de 300°C. El núcleo desnudo de cobre (fusión a **1,085°C**) o acero (**1,500°C**) extraído de cables urbanos sostiene firmemente la doble pared y el peso del agua hirviendo en plena zona de llamas."
-      }
+      },
+      "imageFileName": "pr12-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // DOUBLE-WALL COAXIAL ASSEMBLY: Toma Inferior Exterior, Encaje Coaxial y Trébede de Alambre",
+        "Anillo inferior de admisión fría — 8 a 10 orificios de ancho de pulgar (12 mm) perforados alrededor de la base de la lata exterior",
+        "Abertura superior y sellado perimetral — borde interno encajado en la tapa recortada exterior y sellado con arcilla o resina sin fugas",
+        "Cámara inferior suspendida y canal anular — fondo interior suspendido 3–4 cm sobre el suelo exterior creando cámara de tiro ascendente",
+        "Atado de alambre y trébede de piedras — alambre pelado sujeta ambas latas y fija 3 piedras planas dejando salida de calor bajo la olla",
+        "[Clave Paso 3] Selle cualquier rendija en el borde superior con barro para forzar que el aire caliente salga por las toberas internas"
+      ]
     },
     {
       "stepNumber": "04",
@@ -154,7 +181,16 @@
         "badge": "COMBUSTION SCIENCE",
         "title": "Gasificación de Tiro Ascendente Encendida por Arriba (TLUD) y Biocarbón",
         "text": "En un gasificador TLUD, el frente de pirólisis desciende lentamente por las ramitas verticales. Los gases volátiles liberados abajo atraviesan el anillo superior de chorros de oxígeno a 850°C, quemando más del 95% del humo y dejando carbón puro en la base."
-      }
+      },
+      "imageFileName": "pr12-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // TOP-DOWN IGNITION & WOOD GAS JET: Carga Vertical, Encendido Superior y Ebullición Sin Humo",
+        "Ramitas secas empacadas en vertical — leña seca del largo de un pulgar apilada firmemente justo por debajo del anillo de toberas superiores",
+        "Encendido de arriba hacia abajo — resina de pino y corteza seca ardiendo exclusivamente en la cima para pirolizar la madera en descenso",
+        "Chorro secundario de gas sin humo — aire recalentado que sube por la doble pared y sale hacia dentro quemando el humo en llamas azul-doradas",
+        "Recipiente hirviendo sobre trébede — llama limpia de 850 °C que hierve 1 litro de agua en ~8 minutos sin rastro de humo negro",
+        "[Clave Paso 4] Encienda SIEMPRE desde arriba; encender por abajo ahoga la cámara y genera humo denso en lugar de gas limpio"
+      ]
     }
   ],
   "fatalMistake": {
@@ -170,9 +206,19 @@
   "outcome": {
     "svgFileName": "pr12-outcome.svg",
     "title": "Estufa de Gas de Leña de Doble Lata Completada (Quemador Sin Humo de 850°C)",
-    "description": "Construida con dos latas de acero recuperadas y alambre pelado, con canal de precalentamiento de 1.5–2cm, tomas inferiores de aire frío, toberas superiores de oxígeno secundario y soporte cruzado de alambre para combustión limpia a 850°C."
+    "description": "Construida con dos latas de acero recuperadas y alambre pelado, con canal de precalentamiento de 1.5–2cm, tomas inferiores de aire frío, toberas superiores de oxígeno secundario y soporte cruzado de alambre para combustión limpia a 850°C.",
+    "imageFileName": "pr12-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-12 OUTCOME // Sección Termodinámica de la Estufa de Gas de Leña de Doble Lata",
+      "Cuerpo exterior de acero y tomas inferiores: cilindro corrugado resistente a 1.500 °C con 8–10 orificios basales de aire frío",
+      "Canal anular precalentador y cámara inferior: espacio basal de 3–4 cm y hueco anular de 1,5–2 cm que generan tiro ascendente natural",
+      "Carga vertical de ramitas y lecho de biocarbón: pila que piroliza de arriba abajo liberando gas combustible sin ahogar el fuego",
+      "Detalle ampliado de tobera secundaria: aire precalentado a >500 °C que entra por el borde interno e inflama los vapores sin humo",
+      "Trébede atado con alambre y olla hirviendo: sujeción con cable pelado que hierve 1 L de agua en ~8 minutos sin humo visible",
+      "[Revisión Final] Confirme latas de acero (no aluminio), quemado previo de epoxi, junta superior sellada y encendido desde arriba"
+    ]
   },
   "createdAt": "2026-10-17T10:12:00.000Z",
-  "contentHash": "3dd1c210e811ac3e",
-  "updatedAt": "2026-11-09T08:43:31Z"
+  "contentHash": "1495bb2185e4c8cf",
+  "updatedAt": "2026-12-04T05:22:22.491Z"
 }

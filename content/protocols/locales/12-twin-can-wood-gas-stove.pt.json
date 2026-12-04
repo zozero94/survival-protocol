@@ -97,7 +97,16 @@
             "fieldUse": "Amarração resistente ao fogo, suporte cruzado de panela, biomassa sem fumaça"
           }
         ]
-      }
+      },
+      "imageFileName": "pr12-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF: Seleção de Latas de Aço, Fio Desencapado e Queima de Epóxi",
+        "Lata externa grande de aço corrugado — corpo rígido com frisos horizontais e borda grossa que suporta até 1.500 °C sem amassar",
+        "Vão anular de parede dupla — folga uniforme de um dedo (1,5–2 cm) entre a lata externa e a câmara interna para circulação de ar",
+        "Fio metálico desencapado e lâmina de pedra — fios puros de cobre e aço limpos da capa plástica com lâmina lítica lascada",
+        "Ampliação de queima prévia — queima aberta de 5 minutos sobre folhas secas eliminando a resina epóxi tóxica até expor aço fosco",
+        "[Chave Passo 1] Nunca use latas finas de alumínio (derretem a 660 °C); escolha apenas aço corrugado e queime o verniz interno antes"
+      ]
     },
     {
       "stepNumber": "02",
@@ -116,7 +125,16 @@
         "badge": "FIELD THERMODYNAMICS",
         "title": "Proporção entre a Grelha de Pirólise Primária e os Bicos de Combustão Secundária",
         "text": "Os furos menores do fundo fornecem o ar primário exato para gassificar os gravetos e deixam a cinza cair. Os bicos superiores de 10–12mm injetam ar secundário superaquecido diretamente no monóxido de carbono e metano ascendentes, convertendo fumaça em fogo limpo."
-      }
+      },
+      "imageFileName": "pr12-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // INNER CHAMBER PERFORATION: Furos Primários de Base e Bicos Secundários Superiores",
+        "Grelha inferior de ar primário — 12 a 15 furos da largura de um dedo mindinho (8 mm) no fundo para admitir ar e escoar cinzas",
+        "Anel superior de bicos secundários — 8 a 10 furos da largura de um polegar (10–12 mm) a uma junta de dedo (1,5 cm) abaixo da borda",
+        "Prego de sucata e pedra-martelo — bloco de madeira e terra socada apoiam o interior da lata para perfurar sem amassar a parede",
+        "Ampliação de rebarba batida — pontas cortantes dobradas para dentro rebatidas contra a quina de uma pedra para não ferir as mãos",
+        "[Chave Passo 2] Abra os bicos superiores largos (grossura do polegar) para jatos fortes de oxigênio pré-aquecido queimarem toda a fumaça"
+      ]
     },
     {
       "stepNumber": "03",
@@ -135,7 +153,16 @@
         "badge": "STRUCTURAL MECHANICS",
         "title": "Por Que o Fio Metálico Desencapado Supera Cordas Naturais a 850°C",
         "text": "Fibras vegetais carbonizam e arrebentam acima de 300°C. O núcleo nu de cobre (fusão a **1.085°C**) ou aço (**1.500°C**) retirado de cabos urbanos sustenta com segurança a parede dupla e o peso da água fervendo bem no centro das chamas."
-      }
+      },
+      "imageFileName": "pr12-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // DOUBLE-WALL COAXIAL ASSEMBLY: Entrada Inferior Externa, Encaixe Coaxial e Trempe de Arame",
+        "Anel inferior de ar frio — 8 a 10 furos de largura de polegar (12 mm) perfurados na base da lata externa para admissão de oxigênio",
+        "Recorte superior e vedação de borda — câmara interna encaixada na tampa recortada da lata externa e vedada com barro ou breu sem folgas",
+        "Fundo suspenso e canal anular — espaço de 3–4 cm abaixo da lata interna formando câmara de distribuição e tiragem térmica ascendente",
+        "Amarração de arame e trempe de pedras — fio desencapado une as bordas e firma 3 pedras chatas garantindo vão livre para exaustão da panela",
+        "[Chave Passo 3] Vede com barro toda fresta na junção superior para que o ar aquecido suba e saia apenas pelos bicos internos"
+      ]
     },
     {
       "stepNumber": "04",
@@ -154,7 +181,16 @@
         "badge": "COMBUSTION SCIENCE",
         "title": "Gassificação de Fluxo Ascendente Acesa pelo Topo (TLUD) e Biocarvão",
         "text": "Num gassificador TLUD, a frente de pirólise desce lentamente pelos gravetos verticais. Os gases voláteis liberados embaixo atravessam o anel superior de oxigênio a 850°C, queimando mais de 95% da fumaça e deixando carvão puro no fundo."
-      }
+      },
+      "imageFileName": "pr12-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // TOP-DOWN IGNITION & WOOD GAS JET: Carga Vertical, Ignição pelo Topo e Fervura Sem Fumaça",
+        "Gravetos secos na vertical — gravetos do comprimento de um polegar empilhados em pé logo abaixo dos bicos secundários superiores",
+        "Ignição de cima para baixo — resina de pinho e casca seca acesas estritamente no topo para pirolisar a carga de cima a baixo",
+        "Jatos secundários sem fumaça — ar superaquecido que sobe na parede dupla e entra pelos bicos queimando os gases em chama azul-dourada",
+        "Recipiente fervendo sobre a trempe — chama limpa de 850 °C ferve 1 litro de água em ~8 minutos sem soltar fumaça preta",
+        "[Chave Passo 4] Acenda sempre pelo TOPO; atear fogo embaixo asfixia a câmara e produz fumaça densa em vez de gás limpo"
+      ]
     }
   ],
   "fatalMistake": {
@@ -170,9 +206,19 @@
   "outcome": {
     "svgFileName": "pr12-outcome.svg",
     "title": "Fogareiro a Gás de Lenha de Dupla Lata Concluído (Queimador Sem Fumaça de 850°C)",
-    "description": "Construído com duas latas de aço descartadas e arame desencapado, com canal de pré-aquecimento de 1,5–2cm, entradas inferiores de ar frio, bicos superiores de oxigênio secundário e suporte cruzado de arame para combustão limpa a 850°C."
+    "description": "Construído com duas latas de aço descartadas e arame desencapado, com canal de pré-aquecimento de 1,5–2cm, entradas inferiores de ar frio, bicos superiores de oxigênio secundário e suporte cruzado de arame para combustão limpa a 850°C.",
+    "imageFileName": "pr12-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-12 OUTCOME // Corte Termodinâmico do Fogareiro a Gás de Lenha de Dupla Lata",
+      "Corpo externo de aço corrugado e entradas inferiores: cilindro resistente a 1.500 °C com 8–10 furos basais de ar frio",
+      "Canal anular pré-aquecido e câmara de fundo: vão inferior de 3–4 cm e folga anular de 1,5–2 cm criando tiragem ascendente",
+      "Carga vertical de gravetos e leito de biocarvão: queima descendente que libera gás de madeira combustível e gera carvão puro",
+      "Ampliação do bico secundário superior: ar superaquecido a >500 °C injetado para dentro queimando os vapores sem fumaça",
+      "Amarração de arame, trempe e fervura limpa: fio desencapado sustenta a panela fervendo 1 L de água em ~8 minutos sem fumaça",
+      "[Inspeção Final] Confirme latas de aço (não alumínio), queima prévia do verniz, borda superior vedada e ignição pelo topo"
+    ]
   },
   "createdAt": "2026-10-17T10:12:00.000Z",
-  "contentHash": "3dd1c210e811ac3e",
-  "updatedAt": "2026-11-09T08:43:31Z"
+  "contentHash": "1495bb2185e4c8cf",
+  "updatedAt": "2026-12-04T05:22:22.491Z"
 }
