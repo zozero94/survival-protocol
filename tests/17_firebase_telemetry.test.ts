@@ -90,6 +90,10 @@ test('Telemetry Suite 17-3: getFirebaseRuntimeScript 모드 분리, 구문 검�
   assert.match(protocolScript, /24 \* 60 \* 60 \* 1000/, '24시간 쿨다운(86400000ms)이 명시되어야 합니다.');
   assert.match(protocolScript, /isNaN\(lastView\)/, 'NaN 손상 시 좀비 락 자가 치유 검증이 포함되어야 합니다.');
   assert.match(allScript, /onlyOnce:\s*true/, '무료 티어 웹소켓 누수를 방지하기 위해 { onlyOnce: true }가 적용되어야 합니다.');
+  assert.match(protocolScript, /isDevOrPreviewHost/, '로컬/프리뷰 도메인 조회수 오염 차단 헬퍼가 있어야 합니다.');
+  assert.match(protocolScript, /isAutomatedBot/, '자동화 봇 조회수 오염 차단 헬퍼가 있어야 합니다.');
+  assert.match(protocolScript, /\.vercel\.app/, 'Vercel 프리뷰 호스트 제외 조건이 포함되어야 합니다.');
+  assert.match(protocolScript, /navigator\.webdriver/, '자동화 브라우저(navigator.webdriver) 제외 조건이 포함되어야 합니다.');
   assert.match(feedScript, /stats\.views !== undefined/, '조회수 0 카운트 누락 방어를 위한 !== undefined 검증이 있어야 합니다.');
   assert.match(feedScript, /stats\.likes !== undefined/, '좋아요 0 카운트 누락 방어를 위한 !== undefined 검증이 있어야 합니다.');
   assert.match(feedScript, /protocol_comments/, '피드 카드 댓글 수 동기화를 위해 protocol_comments 조회가 포함되어야 합니다.');
