@@ -344,7 +344,7 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
         }
 
         var viewsRef = ref(db, 'protocol_stats/' + protocolId + '/views');
-        if (now - lastView > cooldown && safeStorage.setItem(viewStorageKey, String(now))) {
+        if (!isDevOrPreviewHost() && !isAutomatedBot() && now - lastView > cooldown && safeStorage.setItem(viewStorageKey, String(now))) {
           runTransaction(viewsRef, function (curr) {
             return (curr || 0) + 1;
           }).then(function (res) {
@@ -471,6 +471,27 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
         return sanitizeMetric(num).toLocaleString('en-US');
       }
 
+      function isDevOrPreviewHost() {
+        try {
+          var host = (window.location && window.location.hostname) ? String(window.location.hostname).toLowerCase() : '';
+          if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true;
+          if (host.slice(-11) === '.vercel.app' || host.slice(-6) === '.local') return true;
+          return false;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isAutomatedBot() {
+        try {
+          if (typeof navigator === 'undefined') return false;
+          if (navigator.webdriver) return true;
+          return /bot|crawl|spider|headless|lighthouse|pagespeed/i.test(navigator.userAgent || '');
+        } catch (e) {
+          return false;
+        }
+      }
+
       var FEED_METRICS_CACHE_KEY = 'ps_feed_metrics_v1';
       var FEED_METRICS_TTL_MS = 5 * 60 * 1000;
 
@@ -561,7 +582,7 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
 
           ${phase2Dispatch}
 
-          if (config.measurementId) {
+          if (config.measurementId && !isDevOrPreviewHost() && !isAutomatedBot()) {
             import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
               .then(function (analyticsMod) {
                 analyticsMod.getAnalytics(app);
