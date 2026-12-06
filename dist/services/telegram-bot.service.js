@@ -326,7 +326,7 @@ export class TelegramBotService {
     text        
   )                                                                                                               {
     // 1. 보안 인가 확인
-    if (this.allowedChatId && String(chatId) !== this.allowedChatId) {
+    if (!this.allowedChatId || String(chatId) !== this.allowedChatId) {
       return { text: '⛔ [비인가 접근 차단] 승인되지 않은 사용자 ID입니다.' };
     }
 
@@ -395,7 +395,7 @@ export class TelegramBotService {
     const chatId = query.message?.chat.id;
     if (!chatId) return;
 
-    if (this.allowedChatId && String(chatId) !== this.allowedChatId) {
+    if (!this.allowedChatId || String(chatId) !== this.allowedChatId) {
       await this.client.answerCallbackQuery(query.id, '비인가 사용자입니다.');
       return;
     }
@@ -403,8 +403,9 @@ export class TelegramBotService {
     await this.client.answerCallbackQuery(query.id);
 
     const data = query.data || '';
-    if (data === 'cb:list') {
-      const res = this.renderListResponse();
+    if (data === 'cb:list' || data.startsWith('cb:list:')) {
+      const page = data.startsWith('cb:list:') ? Math.max(1, parseInt(data.slice('cb:list:'.length), 10) || 1) : 1;
+      const res = this.renderListResponse(page);
       await this.client.sendMessage(chatId, res.text, {
         parse_mode: 'HTML',
         reply_markup: res.reply_markup,
@@ -481,31 +482,52 @@ export class TelegramBotService {
 <i>💡 아래 빠른 버튼을 터치하거나 명령어를 직접 입력하십시오.</i>`;
   }
 
-          renderListResponse()                                                          {
+          static escapeTelegramHtml(str        )         {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+          renderListResponse(page         = 1)                                                          {
     const protocols = ProtocolGeneratorService.listProtocols();
     if (protocols.length === 0) {
       return { text: '📭 등록된 생존 교범이 없습니다.' };
     }
 
-    const lines = protocols.map((p) => {
+    const pageSize = 20;
+    const totalPages = Math.max(1, Math.ceil(protocols.length / pageSize));
+    const currentPage = Math.min(Math.max(1, page), totalPages);
+    const startIdx = (currentPage - 1) * pageSize;
+    const pageProtocols = protocols.slice(startIdx, startIdx + pageSize);
+
+    const lines = pageProtocols.map((p) => {
       const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-      return `<code>[${p.category}]</code> <b>${p.title}</b>\n🔗 <a href="${SITE_META.siteUrl}/protocol-${num}">${SITE_META.siteUrl}/protocol-${num}</a>`;
+      return `<code>[${TelegramBotService.escapeTelegramHtml(p.category)}]</code> <b>${TelegramBotService.escapeTelegramHtml(p.title)}</b>\n🔗 <a href="${SITE_META.siteUrl}/protocol-${num}">${SITE_META.siteUrl}/protocol-${num}</a>`;
     });
 
-    const buttons                           = protocols.map((p) => [
+    const buttons                           = pageProtocols.map((p) => [
       {
         text: `📖 [${p.category}] ${p.title.length > 22 ? p.title.slice(0, 22) + '…' : p.title}`,
         callback_data: `cb:view:${p.protocolId}`,
       },
     ]);
 
+    if (totalPages > 1) {
+      const navRow                         = [];
+      if (currentPage > 1) navRow.push({ text: `◀ 이전 (${currentPage - 1}/${totalPages})`, callback_data: `cb:list:${currentPage - 1}` });
+      if (currentPage < totalPages) navRow.push({ text: `다음 (${currentPage + 1}/${totalPages}) ▶`, callback_data: `cb:list:${currentPage + 1}` });
+      if (navRow.length > 0) buttons.push(navRow);
+    }
+
     buttons.push([
       { text: '💡 차기 주제 추천', callback_data: 'cb:recommend' },
       { text: '📊 전체 통계', callback_data: 'cb:stats' },
     ]);
 
+    const pageSuffix = totalPages > 1 ? ` · ${currentPage}/${totalPages}페이지` : '';
     return {
-      text: `📑 <b>[생존 교범 라이브 목록]</b> (총 ${protocols.length}편 완전체 가동 중)\n\n` + lines.join('\n\n'),
+      text: `📑 <b>[생존 교범 라이브 목록]</b> (총 ${protocols.length}편${pageSuffix})\n\n` + lines.join('\n\n'),
       reply_markup: { inline_keyboard: buttons },
     };
   }
@@ -609,7 +631,7 @@ ${stepsText}
 
 아래 프롬프트를 복사하여 Stitch MCP 도구에 입력하시면, 정밀 모노라인 벡터 SVG 도면(FIG. 01~03)이 완비된 브루탈리즘 야전 교범 화면이 자동 생성됩니다:
 
-<code>${prompt}</code>`;
+<code>${TelegramBotService.escapeTelegramHtml(prompt)}</code>`;
   }
 
           renderStatusMessage()         {
@@ -718,6 +740,9 @@ ${candidateLines}
     if (!this.geminiApiKey) {
       return { text: '❌ GEMINI_API_KEY가 설정되어 있지 않습니다.', alreadySent: false };
     }
+    if (!DeployService.hasLocalGit() && !this.githubToken) {
+      return { text: '❌ 서버리스 환경에서 원격 커밋을 수행하려면 GITHUB_TOKEN 설정이 필요합니다.', alreadySent: false };
+    }
 
     const initialSent = await this.client.sendMessage(
       chatId,
@@ -772,6 +797,9 @@ ${candidateLines}
   )                                                  {
     if (!this.geminiApiKey) {
       return { text: '❌ GEMINI_API_KEY가 설정되어 있지 않습니다.', alreadySent: false };
+    }
+    if (!DeployService.hasLocalGit() && !this.githubToken) {
+      return { text: '❌ 서버리스 환경에서 원격 커밋을 수행하려면 GITHUB_TOKEN 설정이 필요합니다.', alreadySent: false };
     }
 
     const parts = args.trim().split(/\s+/);

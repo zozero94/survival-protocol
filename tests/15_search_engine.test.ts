@@ -393,6 +393,8 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
       return m ? chipButtons[m[1]] || null : null;
     };
 
+    categoryFilterBox.contains = (el: any) => Object.values(chipButtons).includes(el) || el === categoryFilterBox;
+    searchModal.querySelectorAll = () => [searchInput, ...Object.values(chipButtons)];
     const byId: Record<string, any> = {
       'search-modal': searchModal,
       'search-modal-input': searchInput,
@@ -474,15 +476,23 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     assert.equal(activeCatBadge.classList.contains('hidden'), false, '선택된 카테고리 뱃지가 표시되어야 함');
     assert.equal(resultsList.children.length, expectedShelterCount, 'SHELTER 칩 클릭 시 해당 카테고리 전체 목록이 표시되어야 함');
 
-    // 3) Tab / Shift+Tab 키로 카테고리 순환 검증
+    // 3) ArrowRight / ArrowLeft 키로 카테고리 탭 순환 및 Tab 포커스 트랩 검증
+    sandbox.document.activeElement = chipButtons.SHELTER;
     for (const fn of listeners.keydown || []) {
-      fn({ key: 'Tab', shiftKey: false, preventDefault: () => {} });
+      fn({ key: 'ArrowRight', preventDefault: () => {} });
     }
-    assert.equal(chipButtons.TOOLS.getAttribute('aria-selected'), 'true', 'SHELTER 다음 Tab은 TOOLS여야 함');
+    assert.equal(chipButtons.TOOLS.getAttribute('aria-selected'), 'true', 'SHELTER 다음 ArrowRight는 TOOLS여야 함');
 
     for (const fn of listeners.keydown || []) {
-      fn({ key: 'Tab', shiftKey: true, preventDefault: () => {} });
+      fn({ key: 'ArrowLeft', preventDefault: () => {} });
     }
-    assert.equal(chipButtons.SHELTER.getAttribute('aria-selected'), 'true', 'Shift+Tab으로 SHELTER로 복귀해야 함');
+    assert.equal(chipButtons.SHELTER.getAttribute('aria-selected'), 'true', 'ArrowLeft로 SHELTER로 복귀해야 함');
+
+    sandbox.document.activeElement = searchInput;
+    let focusTrapPrevented = false;
+    for (const fn of listeners.keydown || []) {
+      fn({ key: 'Tab', shiftKey: false, preventDefault: () => { focusTrapPrevented = true; } });
+    }
+    assert.equal(focusTrapPrevented, true, '모달 내 Tab 키가 포커스 트랩에 의해 순환 제어되어야 함');
   });
 });

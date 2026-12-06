@@ -2,45 +2,60 @@
 <html class="dark" lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
   <title>개인정보처리방침 (Privacy Policy) // 재난에서 살아남기</title>
-  <meta name="description" content="개인 식별 정보 제로 수집 헌장 및 오프라인 생존 로컬 텔레메트리 보증서. Google AdSense 맞춤형 광고, GA4 익명 통계, Firebase 텔레메트리, PWA 로컬 스토리지 규정.">
+  <meta name="description" content="개인 식별 정보 최소 수집 원칙, Google AdSense DART 쿠키 및 맞춤형 광고 해제 안내, GA4 익명 통계, Firebase 실시간 지표, 국외 이전 및 PWA 로컬 저장소 규정.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://survival-protocol.com/privacy">
-  <link rel="alternate" hreflang="ko" href="https://survival-protocol.com/privacy?lang=ko">
-  <link rel="alternate" hreflang="en" href="https://survival-protocol.com/privacy?lang=en">
-  <link rel="alternate" hreflang="ja" href="https://survival-protocol.com/privacy?lang=ja">
-  <link rel="alternate" hreflang="es" href="https://survival-protocol.com/privacy?lang=es">
-  <link rel="alternate" hreflang="de" href="https://survival-protocol.com/privacy?lang=de">
-  <link rel="alternate" hreflang="pt" href="https://survival-protocol.com/privacy?lang=pt">
-  <link rel="alternate" hreflang="zh-TW" href="https://survival-protocol.com/privacy?lang=zh-TW">
-  <link rel="alternate" hreflang="x-default" href="https://survival-protocol.com/privacy">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
   <meta property="og:site_name" content="재난에서 살아남기">
   <meta property="og:title" content="개인정보처리방침 (Privacy Policy) // 재난에서 살아남기">
-  <meta property="og:description" content="개인 식별 정보 제로 수집 헌장 및 오프라인 생존 로컬 텔레메트리 보증서. Google AdSense 맞춤형 광고, GA4 익명 통계, Firebase 텔레메트리, PWA 로컬 스토리지 규정.">
+  <meta property="og:description" content="개인 식별 정보 최소 수집 원칙, Google AdSense DART 쿠키 및 맞춤형 광고 해제 안내, GA4 익명 통계, Firebase 실시간 지표, 국외 이전 및 PWA 로컬 저장소 규정.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://survival-protocol.com/privacy">
-  <meta property="og:image" content="https://survival-protocol.com/icons/icon.svg">
+  <meta property="og:image" content="https://survival-protocol.com/images/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="개인정보처리방침 (Privacy Policy) // 재난에서 살아남기">
-  <meta name="twitter:description" content="개인 식별 정보 제로 수집 헌장 및 오프라인 생존 로컬 텔레메트리 보증서. Google AdSense 맞춤형 광고, GA4 익명 통계, Firebase 텔레메트리, PWA 로컬 스토리지 규정.">
-  <meta name="twitter:image" content="https://survival-protocol.com/icons/icon.svg">
+  <meta name="twitter:description" content="개인 식별 정보 최소 수집 원칙, Google AdSense DART 쿠키 및 맞춤형 광고 해제 안내, GA4 익명 통계, Firebase 실시간 지표, 국외 이전 및 PWA 로컬 저장소 규정.">
+  <meta name="twitter:image" content="https://survival-protocol.com/images/og-default.jpg">
 
   <!-- Search Engine Verifications -->
   
 
   <!-- Google AdSense Official Script -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var consentVal = 'granted';
+      try {
+        var saved = localStorage.getItem('ps_analytics_consent');
+        var tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+        var isEea = /^Europe\//i.test(tz);
+        if (saved === 'denied' || (isEea && saved !== 'granted')) consentVal = 'denied';
+      } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: consentVal,
+        analytics_storage: consentVal,
+        ad_user_data: consentVal,
+        ad_personalization: consentVal
+      });
+    })();
+  </script>
   <meta name="google-adsense-account" content="ca-pub-4169469417741632">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4169469417741632" crossorigin="anonymous"></script>
 
-  <!-- Scripts & Fonts (Tactical Dark Brutalist) -->
+  <!-- Scripts & Fonts (Dark Brutalist) -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/assets/fuse.basic.min.js"></script>
-  <script src="/assets/search-index.js"></script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -87,15 +102,28 @@
             "gutter-desktop": "1.5rem"
           },
           fontFamily: {
+            "mono": ['"JetBrains Mono"', "monospace"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", "sans-serif"],
-            "body-md": ["Chivo", "sans-serif"],
-            "body-lg": ["Chivo", "sans-serif"],
-            "headline-md": ["Space Grotesk", "sans-serif"],
-            "headline-lg": ["Space Grotesk", "sans-serif"],
-            "headline-xl": ["Space Grotesk", "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+          },
+          fontSize: {
+            "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+            "headline-lg": ["clamp(1.25rem, 2.4vw, 1.75rem)", { lineHeight: "1.25", letterSpacing: "-0.015em" }],
+            "headline-md": ["clamp(1.05rem, 1.8vw, 1.35rem)", { lineHeight: "1.3" }],
+            "body-lg": ["1.0625rem", { lineHeight: "1.75" }],
+            "body-md": ["0.9375rem", { lineHeight: "1.7" }],
+            "body-sm": ["0.875rem", { lineHeight: "1.7" }],
+            "label-md": ["0.75rem", { lineHeight: "1.4" }],
+            "label-sm": ["0.6875rem", { lineHeight: "1.4" }],
           }
         }
       }
@@ -106,7 +134,8 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
-    ::-webkit-scrollbar { display: none; }
+    #offline-banner { display: none; }
+    html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
       font-size: 16px;
@@ -120,23 +149,30 @@
         linear-gradient(to right, rgba(68, 71, 72, 0.15) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(68, 71, 72, 0.15) 1px, transparent 1px);
     }
+    @media print {
+      .no-print { display: none !important; }
+      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      a { color: #000000 !important; text-decoration: underline !important; }
+    }
   </style>
 </head>
-<body class="bg-[#050505] text-[#e5e2e1] font-sans antialiased min-h-screen flex flex-col selection:bg-white selection:text-black">
-  <!-- 상단 컴플라이언스 & 텔레메트리 스트립 -->
-  <aside class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center text-neutral-400 font-mono text-[11px]">
+<body class="bg-[#050505] text-[#e5e2e1] font-body antialiased min-h-screen flex flex-col selection:bg-white selection:text-black">
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">본문 바로가기</a>
+  <div id="offline-banner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider font-bold relative z-50">
+    ⚡ [인터넷 연결 끊김] 저장된 오프라인 화면으로 보는 중입니다
+  </div>
+  <!-- 상단 공익 교육 및 오프라인 열람 안내 스트립 -->
+  <aside aria-label="페이지 안내" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
-        <span class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-        [SYSTEM STATUS: AIR-GAPPED &amp; PERSISTENT]
+        <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+        오프라인 열람 지원 · 재난 대비 공익 생존 가이드
       </span>
-      <span class="text-neutral-600 hidden sm:inline">|</span>
-      <span class="hidden sm:inline text-neutral-500">PWA DETERMINISTIC CACHE ACTIVE</span>
     </div>
-    <div class="flex items-center space-x-3 text-[10px] text-neutral-500">
-      <span>CLEARANCE: PUBLIC DOMAIN</span>
-      <span class="text-neutral-600">|</span>
-      <a href="/" class="text-white hover:underline font-bold">[← INDEX // 메인 교범]</a>
+    <div class="flex items-center space-x-3 text-[10px] text-neutral-400">
+      <span>무료 공공 교육 자료</span>
+      <span aria-hidden="true" class="text-neutral-600">|</span>
+      <a href="/" class="text-white hover:underline font-bold">← 전체 가이드 목록</a>
     </div>
   </aside>
 
@@ -145,26 +181,28 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
-          <span class="inline-block w-2 h-2 bg-white"></span>
-          <span>[생존 교범 // SURVIVAL PROTOCOL]</span>
+          <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
+          <span class="sm:hidden">생존 교범</span>
+          <span class="hidden sm:inline">생존 교범 · 재난 대비 가이드</span>
         </a>
-        <span class="text-neutral-600 font-normal">/</span>
-        <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate">
-          <span class="text-neutral-500 uppercase">LEGAL COMPLIANCE</span>
-          <span>&gt;</span>
-          <span class="text-white font-semibold truncate">PRIVACY POLICY</span>
+        <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
+        <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
+          <span class="text-neutral-400 shrink-0">운영 정책</span>
+          <span aria-hidden="true">&gt;</span>
+          <span class="text-white font-semibold truncate">개인정보처리방침</span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <a href="/" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
-          [← INDEX]
+          ← 목록으로
         </a>
         <button
   type="button"
   data-action="open-search"
-  class="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-neutral-300 hover:text-white bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 transition-colors shrink-0 cursor-pointer"
+  aria-label="생존 교범 검색"
+  class="flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-xs font-mono text-neutral-300 hover:text-white bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 transition-colors shrink-0 cursor-pointer"
   title="Search (Cmd+K / /)">
-  <span class="text-neutral-400 text-[11px]">🔍</span>
+  <span aria-hidden="true" class="text-neutral-400 text-[11px]">🔍</span>
   <span data-i18n="searchBtn" class="hidden sm:inline">[검색]</span>
   <kbd class="hidden md:inline-block px-1 py-0.2 text-[9px] text-neutral-400 bg-neutral-950 border border-neutral-800">
     ⌘K
@@ -194,10 +232,11 @@
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
         spellcheck="false"
@@ -209,14 +248,15 @@
         <button
           type="button"
           id="search-clear-btn"
-          class="hidden px-1.5 py-0.5 text-xs text-neutral-500 hover:text-white transition-colors cursor-pointer"
+          aria-label="검색어 지우기"
+          class="hidden min-h-[44px] sm:min-h-0 px-2 py-0.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
           title="Clear">
           ✕
         </button>
         <button
           type="button"
           data-action="close-search"
-          class="px-2 py-0.5 text-xs text-neutral-400 hover:text-white border border-neutral-800 bg-neutral-900 transition-colors sm:hidden cursor-pointer"
+          class="min-h-[44px] sm:min-h-0 px-2.5 py-0.5 text-xs text-neutral-400 hover:text-white border border-neutral-800 bg-neutral-900 transition-colors sm:hidden cursor-pointer"
           aria-label="Close"
           title="Close">
           [ESC]
@@ -233,9 +273,10 @@
         type="button"
         role="tab"
         aria-selected="true"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="ALL"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-white text-black font-bold border-white">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-white text-black font-bold border-white">
         <span data-i18n="cat_ALL">[전체]</span>
         <span data-search-cat-count="ALL" class="text-[10px] text-neutral-700 font-bold"></span>
       </button>
@@ -243,9 +284,10 @@
         type="button"
         role="tab"
         aria-selected="false"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="FOOD"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_FOOD">[물·식량·보존]</span>
         <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-500"></span>
       </button>
@@ -253,9 +295,10 @@
         type="button"
         role="tab"
         aria-selected="false"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="SHELTER"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_SHELTER">[불·거처·보온]</span>
         <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-500"></span>
       </button>
@@ -263,9 +306,10 @@
         type="button"
         role="tab"
         aria-selected="false"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="TOOLS"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_TOOLS">[도구·의복·공작]</span>
         <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-500"></span>
       </button>
@@ -273,9 +317,10 @@
         type="button"
         role="tab"
         aria-selected="false"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="MATERIALS"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MATERIALS">[소재·천연화학]</span>
         <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-500"></span>
       </button>
@@ -283,9 +328,10 @@
         type="button"
         role="tab"
         aria-selected="false"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="MEDICINE"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MEDICINE">[의약·위생·방호]</span>
         <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-500"></span>
       </button>
@@ -308,17 +354,17 @@
     <!-- 검색 결과 목록 스크롤 영역 -->
     <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
-      <div id="search-modal-prompt" class="p-8 text-center text-neutral-500 text-xs">
-        <p class="font-bold text-neutral-400 mb-1">// PRIMITIVE SURVIVAL TACTICAL SEARCH</p>
-        <p data-i18n="searchPrompt" class="text-[11px] text-neutral-500 leading-relaxed">
+      <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
+        <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">오프라인 생존 가이드 통합 검색</p>
+        <p data-i18n="searchPrompt" class="text-[11px] text-neutral-400 leading-relaxed">
           상단 카테고리를 선택하거나, 필요한 생존 기술·재료·자음 초성(ㅅㅅ, ㅂㅇ)을 입력하세요.
         </p>
       </div>
 
       <!-- 일치 결과 없음 상태 -->
-      <div id="search-modal-empty" class="hidden p-8 text-center text-neutral-500 text-xs">
-        <p class="text-red-400 font-bold mb-1">[!] NO MATCH</p>
-        <p data-i18n="searchNoResults" class="text-neutral-400 text-[11px]">
+      <div id="search-modal-empty" class="hidden p-8 text-center text-neutral-400 text-xs">
+        <p data-i18n="searchEmptyBadge" class="text-red-400 font-bold mb-1">일치 결과 없음</p>
+        <p data-i18n="searchNoResults" class="text-neutral-300 text-[11px]">
           일치하는 생존 프로토콜이 없습니다
         </p>
       </div>
@@ -328,405 +374,218 @@
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
-    <div class="px-3.5 py-2 bg-[#121212] border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-500">
+    <div class="px-3.5 py-2 bg-[#121212] border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
       <span data-i18n="searchShortcutHint">
-        ESC 닫기 | ↑↓ 탐색 | Tab 카테고리 | Enter 이동
+        ESC 닫기 | ↑↓ 탐색 | ←→ 카테고리 | Tab 포커스 이동 | Enter 이동
       </span>
-      <span class="text-neutral-600 hidden sm:inline">
-        PRIMITIVE SURVIVAL ARCHIVE
+      <span data-i18n="brandShort" class="text-neutral-400 hidden sm:inline">
+        [생존 교범]
       </span>
     </div>
 
   </div>
 </div>
 
-  <!-- 메인 본문 캔버스 (Stitch 1:1) -->
-  <main class="max-w-7xl mx-auto px-4 md:px-margin-desktop py-space-lg space-y-space-xl">
-<!-- DOCUMENT HERO SECTION -->
-<section class="border border-outline-variant bg-surface-container-lowest p-6 md:p-8 space-y-6 relative overflow-hidden technical-grid">
-<div class="flex flex-wrap justify-between items-start gap-4">
-<div class="inline-flex items-center gap-2 border border-outline-variant bg-surface-container px-2.5 py-1">
-<span class="material-symbols-outlined text-amber-500 text-[14px]">verified_user</span>
-<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-bold">
-            REGULATORY COMPLIANCE PROTOCOL // PRIVACY-SPEC-2026.10
-          </span>
-</div>
-<div class="font-label-sm text-label-sm text-outline border border-outline-variant px-2 py-1 bg-surface-dim">
-          REVISION: POST-COLLAPSE DOCTRINE v2.4
-        </div>
-</div>
-<div class="space-y-3">
-<h1 class="font-headline-xl text-headline-xl md:text-headline-xl font-bold tracking-tight text-primary uppercase">
-          ZERO PERSONAL DATA HARVESTING DOCTRINE
-        </h1>
-<p class="font-headline-md text-headline-md text-secondary">
-          개인 식별 정보 제로 수집 헌장 및 오프라인 생존 로컬 텔레메트리 보증서
-        </p>
-</div>
-<!-- MISSION STATEMENT BOX -->
-<div class="border-l-2 border-primary bg-surface-container-low p-4 md:p-5">
-<div class="font-label-md text-label-md uppercase text-primary font-bold mb-1">
-          [CRITICAL MANIFESTO // 핵심 선언문]
-        </div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          본 생존 교범(SURVIVAL PROTOCOL // DOC-089)은 대규모 전력망 붕괴, 통신 두절, 극단적 비상 재난 환경에서도 인간의 생존을 지원하기 위해 설계된 오프라인 퍼스트 공공 매뉴얼입니다. 본 프로토콜은 <strong>철저한 Zero-PII(개인식별정보 제로) 원칙</strong>에 따라 구축되었습니다. 
-          어떠한 형태의 회원가입, 실명, 주민등록번호, 연락처, 기기 고유 식별자, 결제 정보도 일체 요구하거나 수집·저장하지 않습니다. 귀하의 디지털 익명성은 시스템 수준에서 100% 영구 보장됩니다.
-        </p>
-</div>
-<!-- 4-BOX TELEMETRY SPECIFICATION MATRIX -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2" id="matrix">
-<!-- Metric 1 -->
-<div class="border border-outline-variant bg-surface-container p-4 flex flex-col justify-between">
-<div>
-<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">INDEX 01 // METRIC</div>
-<div class="font-headline-md text-headline-md text-emerald-400 font-bold mb-2">[PII: 0.00%]</div>
-<div class="font-label-md text-label-md text-primary font-semibold mb-1">식별 정보 수집 전무</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">계정, 실명, 연락처, 암호 등 사용자 신원 데이터를 원천 수집하지 않음.</p>
-</div>
-<div class="mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline">
-            STATUS: ACTIVE ENFORCED
-          </div>
-</div>
-<!-- Metric 2 -->
-<div class="border border-outline-variant bg-surface-container p-4 flex flex-col justify-between">
-<div>
-<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">INDEX 02 // ARCHITECTURE</div>
-<div class="font-headline-md text-headline-md text-primary font-bold mb-2">[LOCAL FIRST]</div>
-<div class="font-label-md text-label-md text-primary font-semibold mb-1">로컬 샌드박스 격리</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">체크리스트, 언어·테마 설정 등 모든 개인 설정 데이터는 브라우저 내부 IndexedDB/Cache에만 격리.</p>
-</div>
-<div class="mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline">
-            STORAGE: AIR-GAPPED
-          </div>
-</div>
-<!-- Metric 3 -->
-<div class="border border-outline-variant bg-surface-container p-4 flex flex-col justify-between">
-<div>
-<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">INDEX 03 // AD NETWORK</div>
-<div class="font-headline-md text-headline-md text-amber-400 font-bold mb-2">[ADSENSE &amp; GA4]</div>
-<div class="font-label-md text-label-md text-primary font-semibold mb-1">광고 규정 및 통계 준수</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">구글 게시자 정책 및 애드센스 규정을 준수하며 제3자 쿠키 거부권 완벽 제공.</p>
-</div>
-<div class="mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline">
-            AUDIT: GOOGLE COMPLIANT
-          </div>
-</div>
-<!-- Metric 4 -->
-<div class="border border-outline-variant bg-surface-container p-4 flex flex-col justify-between">
-<div>
-<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">INDEX 04 // JURISDICTION</div>
-<div class="font-headline-md text-headline-md text-primary font-bold mb-2">[GDPR / PWA SPEC]</div>
-<div class="font-label-md text-label-md text-primary font-semibold mb-1">글로벌 법적 권리 보장</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">EU GDPR, 캘리포니아 CCPA 및 대한민국 개인정보보호법 기반 열람·삭제권 보장.</p>
-</div>
-<div class="mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline">
-            REVOCATION: INSTANT
-          </div>
-</div>
-</div>
-</section>
-<!-- SECTION 01: GOOGLE ADSENSE & THIRD-PARTY COOKIES -->
-<article class="border border-outline-variant bg-surface-container-lowest" id="adsense">
-<header class="border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
-<div class="flex items-center space-x-2">
-<span class="font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold">SEC-01</span>
-<h2 class="font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight">
-            GOOGLE ADSENSE &amp; THIRD-PARTY COOKIES (구글 애드센스 맞춤형 광고 및 제3자 쿠키 규정)
-          </h2>
-</div>
-<span class="font-label-sm text-label-sm text-outline">[STATUS: MONITORED]</span>
-</header>
-<div class="p-6 md:p-8 space-y-6">
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          본 플랫폼은 서버 호스팅 유지 비용 및 오프라인 배포 CDN 대역폭 비용을 충당하기 위해 Google AdSense를 이용할 수 있습니다. 
-          Google을 포함한 제3자 공급업체는 사용자가 본 웹사이트 또는 다른 웹사이트를 이전에 방문한 정보를 바탕으로 맞춤형 광고를 게재하기 위해 쿠키(Cookie)를 사용합니다.
-        </p>
-<div class="space-y-4">
-<div class="font-label-md text-label-md text-primary uppercase font-bold border-l-2 border-outline pl-2">
-            광고 개인 최적화 및 제3자 공급업체 고지 (Google Publisher Policies)
-          </div>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant list-none pl-0">
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">▪</span>
-<span><strong>광고 쿠키 사용:</strong> Google의 광고 쿠키를 통해 Google 및 그 파트너는 귀하의 방문 기록을 기반으로 관련성 높은 비상 물자 안내 및 일반 상업 광고를 표시할 수 있습니다.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">▪</span>
-<span><strong>제3자 광고 네트워크:</strong> Google 공인 제3자 공급업체 또는 광고 네트워크의 쿠키 역시 트래픽 측정 및 광고 노출을 위해 활용될 수 있습니다.</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="text-primary font-bold">▪</span>
-<span><strong>쿠키 거부권 (Opt-Out Protocol):</strong> 귀하는 언제든지 개인 맞춤 광고 수신을 거부할 수 있으며, 이 경우 일반 비맞춤형 광고만 노출됩니다.</span>
-</li>
-</ul>
-</div>
-<!-- TECHNICAL COOKIE SPECIFICATION TABLE -->
-<div class="border border-outline-variant bg-surface-container-low overflow-x-auto">
-<table class="w-full text-left font-body-sm text-body-sm border-collapse">
-<thead>
-<tr class="border-b border-outline-variant bg-surface-container font-label-sm text-label-sm text-primary uppercase">
-<th class="p-3">식별자 (Cookie Key)</th>
-<th class="p-3">공급자</th>
-<th class="p-3">목적 및 기능</th>
-<th class="p-3">보존 기간</th>
-<th class="p-3">차단 및 거부 프로토콜</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-outline-variant font-label-md text-label-md">
-<tr class="hover:bg-surface-container transition-none">
-<td class="p-3 font-bold text-primary font-mono">_gads, _gac_gb</td>
-<td class="p-3 text-on-surface">Google LLC</td>
-<td class="p-3 text-on-surface-variant">광고 게재 빈도 제어 및 광고 사기 방지</td>
-<td class="p-3 text-on-surface">최대 13개월</td>
-<td class="p-3 text-emerald-400">구글 광고 설정 차단 가능</td>
-</tr>
-<tr class="hover:bg-surface-container transition-none">
-<td class="p-3 font-bold text-primary font-mono">IDE / DSID</td>
-<td class="p-3 text-on-surface">Doubleclick.net</td>
-<td class="p-3 text-on-surface-variant">타사 도메인 간 타겟팅 광고 및 전환 분석</td>
-<td class="p-3 text-on-surface">1년 (갱신형)</td>
-<td class="p-3 text-emerald-400">AboutAds.info 옵트아웃</td>
-</tr>
-<tr class="hover:bg-surface-container transition-none">
-<td class="p-3 font-bold text-primary font-mono">_ga, _ga_*</td>
-<td class="p-3 text-on-surface">Google Analytics</td>
-<td class="p-3 text-on-surface-variant">익명 트래픽 통계 및 이탈률 계산</td>
-<td class="p-3 text-on-surface">2년 (비식별화)</td>
-<td class="p-3 text-emerald-400">GA 차단 브라우저 부가기능</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- OPT-OUT EXTERNAL ROUTE ACTIONS -->
-<div class="flex flex-wrap gap-3 pt-2">
-<a class="border border-outline-variant bg-surface-container hover:bg-surface-container-high hover:border-primary text-primary px-4 py-2 font-label-md text-label-md uppercase transition-none inline-flex items-center gap-2" href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
-<span>[EXECUTE] GOOGLE ADS SETTINGS (맞춤 광고 차단)</span>
-<span class="material-symbols-outlined text-[14px]">open_in_new</span>
-</a>
-<a class="border border-outline-variant bg-surface-container hover:bg-surface-container-high hover:border-primary text-primary px-4 py-2 font-label-md text-label-md uppercase transition-none inline-flex items-center gap-2" href="https://www.aboutads.info/choices" rel="noopener noreferrer" target="_blank">
-<span>[EXECUTE] ABOUTADS.INFO OPT-OUT (제3자 광고 집합 거부)</span>
-<span class="material-symbols-outlined text-[14px]">open_in_new</span>
-</a>
-</div>
-</div>
-</article>
-<!-- SECTION 02: GOOGLE ANALYTICS 4 & ANONYMIZED TRAFFIC -->
-<article class="border border-outline-variant bg-surface-container-lowest" id="telemetry">
-<header class="border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
-<div class="flex items-center space-x-2">
-<span class="font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold">SEC-02</span>
-<h2 class="font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight">
-            GOOGLE ANALYTICS 4 &amp; ANONYMIZED TRAFFIC (GA4 익명 트래픽 통계 규정)
-          </h2>
-</div>
-<span class="font-label-sm text-label-sm text-outline">[IP ANONYMIZATION: TRUE]</span>
-</header>
-<div class="p-6 md:p-8 space-y-5">
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          SURVIVAL PROTOCOL은 비상 상황 시 어떤 생존 기술 문서가 가장 많이 조회되는지, 정전 시 어떤 디바이스(스마트폰 저전력 브라우저, 전자책 단말기, 데스크톱)로 트래픽이 유입되는지 파악하기 위해 Google Analytics 4(GA4)를 제한적으로 가동합니다.
-        </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="border border-outline-variant bg-surface-container-low p-4 space-y-2">
-<div class="font-label-md text-label-md text-primary font-bold uppercase flex items-center gap-1.5">
-<span class="material-symbols-outlined text-emerald-400 text-[16px]">security</span>
-              수집 목적 (Technical Telemetry)
-            </div>
-<ul class="text-body-sm text-on-surface-variant space-y-1 list-disc pl-4">
-<li>국가/지역별 위기 발생 시 생존 매뉴얼 트래픽 폭주 모니터링</li>
-<li>대역폭 과부하 방지 및 서버 로드밸런싱 최적화</li>
-<li>평균 체류 시간 및 문서 가독성 검증</li>
-</ul>
-</div>
-<div class="border border-outline-variant bg-surface-container-low p-4 space-y-2">
-<div class="font-label-md text-label-md text-primary font-bold uppercase flex items-center gap-1.5">
-<span class="material-symbols-outlined text-emerald-400 text-[16px]">lock</span>
-              기술적 안전 조치 (Technical Safeguards)
-            </div>
-<ul class="text-body-sm text-on-surface-variant space-y-1 list-disc pl-4">
-<li><strong>IP Anonymization:</strong> 전송 즉시 마지막 옥텟(Octet) 마스킹 처리</li>
-<li>사용자 식별자(User-ID) 비활성화 및 기기 지문 채취(Fingerprinting) 금지</li>
-<li>Google 신호 기반 데이터(Google Signals) 수집 기능 비활성화</li>
-</ul>
-</div>
-</div>
-</div>
-</article>
-<!-- SECTION 03: FIREBASE REALTIME TELEMETRY -->
-<article class="border border-outline-variant bg-surface-container-lowest">
-<header class="border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
-<div class="flex items-center space-x-2">
-<span class="font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold">SEC-03</span>
-<h2 class="font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight">
-            FIREBASE REALTIME TELEMETRY (익명 카운터 및 생존 확인 지표)
-          </h2>
-</div>
-<span class="font-label-sm text-label-sm text-outline">[STATELESS COUNTER]</span>
-</header>
-<div class="p-6 md:p-8 space-y-4">
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          본 플랫폼의 문서별 [생존 확인 완료] 버튼, 실시간 열람 카운터 및 익명 생존자 피드백(댓글)은 Google Cloud Firebase Realtime Database를 통해 개인 식별 정보(PII) 없이 작동합니다.
-        </p>
-<div class="border border-outline-variant bg-surface-container p-4 font-mono text-body-sm space-y-2 text-on-surface">
-<div class="text-outline font-label-sm text-label-sm">// FIREBASE TELEMETRY PAYLOAD SCHEMA</div>
-<div class="text-primary">{</div>
-<div class="pl-4 text-emerald-400">"document_id": "DOC-089-RIGGING",</div>
-<div class="pl-4 text-emerald-400">"timestamp": 1774849200,</div>
-<div class="pl-4 text-emerald-400">"verified_survivors_count": "+1"</div>
-<div class="text-primary">}</div>
-<div class="text-outline font-label-sm text-label-sm">// 클라이언트 IP, 쿠키, 하드웨어 UUID 등 메타데이터 일체 누락 전송</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-          이 데이터베이스 트랜잭션에는 캔버스 해시나 하드웨어 지문(Fingerprinting) 메타데이터가 일체 첨부되지 않으며, 익명 피드백의 수정·삭제 권한 검증 역시 난수 토큰과 4자리 PIN을 결합한 단방향 SHA-256 해시(읽기 비공개 노드) 및 1회용 검증 토큰으로만 처리됩니다. 또한 사용자가 댓글의 [번역 보기] 버튼을 직접 클릭한 경우에 한하여, 해당 댓글 문자열만 외부 번역 API(<code>translate.googleapis.com</code> 및 폴백 <code>api.mymemory.translated.net</code>)로 전송되어 즉시 번역 후 브라우저 세션에만 임시 캐시됩니다.
-        </p>
-</div>
-</article>
-<!-- SECTION 04: PWA LOCAL STORAGE & CLIENT-SIDE CACHING -->
-<article class="border border-outline-variant bg-surface-container-lowest" id="storage">
-<header class="border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
-<div class="flex items-center space-x-2">
-<span class="font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold">SEC-04</span>
-<h2 class="font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight">
-            PWA LOCAL STORAGE &amp; AIR-GAPPED CACHING (오프라인 캐시 및 브라우저 로컬 저장소)
-          </h2>
-</div>
-<span class="font-label-sm text-label-sm text-outline">[HARDWARE RESIDENCY: 100%]</span>
-</header>
-<div class="p-6 md:p-8 space-y-6">
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          SURVIVAL PROTOCOL은 전자기 펄스(EMP) 또는 통신망 물리 단절 상태를 대비하여 Progressive Web App (PWA) 기술로 구동됩니다. 
-          따라서 모든 필수 교범, 단계별 3D 벡터 청사진, 체크리스트 진행률, 비상 의약품 계산 결과는 사용자의 단말기 내부 저장소(LocalStorage 및 Cache Storage API)에만 물리적으로 저장됩니다.
-        </p>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-<div class="border border-outline-variant bg-surface-container p-4">
-<div class="font-label-md text-label-md text-primary font-bold uppercase mb-1">LOCALSTORAGE</div>
-<div class="font-label-sm text-label-sm text-emerald-400 mb-2">[AIR-GAPPED SCOPE]</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">체크리스트 체크 여부, 다국어·테마 설정, 익명 댓글 소유권 난수 토큰(<code>ps_comment_device_token</code>) 및 로컬 캐시(<code>ps_comments_cache_*</code>).</p>
-</div>
-<div class="border border-outline-variant bg-surface-container p-4">
-<div class="font-label-md text-label-md text-primary font-bold uppercase mb-1">SERVICE WORKER</div>
-<div class="font-label-sm text-label-sm text-emerald-400 mb-2">[OFFLINE ROUTING]</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">인터넷 단절 감지 시 즉각 로컬 캐시 라우팅 모드로 자동 전환하여 무제한 오프라인 열람 보장.</p>
-</div>
-<div class="border border-outline-variant bg-surface-container p-4">
-<div class="font-label-md text-label-md text-primary font-bold uppercase mb-1">CACHE STORAGE</div>
-<div class="font-label-sm text-label-sm text-emerald-400 mb-2">[STATIC VECTOR BLUEPRINTS]</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">폰트, SVG 테크니컬 드로잉, 응급 수술 매뉴얼 정적 에셋의 무손실 로컬 보관.</p>
-</div>
-</div>
-<div class="border-l-2 border-amber-500 bg-surface-container-low p-4 font-body-sm text-body-sm text-on-surface">
-<strong>외부 전송 불가 보증 (Exfiltration Zero):</strong> 
-          귀하의 단말기 브라우저에 저장된 생존 매뉴얼의 진행 기록과 설정값은 외부 중앙 서버로 재전송되거나 싱크되지 않습니다. 귀하가 브라우저를 닫거나 단말기를 파기하면 해당 기록은 완벽히 소멸됩니다.
-        </div>
-</div>
-</article>
-<!-- SECTION 05: DATA SUBJECT RIGHTS & HARD PURGE -->
-<article class="border border-outline-variant bg-surface-container-lowest" id="rights">
-<header class="border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
-<div class="flex items-center space-x-2">
-<span class="font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold">SEC-05</span>
-<h2 class="font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight">
-            DATA SUBJECT RIGHTS &amp; HARD PURGE (이용자의 권리 및 데이터 삭제·거부권)
-          </h2>
-</div>
-<span class="font-label-sm text-label-sm text-emerald-400">[RIGHT TO ERASURE]</span>
-</header>
-<div class="p-6 md:p-8 space-y-6">
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          귀하는 대한민국 개인정보보호법 제35조~제37조, EU GDPR 제17조(잊힐 권리/삭제권), 캘리포니아 CCPA에 의거하여 당 플랫폼에 저장된 로컬 데이터 및 캐시를 언제든지 열람, 거부, 즉각 삭제할 권리가 있습니다. 
-          중앙 수집 서버가 없으므로 별도의 고객센터 승인 절차 없이, 귀하는 본 화면에서 단 1회의 물리적 클릭으로 로컬 샌드박스를 완벽 파기할 수 있습니다.
-        </p>
-<!-- HARD PURGE INTERACTIVE MODULE -->
-<div class="border border-outline bg-surface-container-low p-5 space-y-4">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-<div class="space-y-1">
-<div class="font-label-md text-label-md uppercase text-primary font-bold flex items-center gap-2">
-<span class="material-symbols-outlined text-rose-500 text-[18px]">delete_forever</span>
-                클라이언트 로컬 캐시 및 브라우저 세션 영구 파기 (HARD PURGE TRIGGER)
-              </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-                클릭 시 본 브라우저에 적재된 LocalStorage, SessionStorage 및 서비스 워커 Cache Registry를 즉각 포맷합니다. (주의: 초기화 시 익명 댓글 소유권 난수 토큰도 함께 파기되므로, 이전에 작성한 댓글의 수정·삭제가 필요한 경우 초기화 전에 먼저 삭제하십시오.)
-              </p>
-</div>
-<button class="border border-rose-600 bg-surface text-rose-400 hover:bg-rose-600 hover:text-black font-label-md text-label-md font-bold px-5 py-3 uppercase tracking-wider transition-none flex items-center justify-center gap-2 shrink-0" id="purgeBtn" onclick="executeHardPurge()">
-<span class="material-symbols-outlined text-[18px]">dangerous</span>
-<span>[로컬 데이터 즉각 초기화 (PURGE STORAGE)]</span>
-</button>
-</div>
-<div class="hidden p-3 border border-emerald-500 bg-surface-dim font-label-sm text-label-sm text-emerald-400 flex items-center gap-2" id="purgeStatus">
-<span class="material-symbols-outlined text-[16px]">check_circle</span>
-<span>STATUS: ALL CLIENT-SIDE STORAGE &amp; LOCAL DATA ERASED SUCCESSFULLY. SYSTEM STANDBY.</span>
-</div>
-</div>
-</div>
-</article>
-<!-- DATA CONTROLLER & PHYSICAL HOSTING INFRASTRUCTURE -->
-<section class="border border-outline-variant bg-surface-container-lowest p-6 md:p-8 space-y-6">
-<div class="border-b border-outline-variant pb-3 flex justify-between items-center">
-<h3 class="font-headline-md text-headline-md text-primary uppercase font-bold">
-          DATA CONTROLLER &amp; TECHNICAL DISCLOSURE (책임자 및 호스팅 인프라)
-        </h3>
-<span class="font-label-sm text-label-sm text-outline">[OPEN REPOSITORY]</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-body-sm text-body-sm">
-<div class="space-y-2 border-l border-outline-variant pl-4">
-<div class="font-label-sm text-label-sm text-outline uppercase">01 // DATA PROTECTION OFFICER</div>
-<div class="text-primary font-bold">생존 프로토콜 익명성 감독관</div>
-<div class="text-on-surface-variant font-mono">CHANNEL: privacy@survival-protocol.com</div>
-<div class="text-on-surface-variant">GDPR Art. 37 &amp; 대한민국 개인정보보호책임자</div>
-</div>
-<div class="space-y-2 border-l border-outline-variant pl-4">
-<div class="font-label-sm text-label-sm text-outline uppercase">02 // PHYSICAL HOSTING NETWORK</div>
-<div class="text-primary font-bold">Vercel Edge &amp; GitHub Pages</div>
-<div class="text-on-surface-variant">Anycast Global Edge Network / Serverless Runtime</div>
-<div class="text-on-surface-variant">미국 캘리포니아 및 전 세계 분산 CDN 노드</div>
-</div>
-<div class="space-y-2 border-l border-outline-variant pl-4">
-<div class="font-label-sm text-label-sm text-outline uppercase">03 // LEGAL DOCTRINE &amp; LICENSE</div>
-<div class="text-primary font-bold">인도주의 비상 공공 저작물</div>
-<div class="text-on-surface-variant">CC0 1.0 Universal (Public Domain Dedication)</div>
-<div class="text-on-surface-variant">재난 시 상업·비상업 무제한 복제 및 배포 승인</div>
-</div>
-</div>
-</section>
-<!-- AIR-GAPPED VERIFICATION BADGE -->
-<div class="border border-outline-variant bg-surface-container-low p-4 flex flex-col sm:flex-row justify-between items-center gap-3 font-label-sm text-label-sm">
-<div class="flex items-center space-x-3 text-on-surface">
-<span class="w-3 h-3 bg-emerald-500 inline-block"></span>
-<span>SECURITY VERIFICATION: ZERO TRACKERS BEYOND DECLARED GOOGLE ADSENSE &amp; GA4.</span>
-</div>
-<div class="text-outline font-mono">
-        NEXT AUDIT CYCLE: 2026.Q4 // PWA CACHE VERIFIED
-      </div>
-</div>
-</main>
+  <!-- 메인 본문 캔버스 -->
+  
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
-  <!-- 통합 글로벌 푸터 -->
-  <footer class="border-t border-neutral-800 bg-[#0a0a0a] text-neutral-400 font-mono text-xs w-full mt-auto">
-  <!-- 상단 컴플라이언스 & 텔레메트리 헤더 레일 -->
-  <div class="border-b border-neutral-900 px-4 sm:px-8 py-2.5 bg-[#0e0e0e]/80">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px]">
-      <div class="flex items-center gap-2 text-neutral-300">
-        <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-        <span class="font-bold tracking-wider uppercase">[SYSTEM STATUS: AIR-GAPPED &amp; PERSISTENT]</span>
+  <!-- 상단 고지 헤더 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-emerald-400 px-2.5 py-1">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+        <span>개인정보보호 규정 및 광고 쿠키 고지</span>
       </div>
-      <div class="flex items-center gap-4 text-neutral-500 text-[10px]">
-        <span>REGISTRY: DOC-089</span>
-        <span>•</span>
-        <span>GDPR / ADSENSE / PWA COMPLIANT</span>
-        <span>•</span>
-        <a href="https://github.com/zozero94/survival-protocol" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white underline underline-offset-2">
-          GIT: zozero94/survival-protocol
+      <span class="font-mono text-[11px] text-neutral-400">최종 개정일: 2026년 12월 6일</span>
+    </div>
+
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">개인정보처리방침 (Privacy Policy)</h1>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">
+      생존 교범(survival-protocol.com, 이하 "본 사이트")은 회원가입이나 로그인을 요구하지 않으며,
+      이용자의 성명·주민등록번호·연락처 등 직접적인 개인식별정보(PII)를 수집하거나 판매하지 않습니다.
+      다만 무료 공익 서비스 운영 및 광고·통계·댓글 기능 제공을 위해 제3자 광고 쿠키와 익명 기술 지표가 처리되므로, 그 항목과 거부 방법을 투명하게 공개합니다.
+    </p>
+  </section>
+
+  <!-- 1. Google AdSense & DART 쿠키 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      1. Google AdSense 및 제3자 광고 쿠키(DART 쿠키) 안내
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        본 사이트는 무료 콘텐츠 운영과 호스팅 유지를 위해 제3자 광고 사업자인 <strong>Google LLC (Google AdSense)</strong>의 광고를 게재합니다.
+        Google을 포함한 제3자 공급업체는 이용자가 본 사이트 및 다른 웹사이트를 이전에 방문한 기록을 기반으로 관심사에 맞는 광고를 게재하기 위해 <strong>쿠키(DART 쿠키 등, 예: <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong>를 사용할 수 있습니다.
+      </p>
+      <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 text-xs sm:text-sm text-neutral-300 list-disc pl-6">
+        <li>Google의 광고 쿠키 사용으로 인해 Google 및 파트너는 이용자의 본 사이트 또는 인터넷상의 다른 사이트 방문 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.</li>
+        <li><strong>맞춤형 광고 해제(Opt-Out):</strong> 이용자는 아래 링크를 통해 언제든지 맞춤형 광고 게재를 비활성화할 수 있습니다.</li>
+        <li><strong>EEA(유럽경제지역) 및 영국 방문자:</strong> 현지 개인정보 법령(GDPR 등)이 적용되는 지역에서는 Google의 동의 관리 기준에 따라 맞춤형 광고 또는 비맞춤형 광고 선택권이 적용됩니다.</li>
+      </ul>
+
+      <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#221f14] border border-[#4a3b1a] text-[#fde68a] hover:bg-[#302b1b]">
+          Google 광고 설정에서 맞춤형 광고 해제 ↗
+        </a>
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
+          Google 광고 및 쿠키 기술 정책 ↗
+        </a>
+        <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
+          제3자 맞춤형 광고 일괄 거부 (AboutAds) ↗
         </a>
       </div>
     </div>
+  </section>
+
+  <!-- 2. GA4 및 Firebase 익명 통계 / 댓글 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      2. 익명 방문 통계(GA4) 및 실시간 상호작용(Firebase) 처리
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        문서 가독성 개선과 인기 가이드 집계, 익명 피드백 기능을 위해 아래와 같이 개인을 직접 식별할 수 없는 최소한의 기술 데이터만 처리합니다.
+      </p>
+      <div class="overflow-x-auto border border-[#2d2d2d]">
+        <table class="w-full text-left text-xs font-mono border-collapse">
+          <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
+            <tr>
+              <th class="p-3">서비스 / 기능</th>
+              <th class="p-3">처리 항목</th>
+              <th class="p-3">보관 및 이용 목적</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
+            <tr>
+              <td class="p-3 font-bold text-white">Google Analytics 4</td>
+              <td class="p-3">페이지 열람 경로, 언어 설정, 브라우저/기기 유형, 대략적 지역 통계</td>
+              <td class="p-3">IP 마스킹 기반 익명 트래픽 분석 및 콘텐츠 품질 개선</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Firebase Realtime Database</td>
+              <td class="p-3">문서별 누적 조회수·좋아요 카운터, 익명 피드백(닉네임·댓글·4자리 PIN 해시·기기 토큰 해시)</td>
+              <td class="p-3">피드 정렬 지표 제공 및 작성자 본인 수정·삭제·신고 검증</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Google Translate (GTX) / MyMemory</td>
+              <td class="p-3">사용자가 "번역 보기"를 클릭한 댓글 원문 텍스트(요청 시에만 1차 Google GTX, 폴백 시 MyMemory로 전송)</td>
+              <td class="p-3">7개국어 이용자 간 현장 피드백 번역 표시 및 세션 캐시 저장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 로컬 스토리지 및 PWA 오프라인 저장소 + 즉시 초기화 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      3. 브라우저 로컬 저장소 및 오프라인 캐시(PWA) 목록
+    </h2>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
+      본 사이트는 외부 네트워크 연결이 끊긴 재난·비행기 모드에서도 가이드를 열람할 수 있도록 브라우저의
+      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>만을 사용합니다.
+      실제 저장되는 로컬 데이터 키는 아래와 같습니다.
+    </p>
+    <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
+      <div>• <strong class="text-white">ps_feed_metrics_v1</strong> : 메인 피드 정렬 성능 향상을 위한 조회·좋아요·댓글 수 단기 캐시 (5분)</div>
+      <div>• <strong class="text-white">ps_view_* / ps_liked_*</strong> : 24시간 내 조회수 중복 방지 타임스탬프 및 "생존 확인(좋아요)" 상태 기록</div>
+      <div>• <strong class="text-white">ps_comment_device_token / ps_comment_nick / ps_comment_last_post_ts</strong> : 댓글 기기 토큰, 마지막 닉네임, 15초 도배 방지 타임스탬프</div>
+      <div>• <strong class="text-white">ps_comments_cache_* / ps_csec_* / ps_cdel_* / ps_creport_* / ps_cpend_*</strong> : 오프라인 댓글 캐시, 4자리 PIN 해시, 삭제·신고 이력 및 재연결 대기열</div>
+      <div>• <strong class="text-white">ps_trans_* (sessionStorage) / ps_analytics_consent</strong> : 댓글 번역 결과 임시 캐시 및 방문자의 통계·광고 동의 설정</div>
+      <div>• <strong class="text-white">Cache Storage (survival-*)</strong> : 오프라인 열람용 정적 HTML, SVG/WebP 도면, 검색 인덱스, 다국어 UI 사전</div>
+    </div>
+
+    <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
+      <div class="text-xs font-mono text-neutral-300">
+        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 모든 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제하거나, 방문 통계(GA4) 동의를 전환할 수 있습니다.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+          <span>로컬 저장 데이터 및 오프라인 캐시 즉시 삭제</span>
+        </button>
+        <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>통계(GA4) 수신 설정 전환</span>
+        </button>
+        <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
+          이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 개인정보의 국외 이전, 이용자 권리 및 보호책임자 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      4. 개인정보의 국외 이전, 권익구제 및 관리책임자
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed text-xs sm:text-sm">
+      <p>
+        정적 웹 호스팅, 광고 송출, 통계 및 실시간 피드백 처리를 위해 아래와 같이 해외 클라우드 인프라를 경유할 수 있습니다(개인정보보호법 제28조의8 안내).
+      </p>
+      <div class="overflow-x-auto border border-[#2d2d2d]">
+        <table class="w-full text-left text-xs font-mono border-collapse">
+          <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
+            <tr>
+              <th class="p-3">이전 받는 자 / 국가</th>
+              <th class="p-3">이전 항목 및 방법</th>
+              <th class="p-3">목적 및 보유기간</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
+            <tr>
+              <td class="p-3">Google LLC (미국 등 글로벌 리전)</td>
+              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 번역 요청 원문(Google GTX, HTTPS 전송)</td>
+              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, 1차 댓글 번역 (서비스 종료 또는 삭제 요청 시까지)</td>
+            </tr>
+            <tr>
+              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN)</td>
+              <td class="p-3">HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
+              <td class="p-3">정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)</td>
+            </tr>
+            <tr>
+              <td class="p-3">MyMemory (이탈리아 등 EU)</td>
+              <td class="p-3">이용자가 번역 요청한 댓글 텍스트</td>
+              <td class="p-3">실시간 다국어 번역 반환 (비회원 즉시 응답)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
+        <div>• <strong>운영 및 개인정보 관리책임자:</strong> 생존 교범 운영팀 (<a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>)</div>
+        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 기타 권리 행사 및 삭제 요청은 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
+        <div>• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+  <!-- 통합 글로벌 푸터 -->
+  <footer class="border-t border-neutral-800 bg-[#0a0a0a] text-neutral-400 font-mono text-xs w-full mt-auto">
+  <!-- 상단 오프라인 안내 및 공익 교육 헤더 레일 -->
+  <div class="border-b border-neutral-900 px-4 sm:px-8 py-2.5 bg-[#0e0e0e]/80">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px]">
+      <div class="flex items-center gap-2 text-neutral-300">
+        <span aria-hidden="true" class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+        <span data-i18n="footerStatusText" class="font-bold tracking-wide">오프라인 열람 지원 · 비상시 인터넷 없이도 확인 가능</span>
+      </div>
+      <div class="flex items-center gap-3 text-neutral-400 text-[10px]">
+        <span data-i18n="footerEditorialNotice">재난 대비 공익 교육 아카이브 · 전 문서 무료 개방</span>
+      </div>
+    </div>
   </div>
 
-  <!-- 메인 4-컬럼 전술 그리드 -->
+  <!-- 메인 4-컬럼 그리드 -->
   <div class="max-w-5xl mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
     <!-- Col 1: 브랜드 선언문 & 사명 -->
     <div class="space-y-3">
       <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 bg-white"></span>
+        <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
         <a href="/" data-i18n="brandLong" class="text-white font-bold text-xs uppercase tracking-widest hover:text-white/80 transition-colors">
           [생존 교범 // SURVIVAL PROTOCOL]
         </a>
@@ -734,7 +593,7 @@
       <p data-i18n="footerDesc" class="text-neutral-400 text-[11px] leading-relaxed">
         한 번 방문한 페이지는 브라우저에 자동 저장되어 비행기 모드나 통신이 끊긴 상황에서도 언제든 열람할 수 있습니다.
       </p>
-      <div class="pt-2 text-[10px] text-neutral-500 flex flex-col gap-1">
+      <div class="pt-2 text-[10px] text-neutral-400 flex flex-col gap-1">
         <span data-i18n="footerTrait2">● 오프라인 단독 작동 보장 (PWA)</span>
         <span data-i18n="footerTrait3">● 100% 무상 공공 도메인 개방</span>
       </div>
@@ -742,33 +601,32 @@
 
     <!-- Col 2: 신뢰성 & 법적 필수 규정 (Google AdSense E-E-A-T) -->
     <div class="space-y-3">
-      <div class="text-white font-bold text-xs uppercase tracking-wider pb-1.5 border-b border-neutral-800 flex items-center justify-between">
+      <div class="text-white font-bold text-xs tracking-wider pb-1.5 border-b border-neutral-800">
         <span data-i18n="footerCol2Title">신뢰성 &amp; 규정</span>
-        <span class="text-[9px] text-neutral-500">COMPLIANCE</span>
       </div>
       <ul class="space-y-2 text-[11px]">
         <li>
-          <a href="/about" class="flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
-            <span class="text-neutral-600">■</span>
+          <a href="/about"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+            <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkAbout">프로젝트 철학 &amp; 검증 체계 (About)</span>
           </a>
         </li>
         <li>
-          <a href="/privacy" class="flex items-center gap-1.5 transition-colors text-white font-bold">
-            <span class="text-emerald-400">■</span>
+          <a href="/privacy" aria-current="page" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-white font-bold">
+            <span aria-hidden="true" class="text-emerald-400">■</span>
             <span data-i18n="footerLinkPrivacy">개인정보처리방침 (Privacy Policy)</span>
           </a>
         </li>
         <li>
-          <a href="/terms" class="flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
-            <span class="text-neutral-600">■</span>
+          <a href="/terms"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+            <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkTerms">이용약관 및 면책고지 (Terms)</span>
           </a>
         </li>
         <li>
-          <a href="/contact" class="flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
-            <span class="text-neutral-600">■</span>
-            <span data-i18n="footerLinkContact">비상 통신 &amp; 기술 제보 (Contact)</span>
+          <a href="/contact"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+            <span aria-hidden="true" class="text-neutral-500">■</span>
+            <span data-i18n="footerLinkContact">문의 및 오류 제보 (Contact)</span>
           </a>
         </li>
       </ul>
@@ -776,62 +634,61 @@
 
     <!-- Col 3: 분과별 교범 색인 -->
     <div class="space-y-3">
-      <div class="text-white font-bold text-xs uppercase tracking-wider pb-1.5 border-b border-neutral-800 flex items-center justify-between">
+      <div class="text-white font-bold text-xs tracking-wider pb-1.5 border-b border-neutral-800">
         <span data-i18n="footerCol3Title">생존 분과 색인</span>
-        <span class="text-[9px] text-neutral-500">ARCHIVE TIERS</span>
       </div>
       <ul class="space-y-1.5 text-[11px]">
-        <li><a href="/?cat=FOOD" class="text-neutral-400 hover:text-white flex justify-between"><span data-i18n="footerCat1">[01 FOOD] 물·식량·보존</span><span class="text-neutral-600">10 DOCS</span></a></li>
-        <li><a href="/?cat=SHELTER" class="text-neutral-400 hover:text-white flex justify-between"><span data-i18n="footerCat2">[02 SHELTER] 불·거처·보온</span><span class="text-neutral-600">10 DOCS</span></a></li>
-        <li><a href="/?cat=TOOLS" class="text-neutral-400 hover:text-white flex justify-between"><span data-i18n="footerCat3">[03 TOOLS] 도구·의복·공작</span><span class="text-neutral-600">07 DOCS</span></a></li>
-        <li><a href="/?cat=MATERIALS" class="text-neutral-400 hover:text-white flex justify-between"><span data-i18n="footerCat4">[04 MATERIALS] 소재·천연화학</span><span class="text-neutral-600">05 DOCS</span></a></li>
-        <li><a href="/?cat=MEDICINE" class="text-neutral-400 hover:text-white flex justify-between"><span data-i18n="footerCat5">[05 MEDICINE] 의약·위생·방호</span><span class="text-neutral-600">07 DOCS</span></a></li>
+        <li><a href="/?cat=FOOD" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="footerCat1">[01 FOOD] 물 · 식량 · 보존</span></a></li>
+        <li><a href="/?cat=SHELTER" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="footerCat2">[02 SHELTER] 불 · 거처 · 보온</span></a></li>
+        <li><a href="/?cat=TOOLS" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="footerCat3">[03 TOOLS] 도구 · 의복 · 공작</span></a></li>
+        <li><a href="/?cat=MATERIALS" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="footerCat4">[04 MATERIALS] 소재 · 천연화학</span></a></li>
+        <li><a href="/?cat=MEDICINE" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="footerCat5">[05 MEDICINE] 의약 · 위생 · 방호</span></a></li>
       </ul>
     </div>
 
     <!-- Col 4: 오프라인 데이터 및 라이선스 -->
     <div class="space-y-3">
-      <div class="text-white font-bold text-xs uppercase tracking-wider pb-1.5 border-b border-neutral-800 flex items-center justify-between">
+      <div class="text-white font-bold text-xs tracking-wider pb-1.5 border-b border-neutral-800">
         <span data-i18n="footerCol4Title">기술 사양 &amp; 라이선스</span>
-        <span class="text-[9px] text-neutral-500">OPEN PROTOCOL</span>
       </div>
       <div class="space-y-2 text-[11px] text-neutral-400">
         <p data-i18n="footerPersistence" class="leading-relaxed">
           단 1회 방문 시 전 페이지 HTML, SVG 도면, 검색 인덱스가 브라우저 로컬 저장소에 영구 보존됩니다.
         </p>
         <div class="pt-1 flex flex-col gap-1.5 text-[10px]">
-          <a href="/sitemap.xml" data-i18n="footerSitemapLink" class="text-neutral-400 hover:text-white underline underline-offset-2">
+          <a href="/sitemap.xml" data-i18n="footerSitemapLink" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center text-neutral-400 hover:text-white underline underline-offset-2">
             [XML SITEMAP // 검색엔진 색인]
           </a>
-          <a href="/manifest.webmanifest" data-i18n="footerManifestLink" class="text-neutral-400 hover:text-white underline underline-offset-2">
+          <a href="/manifest.webmanifest" data-i18n="footerManifestLink" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center text-neutral-400 hover:text-white underline underline-offset-2">
             [PWA MANIFEST // 앱 설치 규격]
           </a>
-          <span class="text-neutral-500">
-            LICENSE: CC0 1.0 &amp; MIT PUBLIC DOMAIN
+          <span data-i18n="footerLicenseNotice" class="text-neutral-400">
+            공공 도메인(CC0 1.0) 무료 배포
           </span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 하단 모노라인 메타데이터 및 법적 면책 고지 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
+  <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
-    <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-600 text-[10px] leading-relaxed text-center sm:text-left">
-      [안전 면책 및 개인정보 고지] 본 교범은 극한 조난·재난 대비 교육 목적으로 작성되었으며 평시 실습 시 화재·중독·부상 안전 수칙과 현지 법령을 준수해야 합니다. 서비스 품질 개선을 위해 개인 식별 정보가 제외된 익명 열람 통계(GA4/Firebase) 및 로컬 스토리지만을 사용합니다.
+    <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
+      [안전 면책 및 개인정보 고지] 본 교범은 극한 조난·재난 대비 교육 목적으로 작성되었으며 평시 실습 시 화재·중독·부상 안전 수칙과 현지 법령을 준수해야 합니다. 서비스 운영 및 무료 공개 유지를 위해 Google AdSense 제3자 광고 쿠키, 익명 열람 통계(GA4/Firebase) 및 브라우저 로컬 저장소를 사용합니다.
     </p>
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-500 text-center sm:text-left pt-1 border-t border-neutral-900/60">
-      <div>
-        POST-COLLAPSE SURVIVAL PROTOCOL // VER 2.4.0 // ZERO-INTERNET PERSISTENCE ACTIVE
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
+      <div data-i18n="footerCopyright">
+        © 생존 교범 (Survival Protocol) · 재난 대비 공공 교육 가이드
       </div>
-      <div>
-        DEDICATED TO THE HUMAN PUBLIC DOMAIN // NO COMMERCIAL PAYWALLS EVER
+      <div data-i18n="footerPublicAccess">
+        누구나 무료로 열람하고 오프라인으로 보관할 수 있습니다.
       </div>
     </div>
   </div>
 </footer>
 
+  <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"야간 전술 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
+    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
 
     function applyTheme(isDark) {
       const html = document.documentElement;
@@ -856,7 +713,7 @@
     function toggleTheme() {
       const isDark = !document.documentElement.classList.contains('dark');
       applyTheme(isDark);
-      showToast(isDark ? '야간 전술 모드로 전환되었습니다.' : '고대비 재생지 모드로 전환되었습니다.');
+      showToast(isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.');
     }
     (function () {
       var root = document.documentElement;
@@ -1125,30 +982,33 @@
       }
     }
 
-    function setSearchCategory(catKey) {
+    function setSearchCategory(catKey, keepFocusOnTab) {
       if (CATEGORY_KEYS.indexOf(catKey) === -1) {
         catKey = 'ALL';
       }
       activeSearchCategory = catKey;
 
+      var activeBtn = null;
       if (categoryFilterBox) {
-        var activeBtn = categoryFilterBox.querySelector('[data-search-category="' + catKey + '"]');
+        activeBtn = categoryFilterBox.querySelector('[data-search-category="' + catKey + '"]');
         if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
           try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
         }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
-      if (searchInput) {
+      if (keepFocusOnTab && activeBtn && typeof activeBtn.focus === 'function') {
+        activeBtn.focus();
+      } else if (searchInput) {
         searchInput.focus();
       }
     }
 
-    function cycleSearchCategory(dir) {
+    function cycleSearchCategory(dir, keepFocusOnTab) {
       var idx = CATEGORY_KEYS.indexOf(activeSearchCategory);
       if (idx === -1) idx = 0;
       var nextIdx = (idx + dir + CATEGORY_KEYS.length) % CATEGORY_KEYS.length;
-      setSearchCategory(CATEGORY_KEYS[nextIdx]);
+      setSearchCategory(CATEGORY_KEYS[nextIdx], keepFocusOnTab);
     }
 
     function openSearchModal() {
@@ -1218,9 +1078,9 @@
         card.innerHTML =
           '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
-              escapeHtmlClient(item.id) + ' // ' + escapeHtmlClient(item.categoryName) +
+              escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-600 group-hover:text-neutral-400 font-mono">SELECT ↵</span>' +
+            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -1457,8 +1317,23 @@
       }
 
       if (e.key === 'Tab') {
+        var focusables = Array.from(searchModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (node) {
+          return !node.classList.contains('hidden') && node.offsetParent !== null;
+        });
+        if (focusables.length > 0) {
+          e.preventDefault();
+          var curPos = focusables.indexOf(document.activeElement);
+          var nextPos = e.shiftKey
+            ? (curPos <= 0 ? focusables.length - 1 : curPos - 1)
+            : (curPos === -1 || curPos === focusables.length - 1 ? 0 : curPos + 1);
+          focusables[nextPos].focus();
+        }
+        return;
+      }
+
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && categoryFilterBox && categoryFilterBox.contains(document.activeElement)) {
         e.preventDefault();
-        cycleSearchCategory(e.shiftKey ? -1 : 1);
+        cycleSearchCategory(e.key === 'ArrowRight' ? 1 : -1, true);
         return;
       }
 
@@ -1498,6 +1373,7 @@
           e.preventDefault();
           var targetItem = selectedIndex >= 0 ? currentResults[selectedIndex] : currentResults[0];
           if (targetItem && targetItem.url) {
+            closeSearchModal();
             window.location.href = targetItem.url;
           }
         }
@@ -1533,6 +1409,17 @@
       }
     });
 
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('pageshow', function () {
+        document.body.style.overflow = '';
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          searchModal.classList.add('hidden');
+        }
+      });
+      window.addEventListener('pagehide', function () {
+        document.body.style.overflow = '';
+      });
+    }
   })();
     
     function executeHardPurge() {
@@ -1550,11 +1437,33 @@
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
-          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>[PURGE COMPLETE // 초기화 완료]</span>';
+          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>로컬 데이터 초기화 완료</span>';
         }
       } catch (e) {
         console.error('Purge error:', e);
       }
+    }
+    function toggleAnalyticsConsent() {
+      try {
+        var cur = localStorage.getItem('ps_analytics_consent');
+        var next = cur === 'denied' ? 'granted' : 'denied';
+        localStorage.setItem('ps_analytics_consent', next);
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            analytics_storage: next,
+            ad_storage: next,
+            ad_user_data: next,
+            ad_personalization: next
+          });
+        }
+        var statusBox = document.getElementById('purgeStatus');
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = next === 'denied'
+            ? '방문 통계(GA4) 및 개인화 광고 수집이 거부(Denied)되었습니다.'
+            : '방문 통계(GA4) 및 광고 설정이 허용(Granted)되었습니다.';
+        }
+      } catch (e) {}
     }
   
   </script>

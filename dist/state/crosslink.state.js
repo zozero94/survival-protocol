@@ -133,7 +133,7 @@ export function getCrosslinkRuntimeScript()         {
           dom.rateEl.textContent = doc.successRate || '';
           dom.rateEl.style.display = doc.successRate ? 'inline-block' : 'none';
         }
-        if (dom.hudEl) dom.hudEl.textContent = 'FIG. ' + doc.id + ' // TARGET OUTCOME';
+        if (dom.hudEl) dom.hudEl.textContent = doc.categoryName || 'PREVIEW';
         if (dom.thumbEl) {
           var rawThumb = doc.thumbnailUrl || ('/svgs/pr' + num + '-outcome.svg');
           var thumbSrc = /^\\/(svgs|images)\\//.test(rawThumb) ? rawThumb : ('/svgs/pr' + num + '-outcome.svg');
@@ -141,6 +141,7 @@ export function getCrosslinkRuntimeScript()         {
             dom.thumbEl.removeAttribute('src');
             dom.thumbEl.setAttribute('src', thumbSrc);
           }
+          dom.thumbEl.classList.remove('hidden');
           dom.thumbEl.setAttribute('alt', doc.title || '');
         }
         if (dom.titleEl) dom.titleEl.textContent = doc.title || '';

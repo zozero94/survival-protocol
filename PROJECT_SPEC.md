@@ -13,16 +13,16 @@
   - 독해 시간("소요 30초 독해") 문구 완전 배제 및 모노스페이스 브루탈리즘 제원 스트립 정밀 배치
   - 듀얼 모드 (야간 전술 다크모드 ↔ 재생지 인쇄 라이트모드)
   - 글로벌 통합 푸터 (`Footer.ts`): Stitch Tactical HUD Dark Brutalist 4-컬럼 그리드 규격, 모바일 하단 액션바 오프셋(`pb-20 md:pb-4`), AdSense 4대 규정 링크, 5대 핵심 생존 분과 색인(`FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` — SSOT 강타입 상수 배열 `PROTOCOL_CATEGORIES` 기반) 및 CC0 라이선스 스트립 탑재
-- **Google AdSense 승인 및 E-E-A-T 신뢰성 4대 규정 페이지 (Stitch 1:1 완벽 이식)**:
-  - `about.html`: 4대 엄격 실증 체계 (Zero-Tool, Vector Blueprint, Red-Team Safety, PWA Offline), 수석 편찬 위원회(인류학/열역학 공학), CC0 오픈소스 배포 헌장
-  - `privacy.html`: Zero-PII 수집 헌장, Google AdSense 맞춤 쿠키 및 옵트아웃(`adssettings.google.com`), GA4 IP 비식별화, Firebase 원자적 증분 텔레메트리, PWA 로컬 스토리지 즉시 소각(`executeHardPurge()`)
-  - `terms.html`: 재난 대비 생존 교육 및 야전 안전 면책 조항, 공공 비영리 목적, 고위험 야전 실습 면책, 생존 결과 무보증 원칙, 현행 산림보호법 준수 의무
-  - `contact.html`: 비상 통신 및 야전 기술 제보 레지스트리, PGP 암호화 서신, 공식 GitHub 이슈/PR, 긴급 텔레그램 채널, 야전 정오표(Errata) 보고서 양식
+- **Google AdSense 승인 및 E-E-A-T 신뢰성 4대 규정 페이지**:
+  - `about.html`: 운영 목적, 공인 재난/생존 교범 참고 문헌(행정안전부 국민재난안전포털·미 육군 FM 21-76/FM 3-05.70·WHO·적십자), 분기별(연 4회) 정기 검수 및 제보 72시간 이내 검토·반영, 비제휴 공익 안내, PWA 오프라인 보존 및 CC0 1.0 공개 원칙
+  - `privacy.html`: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키(`_gads`/`_gpi`) 및 맞춤형 광고 해제(`adssettings.google.com`, `policies.google.com/technologies/ads`, `aboutads.info/choices`), GA4/Firebase 익명 지표, 로컬 스토리지 키(`ps_feed_metrics_v1`, `ps_view_*`, `ps_liked_*`)·국외 이전 안내 및 즉시 삭제(`executeHardPurge()`)
+  - `terms.html`: 공익 교육 목적 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·식물·산림/소방법 준수 의무, AS-IS 무보증 및 분기별 정기 검수
+  - `contact.html`: 공식 이메일(`mailto:contact@survival-protocol.com`), GitHub Issues 피드백 채널, 72시간 이내 검토 기준 및 실제 응급 상황 119/112 안내
 - **클라이언트 인메모리 초고속 검색 & 초성 탐색 엔진**:
   - `Fuse.js` 및 순수 유니코드 연산 초성 분해 엔진(`hangul.util.ts`) 탑재로 0ms 초고속 반응 속도 구현
   - 한글 자음 초성(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기) 및 완성형 키워드 하이브리드 퍼지 매칭
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
-  - 외장 번들(`public/assets/search-index.js`) 분리로 페이지당 HTML 275KB 감축 및 PWA SW 영구 프리캐시
+  - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
 - **아키텍처**: Content-Driven Layered Component Architecture (15개 스위트 / 206개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
@@ -79,7 +79,8 @@ primitive-survival/
 ├── content/                     # [Content Layer] 순수 데이터
 │   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
-│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~13-*-diagram.webp 55종 등 PR-01~06·09~13 11/38 전환) & 3D 실물/식생 식별 에셋(총 166종)
+│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~13-*-diagram.webp 55종 등 PR-01~06·09~13 11/38 전환) & 3D 실물/식생 식별 에셋(총 167종, og-default.jpg 포함)
+│   ├── assets/                  # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (219개 SVG 도면, 활성 감사 190종: 스텝 152 + 결과 38, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
 ├── src/
@@ -89,7 +90,7 @@ primitive-survival/
 │   ├── components/              # [Presentational Layer] 순수 UI 컴포넌트
 │   │   ├── layout/              # Header, StickyActionBar, SearchModal, CrosslinkPopover, Footer
 │   │   ├── feed/                # FeedHeader, ProtocolCard, Pagination
-│   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, CommentSection
+│   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, CommentSection
 │   ├── state/                   # [State Layer] SSOT 런타임 스크립트 직렬화 (0.01초 핫스왑)
 │   │   ├── search.state.ts      # Fuse.js 인스턴스 싱글톤 캐시, 카테고리 필터 칩, IME 방어, 키보드 단축키 런타임
 │   │   ├── feed.state.ts        # 동적 피드 페이징 및 정렬 상태 관리
@@ -130,8 +131,8 @@ primitive-survival/
 ├── database.rules.json          # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN·검증 토큰 소각, 스팸 차단)
 ├── api/                         # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js              # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML, {about,privacy,terms,contact}.html, assets/search-index.js, sw.js)
-├── tests/                       # [Quality Audit] 15개 테스트 스위트 (206/206 단위 테스트 100% PASS)
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js)
+├── tests/                       # [Quality Audit] 15개 테스트 스위트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts 등
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -148,7 +149,7 @@ primitive-survival/
 3. **전문 테크니컬 라이팅, 인라인 크로스링킹 & 콘텐츠 심층 보강 감수 (`PlainKoreanEditorService`, `PostingReviewService`, `CrossLinkerService`, `ContentEnrichmentService`)**:
    - 유아어/동화풍 표현(Fluff) 및 난해한 학술 용어(Jargon) 동시 100% 배제.
    - 1문장 1행동 번호형 액션 체크리스트(`01`, `02`) 및 핵심 수치 하이라이팅(`#fde68a`, `#ffffff`) 규격화.
-   - **문맥 하이퍼텍스트 상호 링킹 (`protocol-cross-linker` / `CrossLinkerService`)**: 본문, 준비물, 요약문(`summary`) 및 야전 FAQ(`FaqSection.ts`, `locale.state.ts`) 설명 도중 연관된 다른 프로토콜(예: 송진 채취 시 `[돌칼이나 돌도끼](/protocol-04.html)`, 경화제 `[참나무 숯가루](/protocol-09.html)`, 돌도끼 결속 시 `[야생 칡덩굴 밧줄](/protocol-05.html)`, 부목 완충재 `[부드러운 천연 가죽](/protocol-17.html)`)을 찾아 인라인 하이퍼텍스트 배지(`↗`)로 즉시 이동 가능하게 연결.
+   - **문맥 하이퍼텍스트 상호 링킹 (`protocol-cross-linker` / `CrossLinkerService`)**: 본문, 준비물, 요약문(`summary`) 및 야전 FAQ(`FaqSection.ts`, `locale.state.ts`) 설명 도중 연관된 다른 프로토콜(예: 송진 채취 시 `[돌칼이나 돌도끼](/protocol-04)`, 경화제 `[참나무 숯가루](/protocol-09)`, 돌도끼 결속 시 `[야생 칡덩굴 밧줄](/protocol-05)`, 부목 완충재 `[부드러운 천연 가죽](/protocol-17)`)을 찾아 인라인 하이퍼텍스트 배지(`↗`)로 즉시 이동 가능하게 연결.
    - **콘텐츠 깊이·벡터 밀도·실사 도감 보강 감수 (`content-enrichment-auditor` / `ContentEnrichmentService`)**: 내용의 의미성과 쉬운 인과 설명 여부 검수, 스텝별 벡터 도면 밀도 가감(`NEEDS_EXTRA_VECTOR` 추가 요청 vs `OVERDONE_PRUNE_CANDIDATE` 과잉 감축), 그리고 헷갈리는 수종/자재에 대한 실사 도감(`FieldIdentificationSpec`) 보강 판정.
    - **4대 심층 포스팅 리뷰 통과 (`posting-quality-auditor`)**: ① 야전 안전 Red-Team 심사, ② 무도구 신체·오감 재현성 검증, ③ 구글 검색엔진 E-E-A-T & HowTo 구조화 데이터 정합성, ④ 6대 언어 생태계 현지화 검수 (`tests/16_posting_review_engine.test.ts`).
 4. **타임스탬프 및 콘텐츠 해시 정밀 동기화 (`protocol-timestamp.ts`)**:

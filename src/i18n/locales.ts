@@ -24,21 +24,13 @@ export const SUPPORTED_LOCALES: Record<SupportedLocale, LocaleMeta> = {
 export const DEFAULT_LOCALE: SupportedLocale = 'ko';
 
 /**
- * 클라이언트 브라우저 환경 기반 정밀 언어 감지 스니펫 (Head FOUC 차단 및 Runtime 공통 SSOT)
+ * 클라이언트 명시적 ?lang= 파라미터 검증 스니펫 (Head FOUC 차단 및 Runtime 공통 SSOT)
+ * (hreflang="ko" 단일 정적 아키텍처에 따라 명시적 언어 전환 파라미터가 없으면 기본 한국어('ko') 유지)
  */
 export const CLIENT_LOCALE_DETECTOR_BODY = `
   try { localStorage.removeItem('archive0_locale'); } catch(e) {}
   var urlParams = new URLSearchParams(window.location.search);
-  var lang = urlParams.get('lang');
-  if (!lang) {
-    var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    if (nav.startsWith('ko')) lang = 'ko';
-    else if (nav.startsWith('ja')) lang = 'ja';
-    else if (nav.startsWith('es')) lang = 'es';
-    else if (nav.startsWith('de')) lang = 'de';
-    else if (nav.startsWith('pt')) lang = 'pt';
-    else if (nav.startsWith('zh')) lang = 'zh-TW';
-    else if (nav.startsWith('en')) lang = 'en';
-    else lang = 'ko';
-  }
+  var rawLang = urlParams.get('lang');
+  var allowed = { ko: 1, en: 1, ja: 1, es: 1, de: 1, pt: 1, 'zh-TW': 1 };
+  var lang = (rawLang && allowed[rawLang]) ? rawLang : 'ko';
 `.trim();

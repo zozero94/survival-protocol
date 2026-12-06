@@ -1,5 +1,7 @@
+import { isProtocolCategory } from '../../types/protocol.types.js';
                                                              
 import { UI_STRINGS } from '../../i18n/ui-strings.js';
+import { escapeHtml } from '../../utils/sanitize.util.js';
 import { renderSearchTriggerButton } from './SearchModal.js';
 
 /**
@@ -12,21 +14,22 @@ export function renderHeader(
   protocolTitle        ,
   currentLocale                  = 'ko'
 )         {
-  const catI18nKey = `cat_${categoryName}`                                   ;
-  const localizedCat = UI_STRINGS[currentLocale]?.[catI18nKey] || UI_STRINGS.ko[catI18nKey] || categoryName;
+  const safeCat = isProtocolCategory(categoryName) ? categoryName : 'FOOD';
+  const catI18nKey = `cat_${safeCat}`                                   ;
+  const localizedCat = UI_STRINGS[currentLocale]?.[catI18nKey] || UI_STRINGS.ko[catI18nKey] || safeCat;
   return `
 <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-[#2d2d2d] transition-colors">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
     <div class="flex items-center space-x-2 min-w-0">
       <a href="/" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
-        <span class="inline-block w-2 h-2 bg-white"></span>
+        <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
         <span data-i18n="brandShort">[생존 교범]</span>
       </a>
-      <span class="text-[#555] font-normal">/</span>
+      <span aria-hidden="true" class="text-[#555] font-normal">/</span>
       <div class="flex items-center gap-1 text-[#888] text-[11px] truncate">
-        <span id="proto-header-category" data-i18n="cat_${categoryName}" data-proto="category">${localizedCat}</span>
-        <span>&gt;</span>
-        <span id="proto-header-title" data-proto="title" class="text-neutral-300 font-semibold truncate max-w-[180px] sm:max-w-md">${protocolTitle}</span>
+        <span id="proto-header-category" data-i18n="cat_${safeCat}" data-proto="category">${escapeHtml(localizedCat)}</span>
+        <span aria-hidden="true">&gt;</span>
+        <span id="proto-header-title" data-proto="title" class="text-neutral-300 font-semibold truncate max-w-[180px] sm:max-w-md">${escapeHtml(protocolTitle)}</span>
       </div>
     </div>
     <div class="flex items-center shrink-0">

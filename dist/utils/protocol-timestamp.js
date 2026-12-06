@@ -239,7 +239,7 @@ export function collectProtocolAssetPaths(
     try {
       const locFiles = fs
         .readdirSync(localesDir)
-        .filter((f) => (f.startsWith(baseSlug) || f.startsWith(num)) && f.endsWith('.json'))
+        .filter((f) => (f.startsWith(baseSlug) || f.startsWith(`${num}-`)) && f.endsWith('.json'))
         .sort();
       for (const lf of locFiles) {
         const locRel = path.join('content/protocols/locales', lf);

@@ -1,21 +1,20 @@
 import { SUPPORTED_LOCALES, CLIENT_LOCALE_DETECTOR_BODY } from '../i18n/locales.ts';
-import { UI_STRINGS } from '../i18n/ui-strings.ts';
 
 /**
  * [State / ViewModel Layer]
  * 100% 선언적(Declarative) data-i18n & data-proto 범용 데이터 바인딩 핫스왑 엔진 (SSOT)
+ * window.__UI_STRINGS__는 외부 번들(/assets/ui-strings.js)에서 공급받는다.
  */
 export function getLocaleRuntimeScript(): string {
   return `
     window.__SUPPORTED_LOCALES__ = ${JSON.stringify(Object.keys(SUPPORTED_LOCALES))};
-    window.__UI_STRINGS__ = ${JSON.stringify(UI_STRINGS)};
 
     /**
-     * W3C 표준 브라우저 헤더 및 환경 감지 (URL -> localStorage -> navigator.language -> 기본값)
+     * W3C 표준 브라우저 헤더 및 환경 감지 (URL -> navigator.language -> 기본값)
      */
     function detectInitialLocale() {
       ${CLIENT_LOCALE_DETECTOR_BODY}
-      return (lang && window.__PROTOCOLS__[lang]) ? lang : 'ko';
+      return (lang && window.__PROTOCOLS__ && window.__PROTOCOLS__[lang]) ? lang : 'ko';
     }
 
     function escapeClientHtml(str) {
@@ -32,11 +31,11 @@ export function getLocaleRuntimeScript(): string {
       if (!text) return '';
       var safe = escapeClientHtml(text);
       var withLinks = safe.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-        var safeUrl = (/^(?:https?:|\\/|#)/i.test(url)) ? url : '#';
-        return '<a data-proto="crosslink" href="' + safeUrl + '" onclick="event.stopPropagation();" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
+        var safeUrl = (/^(?:https?:\\/\\/|\\/(?!\\/)|#)/i.test(url)) ? url : '#';
+        return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
       });
       return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
-        var isMetric = /\\d+|cm|mm|kg|℃|도|분|초|방울|리터|L|ml|컵/i.test(p1);
+        var isMetric = /\\d+|cm|mm|kg|℃|도|분|초|방울|리터|ml|컵/i.test(p1) || /(?:^|[^a-zA-Z])L(?:$|[^a-zA-Z])/.test(p1);
         if (isMetric) {
           return '<strong data-proto="highlight" class="text-[#fde68a] font-mono font-bold bg-[#221f14] px-1 py-0.5 border border-[#4a3b1a] select-text">' + p1 + '</strong>';
         }
@@ -66,56 +65,55 @@ export function getLocaleRuntimeScript(): string {
         return '<div class="bg-[#121212] border border-[#262626] hover:border-[#383838] p-3 sm:p-3.5 flex items-start space-x-3 transition-colors">' +
           '<span class="text-[#fde68a] font-mono font-bold text-xs bg-[#080808] px-2 py-0.5 border border-[#383838] select-none flex-shrink-0 mt-0.5">' + numStr + '</span>' +
           '<div class="flex-1 text-xs sm:text-sm leading-relaxed space-y-0.5">' +
-          (actionTitle ? '<div data-proto-item="steps" data-proto-prop="actionTitle" class="text-white font-bold tracking-tight font-sans">' + actionTitle + '</div>' : '') +
+          (actionTitle ? '<div data-proto-item="steps" data-proto-prop="actionTitle" class="text-white font-bold tracking-tight font-sans">' + escapeClientHtml(actionTitle) + '</div>' : '') +
           '<div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">' + renderHighlightTermsClient(actionDetail) + '</div>' +
           '</div></div>';
       }).join('\\n');
     }
 
-    function renderFieldSpecsClient(fieldSpecs) {
+    function renderFieldSpecsClient(fieldSpecs, ui) {
       if (!Array.isArray(fieldSpecs) || fieldSpecs.length === 0) return '';
+      var specHeaderLabel = (ui && ui.fieldSpecHeader) ? escapeClientHtml(ui.fieldSpecHeader) : '현장 육안 식별 가이드';
+      var specGridLabel = (ui && ui.fieldSpecGridTitle) ? escapeClientHtml(ui.fieldSpecGridTitle) : '주요 식별 특징';
+      var specUseLabel = (ui && ui.fieldSpecUseLabel) ? escapeClientHtml(ui.fieldSpecUseLabel) : '현장 활용';
       var gridCols = fieldSpecs.length > 1 ? 'md:grid-cols-2' : '';
       var cards = fieldSpecs.map(function(spec, sIdx) {
         var dotColor = sIdx % 2 === 0 ? 'bg-[#f59e0b]' : 'bg-[#22c55e]';
         var traitsHtml = (spec.traits || []).map(function(t) {
           return '<div class="border border-[#262626] bg-[#0f0f0f] p-2 flex items-start gap-2">' +
-            '<div data-proto="fieldSpec" class="min-w-[68px] text-[10px] font-bold font-mono text-[#fde68a] bg-[#1a1a1a] px-1.5 py-0.5 border border-[#333] text-center shrink-0">' + (t.label || '') + '</div>' +
+            '<div data-proto="fieldSpec" class="min-w-[68px] text-[10px] font-bold font-mono text-[#fde68a] bg-[#1a1a1a] px-1.5 py-0.5 border border-[#333] text-center shrink-0">' + escapeClientHtml(t.label || '') + '</div>' +
             '<div data-proto="fieldSpec" class="text-[11px] sm:text-xs text-[#dedede] leading-snug font-sans">' + renderHighlightTermsClient(t.value || '') + '</div>' +
             '</div>';
         }).join('\\n');
 
         var useBlock = spec.fieldUse
           ? '<div class="mx-2.5 mb-2.5 p-2 bg-[#121212] border border-[#262626] text-[11px] text-[#aaa] font-mono flex items-center justify-between gap-2 flex-wrap">' +
-            '<span class="text-[#fde68a] font-bold shrink-0">[FIELD USE]</span>' +
-            '<span data-proto="fieldSpec" class="text-white font-semibold font-sans text-[11px]">' + spec.fieldUse + '</span>' +
+            '<span class="text-[#fde68a] font-bold shrink-0">' + specUseLabel + '</span>' +
+            '<span data-proto="fieldSpec" class="text-white font-semibold font-sans text-[11px]">' + escapeClientHtml(spec.fieldUse) + '</span>' +
             '</div>'
+          : '';
+
+        var imgName = (spec.imageFileName && /^[a-zA-Z0-9._-]+$/.test(spec.imageFileName) && spec.imageFileName.indexOf('..') === -1)
+          ? spec.imageFileName
           : '';
 
         return '<article class="bg-[#0b0b0b] border border-[#333] flex flex-col justify-between">' +
           '<div>' +
           '<div class="bg-[#141414] px-3 py-2 border-b border-[#2e2e2e] flex items-center justify-between flex-wrap gap-1">' +
           '<div class="flex items-center gap-2">' +
-          '<span class="w-2 h-2 ' + dotColor + ' inline-block"></span>' +
-          '<span data-proto="fieldSpec" class="text-white font-bold text-xs sm:text-sm tracking-wide font-sans">' + (spec.name || '') + '</span>' +
-          (spec.scientificName ? '<span class="text-[11px] text-[#fde68a] font-mono font-normal">(' + spec.scientificName + ')</span>' : '') +
+          '<span aria-hidden="true" class="w-2 h-2 ' + dotColor + ' inline-block"></span>' +
+          '<span data-proto="fieldSpec" class="text-white font-bold text-xs sm:text-sm tracking-wide font-sans">' + escapeClientHtml(spec.name || '') + '</span>' +
+          (spec.scientificName ? '<span class="text-[11px] text-[#fde68a] font-mono font-normal">(' + escapeClientHtml(spec.scientificName) + ')</span>' : '') +
           '</div>' +
-          (spec.categoryTag ? '<span data-proto="fieldSpec" class="text-[10px] bg-[#222] text-[#bbb] px-1.5 py-0.5 border border-[#444] font-mono">' + spec.categoryTag + '</span>' : '') +
+          (spec.categoryTag ? '<span data-proto="fieldSpec" class="text-[10px] bg-[#222] text-[#bbb] px-1.5 py-0.5 border border-[#444] font-mono">' + escapeClientHtml(spec.categoryTag) + '</span>' : '') +
           '</div>' +
           '<div class="p-2.5 bg-[#080808] border-b border-[#222]">' +
           '<div class="relative border border-[#383838] aspect-[16/9] w-full bg-black overflow-hidden">' +
-          '<img src="/images/' + spec.imageFileName + '" alt="' + (spec.name || '') + '" class="w-full h-full object-cover contrast-110 select-none" loading="lazy" />' +
-          '<div class="absolute top-1.5 left-1.5 z-10 bg-black/85 text-[9px] font-mono px-1.5 py-0.5 text-[#fde68a] border border-[#444]">' + (spec.hudCode || 'FIG. BIO-ID // MACRO OPTIC') + '</div>' +
-          '<div class="absolute bottom-1.5 right-1.5 z-10 bg-black/85 text-[9px] font-mono px-1.5 py-0.5 text-[#22c55e] border border-[#444]">' + (spec.hudStatus || 'VISUAL ID: VERIFIED') + '</div>' +
-          '<div class="absolute top-1.5 right-2 z-10 text-[10px] text-[#888] font-mono select-none">+</div>' +
-          '<div class="absolute bottom-1.5 left-2 z-10 text-[10px] text-[#888] font-mono select-none">+</div>' +
-          '</div>' +
-          '<div class="flex justify-between items-center text-[9px] text-[#666] mt-1 px-0.5 font-mono">' +
-          '<span>OPTIC: 1.0X TACTICAL MACRO</span>' +
-          '<span>IDENTIFICATION: ≤ 30 SEC</span>' +
+          (imgName ? '<img src="/images/' + imgName + '" alt="' + escapeClientHtml(spec.name || '') + '" class="w-full h-full object-cover contrast-110 select-none" loading="lazy" onerror="this.parentElement.parentElement.style.display=\\'none\\';" />' : '') +
           '</div>' +
           '</div>' +
           '<div class="p-2.5 space-y-1.5">' +
-          '<div class="text-[10px] text-[#888] font-bold uppercase tracking-wider mb-1 font-mono">// FIELD IDENTIFICATION SPEC GRID</div>' +
+          '<div class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">' + specGridLabel + '</div>' +
           traitsHtml +
           '</div>' +
           '</div>' +
@@ -123,9 +121,8 @@ export function getLocaleRuntimeScript(): string {
           '</article>';
       }).join('\\n');
 
-      return '<div class="flex items-center justify-between mb-2.5 font-mono text-[10px] text-[#888]">' +
-        '<span class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider uppercase">[FIELD RECON // VISUAL SPECIES ID]</span>' +
-        '<span>MIL-SPEC-BIO-409</span>' +
+      return '<div class="flex items-center justify-between mb-2.5 font-mono text-[10px] text-neutral-400">' +
+        '<span class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">' + specHeaderLabel + '</span>' +
         '</div>' +
         '<div class="grid grid-cols-1 ' + gridCols + ' gap-3.5">' + cards + '</div>';
     }
@@ -135,8 +132,8 @@ export function getLocaleRuntimeScript(): string {
      */
     function switchLocale(targetLocale) {
       try {
-        var proto = window.__PROTOCOLS__[targetLocale];
-        var ui = window.__UI_STRINGS__[targetLocale];
+        var proto = window.__PROTOCOLS__ && window.__PROTOCOLS__[targetLocale];
+        var ui = window.__UI_STRINGS__ && window.__UI_STRINGS__[targetLocale];
         if (!proto || !ui) {
           showToast('해당 언어는 현재 준비 중입니다.');
           return;
@@ -220,11 +217,11 @@ export function getLocaleRuntimeScript(): string {
             } else if (prop === 'deepDiveTitle' && stepItem.deepDive) {
               el.textContent = stepItem.deepDive.title || '';
             } else if (prop === 'deepDiveBadge' && stepItem.deepDive) {
-              el.textContent = stepItem.deepDive.badge || 'FIELD SCIENCE';
+              el.textContent = stepItem.deepDive.badge || ui.deepDiveFallbackBadge || 'FIELD PRINCIPLE';
             } else if (prop === 'deepDiveText' && stepItem.deepDive) {
               el.innerHTML = renderHighlightTermsClient(stepItem.deepDive.text || '');
             } else if (prop === 'fieldSpecs' && stepItem.deepDive && Array.isArray(stepItem.deepDive.fieldSpecs)) {
-              el.innerHTML = renderFieldSpecsClient(stepItem.deepDive.fieldSpecs);
+              el.innerHTML = renderFieldSpecsClient(stepItem.deepDive.fieldSpecs, ui);
             } else if (itemKey === 'materials' && prop === 'desc') {
               el.innerHTML = renderHighlightTermsClient(stepItem.desc || '');
             } else if (stepItem[prop] !== undefined) {
@@ -271,22 +268,25 @@ export function getLocaleRuntimeScript(): string {
           }
         });
 
-        // 4-4. [선언적 엔진] Schema.org FAQPage 구조화 데이터 클라이언트 핫스왑 동기화
+        // 4-4. [선언적 엔진] Schema.org FAQPage 구조화 데이터 클라이언트 핫스왑 동기화 (마크다운 제거)
         var faqLdEl = document.getElementById('faq-json-ld');
         if (faqLdEl && Array.isArray(proto.faqs) && proto.faqs.length > 0) {
           try {
+            var stripClientMd = function(s) {
+              return String(s || '').replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1').replace(/\\*\\*(.*?)\\*\\*/g, '$1');
+            };
             var faqSchema = {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: proto.faqs.map(function(f) {
                 return {
                   '@type': 'Question',
-                  name: f.question,
+                  name: stripClientMd(f.question),
                   acceptedAnswer: {
                     '@type': 'Answer',
                     text: f.causeDiagnostic
-                      ? '[' + (ui.faqCauseLabel || 'CAUSE') + '] ' + f.causeDiagnostic + '\\n[' + (ui.faqResolutionLabel || 'TACTICAL RESOLUTION') + '] ' + f.resolution
-                      : f.resolution
+                      ? '[' + (ui.faqCauseLabel || 'CAUSE') + '] ' + stripClientMd(f.causeDiagnostic) + '\\n[' + (ui.faqResolutionLabel || 'RESOLUTION') + '] ' + stripClientMd(f.resolution)
+                      : stripClientMd(f.resolution)
                   }
                 };
               })
@@ -351,16 +351,38 @@ export function getLocaleRuntimeScript(): string {
         if (typeof window.__refreshCommentLocale__ === 'function') window.__refreshCommentLocale__(targetLocale);
 
 
-        // 8. 내부 네비게이션 링크(메인 복귀, 다음 프로토콜) 언어 파라미터 동기화
+        // 8. 내부 네비게이션 링크 언어 파라미터 동기화 (기존 쿼리 ?cat= 등 및 해시 보존, 정적 자산·한국어 정책 경로 제외)
         document.querySelectorAll('a[href^="/"]').forEach(function(link) {
-          var baseHref = link.getAttribute('href').split('?')[0];
-          link.setAttribute('href', targetLocale === 'ko' ? baseHref : (baseHref + '?lang=' + targetLocale));
+          var rawHref = link.getAttribute('href');
+          if (!rawHref) return;
+          try {
+            var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
+            var parsed = new URL(rawHref, baseOrigin);
+            if (/\\.(xml|webmanifest|json|svg|png|jpe?g|webp)$/i.test(parsed.pathname)) return;
+            if (/^\\/(about|privacy|terms|contact)\\/?$/i.test(parsed.pathname)) return;
+            if (targetLocale === 'ko') {
+              parsed.searchParams.delete('lang');
+            } else {
+              parsed.searchParams.set('lang', targetLocale);
+            }
+            var qs = parsed.searchParams.toString();
+            link.setAttribute('href', parsed.pathname + (qs ? '?' + qs : '') + (parsed.hash || ''));
+          } catch (_e) {}
         });
 
-        // 9. URL 파라미터 무새로고침 동기화
+        // 9. URL 파라미터 무새로고침 동기화 (기존 쿼리·해시 보존)
         if (window.history && window.history.replaceState) {
-          var newUrl = window.location.pathname + '?lang=' + targetLocale;
-          window.history.replaceState(null, '', newUrl);
+          try {
+            var curUrl = new URL(window.location.href);
+            if (targetLocale === 'ko') {
+              curUrl.searchParams.delete('lang');
+            } else {
+              curUrl.searchParams.set('lang', targetLocale);
+            }
+            var curQs = curUrl.searchParams.toString();
+            var newUrl = curUrl.pathname + (curQs ? '?' + curQs : '') + (curUrl.hash || '');
+            window.history.replaceState(null, '', newUrl);
+          } catch (_e2) {}
         }
       } catch (err) {
         console.error('[i18n] Switch error:', err);

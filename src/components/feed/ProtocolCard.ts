@@ -1,13 +1,7 @@
 import type { Protocol, ProtocolCategory } from '../../types/protocol.types.ts';
+import { UI_STRINGS } from '../../i18n/ui-strings.ts';
+import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { highlightTechnicalTerms } from '../protocol/StepCard.ts';
-
-const CATEGORY_LABELS: Record<ProtocolCategory, string> = {
-  FOOD: '[물·식량·보존]',
-  SHELTER: '[불·거처·보온]',
-  TOOLS: '[도구·의복·공작]',
-  MATERIALS: '[소재·천연화학]',
-  MEDICINE: '[의약·위생·방호]',
-};
 
 const DEFAULT_SVGS: Record<ProtocolCategory, string> = {
   FOOD: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="18" rx="14" ry="4" stroke-width="1.8"></ellipse><path d="M10 18C10 27 15 33 24 33C33 33 38 27 38 18" stroke-width="2"></path><ellipse cx="11" cy="38" rx="5" ry="3" stroke-width="1.6"></ellipse><ellipse cx="24" cy="40" rx="6" ry="3" stroke-width="1.6"></ellipse><ellipse cx="37" cy="38" rx="5" ry="3" stroke-width="1.6"></ellipse></svg>`,
@@ -46,7 +40,9 @@ function formatDate(iso?: string): string {
  * 40×40 정밀 인라인 벡터 도면 + 헤더 레일 + 재료 칩 + 직관적 제목 + 업로드 날짜
  */
 export function renderProtocolCard(protocol: Protocol): string {
-  const categoryLabel = CATEGORY_LABELS[protocol.category] || `[${protocol.category}]`;
+  const ui = UI_STRINGS.ko;
+  const catKey = `cat_${protocol.category}` as keyof typeof ui;
+  const categoryLabel = (ui[catKey] as string) || `[${protocol.category}]`;
   const iconSvg =
     protocol.iconSvg ||
     PROTOCOL_ICON_OVERRIDES[protocol.protocolId] ||
@@ -55,16 +51,16 @@ export function renderProtocolCard(protocol: Protocol): string {
 
   const threatBadge =
     protocol.threatLevel === 'CRITICAL'
-      ? `<span data-i18n="threat_CRITICAL" class="bg-red-950/80 border border-red-600 text-red-400 px-2 py-0.5 uppercase tracking-widest font-bold">[필수 생존]</span>`
+      ? `<span data-i18n="threat_CRITICAL" class="bg-red-950/80 border border-red-600 text-red-400 px-2 py-0.5 uppercase tracking-widest font-bold">${escapeHtml(ui.threat_CRITICAL)}</span>`
       : protocol.threatLevel === 'HIGH'
-      ? `<span data-i18n="threat_HIGH" class="bg-amber-950/80 border border-amber-600 text-amber-400 px-2 py-0.5 uppercase tracking-widest font-bold">[중요]</span>`
-      : `<span data-i18n="threat_MODERATE" class="bg-neutral-900 border border-neutral-700 text-neutral-300 px-2 py-0.5 uppercase tracking-widest font-bold">[기초]</span>`;
+      ? `<span data-i18n="threat_HIGH" class="bg-amber-950/80 border border-amber-600 text-amber-400 px-2 py-0.5 uppercase tracking-widest font-bold">${escapeHtml(ui.threat_HIGH)}</span>`
+      : `<span data-i18n="threat_MODERATE" class="bg-neutral-900 border border-neutral-700 text-neutral-300 px-2 py-0.5 uppercase tracking-widest font-bold">${escapeHtml(ui.threat_MODERATE)}</span>`;
 
   const materialsHtml = (protocol.materials || [])
     .slice(0, 3)
     .map((m, idx) => {
       const shortChip = m.name.replace(/\s*\(.*?\)\s*/g, '').trim();
-      return `<span data-card-mat="${protocol.protocolId}" data-mat-idx="${idx}" class="font-mono text-xs text-neutral-300 bg-neutral-900 border border-neutral-800 px-1.5 py-0.5">[${shortChip}]</span>`;
+      return `<span data-card-mat="${escapeHtml(protocol.protocolId)}" data-mat-idx="${idx}" class="font-mono text-xs text-neutral-300 bg-neutral-900 border border-neutral-800 px-1.5 py-0.5">[${escapeHtml(shortChip)}]</span>`;
     })
     .join('');
 
@@ -72,34 +68,34 @@ export function renderProtocolCard(protocol: Protocol): string {
   const detailLink = `/protocol-${num}`;
   const dateStr = formatDate(protocol.createdAt);
   const dateHtml = dateStr
-    ? `<span aria-hidden="true" class="text-neutral-600">/</span><span data-card-date="${protocol.protocolId}" class="text-neutral-500 font-mono text-[11px]">${dateStr}</span>`
+    ? `<span aria-hidden="true" class="text-neutral-600">/</span><span data-card-date="${escapeHtml(protocol.protocolId)}" class="text-neutral-400 font-mono text-[11px]">${escapeHtml(dateStr)}</span>`
     : '';
 
   return `
-<article class="bg-[#1c1b1b] border border-neutral-800 hover:border-neutral-500 p-4 sm:p-5 flex flex-col gap-3 transition-colors group cursor-pointer" data-protocol-card="${protocol.protocolId}" data-protocol-href="${detailLink}" data-category="${protocol.category}" data-created-at="${protocol.createdAt || ''}" data-views="0" data-likes="0" data-comments="0">
+<article class="bg-[#1c1b1b] border border-neutral-800 hover:border-neutral-500 p-4 sm:p-5 flex flex-col gap-3 transition-colors group cursor-pointer" data-protocol-card="${escapeHtml(protocol.protocolId)}" data-protocol-href="${detailLink}" data-category="${escapeHtml(protocol.category)}" data-created-at="${escapeHtml(protocol.createdAt || '')}" data-views="0" data-likes="0" data-comments="0">
   <!-- 상단 헤더 레일 -->
   <div class="flex items-center justify-between gap-2 flex-wrap font-mono text-xs pb-1.5 border-b border-neutral-800/80">
     <div class="flex items-center gap-2 flex-wrap">
-      <span data-i18n="cat_${protocol.category}" class="text-neutral-400 font-bold">${categoryLabel}</span>
+      <span data-i18n="cat_${escapeHtml(protocol.category)}" class="text-neutral-400 font-bold">${escapeHtml(categoryLabel)}</span>
       ${dateHtml}
       <span aria-hidden="true" class="text-neutral-600 hidden sm:inline">/</span>
       <div class="flex items-center gap-2 font-mono text-[11px] text-neutral-400 group-hover:text-neutral-300 transition-colors">
-        <span class="flex items-center gap-1" title="Views">
+        <span class="flex items-center gap-1" title="${escapeHtml(ui.metricViews)}">
           <svg class="w-3 h-3 text-neutral-500 group-hover:text-neutral-300 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="sr-only" data-i18n="metricViews">조회수</span>
-          <span data-feed-views="${protocol.protocolId}" class="tabular-nums">-</span>
+          <span class="sr-only" data-i18n="metricViews">${escapeHtml(ui.metricViews)}</span>
+          <span data-feed-views="${escapeHtml(protocol.protocolId)}" class="tabular-nums">-</span>
         </span>
         <span aria-hidden="true" class="text-neutral-700 text-[10px]">|</span>
-        <span class="flex items-center gap-1" title="Likes">
+        <span class="flex items-center gap-1" title="${escapeHtml(ui.metricLikes)}">
           <svg class="w-3 h-3 text-neutral-500 group-hover:text-neutral-300 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
-          <span class="sr-only" data-i18n="metricLikes">좋아요</span>
-          <span data-feed-likes="${protocol.protocolId}" class="tabular-nums">0</span>
+          <span class="sr-only" data-i18n="metricLikes">${escapeHtml(ui.metricLikes)}</span>
+          <span data-feed-likes="${escapeHtml(protocol.protocolId)}" class="tabular-nums">0</span>
         </span>
         <span aria-hidden="true" class="text-neutral-700 text-[10px]">|</span>
-        <span class="flex items-center gap-1" title="Comments">
+        <span class="flex items-center gap-1" title="${escapeHtml(ui.metricComments)}">
           <svg class="w-3 h-3 text-neutral-500 group-hover:text-neutral-300 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span class="sr-only" data-i18n="metricComments">댓글</span>
-          <span data-feed-comments="${protocol.protocolId}" class="tabular-nums">0</span>
+          <span class="sr-only" data-i18n="metricComments">${escapeHtml(ui.metricComments)}</span>
+          <span data-feed-comments="${escapeHtml(protocol.protocolId)}" class="tabular-nums">0</span>
         </span>
       </div>
     </div>
@@ -108,13 +104,13 @@ export function renderProtocolCard(protocol: Protocol): string {
 
   <!-- 메인 본문: 인라인 정밀 SVG 도면 + 행동 중심 대제목 -->
   <div class="flex gap-3 sm:gap-4 items-start py-1">
-    <div class="shrink-0 p-1.5 bg-black border border-neutral-800">
+    <div aria-hidden="true" class="shrink-0 p-1.5 bg-black border border-neutral-800">
       ${iconSvg}
     </div>
     <div class="flex flex-col flex-1 min-w-0">
       <h2 class="text-base sm:text-lg md:text-xl font-bold font-mono text-white group-hover:underline underline-offset-4 tracking-tight leading-snug">
-        <a href="${detailLink}" data-card-title="${protocol.protocolId}" class="block focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
-          ${protocol.title}
+        <a href="${detailLink}" data-card-title="${escapeHtml(protocol.protocolId)}" class="block focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+          ${escapeHtml(protocol.title)}
         </a>
       </h2>
       <p data-card-summary="${protocol.protocolId}" class="text-neutral-400 text-xs sm:text-sm mt-1.5 line-clamp-2 leading-relaxed">

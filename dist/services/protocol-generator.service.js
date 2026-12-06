@@ -9,8 +9,9 @@ import { DeployService } from './deploy.service.js';
 import { buildSite } from '../pipeline.js';
 import { SITE_META } from '../site.config.js';
 import { computeProtocolContentHash } from '../utils/protocol-timestamp.js';
+import { isSafeAssetFileName } from '../utils/sanitize.util.js';
 import { PlainKoreanEditorService } from './plain-korean-editor.service.js';
-                                                                    
+import { isProtocolCategory,                                      } from '../types/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,7 +162,7 @@ export class ProtocolGeneratorService {
 
     const files = fs.readdirSync(contentDir).filter((f) => f.endsWith('.json'));
     for (const f of files) {
-      if (f.startsWith(num) || f.toLowerCase().includes(cleanId.toLowerCase())) {
+      if (f.startsWith(`${num}-`) || f.toLowerCase().includes(cleanId.toLowerCase())) {
         const fullPath = path.join(contentDir, f);
         const data           = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
         return { data, filePath: fullPath };
@@ -177,7 +178,11 @@ export class ProtocolGeneratorService {
     const errors           = [];
 
     if (!proto.protocolId) errors.push('protocolId 누락');
-    if (!proto.category) errors.push('category 누락');
+    if (!proto.category) {
+      errors.push('category 누락');
+    } else if (!isProtocolCategory(proto.category)) {
+      errors.push(`유효하지 않은 category: ${proto.category} (FOOD, SHELTER, TOOLS, MATERIALS, MEDICINE 중 하나여야 함)`);
+    }
     if (!proto.title) errors.push('title 누락');
     if (!proto.threatLevel) errors.push('threatLevel 누락');
     if (!proto.summary) errors.push('summary 누락');
@@ -256,7 +261,7 @@ ${category ? `[카테고리 강제]: ${category}` : ''}
 반드시 다음 JSON 스키마 규격으로만 응답하십시오 (마크다운 백틱 제외):
 {
   "protocolId": "${nextId}",
-  "category": "FIRE",
+  "category": "SHELTER",
   "title": "[번호·괄호 부제·재료 나열 없이 '문제/상황 + 해결 ~법' 15~28자(최대 35자) 직관 제목]",
   "threatLevel": "CRITICAL",
   "threatLevelText": "[중요도: 필수 생존]",
@@ -404,9 +409,16 @@ Rules:
     this.ensurePlannedSvgLabels(protocol);
     const padNum = protocol.protocolId.replace(/\D/g, '').padStart(2, '0');
 
+    const resolvedSvgsDir = path.resolve(svgsDir);
     const savedFiles = await Promise.all(
       protocol.steps.map(async (step) => {
-        const fileName = step.svgFileName || `pr${padNum}-step-${step.stepNumber.padStart(2, '0')}.svg`;
+        const fallbackName = `pr${padNum}-step-${step.stepNumber.padStart(2, '0')}.svg`;
+        const candidateName = step.svgFileName && isSafeAssetFileName(step.svgFileName) ? path.basename(step.svgFileName) : fallbackName;
+        const fileName = candidateName.toLowerCase().endsWith('.svg') ? candidateName : fallbackName;
+        const targetPath = path.resolve(resolvedSvgsDir, fileName);
+        if (!targetPath.startsWith(resolvedSvgsDir + path.sep)) {
+          throw new Error(`유효하지 않은 SVG 저장 경로: ${fileName}`);
+        }
         const planned = step.svgLabels && step.svgLabels.length > 0 ? [...step.svgLabels] : undefined;
         const rawSvgCode = await SvgGeneratorService.generateStepSvg(
           apiKey,
@@ -419,7 +431,7 @@ Rules:
         const syncedSvgCode = planned
           ? SvgAuditService.enforcePlannedSvgLabels(rawSvgCode, planned)
           : rawSvgCode;
-        fs.writeFileSync(path.join(svgsDir, fileName), syncedSvgCode, 'utf-8');
+        fs.writeFileSync(targetPath, syncedSvgCode, 'utf-8');
         step.svgLabels = SvgAuditService.extractSvgTextLabels(syncedSvgCode);
         return fileName;
       })
@@ -617,7 +629,7 @@ ${instructions}
 [필수 수칙]:
 1. 현대 공산품 일체 배제(고증 100% 원시 자연물 유지).
 2. 어려운 한자어나 전문용어, 오글거리는 표현을 쓰지 말고 누구나 쉽게 이해할 수 있는 일상적인 한국어로 작성할 것.
-3. protocolId(${currentProto.protocolId}) 및 steps 수(3개) 구조 유지.
+3. protocolId(${currentProto.protocolId}) 및 steps 수(${currentProto.steps.length}개) 구조 유지.
 4. 반드시 유효한 전체 JSON 코드로만 응답하십시오.
 `.trim();
 

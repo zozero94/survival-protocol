@@ -7,8 +7,8 @@ export interface WebhookRuntimeConfig {
   githubToken?: string;
 }
 
-const DEFAULT_SALT = 'survival-protocol-tactical-webhook-v2-salt';
-const DEFAULT_PASSPHRASE = 'survival-protocol-zero-dependency-cipher-key-2026';
+const DEFAULT_SALT = process.env.WEBHOOK_CIPHER_SALT || 'survival-protocol-tactical-webhook-v2-salt';
+const DEFAULT_PASSPHRASE = process.env.WEBHOOK_CIPHER_PASSPHRASE || 'survival-protocol-zero-dependency-cipher-key-2026';
 
 /**
  * [Service Layer]

@@ -230,9 +230,9 @@ test('Telemetry Suite 17-4: 컴포넌트 DOM 계약 및 A11y/CSS 규격 검증',
   assert.match(cardHtml, /data-likes="0"/, '카드 정렬용 초기 data-likes 속성이 있어야 합니다.');
   assert.match(cardHtml, /data-comments="0"/, '카드 정렬용 초기 data-comments 속성이 있어야 합니다.');
   assert.doesNotMatch(cardHtml, />[VLC]:</, 'V:/L:/C: 텍스트 접두사 대신 직관적인 아이콘만 표시해야 합니다.');
-  assert.equal((cardHtml.match(/title="Views"/g) || []).length, 1, '조회수 아이콘 그룹이 정확히 1개 있어야 합니다.');
-  assert.equal((cardHtml.match(/title="Likes"/g) || []).length, 1, '좋아요 아이콘 그룹이 정확히 1개 있어야 합니다.');
-  assert.equal((cardHtml.match(/title="Comments"/g) || []).length, 1, '댓글 아이콘 그룹이 정확히 1개 있어야 합니다.');
+  assert.equal((cardHtml.match(/title="조회수"/g) || []).length, 1, '조회수 아이콘 그룹이 정확히 1개 있어야 합니다.');
+  assert.equal((cardHtml.match(/title="좋아요"/g) || []).length, 1, '좋아요 아이콘 그룹이 정확히 1개 있어야 합니다.');
+  assert.equal((cardHtml.match(/title="댓글"/g) || []).length, 1, '댓글 아이콘 그룹이 정확히 1개 있어야 합니다.');
   assert.match(cardHtml, /data-i18n="metricViews"/, '조회수 스크린리더 다국어 라벨이 있어야 합니다.');
   assert.match(cardHtml, /data-i18n="metricLikes"/, '좋아요 스크린리더 다국어 라벨이 있어야 합니다.');
   assert.match(cardHtml, /data-i18n="metricComments"/, '댓글 스크린리더 다국어 라벨이 있어야 합니다.');

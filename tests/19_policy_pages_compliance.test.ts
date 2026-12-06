@@ -31,6 +31,7 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
   it('19-2: 모든 정책 페이지는 AdSense 스크립트, SEO 메타, PWA 링크 및 검색 모달을 탑재해야 한다', () => {
     for (const p of policyPages) {
       const html = fs.readFileSync(path.join(publicDir, p.file), 'utf-8');
+      assert.ok(html.includes(p.expectedKey), `${p.file}에 핵심 키워드('${p.expectedKey}')가 포함되어야 함`);
 
       // AdSense 공식 클라이언트 ID 검증
       assert.ok(
@@ -44,45 +45,122 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
 
       // SEO & PWA
       assert.ok(html.includes(`<link rel="canonical" href="${SITE_META.siteUrl}${p.path}">`), `${p.file} canonical 태그 검증`);
+      assert.equal(html.includes('hreflang="en"'), false, `${p.file} 한국어 전용 정책 페이지에 미번역 ?lang=en hreflang이 없어야 함`);
       assert.ok(html.includes('rel="manifest" href="/manifest.webmanifest"'), `${p.file} manifest 링크 검증`);
       assert.ok(html.includes('id="search-modal"'), `${p.file} 인메모리 검색 모달 탑재 검증`);
-      assert.ok(html.includes('[SYSTEM STATUS: AIR-GAPPED &amp; PERSISTENT]'), `${p.file} 상단 전술 텔레메트리 스트립 검증`);
+      assert.ok(html.includes('오프라인 열람 지원 · 재난 대비 공익 생존 가이드'), `${p.file} 상단 안내 스트립 검증`);
       assert.ok(html.includes('<footer class="border-t border-neutral-800'), `${p.file} 통합 글로벌 푸터 탑재 검증`);
+    }
+
+    // 전 43개 HTML 금지 패턴 전수 감사 (정책 + 인덱스 + 프로토콜 38편)
+    const bannedPatterns = [
+      'SYSTEM STATUS:',
+      'DOC-089',
+      'VER 2.4.0',
+      'MOCK_DISPATCH',
+      'HF-BEACON',
+      'POST-COLLAPSE DOCTRINE',
+      'PARSER_READY',
+      'AIR-GAPPED VAULT',
+      'SCHEMA.ORG FAQPAGE',
+      'MIL-SPEC-BIO',
+      'LEAD-EXPEDITION',
+      'LEAD-PHYSICS',
+      '응급 수술 매뉴얼',
+    ];
+    const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
+    assert.equal(allHtmlFiles.length, 43, '전체 HTML 43개 대상 전수 감사');
+    for (const fileName of allHtmlFiles) {
+      const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
+      for (const pat of bannedPatterns) {
+        assert.equal(content.includes(pat), false, `${fileName}에 개발/내부/허구 문구('${pat}')가 남아있으면 안 됨`);
+      }
     }
   });
 
-  it('19-3: about.html은 4대 실증 체계(E-E-A-T), 편찬 위원회, CC0 오픈소스 배포 헌장을 온전히 포함해야 한다', () => {
+  it('19-3: about.html은 운영 목적, 공인 참고 교범(국민재난안전포털·FM 21-76·WHO·적십자), 분기별 검수, 비제휴 안내 및 CC0 원칙을 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'about.html'), 'utf-8');
-    assert.ok(html.includes('4대 엄격 실증 체계'), '4대 실증 체계 헤드라인 포함');
-    assert.ok(html.includes('수석 편찬 및 현장 검증 위원회'), '검증 위원회 섹션 포함');
-    assert.ok(html.includes('ZERO-TOOL REPRODUCIBILITY'), '원시 자연물 100% 고증 원칙 포함');
-    assert.ok(html.includes('CC0 PUBLIC DOMAIN'), 'CC0 오픈소스 배포 헌장 포함');
+    assert.ok(html.includes('국민재난안전포털'), '행정안전부 국민재난안전포털 기준 포함');
+    assert.ok(html.includes('FM 21-76'), '미 육군 야전 생존교범 FM 21-76 기준 포함');
+    assert.ok(html.includes('WHO'), '세계보건기구(WHO) 기준 포함');
+    assert.ok(html.includes('분기별(연 4회) 정기 검수'), '분기별 정기 검수 원칙 포함');
+    assert.ok(html.includes('72시간 이내 검토'), '제보 72시간 검토 원칙 포함');
+    assert.ok(html.includes('독립 공익 안내'), '공식 기관 비제휴 안내 포함');
+    assert.ok(html.includes('CC0 1.0'), 'CC0 공공 도메인 원칙 포함');
+    assert.ok(html.includes('text-headline-xl'), '정책 페이지 타이포그래피 text-headline-xl 적용 확인');
+    assert.equal(html.includes('매듭'), false, 'about.html에 영구 제외 주제인 매듭 문구가 남아있으면 안 됨');
   });
 
-  it('19-4: privacy.html은 Google AdSense 맞춤 쿠키, GA4 비식별화, Firebase 텔레메트리 및 옵트아웃 링크를 명시해야 한다', () => {
+  it('19-4: privacy.html은 Google AdSense DART 쿠키, 맞춤형 광고 해제, 국외 이전, 로컬 캐시 키 및 executeHardPurge 실행을 만족해야 한다', async () => {
     const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf-8');
-    assert.ok(html.includes('GOOGLE ADSENSE &amp; THIRD-PARTY COOKIES'), 'Google AdSense 고지 섹션 포함');
+    assert.ok(html.includes('DART 쿠키'), 'Google DART 쿠키 안내 포함');
+    assert.ok(html.includes('https://policies.google.com/technologies/ads'), 'Google 광고 정책 링크 포함');
     assert.ok(html.includes('_gads'), 'AdSense 쿠키 키 명시');
+    assert.ok(html.includes('ps_feed_metrics_v1'), '피드 텔레메트리 로컬 캐시 키 고지 포함');
+    assert.ok(html.includes('ps_view_*'), '조회수 중복 제한 키 고지 포함');
+    assert.ok(html.includes('ps_liked_*'), '좋아요 토글 키 고지 포함');
+    assert.ok(html.includes('ps_comment_last_post_ts'), '실제 댓글 쿨다운 키(ps_comment_last_post_ts) 일치 확인');
+    assert.ok(html.includes('Google Translate (GTX)'), '1차 댓글 번역 서비스(Google GTX) 고지 포함');
     assert.ok(html.includes('https://adssettings.google.com'), 'Google Ads 설정 옵트아웃 링크 포함');
     assert.ok(html.includes('https://www.aboutads.info/choices'), 'AboutAds 옵트아웃 링크 포함');
-    assert.ok(html.includes('IP Anonymization: true') || html.includes('IP Anonymization'), 'GA4 IP 비식별화 원칙 포함');
-    assert.ok(html.includes('executeHardPurge'), '로컬 스토리지 즉시 소각 함수 탑재');
+    assert.ok(html.includes('개인정보보호법 제28조의8'), '개인정보 국외 이전 안내 포함');
+    assert.ok(html.includes('executeHardPurge'), '로컬 스토리지 즉시 삭제 함수 탑재');
+
+    // node:vm 실실행 검증: executeHardPurge 호출 시 localStorage.clear + DOM 반영
+    const purgeFnMatch = html.match(/function executeHardPurge\(\)\s*\{[\s\S]*?\n\s{4}\}/);
+    assert.ok(purgeFnMatch, 'privacy.html에 executeHardPurge 함수 정의가 존재해야 함');
+    let lsCleared = false;
+    let ssCleared = false;
+    const deletedCaches: string[] = [];
+    const statusBox = { classes: new Set(['hidden']), classList: { remove(c: string) { statusBox.classes.delete(c); } } };
+    const purgeBtn = {
+      classes: new Set(['border-rose-600', 'text-rose-400']),
+      innerHTML: '',
+      classList: {
+        remove(...cs: string[]) { cs.forEach((c) => purgeBtn.classes.delete(c)); },
+        add(...cs: string[]) { cs.forEach((c) => purgeBtn.classes.add(c)); },
+      },
+    };
+    const sandbox: Record<string, any> = {
+      localStorage: { clear() { lsCleared = true; } },
+      sessionStorage: { clear() { ssCleared = true; } },
+      caches: { keys: async () => ['survival-test'], delete: async (k: string) => { deletedCaches.push(k); return true; } },
+      document: {
+        getElementById(id: string) {
+          if (id === 'purgeStatus') return statusBox;
+          if (id === 'purgeBtn') return purgeBtn;
+          return null;
+        },
+      },
+      console,
+    };
+    sandbox.window = sandbox;
+    vm.runInNewContext(`${purgeFnMatch[0]}; executeHardPurge();`, sandbox);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.equal(lsCleared, true, 'executeHardPurge 실행 시 localStorage.clear() 호출');
+    assert.equal(ssCleared, true, 'executeHardPurge 실행 시 sessionStorage.clear() 호출');
+    assert.deepEqual(deletedCaches, ['survival-test'], 'executeHardPurge 실행 시 Cache Storage 삭제 완료');
+    assert.equal(statusBox.classes.has('hidden'), false, 'executeHardPurge 실행 시 #purgeStatus 노출');
+    assert.ok(purgeBtn.innerHTML.includes('로컬 데이터 초기화 완료'), 'executeHardPurge 실행 시 버튼 상태 갱신');
   });
 
-  it('19-5: terms.html은 야전 안전 면책 조항, 비영리 연구 목적, 무보증 원칙을 온전히 포함해야 한다', () => {
+  it('19-5: terms.html은 광고 기반 무료 공개 원칙, 전문의·119 대체 불가 면책, AS-IS, 법령 준수 및 분기별 검수를 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'terms.html'), 'utf-8');
     assert.ok(html.includes('재난 대비 생존 교육 및 야전 안전 면책 조항'), '면책 조항 대제목 포함');
-    assert.ok(html.includes('[NON-COMMERCIAL]'), '비영리 공공 목적 명시');
-    assert.ok(html.includes('[ZERO WARRANTY]'), '무보증 원칙 명시');
-    assert.ok(html.includes('현행 산림보호법'), '현행법령 준수 의무 명시');
+    assert.ok(html.includes('Google AdSense'), '광고 기반 무료 공개 운영 원칙 명시');
+    assert.ok(html.includes('대체할 수 없습니다'), '전문의 진료·119 응급의료 대체 불가 명시');
+    assert.ok(html.includes('AS-IS'), '무보증 원칙 명시');
+    assert.ok(html.includes('산림보호법'), '현행법령 준수 의무 명시');
+    assert.ok(html.includes('분기별(연 4회) 정기 검수'), 'About과 동일한 검수 주기 명시');
   });
 
-  it('19-6: contact.html은 PGP 암호화 서신, 공식 GitHub 저장소, 텔레그램 채널 및 Errata 폼을 포함해야 한다', () => {
+  it('19-6: contact.html은 공식 이메일(mailto), GitHub Issues, 72시간 검토 기준 및 실제 재난 119/112 안내를 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'contact.html'), 'utf-8');
     assert.ok(html.includes('contact@survival-protocol.com'), '대표 공식 이메일 포함');
-    assert.ok(html.includes('github.com/zozero94/survival-protocol'), '공식 깃허브 저장소 링크 포함');
-    assert.ok(html.includes('id="dispatchForm"'), '야전 제보 및 정오표(Errata) 양식 폼 탑재');
-    assert.ok(html.includes('handleDispatch'), '로컬 샌드박스 버퍼링 핸들러 탑재');
+    assert.ok(html.includes('mailto:contact@survival-protocol.com'), '실동작 mailto 링크 포함');
+    assert.ok(html.includes('https://github.com/zozero94/survival-protocol/issues'), '공식 깃허브 이슈 저장소 링크 포함');
+    assert.ok(html.includes('72시간 이내'), 'About/Terms와 통일된 제보 검토 SLA 포함');
+    assert.ok(html.includes('119'), '실제 응급 상황 시 119 연락 안내 포함');
   });
 
   it('19-7: 모든 정책 페이지의 인라인 <script> 블록에 JS 문법 오류(SyntaxError)가 0건이어야 한다', () => {
@@ -104,14 +182,14 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
     }
   });
 
-  it('19-8: sitemap.xml과 sw.js에 4대 정책 페이지가 완벽히 등록되어야 한다', () => {
+  it('19-8: sitemap.xml과 sw.js에 4대 정책 페이지가 클린 URL로 등록되고 .html 중복 프리캐시가 없어야 한다', () => {
     const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf-8');
     const sw = fs.readFileSync(path.join(publicDir, 'sw.js'), 'utf-8');
 
     for (const p of policyPages) {
       assert.ok(sitemap.includes(`${SITE_META.siteUrl}${p.path}`), `sitemap.xml에 ${p.path} 등록 확인`);
-      assert.ok(sw.includes(`"${p.path}"`), `sw.js에 ${p.path} 캐시 등록 확인`);
-      assert.ok(sw.includes(`"/${p.file}"`), `sw.js에 /${p.file} 캐시 등록 확인`);
+      assert.ok(sw.includes(`"${p.path}"`), `sw.js에 클린 URL ${p.path} 캐시 등록 확인`);
+      assert.equal(sw.includes(`"/${p.file}"`), false, `sw.js에 cleanUrls 308 유발 .html 경로(/${p.file})가 없어야 함`);
     }
   });
 });

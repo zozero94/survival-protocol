@@ -72,7 +72,8 @@ primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
 │   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~13-*-diagram.webp 55종 등 PR-01~06·09~13 전환, 11/38) & 3D 실물/식생 식별 에셋(총 166종)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~13-*-diagram.webp 55종 등 PR-01~06·09~13 전환, 11/38) & 3D 실물/식생 식별 에셋(총 167종, og-default.jpg 포함)
+│   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 219종: 활성 190종[스텝 152 + 결과 38], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
 ├── src/
@@ -92,7 +93,7 @@ primitive-survival/
 │   ├── components/        # [Presentational Layer] 순수 UI 컴포넌트 (DOM 무의존)
 │   │   ├── feed/          # FeedHeader, ProtocolCard, Pagination
 │   │   ├── layout/        # Header, StickyActionBar, SearchModal, CrosslinkPopover, Footer
-│   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, CommentSection
+│   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, CommentSection
 │   ├── services/          # [Service Layer]
 │   │   ├── search.service.ts # Fuse.js 퍼지 검색, 슬림 인덱스 구축, 택티컬 하이라이팅 및 스니펫
 │   │   ├── posting-review.service.ts # 4대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화)
@@ -115,6 +116,8 @@ primitive-survival/
 │   │   ├── sanitize.util.ts # HTML XSS 이스케이프 및 문자열 정제 유틸
 │   │   ├── svg-renderer.ts # 고해상도 SVG-to-PNG 렌더링 유틸
 │   │   └── protocol-timestamp.ts # Git 커밋 및 콘텐츠 해시 기반 타임스탬프 동기화 유틸
+│   ├── render-policy.ts   # Google AdSense 4대 규정 페이지(About, Privacy, Terms, Contact) 정적 컴파일러
+│   ├── policy-content.ts  # 4대 정책 페이지 본문 마크업 (E-E-A-T, DART 쿠키, 동의 관리, 면책)
 │   ├── render.ts          # 상세 교범 정규 웹 페이지 컴파일러
 │   ├── render-index.ts    # 5개 페이징 메인 피드 인덱스 컴파일러
 │   └── pipeline.ts        # 엔드투엔드 정적 사이트 컴파일 파이프라인
@@ -122,8 +125,8 @@ primitive-survival/
 ├── scripts/               # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts
 ├── api/                   # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js        # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
-├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, assets/fuse.basic.min.js, assets/search-index.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 15대 테스트 스위트 (206/206 PASS)
+├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 15대 테스트 스위트 (전수 PASS)
 ```
 
 ---
@@ -172,4 +175,5 @@ npm run sync:timestamps
 ---
 
 ## 📜 라이선스
-인간 문명 재건을 위한 무료 오픈소스 생존 기록서 (MIT License).
+- **소스 코드 (빌드 파이프라인·런타임·컴포넌트)**: MIT License
+- **생존 가이드 본문 텍스트 및 자체 제작 도면**: Creative Commons Zero 1.0 (CC0 1.0 Public Domain) — 재난 대비 공익 교육 및 오프라인 인쇄·복제에 자유롭게 활용할 수 있습니다.

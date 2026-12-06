@@ -6,7 +6,7 @@
 
 export const THEME_CONFIG = {
   dark: {
-    label: '야간 전술 모드 [다크]',
+    label: '기본 다크 모드 [다크]',
     icon: '◐',
     bodyBg: 'bg-black',
     bodyText: 'text-white',
@@ -46,7 +46,7 @@ export function getThemeRuntimeScript()         {
     function toggleTheme() {
       const isDark = !document.documentElement.classList.contains('dark');
       applyTheme(isDark);
-      showToast(isDark ? '야간 전술 모드로 전환되었습니다.' : '고대비 재생지 모드로 전환되었습니다.');
+      showToast(isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.');
     }
   `.trim();
 }

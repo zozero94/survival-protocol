@@ -22,11 +22,17 @@ export function getChecklistRuntimeScript()         {
       var checked = 0;
       checkboxes.forEach(function(b) { if (b.checked) checked++; });
       var counter = document.getElementById('checklist-counter');
+      var countNumEl = document.getElementById('checklist-count-num');
+      if (countNumEl) {
+        countNumEl.textContent = checked + '/' + checkboxes.length;
+      }
       if (counter) {
-        var lang = document.documentElement.lang || 'ko';
-        var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || {};
-        var securedLabel = ui.itemsSecured || '확보 완료';
-        counter.innerText = checked + '/' + checkboxes.length + ' ' + securedLabel;
+        if (!countNumEl) {
+          var lang = document.documentElement.lang || 'ko';
+          var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || {};
+          var securedLabel = ui.itemsSecured || '준비 완료';
+          counter.innerText = checked + '/' + checkboxes.length + ' ' + securedLabel;
+        }
         if (checked === checkboxes.length && checkboxes.length > 0) {
           counter.classList.add('text-emerald-400', 'font-bold');
         } else {

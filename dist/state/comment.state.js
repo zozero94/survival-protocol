@@ -178,7 +178,7 @@ export function getCommentRuntimeScript()         {
       }
 
       // ─── 3. Anti-Spam & URL / Casino / Ad Filter ───
-      var SPAM_RAW_RE = /(https?:\\/\\/|www\\.|[a-z0-9-]+\\.(com|net|org|kr|io|me|gg|xyz|ly|gl|co|shop|site|club|vip|top|bet)\\b|t\\.me\\/|bit\\.ly\\/|010-\\d{3,4}-\\d{4}|카지노|바카라|토토|슬롯|성인용품|조건만남|출장마사지|대출|작업대출|텔레그램|오픈카톡|유튜브\\s*구독|무료\\s*수익|코인가격|카톡\\s*문의|casino|baccarat|viagra|telegram|whatsapp)/i;
+      var SPAM_RAW_RE = /(https?:\\/\\/|www\\.|[a-z0-9-]+\\.(com|net|org|kr|io|me|gg|xyz|ly|gl|co|shop|site|club|vip|top|bet)\\b|t\\.me\\/|bit\\.ly\\/|010-\\d{3,4}-\\d{4}|카지노|바카라|토토|슬롯|성인용품|조건만남|출장마사지|대출|작업대출|텔레그램|오픈카톡|유튜브\\s*구독|무료\\s*수익|코인가격|카톡\\s*문의|casino|baccarat|viagra|porn|onlyfans|telegram|whatsapp)/i;
       var SPAM_COMPACT_RE = /(https?:\\/\\/|www\\.|카지노|바카라|사설토토|성인용품|조건만남|출장마사지|작업대출|텔레그램|오픈카톡|무료수익)/i;
 
       function containsSpamOrUrl(text) {
@@ -194,6 +194,8 @@ export function getCommentRuntimeScript()         {
       var CACHE_KEY = 'ps_comments_cache_' + pid;
       var NICK_KEY = 'ps_comment_nick';
       var LAST_POST_KEY = 'ps_comment_last_post_ts';
+      var PEND_UPD_KEY = 'ps_cpend_upd_' + pid;
+      var PEND_DEL_KEY = 'ps_cpend_del_' + pid;
       var POST_COOLDOWN_MS = 15000;
       var BLIND_REPORT_THRESHOLD = 3;
 
@@ -206,22 +208,55 @@ export function getCommentRuntimeScript()         {
         openPinTarget: null, // { id: string, mode: 'edit' | 'delete' }
         editingId: null,
         pendingCreates: [], // [{ comment: obj, pinHash: string }]
+        pendingUpdates: [], // [{ comment: obj, proofHash: string }]
+        pendingDeletes: [], // [{ id: string, proofHash: string }]
         remoteApi: null
       };
 
+      function loadPendingMutationQueues() {
+        try {
+          var rawU = safeStorage.getItem(PEND_UPD_KEY);
+          if (rawU) {
+            var parsedU = JSON.parse(rawU);
+            if (Array.isArray(parsedU)) state.pendingUpdates = parsedU;
+          }
+          var rawD = safeStorage.getItem(PEND_DEL_KEY);
+          if (rawD) {
+            var parsedD = JSON.parse(rawD);
+            if (Array.isArray(parsedD)) state.pendingDeletes = parsedD;
+          }
+        } catch (e) {}
+      }
+
+      function savePendingMutationQueues() {
+        try {
+          safeStorage.setItem(PEND_UPD_KEY, JSON.stringify(state.pendingUpdates || []));
+          safeStorage.setItem(PEND_DEL_KEY, JSON.stringify(state.pendingDeletes || []));
+        } catch (e) {}
+      }
+
       function setConnectionIndicator(isOnline) {
         var dot = document.getElementById('comment-status-dot');
-        if (!dot) return;
-        if (isOnline) {
-          dot.classList.remove('bg-amber-400');
-          dot.classList.add('bg-emerald-400');
-        } else {
-          dot.classList.remove('bg-emerald-400');
-          dot.classList.add('bg-amber-400');
+        var badgeLabel = document.getElementById('comment-feed-badge-text');
+        var ui = getUi();
+        if (dot) {
+          if (isOnline) {
+            dot.classList.remove('bg-amber-400');
+            dot.classList.add('bg-emerald-400');
+          } else {
+            dot.classList.remove('bg-emerald-400');
+            dot.classList.add('bg-amber-400');
+          }
+        }
+        if (badgeLabel) {
+          badgeLabel.textContent = isOnline
+            ? (ui.commentFeedBadge || '실시간 현장 피드')
+            : (ui.commentOfflineNotice || '오프라인 상태 (로컬 캐시 보기)');
         }
       }
 
       function loadCachedComments() {
+        loadPendingMutationQueues();
         var raw = safeStorage.getItem(CACHE_KEY);
         if (!raw) return;
         try {
@@ -299,18 +334,27 @@ export function getCommentRuntimeScript()         {
       }
 
       // ─── 5. 1-Click Free Inline Translation Engine (Google GTX + MyMemory Fallback + Session Cache) ───
+      function fetchWithTimeoutClient(url, ms) {
+        if (typeof AbortController !== 'function') return fetch(url);
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, ms || 8000);
+        return fetch(url, { signal: ctrl.signal }).finally(function () {
+          clearTimeout(timer);
+        });
+      }
+
       function translateCommentText(commentId, rawText, sourceLang, targetLang, updatedAt, onDone) {
         var cacheKey = 'ps_trans_' + commentId + '_' + Number(updatedAt || 0) + '_' + targetLang;
         var cached = safeSession.getItem(cacheKey);
         if (cached) {
-          onDone(cached);
+          onDone(cached, true);
           return;
         }
         var gtxTarget = targetLang === 'zh-TW' ? 'zh-TW' : targetLang;
         var gtxUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
           encodeURIComponent(gtxTarget) + '&dt=t&q=' + encodeURIComponent(rawText);
 
-        fetch(gtxUrl)
+        fetchWithTimeoutClient(gtxUrl, 8000)
           .then(function (res) {
             if (!res.ok) throw new Error('GTX HTTP ' + res.status);
             return res.json();
@@ -324,24 +368,30 @@ export function getCommentRuntimeScript()         {
             }
             if (!translated) throw new Error('Empty GTX response');
             safeSession.setItem(cacheKey, translated);
-            onDone(translated);
+            onDone(translated, true);
           })
           .catch(function () {
-            var sl = (sourceLang && sourceLang !== targetLang) ? sourceLang : 'en';
+            var sl = (sourceLang && sourceLang !== targetLang) ? sourceLang : (targetLang === 'en' ? 'ko' : 'en');
+            if (sl === gtxTarget) {
+              onDone('', false);
+              return;
+            }
             var mmUrl = 'https://api.mymemory.translated.net/get?q=' +
               encodeURIComponent(rawText) + '&langpair=' + encodeURIComponent(sl + '|' + gtxTarget);
-            fetch(mmUrl)
+            fetchWithTimeoutClient(mmUrl, 8000)
               .then(function (r) { return r.json(); })
               .then(function (d) {
                 var isOk = d && Number(d.responseStatus) === 200 && !d.quotaFinished && d.responseData && d.responseData.translatedText;
-                var txt = isOk ? d.responseData.translatedText : rawText;
                 if (isOk) {
+                  var txt = d.responseData.translatedText;
                   safeSession.setItem(cacheKey, txt);
+                  onDone(txt, true);
+                } else {
+                  onDone('', false);
                 }
-                onDone(txt);
               })
               .catch(function () {
-                onDone(rawText);
+                onDone('', false);
               });
           });
       }
@@ -471,7 +521,7 @@ export function getCommentRuntimeScript()         {
               '<textarea id="reply-textarea-' + escapeHtmlClient(item.id) + '" aria-label="' + escapeHtmlClient(ui.commentReplyBtn || '답글') + '" rows="2" maxlength="300" placeholder="@' + escapeHtmlClient(item.nickname) + '..." class="w-full bg-transparent text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none resize-none px-1 select-text"></textarea>' +
               '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06] mt-1">' +
                 '<div class="flex items-center gap-1.5">' +
-                  '<input id="reply-nick-' + escapeHtmlClient(item.id) + '" aria-label="' + escapeHtmlClient(ui.commentNicknameLabel || '닉네임') + '" type="text" maxlength="16" value="' + escapeHtmlClient(currentNick) + '" class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] text-zinc-200 w-24 focus:outline-none select-text" />' +
+                  '<input id="reply-nick-' + escapeHtmlClient(item.id) + '" aria-label="' + escapeHtmlClient(ui.commentNicknameAria || '닉네임') + '" type="text" maxlength="16" value="' + escapeHtmlClient(currentNick) + '" class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] text-zinc-200 w-24 focus:outline-none select-text" />' +
                   '<input id="reply-pin-' + escapeHtmlClient(item.id) + '" aria-label="PIN" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-200 w-14 text-center focus:outline-none select-text" />' +
                 '</div>' +
                 '<div class="flex items-center gap-1.5 ml-auto">' +
@@ -494,7 +544,7 @@ export function getCommentRuntimeScript()         {
 
         var moreMenuBtnHtml =
           '<div class="relative">' +
-            '<button type="button" data-comment-action="toggle-more" data-comment-id="' + escapeHtmlClient(item.id) + '" aria-label="더보기" aria-haspopup="menu" aria-expanded="' + (state.openMoreMenuId === item.id ? 'true' : 'false') + '" class="opacity-70 hover:opacity-100 text-zinc-400 hover:text-zinc-200 p-1 rounded-lg hover:bg-white/[0.06] transition cursor-pointer">' +
+            '<button type="button" data-comment-action="toggle-more" data-comment-id="' + escapeHtmlClient(item.id) + '" aria-label="' + escapeHtmlClient(ui.commentMoreAria || '더보기') + '" aria-haspopup="menu" aria-expanded="' + (state.openMoreMenuId === item.id ? 'true' : 'false') + '" class="opacity-70 hover:opacity-100 text-zinc-400 hover:text-zinc-200 p-1 rounded-lg hover:bg-white/[0.06] transition cursor-pointer">' +
               '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>' +
             '</button>' +
             renderMoreMenuHtml(item.id, ui) +
@@ -658,7 +708,7 @@ export function getCommentRuntimeScript()         {
         var nickInput = document.getElementById('comment-nickname');
         var pinInput = document.getElementById('comment-pin');
         if (nickInput) {
-          nickInput.setAttribute('aria-label', ui.commentNicknameLabel || '닉네임');
+          nickInput.setAttribute('aria-label', ui.commentNicknameAria || '닉네임');
           if (!safeStorage.getItem(NICK_KEY)) {
             var parts = String(nickInput.value || '').split('-');
             var suffix = (parts.length > 1 && /^[0-9]{4}$/.test(parts[parts.length - 1]))
@@ -668,7 +718,7 @@ export function getCommentRuntimeScript()         {
           }
         }
         if (pinInput) {
-          pinInput.setAttribute('aria-label', ui.commentPinLabel || '비밀번호 (4자리)');
+          pinInput.setAttribute('aria-label', ui.commentPinAria || '비밀번호 (4자리)');
         }
         renderFeed();
       };
@@ -800,9 +850,13 @@ export function getCommentRuntimeScript()         {
 
         if (target.mode === 'delete') {
           if (storedLocalHash && storedLocalHash === computedHash) {
+            var wasUnsynced = Boolean(state.commentsMap[commentId] && state.commentsMap[commentId].unsynced);
             executeLocalDelete(commentId);
             if (state.remoteApi && typeof state.remoteApi.deleteComment === 'function') {
               state.remoteApi.deleteComment(commentId, computedHash);
+            } else if (!wasUnsynced) {
+              state.pendingDeletes.push({ id: commentId, proofHash: computedHash });
+              savePendingMutationQueues();
             }
             return;
           }
@@ -879,6 +933,19 @@ export function getCommentRuntimeScript()         {
           notifyToast(ui.commentToastUpdated || '피드백이 수정되었습니다.');
           if (state.remoteApi && typeof state.remoteApi.updateComment === 'function') {
             state.remoteApi.updateComment(item, proofHash);
+          } else {
+            var replacedPending = false;
+            for (var puIdx = 0; puIdx < state.pendingUpdates.length; puIdx++) {
+              if (state.pendingUpdates[puIdx].comment && state.pendingUpdates[puIdx].comment.id === item.id) {
+                state.pendingUpdates[puIdx] = { comment: Object.assign({}, item), proofHash: proofHash };
+                replacedPending = true;
+                break;
+              }
+            }
+            if (!replacedPending) {
+              state.pendingUpdates.push({ comment: Object.assign({}, item), proofHash: proofHash });
+            }
+            savePendingMutationQueues();
           }
           return;
         }
@@ -1064,7 +1131,15 @@ export function getCommentRuntimeScript()         {
               }
               state.translations[cId] = { visible: true, loading: true, text: '' };
               renderFeed();
-              translateCommentText(cId, item.content, item.lang, getActiveLang(), item.updatedAt, function (translatedText) {
+              var requestedLang = getActiveLang();
+              translateCommentText(cId, item.content, item.lang, requestedLang, item.updatedAt, function (translatedText, ok) {
+                if (!state.commentsMap[cId] || getActiveLang() !== requestedLang) return;
+                if (!ok || !translatedText) {
+                  delete state.translations[cId];
+                  renderFeed();
+                  notifyToast(getUi().commentOfflineNotice || '오프라인 상태여서 번역을 완료하지 못했습니다.');
+                  return;
+                }
                 state.translations[cId] = { visible: true, loading: false, text: translatedText };
                 renderFeed();
               });
@@ -1107,6 +1182,15 @@ export function getCommentRuntimeScript()         {
         return;
       }
 
+      var remoteSyncStarted = false;
+      function connectRemoteComments() {
+        if (remoteSyncStarted) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setConnectionIndicator(false);
+          return;
+        }
+        remoteSyncStarted = true;
+
       Promise.all([
         import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js'),
         import('https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js')
@@ -1120,6 +1204,12 @@ export function getCommentRuntimeScript()         {
         var ref = dbMod.ref;
         var onValue = dbMod.onValue;
         var update = dbMod.update;
+
+        function clearVerifiedHash(commentId) {
+          var clr = {};
+          clr['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = null;
+          return update(ref(db), clr).catch(function () {});
+        }
 
         state.remoteApi = {
           createComment: function (commentObj, pinHash) {
@@ -1143,21 +1233,27 @@ export function getCommentRuntimeScript()         {
                 }
               })
               .catch(function (err) {
-                console.warn('[SurvivalProtocol Comments] Firebase RTDB write failed (ensure database.rules.json is published in Firebase Console):', err);
+                console.warn('[SurvivalProtocol Comments] Remote comment write skipped/failed:', err);
               });
           },
           verifyPin: function (commentId, proofHash, cb) {
             var secretUpdate = {};
             secretUpdate['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = proofHash;
             update(ref(db), secretUpdate)
+              .then(function () {
+                return clearVerifiedHash(commentId);
+              })
               .then(function () { if (cb) cb(true); })
-              .catch(function () { if (cb) cb(false); });
+              .catch(function () {
+                clearVerifiedHash(commentId).then(function () {
+                  if (cb) cb(false);
+                });
+              });
           },
           updateComment: function (commentObj, proofHash, cb) {
-            var secretUpdate = {};
-            secretUpdate['comment_secrets/' + pid + '/' + commentObj.id + '/verifiedHash'] = proofHash;
-            var commentUpdate = {};
-            commentUpdate['protocol_comments/' + pid + '/' + commentObj.id] = {
+            var atomicUpdate = {};
+            atomicUpdate['comment_secrets/' + pid + '/' + commentObj.id + '/verifiedHash'] = proofHash;
+            atomicUpdate['protocol_comments/' + pid + '/' + commentObj.id] = {
               id: commentObj.id,
               parentId: commentObj.parentId,
               nickname: commentObj.nickname,
@@ -1167,39 +1263,50 @@ export function getCommentRuntimeScript()         {
               updatedAt: commentObj.updatedAt,
               reports: Number(commentObj.reports || 0)
             };
-            commentUpdate['comment_secrets/' + pid + '/' + commentObj.id + '/verifiedHash'] = null;
-            update(ref(db), secretUpdate)
+            update(ref(db), atomicUpdate)
               .then(function () {
-                return update(ref(db), commentUpdate);
+                return clearVerifiedHash(commentObj.id);
               })
               .then(function () { if (cb) cb(true); })
               .catch(function (err) {
-                // 로컬에만 존재하던 댓글(규칙 게시 전 작성분)인 경우 원격 생성으로 폴백 동기화
-                var fallbackUpdates = {};
-                fallbackUpdates['comment_secrets/' + pid + '/' + commentObj.id + '/pinHash'] = proofHash;
-                fallbackUpdates['protocol_comments/' + pid + '/' + commentObj.id] = commentUpdate['protocol_comments/' + pid + '/' + commentObj.id];
-                update(ref(db), fallbackUpdates)
-                  .then(function () { if (cb) cb(true); })
-                  .catch(function () {
-                    console.warn('[SurvivalProtocol Comments] Firebase RTDB update failed:', err);
-                    if (cb) cb(false);
-                  });
+                // 잔존 verifiedHash 정리 후 단일 원자적 재시도 또는 로컬 전용 댓글 원격 생성 폴백
+                clearVerifiedHash(commentObj.id).then(function () {
+                  update(ref(db), atomicUpdate)
+                    .then(function () { return clearVerifiedHash(commentObj.id); })
+                    .then(function () { if (cb) cb(true); })
+                    .catch(function () {
+                      var fallbackUpdates = {};
+                      fallbackUpdates['comment_secrets/' + pid + '/' + commentObj.id + '/pinHash'] = proofHash;
+                      fallbackUpdates['protocol_comments/' + pid + '/' + commentObj.id] = atomicUpdate['protocol_comments/' + pid + '/' + commentObj.id];
+                      update(ref(db), fallbackUpdates)
+                        .then(function () { if (cb) cb(true); })
+                        .catch(function () {
+                          console.warn('[SurvivalProtocol Comments] Remote update failed:', err);
+                          if (cb) cb(false);
+                        });
+                    });
+                });
               });
           },
           deleteComment: function (commentId, proofHash, cb) {
-            var secretUpdate = {};
-            secretUpdate['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = proofHash;
-            var deleteUpdate = {};
-            deleteUpdate['protocol_comments/' + pid + '/' + commentId] = null;
-            deleteUpdate['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = null;
-            update(ref(db), secretUpdate)
+            var atomicDelete = {};
+            atomicDelete['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = proofHash;
+            atomicDelete['protocol_comments/' + pid + '/' + commentId] = null;
+            update(ref(db), atomicDelete)
               .then(function () {
-                return update(ref(db), deleteUpdate);
+                return clearVerifiedHash(commentId);
               })
               .then(function () { if (cb) cb(true); })
               .catch(function (err) {
-                console.warn('[SurvivalProtocol Comments] Firebase RTDB delete failed:', err);
-                if (cb) cb(false);
+                clearVerifiedHash(commentId).then(function () {
+                  update(ref(db), atomicDelete)
+                    .then(function () { return clearVerifiedHash(commentId); })
+                    .then(function () { if (cb) cb(true); })
+                    .catch(function () {
+                      console.warn('[SurvivalProtocol Comments] Remote delete failed:', err);
+                      if (cb) cb(false);
+                    });
+                });
               });
           },
           reportComment: function (commentObj) {
@@ -1209,13 +1316,35 @@ export function getCommentRuntimeScript()         {
           }
         };
 
-        // 대기열에 있던 로컬 작성 건 즉시 원격 DB로 플러시
+        // 대기열에 있던 로컬 작성·수정·삭제 건 즉시 원격 DB로 플러시
         if (state.pendingCreates.length > 0) {
           for (var p = 0; p < state.pendingCreates.length; p++) {
             var item = state.pendingCreates[p];
             state.remoteApi.createComment(item.comment, item.pinHash);
           }
           state.pendingCreates = [];
+        }
+        if (state.pendingUpdates.length > 0) {
+          var updQueue = state.pendingUpdates.slice();
+          state.pendingUpdates = [];
+          savePendingMutationQueues();
+          for (var pu = 0; pu < updQueue.length; pu++) {
+            var updItem = updQueue[pu];
+            if (updItem && updItem.comment && updItem.proofHash && safeStorage.getItem('ps_cdel_' + updItem.comment.id) !== '1') {
+              state.remoteApi.updateComment(updItem.comment, updItem.proofHash);
+            }
+          }
+        }
+        if (state.pendingDeletes.length > 0) {
+          var delQueue = state.pendingDeletes.slice();
+          state.pendingDeletes = [];
+          savePendingMutationQueues();
+          for (var pd = 0; pd < delQueue.length; pd++) {
+            var delItem = delQueue[pd];
+            if (delItem && delItem.id && delItem.proofHash) {
+              state.remoteApi.deleteComment(delItem.id, delItem.proofHash);
+            }
+          }
         }
 
         var commentsRef = ref(db, 'protocol_comments/' + pid);
@@ -1249,8 +1378,20 @@ export function getCommentRuntimeScript()         {
         }, { onlyOnce: true });
       }).catch(function () {
         // 오프라인 / 방화벽 차단 시 로컬 캐시 모드로 무결성 유지
+        remoteSyncStarted = false;
         setConnectionIndicator(false);
       });
+      }
+
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('online', function () {
+          connectRemoteComments();
+        });
+        window.addEventListener('offline', function () {
+          setConnectionIndicator(false);
+        });
+      }
+      connectRemoteComments();
     })();
   `.trim();
 }

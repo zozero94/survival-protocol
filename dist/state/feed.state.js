@@ -19,8 +19,6 @@ export function getFeedRuntimeScript()         {
   );
 
   return `
-    window.__UI_STRINGS__ = ${JSON.stringify(UI_STRINGS)};
-
     (function () {
       var PAGE_SIZE = 5;
       var currentPage = 1;
@@ -190,18 +188,30 @@ export function getFeedRuntimeScript()         {
         } catch (e) {}
       }
 
+      function escapeFeedHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function detectInitialFeedLocale() {
         ${CLIENT_LOCALE_DETECTOR_BODY}
-        return (lang && window.__UI_STRINGS__[lang]) ? lang : 'ko';
+        return (lang && window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) ? lang : 'ko';
       }
 
       function renderHighlightTermsClient(text) {
         if (!text) return '';
-        var withLinks = text.replace(/\\\[([^\\\]]+)\\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-          return '<a data-proto="crosslink" href="' + url + '" onclick="event.stopPropagation();" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
+        var safe = escapeFeedHtml(text);
+        var withLinks = safe.replace(/\\\[([^\\\]]+)\\\]\\(([^)]+)\\)/g, function(_m, label, url) {
+          var safeUrl = (/^(?:https?:\\/\\/|\\/(?!\\/)|#)/i.test(url)) ? url : '#';
+          return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
         });
         return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
-          var isMetric = /\\d+|cm|mm|kg|℃|도|분|초|방울|리터|L|ml|컵/i.test(p1);
+          var isMetric = /\\d+|cm|mm|kg|℃|도|분|초|방울|리터|ml|컵/i.test(p1) || /(?:^|[^a-zA-Z])L(?:$|[^a-zA-Z])/.test(p1);
           if (isMetric) {
             return '<strong data-proto="highlight" class="text-[#fde68a] font-mono font-bold bg-[#221f14] px-1 py-0.5 border border-[#4a3b1a] select-text">' + p1 + '</strong>';
           }
@@ -211,7 +221,7 @@ export function getFeedRuntimeScript()         {
 
       function switchFeedLocale(targetLocale) {
         try {
-          var ui = window.__UI_STRINGS__[targetLocale];
+          var ui = window.__UI_STRINGS__ && window.__UI_STRINGS__[targetLocale];
           if (!ui) return;
           currentLang = targetLocale;
           document.documentElement.lang = targetLocale;
@@ -255,9 +265,22 @@ export function getFeedRuntimeScript()         {
               el.textContent = '[' + feedMap[pid].materials[mIdx] + ']';
             }
           });
-          document.querySelectorAll('a[href^="/protocol-"]').forEach(function (link) {
-            var baseHref = link.getAttribute('href').split('?')[0];
-            link.setAttribute('href', targetLocale === 'ko' ? baseHref : (baseHref + '?lang=' + targetLocale));
+          document.querySelectorAll('a[href^="/"]').forEach(function (link) {
+            var rawHref = link.getAttribute('href');
+            if (!rawHref) return;
+            try {
+              var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
+              var parsed = new URL(rawHref, baseOrigin);
+              if (/\\.(xml|webmanifest|json|svg|png|jpe?g|webp)$/i.test(parsed.pathname)) return;
+              if (/^\\/(about|privacy|terms|contact)\\/?$/i.test(parsed.pathname)) return;
+              if (targetLocale === 'ko') {
+                parsed.searchParams.delete('lang');
+              } else {
+                parsed.searchParams.set('lang', targetLocale);
+              }
+              var qs = parsed.searchParams.toString();
+              link.setAttribute('href', parsed.pathname + (qs ? '?' + qs : '') + (parsed.hash || ''));
+            } catch (_e) {}
           });
         } catch (err) {
           console.error('[Feed i18n] Switch error:', err);
@@ -315,16 +338,17 @@ export function getFeedRuntimeScript()         {
           paginationNav.style.display = filtered.length === 0 ? 'none' : '';
         }
 
-        // 페이지 번호 버튼 재생성 ([01], [02], ...)
+        // 페이지 번호 링크 재생성 ([01], [02], ...)
         if (pagesContainer) {
           pagesContainer.innerHTML = '';
           for (var i = 1; i <= totalPages; i++) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
+            var btn = document.createElement('a');
+            btn.setAttribute('href', i === 1 ? '/' : ('/?page=' + i));
             btn.setAttribute('data-action', 'goto-page');
             btn.setAttribute('data-page-target', i);
+            if (i === currentPage) btn.setAttribute('aria-current', 'page');
             var padNum = (i < 10 ? '0' : '') + i;
-            btn.className = 'px-3 py-1.5 font-mono text-xs transition-none ' +
+            btn.className = 'inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ' +
               (i === currentPage
                 ? 'bg-white text-black font-bold border border-white'
                 : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800');
@@ -339,10 +363,10 @@ export function getFeedRuntimeScript()         {
           prevBtn.setAttribute('data-page-target', prevTarget);
           if (currentPage <= 1) {
             prevBtn.setAttribute('disabled', 'true');
-            prevBtn.className = 'px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-700 border border-neutral-900 cursor-not-allowed';
+            prevBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed';
           } else {
             prevBtn.removeAttribute('disabled');
-            prevBtn.className = 'px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
+            prevBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
           }
         }
 
@@ -351,10 +375,10 @@ export function getFeedRuntimeScript()         {
           nextBtn.setAttribute('data-page-target', nextTarget);
           if (currentPage >= totalPages) {
             nextBtn.setAttribute('disabled', 'true');
-            nextBtn.className = 'px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-700 border border-neutral-900 cursor-not-allowed';
+            nextBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed';
           } else {
             nextBtn.removeAttribute('disabled');
-            nextBtn.className = 'px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
+            nextBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
           }
         }
       }
@@ -373,6 +397,7 @@ export function getFeedRuntimeScript()         {
 
         var pageBtn = target.closest('[data-action="goto-page"]');
         if (pageBtn && !pageBtn.disabled) {
+          if (!e.metaKey && !e.ctrlKey && typeof e.preventDefault === 'function') e.preventDefault();
           var targetPage = parseInt(pageBtn.getAttribute('data-page-target'), 10);
           if (!isNaN(targetPage) && targetPage !== currentPage) {
             currentPage = targetPage;
@@ -387,6 +412,7 @@ export function getFeedRuntimeScript()         {
 
         var catBtn = target.closest('[data-action="filter-category"]');
         if (catBtn) {
+          if (!e.metaKey && !e.ctrlKey && typeof e.preventDefault === 'function') e.preventDefault();
           var newCat = catBtn.getAttribute('data-category');
           if (newCat && newCat !== currentCategory) {
             currentCategory = newCat;
@@ -394,10 +420,11 @@ export function getFeedRuntimeScript()         {
 
             document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
               var isSel = btn.getAttribute('data-category') === currentCategory;
+              btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
               if (isSel) {
-                btn.className = 'px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
+                btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
               } else {
-                btn.className = 'px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
+                btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
               }
             });
 
@@ -436,13 +463,26 @@ export function getFeedRuntimeScript()         {
           return;
         }
 
-        // 크로스링크 클릭 시 해당 링크로 직접 이동 (현재 언어 유지)
+        // 크로스링크 클릭 시 해당 링크로 직접 이동 (현재 언어 및 해시 보존)
         var crosslink = target.closest('a[data-proto="crosslink"]');
         if (crosslink) {
           var crossHref = crosslink.getAttribute('href');
           if (crossHref) {
-            var targetCrossUrl = (currentLang && currentLang !== 'ko') ? (crossHref.split('?')[0] + '?lang=' + currentLang) : crossHref;
-            window.location.href = targetCrossUrl;
+            if (e.metaKey || e.ctrlKey) return;
+            e.preventDefault();
+            try {
+              var crossBase = (window.location && window.location.origin) || 'https://survival-protocol.com';
+              var parsedCross = new URL(crossHref, crossBase);
+              if (currentLang && currentLang !== 'ko') {
+                parsedCross.searchParams.set('lang', currentLang);
+              } else {
+                parsedCross.searchParams.delete('lang');
+              }
+              var crossQs = parsedCross.searchParams.toString();
+              window.location.href = parsedCross.pathname + (crossQs ? '?' + crossQs : '') + (parsedCross.hash || '');
+            } catch (_eCross) {
+              window.location.href = crossHref;
+            }
             return;
           }
         }
@@ -536,10 +576,11 @@ export function getFeedRuntimeScript()         {
           currentCategory = catParam;
           document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
             var isSel = btn.getAttribute('data-category') === currentCategory;
+            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
             if (isSel) {
-              btn.className = 'px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
+              btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
             } else {
-              btn.className = 'px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
+              btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
             }
           });
         }

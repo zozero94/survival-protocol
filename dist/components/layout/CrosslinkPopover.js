@@ -15,10 +15,10 @@ export function renderCrosslinkPopover()         {
       style="border-radius: 0px;"
     >
       <!-- 네 모서리 택티컬 조준 십자(+) 마커 -->
-      <span class="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#fde68a] pointer-events-none"></span>
-      <span class="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#fde68a] pointer-events-none"></span>
-      <span class="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#fde68a] pointer-events-none"></span>
-      <span class="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#fde68a] pointer-events-none"></span>
+      <span aria-hidden="true" class="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#fde68a] pointer-events-none"></span>
+      <span aria-hidden="true" class="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#fde68a] pointer-events-none"></span>
+      <span aria-hidden="true" class="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#fde68a] pointer-events-none"></span>
+      <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#fde68a] pointer-events-none"></span>
 
       <a
         id="popover-card-link"
@@ -45,9 +45,9 @@ export function renderCrosslinkPopover()         {
           >FIG // TARGET OUTCOME</span>
           <img
             id="popover-thumb"
-            src=""
             alt=""
-            class="w-full h-full object-contain p-1.5 group-hover:scale-[1.02] transition-transform duration-150"
+            onerror="this.classList.add('hidden')"
+            class="hidden w-full h-full object-contain p-1.5 group-hover:scale-[1.02] transition-transform duration-150"
           />
         </div>
 

@@ -583,11 +583,17 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
           ${phase2Dispatch}
 
           if (config.measurementId && !isDevOrPreviewHost() && !isAutomatedBot()) {
-            import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
-              .then(function (analyticsMod) {
-                analyticsMod.getAnalytics(app);
-              })
-              .catch(function () {});
+            var analyticsConsent = safeStorage.getItem('ps_analytics_consent');
+            var tzName = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+            var isEeaRegion = /^Europe\\//i.test(tzName);
+            var canLoadAnalytics = analyticsConsent !== 'denied' && (!isEeaRegion || analyticsConsent === 'granted');
+            if (canLoadAnalytics) {
+              import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
+                .then(function (analyticsMod) {
+                  analyticsMod.getAnalytics(app);
+                })
+                .catch(function () {});
+            }
           }
         }).catch(function () {
           // CDN 다운타임, 오프라인 또는 방화벽 차단 시 침묵 (PWA 로컬 경험 완벽 보존)

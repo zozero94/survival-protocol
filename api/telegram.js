@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { TelegramBotService, WebhookContextService, ProtocolGeneratorService } from '../dist/services/index.js';
 import { ensureContentAvailable } from '../dist/content-bundle.js';
 
@@ -50,12 +51,16 @@ export default async function handler(req, res) {
       return res.status(401).json({ ok: false, error: 'Unauthorized: Missing bot token context' });
     }
 
-    // 3. Telegram 공식 Secret Token 헤더 검증 (설정되어 있는 경우)
-    const incomingSecret = req.headers?.['x-telegram-bot-api-secret-token'];
-    if (incomingSecret) {
+    // 3. Telegram 공식 Secret Token 헤더 Fail-Closed 검증
+    if (process.env.ALLOW_UNSIGNED_WEBHOOK !== 'true') {
+      const incomingSecret = req.headers?.['x-telegram-bot-api-secret-token'];
       const expectedSecret = WebhookContextService.generateSecretToken(botToken);
-      if (incomingSecret !== expectedSecret) {
-        return res.status(401).json({ ok: false, error: 'Unauthorized: Invalid secret token' });
+      const isValid =
+        typeof incomingSecret === 'string' &&
+        incomingSecret.length === expectedSecret.length &&
+        crypto.timingSafeEqual(Buffer.from(incomingSecret), Buffer.from(expectedSecret));
+      if (!isValid) {
+        return res.status(401).json({ ok: false, error: 'Unauthorized: Missing or invalid secret token' });
       }
     }
 

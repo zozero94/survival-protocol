@@ -10,9 +10,9 @@ export function renderFatalWarning(fatal: FatalMistake): string {
   return `
 <section class="border-2 border-[#E02424] bg-[#170a0a] p-5 sm:p-7 relative mb-8">
   <div class="flex items-center gap-2 mb-2.5 font-mono text-xs">
-    <span id="ui-fatal-header" data-i18n="fatalTitle" class="bg-[#E02424] text-white font-bold px-1.5 py-0.5 tracking-tight uppercase">
+    <h2 id="ui-fatal-header" data-i18n="fatalTitle" class="bg-[#E02424] text-white font-bold px-1.5 py-0.5 tracking-tight uppercase">
       주의 // 절대 하면 안 되는 실수
-    </span>
+    </h2>
   </div>
 
   <h3 id="fatal-title" data-proto-fatal="title" class="font-title text-base sm:text-xl font-bold text-white mb-2 leading-snug">

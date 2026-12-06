@@ -21,10 +21,18 @@ const MIME_TYPES: Record<string, string> = {
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURIComponent(req.url?.split('?')[0] || '/');
+  let reqPath = '/';
+  try {
+    reqPath = decodeURIComponent(req.url?.split('?')[0] || '/');
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
   if (reqPath === '/') reqPath = '/index.html';
 
   let filePath = path.join(publicDir, reqPath);
@@ -34,8 +42,9 @@ const server = http.createServer((req, res) => {
     filePath += '.html';
   }
 
-  // Security check: ensure filePath is inside publicDir
-  if (!filePath.startsWith(publicDir)) {
+  // Security check: ensure resolved filePath is strictly inside publicDir
+  const resolvedPath = path.resolve(filePath);
+  if (resolvedPath !== publicDir && !resolvedPath.startsWith(publicDir + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;
@@ -58,5 +67,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, () => {
   console.log(`📡 [Primitive Survival Preview Server] http://localhost:${port}`);
-  console.log(`   - Main Feed: http://localhost:${port}/index.html`);
+  console.log(`   - Main Feed: http://localhost:${port}/`);
 });

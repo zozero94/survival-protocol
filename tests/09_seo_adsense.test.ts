@@ -6,11 +6,12 @@ import { SeoService } from '../src/services/seo.service.ts';
 import { ProtocolGeneratorService } from '../src/services/protocol-generator.service.ts';
 import { PROTOCOL_FAQS } from '../src/content/protocol-faqs.ts';
 import { renderFaqSection } from '../src/components/index.ts';
+import { escapeJsonForScript, isSafeHref } from '../src/utils/sanitize.util.ts';
 
 describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드센스 규격 전수 검증', () => {
   const protocols = ProtocolGeneratorService.listProtocols();
 
-  it('sitemap.xml은 모든 프로토콜과 다국어 hreflang 속성을 정확히 포함해야 한다', () => {
+  it('sitemap.xml은 43개 전체 정규 클린 URL을 중복 없이 포함하고 비자기참조 ?lang= hreflang을 배제해야 한다', () => {
     const sitemap = SeoService.generateSitemap(
       protocols.map((p) => ProtocolGeneratorService.getProtocolById(p.protocolId)!.data),
       'https://survival-protocol.com'
@@ -18,27 +19,103 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
     assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
     assert.ok(sitemap.includes('<urlset'));
-    assert.ok(sitemap.includes('https://survival-protocol.com/'));
-    assert.ok(sitemap.includes('https://survival-protocol.com/protocol-01'));
+    assert.ok(sitemap.includes('<loc>https://survival-protocol.com/</loc>'));
     protocols.forEach((p) => {
       const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-      assert.ok(sitemap.includes(`https://survival-protocol.com/protocol-${num}`));
+      assert.ok(sitemap.includes(`<loc>https://survival-protocol.com/protocol-${num}</loc>`));
     });
-    assert.ok(sitemap.includes('hreflang="ko"'));
-    assert.ok(sitemap.includes('hreflang="en"'));
-    assert.ok(sitemap.includes('hreflang="ja"'));
-    assert.ok(sitemap.includes('hreflang="es"'));
-    assert.ok(sitemap.includes('hreflang="de"'));
-    assert.ok(sitemap.includes('hreflang="pt"'));
-    assert.ok(sitemap.includes('hreflang="zh-TW"'));
-    assert.ok(sitemap.includes('hreflang="x-default"'));
+    for (const pol of ['/about', '/privacy', '/terms', '/contact']) {
+      assert.ok(sitemap.includes(`<loc>https://survival-protocol.com${pol}</loc>`));
+    }
+
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert.strictEqual(locs.length, 1 + protocols.length + 4, '전체 <loc> 수량 일치');
+    assert.strictEqual(new Set(locs).size, locs.length, 'sitemap.xml 내 중복 <loc> 0건');
+    assert.strictEqual(sitemap.includes('?lang='), false, '비자기참조 ?lang= hreflang 링크가 포함되지 않아야 함');
   });
 
-  it('robots.txt는 모든 봇을 허용하고 사이트맵 경로를 정확히 지시해야 한다', () => {
+  it('robots.txt는 Google AdSense 크롤러(Mediapartners-Google) 및 모든 봇을 허용하고 디스크 산출물과 완전히 일치해야 한다', () => {
     const robots = SeoService.generateRobotsTxt('https://survival-protocol.com');
+    assert.ok(robots.includes('User-agent: Mediapartners-Google'));
     assert.ok(robots.includes('User-agent: *'));
     assert.ok(robots.includes('Allow: /'));
     assert.ok(robots.includes('Sitemap: https://survival-protocol.com/sitemap.xml'));
+
+    const diskRobots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf-8');
+    assert.strictEqual(diskRobots.trim(), robots.trim(), '디스크 public/robots.txt가 SeoService 출력과 1:1 일치해야 함');
+  });
+
+  it('전 43개 빌드된 HTML은 문서별 고유 메타태그·래스터 og:image(실파일+매직바이트)·TechArticle/HowTo JSON-LD를 완벽히 포함해야 한다', () => {
+    const sitemap = fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf-8');
+    const allTargets = [
+      { file: 'index.html', url: 'https://survival-protocol.com/' },
+      { file: 'about.html', url: 'https://survival-protocol.com/about' },
+      { file: 'privacy.html', url: 'https://survival-protocol.com/privacy' },
+      { file: 'terms.html', url: 'https://survival-protocol.com/terms' },
+      { file: 'contact.html', url: 'https://survival-protocol.com/contact' },
+      ...protocols.map((p) => {
+        const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
+        return { file: `protocol-${num}.html`, url: `https://survival-protocol.com/protocol-${num}`, protoId: p.protocolId };
+      }),
+    ];
+
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+
+    for (const item of allTargets) {
+      assert.ok(sitemap.includes(`<loc>${item.url}</loc>`), `sitemap.xml에 ${item.url} 누락`);
+      const html = fs.readFileSync(path.resolve('public', item.file), 'utf-8');
+
+      // 1. canonical === og:url
+      const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)">/);
+      const ogUrlMatch = html.match(/<meta\s+property="og:url"\s+content="([^"]+)">/);
+      assert.ok(canonMatch && ogUrlMatch, `${item.file} canonical/og:url 존재 필수`);
+      assert.strictEqual(canonMatch[1], item.url, `${item.file} canonical URL 불일치`);
+      assert.strictEqual(ogUrlMatch[1], canonMatch[1], `${item.file} canonical !== og:url`);
+
+      // 2. title & meta description 유일성/비공백/마크다운 잔존 0건
+      const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/);
+      assert.ok(titleMatch && titleMatch[1].trim().length >= 5, `${item.file} title 누락`);
+      assert.equal(titles.has(titleMatch[1]), false, `${item.file} title 중복: ${titleMatch[1]}`);
+      titles.add(titleMatch[1]);
+
+      const descMatches = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)">/g)];
+      assert.strictEqual(descMatches.length, 1, `${item.file} meta description은 정확히 1개여야 함`);
+      const desc = descMatches[0][1];
+      assert.ok(desc.trim().length >= 20, `${item.file} description 분량 부족`);
+      assert.equal(/\*\*|\[[^\]]+\]\([^)]+\)/.test(desc), false, `${item.file} description에 마크다운 잔존`);
+      assert.equal(descriptions.has(desc), false, `${item.file} description 중복`);
+      descriptions.add(desc);
+
+      // 3. og:image === twitter:image & 래스터 포맷(.webp/.jpg/.png) & 디스크 매직바이트 검증
+      const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)">/);
+      const twImgMatch = html.match(/<meta\s+name="twitter:image"\s+content="([^"]+)">/);
+      assert.ok(ogImgMatch && twImgMatch, `${item.file} og:image/twitter:image 존재 필수`);
+      assert.strictEqual(ogImgMatch[1], twImgMatch[1], `${item.file} og:image !== twitter:image`);
+      assert.equal(ogImgMatch[1].endsWith('.svg'), false, `${item.file} og:image가 미지원 .svg 포맷입니다: ${ogImgMatch[1]}`);
+
+      const relImgPath = ogImgMatch[1].replace(/^https:\/\/survival-protocol\.com\//, '');
+      const diskImgPath = path.resolve('public', relImgPath);
+      assert.ok(fs.existsSync(diskImgPath), `${item.file} og:image 파일 디스크 누락: ${diskImgPath}`);
+      const buf = fs.readFileSync(diskImgPath);
+      assert.ok(buf.length > 100, `${item.file} og:image 바이트 손상`);
+      if (relImgPath.endsWith('.webp')) {
+        assert.strictEqual(buf.subarray(0, 4).toString('ascii'), 'RIFF', `${relImgPath} WebP RIFF 매직바이트 불일치`);
+        assert.strictEqual(buf.subarray(8, 12).toString('ascii'), 'WEBP', `${relImgPath} WebP 시그니처 불일치`);
+      } else if (relImgPath.endsWith('.jpg') || relImgPath.endsWith('.jpeg')) {
+        assert.ok(buf[0] === 0xff && buf[1] === 0xd8, `${relImgPath} JPEG 매직바이트 불일치`);
+      }
+
+      // 4. 프로토콜 상세 페이지: JSON-LD 파싱 & 참고문헌 섹션 확인
+      if (item.protoId) {
+        assert.ok(html.includes('id="reference-safety-section"'), `[${item.protoId}] 하단 참고 문헌 및 안전 수칙 섹션 누락`);
+        const jsonLdBlocks = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+        assert.ok(jsonLdBlocks.length >= 2, `[${item.protoId}] HowTo + TechArticle JSON-LD 필수`);
+        const types = jsonLdBlocks.map((b) => JSON.parse(b[1])['@type']);
+        assert.ok(types.includes('HowTo'), `[${item.protoId}] HowTo 스키마 누락`);
+        assert.ok(types.includes('TechArticle'), `[${item.protoId}] TechArticle 스키마 누락`);
+      }
+    }
   });
 
   it('ads.txt는 구글 공식 AdSense 규격 형식을 만족해야 한다', () => {
@@ -46,17 +123,27 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.strictEqual(adsTxt.trim(), 'google.com, pub-4169469417741632, DIRECT, f08c47fec0942fa0');
   });
 
-  it('generateJsonLd는 유효한 Schema.org HowTo 스키마를 생성해야 한다', () => {
-    const proto1 = ProtocolGeneratorService.getProtocolById('PR-01')!.data;
+  it('generateJsonLd / generateArticleJsonLd / stripMarkdown는 유효한 스키마와 따옴표·XSS 안전성을 보장해야 한다', () => {
+    const proto1 = JSON.parse(JSON.stringify(ProtocolGeneratorService.getProtocolById('PR-01')!.data));
+    proto1.summary = '**깨끗한** [물](/protocol-01) "따옴표" </script><script>alert(1)</script>';
     const jsonLdRaw = SeoService.generateJsonLd(proto1, 'https://survival-protocol.com');
-    const parsed = JSON.parse(jsonLdRaw);
+    assert.equal(jsonLdRaw.includes('</script'), false, 'HowTo JSON-LD는 </script 태그 조기 탈출을 이스케이프해야 함');
+    assert.equal(jsonLdRaw.includes('&quot;'), false, 'JSON-LD 문자열 내부에 리터럴 &quot;가 혼입되면 안 됨');
 
+    const parsed = JSON.parse(jsonLdRaw);
     assert.strictEqual(parsed['@context'], 'https://schema.org');
     assert.strictEqual(parsed['@type'], 'HowTo');
-    assert.ok(parsed.name.includes('PR-01'));
+    assert.strictEqual(parsed.name, proto1.title);
+    assert.strictEqual(parsed.description, '깨끗한 물 "따옴표" </script><script>alert(1)</script>');
     assert.strictEqual(parsed.step.length, proto1.steps.length);
     assert.ok(parsed.step[0].name.includes(proto1.steps[0].title));
     assert.strictEqual(parsed.supply.length, proto1.materials.length);
+
+    const articleRaw = SeoService.generateArticleJsonLd(proto1, 'https://survival-protocol.com', 'https://survival-protocol.com/images/pr01-outcome-diagram.webp');
+    assert.equal(articleRaw.includes('</script'), false, 'TechArticle JSON-LD </script 탈출 방어');
+    const articleParsed = JSON.parse(articleRaw);
+    assert.strictEqual(articleParsed['@type'], 'TechArticle');
+    assert.strictEqual(articleParsed.image, 'https://survival-protocol.com/images/pr01-outcome-diagram.webp');
   });
 
   it('renderAdsenseHeadScript는 기본 설정된 공식 클라이언트 ID(ca-pub-4169469417741632)와 메타/스크립트 태그를 반환해야 한다', () => {
@@ -65,22 +152,26 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.ok(tag.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4169469417741632'));
   });
 
-  it('generateFaqJsonLd는 유효한 Schema.org FAQPage 스키마를 생성하고 XSS 탈출을 방어해야 한다', () => {
-    const faqs = PROTOCOL_FAQS['PR-01'];
-    assert.ok(faqs && faqs.length >= 2, 'PR-01 FAQ 항목이 최소 2개 이상 존재해야 합니다.');
-    const jsonLdRaw = SeoService.generateFaqJsonLd(faqs);
+  it('generateFaqJsonLd는 유효한 Schema.org FAQPage 스키마를 생성하고 악성 <script> XSS 탈출을 방어해야 한다', () => {
+    const maliciousFaqs = [
+      {
+        question: '주의할 점은?</script><script>alert(1)</script>',
+        causeDiagnostic: '테스트 "원인"',
+        resolution: '안전 조치 </script>',
+      },
+      ...(PROTOCOL_FAQS['PR-01'] || []),
+    ];
+    const jsonLdRaw = SeoService.generateFaqJsonLd(maliciousFaqs);
     assert.ok(jsonLdRaw, 'FAQ JSON-LD 문자열이 생성되어야 합니다.');
-    assert.ok(!jsonLdRaw.includes('<script'), 'JSON-LD 내부에는 태그 조기 탈출 방지를 위해 < 문자가 유니코드 이스케이프되어야 합니다.');
+    assert.equal(jsonLdRaw.includes('<script'), false, 'JSON-LD 내부에는 태그 조기 탈출 방지를 위해 < 문자가 유니코드 이스케이프되어야 합니다.');
+    assert.equal(jsonLdRaw.includes('</script'), false, 'JSON-LD 내부에 </script가 노출되면 안 됩니다.');
     const parsed = JSON.parse(jsonLdRaw);
 
     assert.strictEqual(parsed['@context'], 'https://schema.org');
     assert.strictEqual(parsed['@type'], 'FAQPage');
-    assert.strictEqual(parsed.mainEntity.length, faqs.length);
+    assert.strictEqual(parsed.mainEntity.length, maliciousFaqs.length);
     assert.strictEqual(parsed.mainEntity[0]['@type'], 'Question');
-    assert.strictEqual(parsed.mainEntity[0].name, faqs[0].question);
-    assert.strictEqual(parsed.mainEntity[0].acceptedAnswer['@type'], 'Answer');
-    assert.ok(parsed.mainEntity[0].acceptedAnswer.text.includes(faqs[0].resolution));
-    assert.ok(parsed.mainEntity[0].acceptedAnswer.text.includes(faqs[0].causeDiagnostic));
+    assert.strictEqual(parsed.mainEntity[0].name, maliciousFaqs[0].question);
   });
 
   it('SeoService.generateFaqJsonLd 및 renderFaqSection 빈 데이터 엣지 케이스 방어 검증', () => {
@@ -90,7 +181,17 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.strictEqual(renderFaqSection(), '');
   });
 
-  it('전체 프로토콜 HTML(PR-01~PR-13)은 접이식 FAQ 컴포넌트와 FAQPage 구조화 데이터를 온전히 탑재해야 한다', () => {
+  it('전체 프로토콜 HTML(전 38편)은 접이식 FAQ, 마크다운 정제된 JSON-LD, HowTo.totalTime, 보안 유틸 무결성을 탑재해야 한다', () => {
+    assert.strictEqual(SeoService.parseIsoDuration('30분'), 'PT30M');
+    assert.strictEqual(SeoService.parseIsoDuration('1시간 20분'), 'PT1H20M');
+    assert.strictEqual(SeoService.parseIsoDuration('invalid'), undefined);
+    assert.doesNotThrow(() => escapeJsonForScript(undefined));
+    assert.strictEqual(escapeJsonForScript(undefined), 'null');
+    assert.strictEqual(isSafeHref('//evil.com'), false);
+    assert.strictEqual(isSafeHref('http:alert(1)'), false);
+    assert.strictEqual(isSafeHref('https://survival-protocol.com/protocol-01'), true);
+    assert.strictEqual(isSafeHref('/about'), true);
+
     const publicDir = path.resolve('public');
     protocols.forEach((p) => {
       const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
@@ -115,11 +216,15 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
         );
       }
 
-      // 3. Schema.org FAQPage 구조화 데이터 탑재 확인
+      // 3. Schema.org HowTo totalTime & FAQPage JSON-LD (마크다운 ** 미노출)
       assert.ok(
-        html.includes('"@type": "FAQPage"'),
-        `[${p.protocolId}] Schema.org FAQPage JSON-LD가 누락되었습니다.`
+        /"totalTime": "P(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?)?"/.test(html),
+        `[${p.protocolId}] HowTo JSON-LD totalTime(ISO 8601)이 누락되었습니다.`
       );
+      const faqLdMatch = html.match(/id="faq-json-ld"[^>]*>([\s\S]*?)<\/script>/);
+      assert.ok(faqLdMatch, `[${p.protocolId}] Schema.org FAQPage JSON-LD가 누락되었습니다.`);
+      assert.ok(faqLdMatch[1].includes('"@type": "FAQPage"'));
+      assert.strictEqual(/\*\*/.test(faqLdMatch[1]), false, `[${p.protocolId}] FAQPage JSON-LD에 마크다운 **가 남지 않아야 함`);
     });
   });
 });

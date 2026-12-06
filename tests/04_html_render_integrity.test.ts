@@ -4,6 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { renderCanonicalProtocolPage } from '../src/render.ts';
+import { renderReferenceSafetySection } from '../src/components/index.ts';
+import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import type { Protocol } from '../src/types/protocol.types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,13 +20,41 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assert.ok(stat.size > 1000, `HTML 파일 크기가 너무 작음 (${stat.size} bytes)`);
   });
 
-  test('컴파일된 HTML 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
-    const htmlFiles = fs.readdirSync(publicDir).filter(f => f.startsWith('protocol-') && f.endsWith('.html'));
-    assert.ok(htmlFiles.length > 0, '프로토콜 HTML 파일이 존재해야 함');
+  test('컴파일된 전체 HTML(43종) 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
+    const htmlFiles = fs.readdirSync(publicDir).filter(f => f.endsWith('.html')).sort();
+    assert.equal(htmlFiles.length, 43, `전체 HTML 파일은 43개여야 함 (실제: ${htmlFiles.length})`);
     for (const f of htmlFiles) {
       const html = fs.readFileSync(path.join(publicDir, f), 'utf-8');
       assert.equal(/>\s*undefined\s*</.test(html), false, `${f} 본문 태그 내에 undefined가 렌더링되어선 안 됨`);
       assert.equal(html.includes('[object Object]'), false, `${f} 내에 [object Object]가 노출되어선 안 됨`);
+    }
+  });
+
+  test('ReferenceSafetySection은 5대 카테고리 매핑, 비정상 입력 XSS/폴백 정규화 및 전 프로토콜 렌더링을 보장해야 한다', () => {
+    const categories = ['FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'] as const;
+    for (const cat of categories) {
+      const section = renderReferenceSafetySection(cat);
+      assert.ok(section.includes('id="reference-safety-section"'), `${cat} 섹션 ID 필수`);
+      assert.ok(section.includes('id="reference-safety-section-heading"'), `${cat} 헤딩 ID 규격 필수`);
+      assert.ok(section.includes(`data-i18n="refSafetyCat_${cat}"`), `${cat} 카테고리 data-i18n 키 일치 필수`);
+      assert.ok(section.includes('data-i18n="refSafetyNonAffiliation"'), `${cat} 비제휴 면책 포함 필수`);
+    }
+
+    // 경계 입력: 레거시/악성 문자열 입력 시 FOOD 정규화 및 속성 탈출 차단
+    const legacySection = renderReferenceSafetySection('WATER' as any);
+    assert.ok(legacySection.includes('data-i18n="refSafetyCat_FOOD"'), '알 수 없는 카테고리는 FOOD로 정규화되어야 함');
+    assert.equal(legacySection.includes('refSafetyCat_WATER'), false, '미정의 data-i18n 키 방출 금지');
+
+    const xssSection = renderReferenceSafetySection('" onmouseover="alert(1)' as any);
+    assert.equal(xssSection.includes('onmouseover="alert(1)"'), false, '카테고리 인자 XSS 속성 탈출 차단');
+    assert.ok(xssSection.includes('data-i18n="refSafetyCat_FOOD"'), '악성 입력 시 FOOD 키로 안전 폴백');
+
+    const protoFiles = fs.readdirSync(publicDir).filter(f => f.startsWith('protocol-') && f.endsWith('.html'));
+    assert.equal(protoFiles.length, 38, '프로토콜 상세 HTML 38개 존재 확인');
+    for (const f of protoFiles) {
+      const html = fs.readFileSync(path.join(publicDir, f), 'utf-8');
+      assert.ok(html.includes('id="reference-safety-section"') && html.includes('data-i18n="refSafetyTitle"'), `${f} 참고 문헌 및 안전 수칙 섹션 필수`);
+      assert.ok(html.includes(UI_STRINGS.ko.refSafetyNonAffiliation), `${f} 비제휴 독립 공익 안내 필수`);
     }
   });
 
@@ -182,6 +212,22 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
 
   test('Option A+ 넘버링 도면(PR-13 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
     assertOptionAProtocolIntegrity('PR-13', 'protocol-13.html', '13-wood-ash-lye-soap', 'pr13', 4, 7);
+  });
+
+  test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {
+    const htmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
+    for (const fileName of htmlFiles) {
+      const html = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
+      assert.equal(/&amp;(lt|gt|amp|quot|#39);/.test(html), false, `${fileName}에 이중 HTML 이스케이프가 없어야 함`);
+      if (/^protocol-\d+\.html$/.test(fileName)) {
+        assert.ok(html.includes('id="step-01"'), `${fileName}에 #step-01 앵커가 존재해야 함`);
+      }
+    }
+    const localesDir = path.join(path.resolve(__dirname, '..'), 'content/protocols/locales');
+    for (const f of fs.readdirSync(localesDir).filter((x) => x.endsWith('.json'))) {
+      const txt = fs.readFileSync(path.join(localesDir, f), 'utf-8');
+      assert.equal(/[가-힣]/.test(txt), false, `다국어 JSON(${f})에 미번역 한글이 없어야 함`);
+    }
   });
 });
 

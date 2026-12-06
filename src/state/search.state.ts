@@ -251,30 +251,33 @@ export function getSearchRuntimeScript(
       }
     }
 
-    function setSearchCategory(catKey) {
+    function setSearchCategory(catKey, keepFocusOnTab) {
       if (CATEGORY_KEYS.indexOf(catKey) === -1) {
         catKey = 'ALL';
       }
       activeSearchCategory = catKey;
 
+      var activeBtn = null;
       if (categoryFilterBox) {
-        var activeBtn = categoryFilterBox.querySelector('[data-search-category="' + catKey + '"]');
+        activeBtn = categoryFilterBox.querySelector('[data-search-category="' + catKey + '"]');
         if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
           try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
         }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
-      if (searchInput) {
+      if (keepFocusOnTab && activeBtn && typeof activeBtn.focus === 'function') {
+        activeBtn.focus();
+      } else if (searchInput) {
         searchInput.focus();
       }
     }
 
-    function cycleSearchCategory(dir) {
+    function cycleSearchCategory(dir, keepFocusOnTab) {
       var idx = CATEGORY_KEYS.indexOf(activeSearchCategory);
       if (idx === -1) idx = 0;
       var nextIdx = (idx + dir + CATEGORY_KEYS.length) % CATEGORY_KEYS.length;
-      setSearchCategory(CATEGORY_KEYS[nextIdx]);
+      setSearchCategory(CATEGORY_KEYS[nextIdx], keepFocusOnTab);
     }
 
     function openSearchModal() {
@@ -344,9 +347,9 @@ export function getSearchRuntimeScript(
         card.innerHTML =
           '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
-              escapeHtmlClient(item.id) + ' // ' + escapeHtmlClient(item.categoryName) +
+              escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-600 group-hover:text-neutral-400 font-mono">SELECT ↵</span>' +
+            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -583,8 +586,23 @@ export function getSearchRuntimeScript(
       }
 
       if (e.key === 'Tab') {
+        var focusables = Array.from(searchModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (node) {
+          return !node.classList.contains('hidden') && node.offsetParent !== null;
+        });
+        if (focusables.length > 0) {
+          e.preventDefault();
+          var curPos = focusables.indexOf(document.activeElement);
+          var nextPos = e.shiftKey
+            ? (curPos <= 0 ? focusables.length - 1 : curPos - 1)
+            : (curPos === -1 || curPos === focusables.length - 1 ? 0 : curPos + 1);
+          focusables[nextPos].focus();
+        }
+        return;
+      }
+
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && categoryFilterBox && categoryFilterBox.contains(document.activeElement)) {
         e.preventDefault();
-        cycleSearchCategory(e.shiftKey ? -1 : 1);
+        cycleSearchCategory(e.key === 'ArrowRight' ? 1 : -1, true);
         return;
       }
 
@@ -624,6 +642,7 @@ export function getSearchRuntimeScript(
           e.preventDefault();
           var targetItem = selectedIndex >= 0 ? currentResults[selectedIndex] : currentResults[0];
           if (targetItem && targetItem.url) {
+            closeSearchModal();
             window.location.href = targetItem.url;
           }
         }
@@ -659,6 +678,17 @@ export function getSearchRuntimeScript(
       }
     });
 
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('pageshow', function () {
+        document.body.style.overflow = '';
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          searchModal.classList.add('hidden');
+        }
+      });
+      window.addEventListener('pagehide', function () {
+        document.body.style.overflow = '';
+      });
+    }
   })();
   `.trim();
 }

@@ -18,9 +18,10 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
         type="button"
         role="tab"
         aria-selected="${isActive ? 'true' : 'false'}"
+        aria-controls="search-modal-results"
         data-action="search-category"
         data-search-category="${key}"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer ${
+        class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer ${
           isActive
             ? 'bg-white text-black font-bold border-white'
             : 'bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600'
@@ -52,10 +53,11 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
         spellcheck="false"
@@ -67,14 +69,15 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
         <button
           type="button"
           id="search-clear-btn"
-          class="hidden px-1.5 py-0.5 text-xs text-neutral-500 hover:text-white transition-colors cursor-pointer"
+          aria-label="검색어 지우기"
+          class="hidden min-h-[44px] sm:min-h-0 px-2 py-0.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
           title="Clear">
           ✕
         </button>
         <button
           type="button"
           data-action="close-search"
-          class="px-2 py-0.5 text-xs text-neutral-400 hover:text-white border border-neutral-800 bg-neutral-900 transition-colors sm:hidden cursor-pointer"
+          class="min-h-[44px] sm:min-h-0 px-2.5 py-0.5 text-xs text-neutral-400 hover:text-white border border-neutral-800 bg-neutral-900 transition-colors sm:hidden cursor-pointer"
           aria-label="Close"
           title="Close">
           [ESC]
@@ -107,17 +110,17 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     <!-- 검색 결과 목록 스크롤 영역 -->
     <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
-      <div id="search-modal-prompt" class="p-8 text-center text-neutral-500 text-xs">
-        <p class="font-bold text-neutral-400 mb-1">// PRIMITIVE SURVIVAL TACTICAL SEARCH</p>
-        <p data-i18n="searchPrompt" class="text-[11px] text-neutral-500 leading-relaxed">
+      <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
+        <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">${ui.searchModalSubtitle}</p>
+        <p data-i18n="searchPrompt" class="text-[11px] text-neutral-400 leading-relaxed">
           ${ui.searchPrompt}
         </p>
       </div>
 
       <!-- 일치 결과 없음 상태 -->
-      <div id="search-modal-empty" class="hidden p-8 text-center text-neutral-500 text-xs">
-        <p class="text-red-400 font-bold mb-1">[!] NO MATCH</p>
-        <p data-i18n="searchNoResults" class="text-neutral-400 text-[11px]">
+      <div id="search-modal-empty" class="hidden p-8 text-center text-neutral-400 text-xs">
+        <p data-i18n="searchEmptyBadge" class="text-red-400 font-bold mb-1">${ui.searchEmptyBadge}</p>
+        <p data-i18n="searchNoResults" class="text-neutral-300 text-[11px]">
           ${ui.searchNoResults}
         </p>
       </div>
@@ -127,12 +130,12 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
-    <div class="px-3.5 py-2 bg-[#121212] border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-500">
+    <div class="px-3.5 py-2 bg-[#121212] border-t border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
       <span data-i18n="searchShortcutHint">
         ${ui.searchShortcutHint}
       </span>
-      <span class="text-neutral-600 hidden sm:inline">
-        PRIMITIVE SURVIVAL ARCHIVE
+      <span data-i18n="brandShort" class="text-neutral-400 hidden sm:inline">
+        ${ui.brandShort}
       </span>
     </div>
 
@@ -149,9 +152,10 @@ export function renderSearchTriggerButton(): string {
 <button
   type="button"
   data-action="open-search"
-  class="flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono text-neutral-300 hover:text-white bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 transition-colors shrink-0 cursor-pointer"
+  aria-label="생존 교범 검색"
+  class="flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-xs font-mono text-neutral-300 hover:text-white bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 transition-colors shrink-0 cursor-pointer"
   title="Search (Cmd+K / /)">
-  <span class="text-neutral-400 text-[11px]">🔍</span>
+  <span aria-hidden="true" class="text-neutral-400 text-[11px]">🔍</span>
   <span data-i18n="searchBtn" class="hidden sm:inline">[검색]</span>
   <kbd class="hidden md:inline-block px-1 py-0.2 text-[9px] text-neutral-400 bg-neutral-950 border border-neutral-800">
     ⌘K

@@ -63,6 +63,12 @@ export function buildServerlessBundle(rootDir         = defaultRootDir, silent  
 
   collectContent('content/protocols');
   collectContent('content/svgs');
+  if (fs.existsSync(path.join(rootDir, 'content/protocol-faqs-locales.json'))) {
+    embeddedFiles['content/protocol-faqs-locales.json'] = fs.readFileSync(
+      path.join(rootDir, 'content/protocol-faqs-locales.json'),
+      'utf-8'
+    );
+  }
   if (fs.existsSync(path.join(rootDir, 'NEXT_TOPIC_PROMPT.md'))) {
     embeddedFiles['NEXT_TOPIC_PROMPT.md'] = fs.readFileSync(path.join(rootDir, 'NEXT_TOPIC_PROMPT.md'), 'utf-8');
   }

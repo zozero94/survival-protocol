@@ -64,10 +64,13 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.ok(html.includes("nextBtn.removeAttribute('disabled')"), '마지막 페이지를 벗어났을 때 다음 버튼의 disabled가 해제되어야 함');
   });
 
-  test('sw.js에 메인 인덱스와 각 프로토콜 상세 페이지가 사전 캐시 목록에 등재되어야 한다', () => {
+  test('sw.js에 메인 인덱스와 각 프로토콜 상세 페이지가 클린 URL로 사전 캐시 등재되어야 한다', () => {
     const sw = fs.readFileSync(swPath, 'utf-8');
-    assert.ok(sw.includes('"/index.html"'), 'index.html이 precache에 포함되어야 합니다.');
-    assert.ok(sw.includes('"/protocol-01.html"'), 'protocol-01.html이 precache에 포함되어야 합니다.');
+    assert.ok(sw.includes('"/"'), '루트 인덱스(/)가 precache에 포함되어야 합니다.');
+    assert.ok(sw.includes('"/protocol-01"'), '클린 경로(/protocol-01)가 precache에 포함되어야 합니다.');
+    assert.ok(sw.includes('"/assets/ui-strings.js"'), 'ui-strings.js가 precache에 포함되어야 합니다.');
+    assert.equal(sw.includes('"/index.html"'), false, 'cleanUrls 충돌 방지를 위해 .html 중복 경로가 없어야 합니다.');
+    assert.equal(sw.includes('"/protocol-01.html"'), false, 'cleanUrls 충돌 방지를 위해 .html 중복 경로가 없어야 합니다.');
   });
 
   test('renderFeedHeader 5종 정렬 옵션이 7개국어 UI_STRINGS와 1:1 매핑되고 index.html에 반영되어야 한다', () => {
@@ -113,7 +116,10 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     }, '피드 런타임 스크립트는 Top-level Program 구문 오류가 없어야 합니다.');
     assert.equal(script.includes('.replace(/D/g'), false, '이스케이프가 깨진 /D/g 패턴이 포함되지 않아야 합니다.');
 
-    function runFeedInVm(searchQuery: string, afterMetricUpdate?: (cards: ReturnType<typeof createMockCard>[], win: Record<string, any>) => void) {
+    function runFeedInVm(
+      searchQuery: string,
+      afterMetricUpdate?: (cards: ReturnType<typeof createMockCard>[], win: Record<string, any>, appendedOrder: string[]) => void
+    ) {
       const cards = [
         createMockCard({ pid: 'PR-02', category: 'SHELTER', createdAt: '2026-10-10T00:00:00.000Z', views: '10', likes: '50', comments: '1' }),
         createMockCard({ pid: 'PR-10', category: 'FOOD', createdAt: '2026-10-10T00:00:00.000Z', views: '10', likes: '20', comments: '9' }),
@@ -128,6 +134,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
       const sortBtn = { attributes: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attributes[k] = v; }, focus() {} };
       const sortLabel = { textContent: '', setAttribute() {} };
       const mockWindow: Record<string, any> = {
+        __UI_STRINGS__: UI_STRINGS,
         location: { search: searchQuery, pathname: '/', hash: '' },
         history: { replaceState() {} },
         navigator: { language: 'ko', languages: ['ko'] },
@@ -155,6 +162,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
         window: mockWindow,
         document: mockDocument,
         navigator: mockWindow.navigator,
+        URL,
         URLSearchParams,
         setTimeout: () => 0,
         clearTimeout: () => {},
@@ -166,7 +174,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
       const initialOrder = appendedOrder.slice();
       appendedOrder.length = 0;
       if (afterMetricUpdate) {
-        afterMetricUpdate(cards, mockWindow);
+        afterMetricUpdate(cards, mockWindow, appendedOrder);
       }
       return { initialOrder, refreshedOrder: appendedOrder.slice(), sortLabel: sortLabel.textContent };
     }
@@ -185,10 +193,10 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.deepEqual(runFeedInVm('?sort=comments').initialOrder, ['PR-10', 'PR-05', 'PR-02']);
 
     // 4. __refreshFeedSort__는 일치하는 메트릭 변경 시에만 재정렬 수행
-    const refreshRes = runFeedInVm('?sort=comments', (cards, win) => {
+    const refreshRes = runFeedInVm('?sort=comments', (cards, win, appendedOrder) => {
       cards[0].setAttribute('data-comments', '999'); // PR-02를 최상위로
       win.__refreshFeedSort__(['views', 'likes']); // comments 미포함 -> 스킵되어야 함
-      assert.equal(win.__refreshFeedSort__.length >= 0, true);
+      assert.equal(appendedOrder.length, 0, '일치하지 않는 메트릭 업데이트 시 DOM 재정렬을 건너뛰어야 합니다.');
       win.__refreshFeedSort__(['comments']); // comments 포함 -> 재정렬되어야 함
     });
     assert.deepEqual(refreshRes.refreshedOrder, ['PR-02', 'PR-10', 'PR-05']);

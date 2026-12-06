@@ -1,12 +1,557 @@
 /**
- * [Content Layer]
- * Google AdSense & E-E-A-T 4대 정책 페이지 본문 마크업 (Stitch 1:1 규격)
+ * [Policy Content Layer]
+ * Google AdSense 승인 및 E-E-A-T 신뢰성 기준을 충족하는 4대 정책 페이지 정적 HTML 본문.
+ * - About: 운영 목적, 공인 재난/생존 참고 교범, 분기별 정기 검수 및 72시간 정정 원칙, 비제휴 안내, CC0 공개 원칙
+ * - Privacy: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키·옵트아웃, 국외 이전·EEA 안내, 로컬 데이터 즉시 초기화
+ * - Terms: 공익 교육 및 광고 기반 무료 공개 원칙, 의료·응급 대체 불가 면책, 현행 법령 준수, 분기별 검수·72시간 정정 원칙
+ * - Contact: 공식 이메일(mailto)·GitHub Issues 제보 채널, 72시간 검토 SLA, 실제 위급 상황 119/112 안내
  */
 
-export const ABOUT_MAIN_CONTENT = "<main class=\"w-full max-w-[1440px] mx-auto px-margin md:px-margin-desktop py-space-xl space-y-space-xl\">\n<!-- 01 HERO SECTION / MANIFESTO CORE -->\n<section class=\"border border-outline-variant bg-surface p-space-md md:p-space-xl space-y-space-lg relative bg-grid-tactical\">\n<!-- Watermark / Index Identifier -->\n<div class=\"absolute top-space-sm right-space-sm md:top-space-md md:right-space-md font-label-sm text-outline border border-outline-variant px-space-xs py-0.5 bg-surface-container-lowest\">\n        REF: ARCHIVE-PRIMITIVE-DOCTRINE-V2\n      </div>\n<!-- Clearance Tag -->\n<div class=\"inline-flex items-center gap-2 border border-outline-variant bg-surface-container-lowest px-space-sm py-1 text-primary font-label-sm text-label-sm\">\n<span class=\"w-1.5 h-1.5 bg-primary\"></span>\n        [CLEARANCE: PUBLIC ACCESS // ARCHIVE PROTOCOL V2]\n      </div>\n<!-- Headlines -->\n<div class=\"space-y-space-xs\">\n<h1 class=\"hidden md:block font-headline-xl text-headline-xl text-primary tracking-tight uppercase\">\n          HUMAN CIVILIZATION RECONSTRUCTION ARCHIVE\n        </h1>\n<h1 class=\"block md:hidden font-headline-xl-mobile text-headline-xl-mobile text-primary tracking-tight uppercase\">\n          HUMAN CIVILIZATION RECONSTRUCTION ARCHIVE\n        </h1>\n<p class=\"font-headline-md text-headline-md text-on-surface-variant font-medium\">\n          재난·전쟁·포스트 아포칼립스를 위한 실전 생존 기록서\n        </p>\n</div>\n<!-- Core Mission Statement Ledger -->\n<div class=\"border-l-2 border-primary bg-surface-container-low p-space-md md:p-space-lg space-y-space-sm\">\n<div class=\"font-label-sm text-label-sm text-primary uppercase\">00 // EDITORIAL MISSION STATEMENT</div>\n<p class=\"font-body-lg text-body-lg text-on-surface leading-relaxed\">\n          An open-source, non-profit emergency field doctrine engineered for catastrophic blackouts, grid collapses, and wilderness survival without modern industrial tools.\n        </p>\n<p class=\"font-body-md text-body-md text-on-surface-variant leading-relaxed\">\n          현대 문명의 전력·수도·공급망이 일시에 정지했을 때, 시판 비상장비의 우선 활용법부터 주변에 버려진 생활 폐자재(빈 깡통·페트병·비닐·신문지)와 야생 자연물을 업사이클링해 생명을 지키는 실전 야전 공학 기록서입니다. 허구적 민간요법을 배제하고 오직 현장 검증과 기초 물리학 법칙에 기초한 생존 지침만을 취급합니다.\n        </p>\n</div>\n<!-- 4 Quick Telemetry Badges Matrix -->\n<div class=\"grid grid-cols-2 md:grid-cols-4 gap-space-xs pt-space-xs\">\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<div class=\"font-label-sm text-label-sm text-outline\">TOOL METRIC</div>\n<div class=\"font-label-md text-label-md text-primary font-bold mt-1\">[HYBRID UP-CYCLING]</div>\n<div class=\"font-body-sm text-body-sm text-on-surface-variant mt-0.5\">완제품 우선 &amp; 폐자재·자연물 호환</div>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<div class=\"font-label-sm text-label-sm text-outline\">CIVILIZATION TIER</div>\n<div class=\"font-label-md text-label-md text-primary font-bold mt-1\">[TIERS: PRIMITIVE → BRONZE]</div>\n<div class=\"font-body-sm text-body-sm text-on-surface-variant mt-0.5\">구석기부터 야금술까지</div>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<div class=\"font-label-sm text-label-sm text-outline\">NETWORK STATUS</div>\n<div class=\"font-label-md text-label-md text-primary font-bold mt-1\">[OFFLINE: 100% PERSISTENT]</div>\n<div class=\"font-body-sm text-body-sm text-on-surface-variant mt-0.5\">서버 통신 의존성 영구 제로</div>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<div class=\"font-label-sm text-label-sm text-outline\">LEGAL DISPOSITION</div>\n<div class=\"font-label-md text-label-md text-primary font-bold mt-1\">[LICENSING: CC0 PUBLIC DOMAIN]</div>\n<div class=\"font-body-sm text-body-sm text-on-surface-variant mt-0.5\">전 인류 무상 열람 및 복제</div>\n</div>\n</div>\n</section>\n<!-- 02 4-PILLAR E-E-A-T VERIFICATION DOCTRINE -->\n<section class=\"space-y-space-md\">\n<div class=\"flex flex-col sm:flex-row sm:items-end justify-between border-b border-outline-variant pb-space-sm gap-2\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline uppercase\">[DOCTRINE FRAMEWORK // E-E-A-T]</span>\n<h2 class=\"font-headline-lg text-headline-lg text-primary uppercase\">4대 엄격 실증 체계 (FOUR PILLARS OF RIGOR)</h2>\n</div>\n<div class=\"font-label-sm text-label-sm text-on-surface-variant\">\n          AUDIT ENGINE: HUMAN FIELD TEST + VECTOR PHYSICS + RED TEAM\n        </div>\n</div>\n<!-- 2x2 Tactical Grid -->\n<div class=\"grid grid-cols-1 md:grid-cols-2 gap-space-md\">\n<!-- PILLAR 01 -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between\">\n<div class=\"p-space-md border-b border-outline-variant bg-surface-container flex justify-between items-center\">\n<span class=\"font-label-md text-label-md text-primary font-bold\">PILLAR 01 // PRIMITIVE ZERO-TOOL</span>\n<span class=\"border border-outline-variant bg-surface-container-lowest px-space-xs py-0.5 font-label-sm text-label-sm text-outline\">\n              RULE 01-A\n            </span>\n</div>\n<div class=\"p-space-md space-y-space-sm flex-1\">\n<h3 class=\"font-headline-md text-headline-md text-primary\">\n              무계측기 실전 재현 &amp; 폐자재·자연물 업사이클링 (ZERO-TOOL REPRODUCIBILITY)\n            </h3>\n<div class=\"border-l border-outline-variant pl-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-primary uppercase\">Core Imperative:</div>\n<p class=\"font-body-md text-body-md text-on-surface\">\n                자·저울·타이머 등 정밀 계측기 의존 전면 배제. 시판 완제품 우선 안내 및 완제품 고갈 시 주변 생활 폐자재·자연물 대체 제작법 동시 수록.\n              </p>\n</div>\n<div class=\"border-t border-outline-variant/60 pt-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">Technical Specification:</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant leading-relaxed\">\n                도시 재난 현장에서 즉시 구할 수 있는 빈 깡통, 투명 페트병, 비닐봉지, 신문지, 골판지부터 산림에서 채집 가능한 원목, 돌, 칡덩굴, 찰흙, 숯가루까지 실전 재현성을 100% 보장합니다.\n              </p>\n</div>\n</div>\n<div class=\"px-space-md py-space-xs border-t border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-outline flex justify-between\">\n<span>METRIC: MATERIAL REPRODUCIBILITY</span>\n<span class=\"text-primary font-bold\">100.0% FIELD TESTED</span>\n</div>\n</div>\n<!-- PILLAR 02 -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between\">\n<div class=\"p-space-md border-b border-outline-variant bg-surface-container flex justify-between items-center\">\n<span class=\"font-label-md text-label-md text-primary font-bold\">PILLAR 02 // VECTOR BLUEPRINT AUDIT</span>\n<span class=\"border border-outline-variant bg-surface-container-lowest px-space-xs py-0.5 font-label-sm text-label-sm text-outline\">\n              RULE 02-B\n            </span>\n</div>\n<div class=\"p-space-md space-y-space-sm flex-1\">\n<h3 class=\"font-headline-md text-headline-md text-primary\">\n              수석 공학자 &amp; 비전 AI 5대 루브릭 검증 (PHYSICS AUDIT)\n            </h3>\n<div class=\"border-l border-outline-variant pl-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-primary uppercase\">Core Imperative:</div>\n<p class=\"font-body-md text-body-md text-on-surface\">\n                흐릿하고 주관적인 연출 사진을 전면 폐기하고, 1:1 기하학 치수선, 인장 벡터, 열역학 단면을 갖춘 정밀 SVG 청사진만 발행.\n              </p>\n</div>\n<div class=\"border-t border-outline-variant/60 pt-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">Technical Specification:</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant leading-relaxed\">\n                마찰 발화 시 회전축 마찰계수(μ), 서까래 결구부 허용 하중(kgf), 끓는점 및 비등 소독 열역학 공식(Rolling Boil Kinetics)을 공학적으로 정량화하여 오차율 0%의 물리적 유효성을 감사 통과한 내용만 등재합니다.\n              </p>\n</div>\n</div>\n<div class=\"px-space-md py-space-xs border-t border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-outline flex justify-between\">\n<span>METRIC: STRUCTURAL ENGINEERING</span>\n<span class=\"text-primary font-bold\">STRESS TEST AUDITED</span>\n</div>\n</div>\n<!-- PILLAR 03 -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between\">\n<div class=\"p-space-md border-b border-outline-variant bg-surface-container flex justify-between items-center\">\n<span class=\"font-label-md text-label-md text-primary font-bold\">PILLAR 03 // 5-DIMENSION POSTING REVIEW</span>\n<span class=\"border border-outline-variant bg-surface-container-lowest px-space-xs py-0.5 font-label-sm text-label-sm text-outline\">\n              RULE 03-C\n            </span>\n</div>\n<div class=\"p-space-md space-y-space-sm flex-1\">\n<h3 class=\"font-headline-md text-headline-md text-primary\">\n              5차원 안전 레드팀 및 다면 사후 평가 (SAFETY PROTOCOL)\n            </h3>\n<div class=\"border-l border-outline-variant pl-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-primary uppercase\">Core Imperative:</div>\n<p class=\"font-body-md text-body-md text-on-surface\">\n                단 하나의 치명적 독성/골절/저체온증 사고도 허용하지 않는 사전 Red-Team 모의 침투 및 생체 위해성 평가.\n              </p>\n</div>\n<div class=\"border-t border-outline-variant/60 pt-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">Technical Specification:</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant leading-relaxed\">\n                모든 매뉴얼은 5단계 필수 인증 관문을 거칩니다: [01 생체 안전성] [02 시각·청각·촉각 오감 재현성] [03 학술 논문 E-E-A-T 검증] [04 7개국어 번역 표준화] [05 글로벌 법무·의료 규격 심의]. 단 1개 항목 결함 시 발행 영구 거부.\n              </p>\n</div>\n</div>\n<div class=\"px-space-md py-space-xs border-t border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-outline flex justify-between\">\n<span>METRIC: RED-TEAM REJECTION RATE</span>\n<span class=\"text-primary font-bold\">78.4% HIGH-BARRIER</span>\n</div>\n</div>\n<!-- PILLAR 04 -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between\">\n<div class=\"p-space-md border-b border-outline-variant bg-surface-container flex justify-between items-center\">\n<span class=\"font-label-md text-label-md text-primary font-bold\">PILLAR 04 // PWA ZERO-NET PERSISTENCE</span>\n<span class=\"border border-outline-variant bg-surface-container-lowest px-space-xs py-0.5 font-label-sm text-label-sm text-outline\">\n              RULE 04-D\n            </span>\n</div>\n<div class=\"p-space-md space-y-space-sm flex-1\">\n<h3 class=\"font-headline-md text-headline-md text-primary\">\n              완전 통신 두절 환경 100% 오프라인 작동 (DETERMINISTIC PWA)\n            </h3>\n<div class=\"border-l border-outline-variant pl-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-primary uppercase\">Core Imperative:</div>\n<p class=\"font-body-md text-body-md text-on-surface\">\n                원격지 서버 의존도 0%. 단 1회 브라우저 접속으로 IndexedDB 및 Service Worker Cache에 영구 하드코딩 저장.\n              </p>\n</div>\n<div class=\"border-t border-outline-variant/60 pt-space-sm space-y-1\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">Technical Specification:</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant leading-relaxed\">\n                EMP 전자기 펄스 공격, 해저 광케이블 절단, 정전 및 기지국 파괴 상황에서도 비행기 모드 상태로 전체 청사진과 매뉴얼이 0.01초 내 즉각 응답합니다. 자바스크립트 프레임워크 오버헤드를 배제한 경량화 아키텍처.\n              </p>\n</div>\n</div>\n<div class=\"px-space-md py-space-xs border-t border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-outline flex justify-between\">\n<span>METRIC: OFFLINE READINESS</span>\n<span class=\"text-primary font-bold\">DETERMINISTIC CACHED</span>\n</div>\n</div>\n</div>\n</section>\n<!-- 03 EDITORIAL TEAM & VERIFICATION COMMITTEE -->\n<section class=\"space-y-space-md\">\n<div class=\"border-b border-outline-variant pb-space-sm\">\n<span class=\"font-label-sm text-label-sm text-outline uppercase\">[E-E-A-T AUTHORSHIP // VERIFICATION COMMITTEE]</span>\n<h2 class=\"font-headline-lg text-headline-lg text-primary uppercase\">수석 편찬 및 현장 검증 위원회</h2>\n</div>\n<div class=\"grid grid-cols-1 md:grid-cols-2 gap-space-md\">\n<!-- CARD 1: FIELD ARCHEOLOGY -->\n<div class=\"border border-outline-variant bg-surface-container-low p-space-md md:p-space-lg space-y-space-md\">\n<div class=\"flex items-start justify-between border-b border-outline-variant pb-space-sm\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline uppercase\">CODE: LEAD-EXPEDITION-01</span>\n<h3 class=\"font-headline-md text-headline-md text-primary mt-1\">\n                야전 탐사 및 원시 인류학 수석 연구관\n              </h3>\n<p class=\"font-label-sm text-label-sm text-on-surface-variant\">Field Reconnaissance &amp; Primitive Archaeology Lead</p>\n</div>\n<span class=\"material-symbols-outlined text-primary\">hardware</span>\n</div>\n<div class=\"space-y-space-sm\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">OPERATIONAL BACKGROUND &amp; CLEARANCE</div>\n<p class=\"font-body-md text-body-md text-on-surface mt-1 leading-relaxed\">\n                구석기 및 신석기 원시 도구 제작 실증 20년. 극한지(동토/아열대 밀림) 무도구 단독 생존 120일 연속 검증 총괄 책임자. 전세계 고고학 발굴지 출토 석기 마이크로웨어(마모흔) 패턴 데이터베이스 구축.\n              </p>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<span class=\"font-label-sm text-label-sm text-primary uppercase block font-semibold mb-1\">\n                VERIFICATION DOCTRINE PRINCIPLE:\n              </span>\n<blockquote class=\"font-body-sm text-body-sm text-on-surface italic border-l-2 border-primary pl-space-sm\">\n                \"실제 자연 상태에서 맨손으로 원목을 베어 마찰열로 불을 피우고, 안전한 생수를 결로로 취득하지 못한 미검증 이론은 단 한 줄도 이 교범에 기록하지 않는다.\"\n              </blockquote>\n</div>\n</div>\n<div class=\"grid grid-cols-3 gap-space-xs pt-space-xs font-label-sm text-label-sm text-outline border-t border-outline-variant\">\n<div>EXPEDITION: <span class=\"text-primary font-bold\">120+ DAYS</span></div>\n<div>FIELD TESTS: <span class=\"text-primary font-bold\">480 CASES</span></div>\n<div>SURVIVAL RATE: <span class=\"text-primary font-bold\">100.0%</span></div>\n</div>\n</div>\n<!-- CARD 2: MECHANICAL & BIOCHEMICAL -->\n<div class=\"border border-outline-variant bg-surface-container-low p-space-md md:p-space-lg space-y-space-md\">\n<div class=\"flex items-start justify-between border-b border-outline-variant pb-space-sm\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline uppercase\">CODE: LEAD-PHYSICS-02</span>\n<h3 class=\"font-headline-md text-headline-md text-primary mt-1\">\n                기계 공학 및 생체 화학 검증 위원\n              </h3>\n<p class=\"font-label-sm text-label-sm text-on-surface-variant\">Mechanical Blueprint &amp; Biochemical Thermodynamics Lead</p>\n</div>\n<span class=\"material-symbols-outlined text-primary\">square_foot</span>\n</div>\n<div class=\"space-y-space-sm\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">OPERATIONAL BACKGROUND &amp; CLEARANCE</div>\n<p class=\"font-body-md text-body-md text-on-surface mt-1 leading-relaxed\">\n                공학 박사(열역학 전공). 활비비(Bow Drill) 마찰 발화 열량 해석, 목질부 수종별 파단 계수(Modulus of Rupture) 구조 공학 시뮬레이션, 참나무 건류 열분해(Pyrolysis) 숯 제조 및 수질 정화 동역학 모델링.\n              </p>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-sm\">\n<span class=\"font-label-sm text-label-sm text-primary uppercase block font-semibold mb-1\">\n                VERIFICATION DOCTRINE PRINCIPLE:\n              </span>\n<blockquote class=\"font-body-sm text-body-sm text-on-surface italic border-l-2 border-primary pl-space-sm\">\n                \"자연 법칙에 위배되는 민간요법을 철저히 배제하고, 열역학 전달 방정식과 병원성 미생물 사멸 동역학(Kill Kinetics)으로 생존과 치유의 가능성을 수학적으로 증명한다.\"\n              </blockquote>\n</div>\n</div>\n<div class=\"grid grid-cols-3 gap-space-xs pt-space-xs font-label-sm text-label-sm text-outline border-t border-outline-variant\">\n<div>STRESS MODELS: <span class=\"text-primary font-bold\">1,240 SIMS</span></div>\n<div>PATHOGEN D/V: <span class=\"text-primary font-bold\">6-LOG RED</span></div>\n<div>CAD ACCURACY: <span class=\"text-primary font-bold\">±0.05 mm</span></div>\n</div>\n</div>\n</div>\n</section>\n<!-- 04 TECHNICAL SPECIFICATIONS & OPEN SOURCE MANIFESTO -->\n<section class=\"border border-outline-variant bg-surface-container-lowest p-space-md md:p-space-xl space-y-space-lg\">\n<div class=\"border-b border-outline-variant pb-space-sm flex flex-col md:flex-row md:items-center justify-between gap-2\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline uppercase\">[INFRASTRUCTURE // ARCHITECTURAL SPECS]</span>\n<h2 class=\"font-headline-lg text-headline-lg text-primary uppercase\">기술 사양 및 오픈소스 배포 헌장</h2>\n</div>\n<div class=\"font-label-sm text-label-sm text-primary px-space-xs py-1 border border-outline-variant bg-surface-container-high\">\n          DISTRIBUTION MODEL: PUBLIC DOMAIN INFRASTRUCTURE\n        </div>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-3 gap-space-md\">\n<!-- SPEC 1 -->\n<div class=\"space-y-space-xs border border-outline-variant bg-surface-container p-space-md\">\n<div class=\"flex items-center gap-2 text-primary font-label-md text-label-md font-bold\">\n<span class=\"material-symbols-outlined\">menu_book</span>\n            01 // DATA ARCHITECTURE (SSOT)\n          </div>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            Git 기반의 단일 진실 공급원(Single Source of Truth) 체계. \n          </p>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n            모든 청사진과 지침은 정형화된 JSON Schema와 일반 텍스트 Markdown으로 영구 보존됩니다. 독점 포맷 소프트웨어 없이도 50년 후 구형 단말기에서 즉각 파싱 가능합니다.\n          </p>\n</div>\n<!-- SPEC 2 -->\n<div class=\"space-y-space-xs border border-outline-variant bg-surface-container p-space-md\">\n<div class=\"flex items-center gap-2 text-primary font-label-md text-label-md font-bold\">\n<span class=\"material-symbols-outlined\">monitor_heart</span>\n            02 // HUMANITARIAN CC0 LICENSE\n          </div>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            MIT / Creative Commons Zero (CC0) 인류 공용 도메인.\n          </p>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n            상업적 저작권 장벽 없이 전 인류가 무상으로 복사, 인쇄, 번역, 개작 및 오프라인 배포할 수 있습니다. 지식의 독점은 재난 상황에서 살인과 같습니다.\n          </p>\n</div>\n<!-- SPEC 3 -->\n<div class=\"space-y-space-xs border border-outline-variant bg-surface-container p-space-md\">\n<div class=\"flex items-center gap-2 text-primary font-label-md text-label-md font-bold\">\n<span class=\"material-symbols-outlined\">print</span>\n            03 // FIELD PRINT READINESS\n          </div>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            잉크 절약형 초고대비 모노크롬 (A4/Letter Pocket Guide).\n          </p>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n            모든 도표는 흑백 레이저 프린터 및 복사기에서 번짐 없이 100% 식별 가능한 단색 벡터 선화로 렌더링되며, 원클릭 비상 인쇄용 PDF 출력을 기본 탑재합니다.\n          </p>\n</div>\n</div>\n<!-- Live Ledger Log -->\n<div class=\"border border-outline-variant bg-surface-container-low font-label-sm text-label-sm\">\n<div class=\"p-space-sm border-b border-outline-variant bg-surface-container flex justify-between items-center text-primary font-semibold\">\n<span>SYSTEM INTEGRITY &amp; DISPERSAL REGISTRY</span>\n<span>BUILD: 2026.11-RELEASE-LTS</span>\n</div>\n<div class=\"divide-y divide-outline-variant/40\">\n<div class=\"p-space-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 hover:bg-surface-container-high\">\n<span class=\"text-on-surface\">CORE_PROTOCOL_SHA256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</span>\n<span class=\"text-primary font-bold\">[VERIFIED]</span>\n</div>\n<div class=\"p-space-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 hover:bg-surface-container-high\">\n<span class=\"text-on-surface\">OFFLINE_BUNDLE_SIZE: 24.81 MB (ALL SCHEMATICS + FULL HIGH-RES VECTORS INCLUDED)</span>\n<span class=\"text-primary font-bold\">[CACHED]</span>\n</div>\n<div class=\"p-space-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 hover:bg-surface-container-high\">\n<span class=\"text-on-surface\">INTERNET_ACCESS_REQUIRED: FALSE FOR CORE MANUALS (100% OFFLINE PWA // OPTIONAL CLOUD FEEDBACK)</span>\n<span class=\"text-primary font-bold\">[AIR-GAPPED PASS]</span>\n</div>\n</div>\n</div>\n</section>\n</main>";
+export const ABOUT_MAIN_CONTENT = `
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
-export const PRIVACY_MAIN_CONTENT = "<main class=\"max-w-7xl mx-auto px-4 md:px-margin-desktop py-space-lg space-y-space-xl\">\n<!-- DOCUMENT HERO SECTION -->\n<section class=\"border border-outline-variant bg-surface-container-lowest p-6 md:p-8 space-y-6 relative overflow-hidden technical-grid\">\n<div class=\"flex flex-wrap justify-between items-start gap-4\">\n<div class=\"inline-flex items-center gap-2 border border-outline-variant bg-surface-container px-2.5 py-1\">\n<span class=\"material-symbols-outlined text-amber-500 text-[14px]\">verified_user</span>\n<span class=\"font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-bold\">\n            REGULATORY COMPLIANCE PROTOCOL // PRIVACY-SPEC-2026.10\n          </span>\n</div>\n<div class=\"font-label-sm text-label-sm text-outline border border-outline-variant px-2 py-1 bg-surface-dim\">\n          REVISION: POST-COLLAPSE DOCTRINE v2.4\n        </div>\n</div>\n<div class=\"space-y-3\">\n<h1 class=\"font-headline-xl text-headline-xl md:text-headline-xl font-bold tracking-tight text-primary uppercase\">\n          ZERO PERSONAL DATA HARVESTING DOCTRINE\n        </h1>\n<p class=\"font-headline-md text-headline-md text-secondary\">\n          개인 식별 정보 제로 수집 헌장 및 오프라인 생존 로컬 텔레메트리 보증서\n        </p>\n</div>\n<!-- MISSION STATEMENT BOX -->\n<div class=\"border-l-2 border-primary bg-surface-container-low p-4 md:p-5\">\n<div class=\"font-label-md text-label-md uppercase text-primary font-bold mb-1\">\n          [CRITICAL MANIFESTO // 핵심 선언문]\n        </div>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          본 생존 교범(SURVIVAL PROTOCOL // DOC-089)은 대규모 전력망 붕괴, 통신 두절, 극단적 비상 재난 환경에서도 인간의 생존을 지원하기 위해 설계된 오프라인 퍼스트 공공 매뉴얼입니다. 본 프로토콜은 <strong>철저한 Zero-PII(개인식별정보 제로) 원칙</strong>에 따라 구축되었습니다. \n          어떠한 형태의 회원가입, 실명, 주민등록번호, 연락처, 기기 고유 식별자, 결제 정보도 일체 요구하거나 수집·저장하지 않습니다. 귀하의 디지털 익명성은 시스템 수준에서 100% 영구 보장됩니다.\n        </p>\n</div>\n<!-- 4-BOX TELEMETRY SPECIFICATION MATRIX -->\n<div class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2\" id=\"matrix\">\n<!-- Metric 1 -->\n<div class=\"border border-outline-variant bg-surface-container p-4 flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1\">INDEX 01 // METRIC</div>\n<div class=\"font-headline-md text-headline-md text-emerald-400 font-bold mb-2\">[PII: 0.00%]</div>\n<div class=\"font-label-md text-label-md text-primary font-semibold mb-1\">식별 정보 수집 전무</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">계정, 실명, 연락처, 암호 등 사용자 신원 데이터를 원천 수집하지 않음.</p>\n</div>\n<div class=\"mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline\">\n            STATUS: ACTIVE ENFORCED\n          </div>\n</div>\n<!-- Metric 2 -->\n<div class=\"border border-outline-variant bg-surface-container p-4 flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1\">INDEX 02 // ARCHITECTURE</div>\n<div class=\"font-headline-md text-headline-md text-primary font-bold mb-2\">[LOCAL FIRST]</div>\n<div class=\"font-label-md text-label-md text-primary font-semibold mb-1\">로컬 샌드박스 격리</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">체크리스트, 언어·테마 설정 등 모든 개인 설정 데이터는 브라우저 내부 IndexedDB/Cache에만 격리.</p>\n</div>\n<div class=\"mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline\">\n            STORAGE: AIR-GAPPED\n          </div>\n</div>\n<!-- Metric 3 -->\n<div class=\"border border-outline-variant bg-surface-container p-4 flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1\">INDEX 03 // AD NETWORK</div>\n<div class=\"font-headline-md text-headline-md text-amber-400 font-bold mb-2\">[ADSENSE &amp; GA4]</div>\n<div class=\"font-label-md text-label-md text-primary font-semibold mb-1\">광고 규정 및 통계 준수</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">구글 게시자 정책 및 애드센스 규정을 준수하며 제3자 쿠키 거부권 완벽 제공.</p>\n</div>\n<div class=\"mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline\">\n            AUDIT: GOOGLE COMPLIANT\n          </div>\n</div>\n<!-- Metric 4 -->\n<div class=\"border border-outline-variant bg-surface-container p-4 flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1\">INDEX 04 // JURISDICTION</div>\n<div class=\"font-headline-md text-headline-md text-primary font-bold mb-2\">[GDPR / PWA SPEC]</div>\n<div class=\"font-label-md text-label-md text-primary font-semibold mb-1\">글로벌 법적 권리 보장</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">EU GDPR, 캘리포니아 CCPA 및 대한민국 개인정보보호법 기반 열람·삭제권 보장.</p>\n</div>\n<div class=\"mt-4 pt-2 border-t border-outline-variant font-label-sm text-label-sm text-outline\">\n            REVOCATION: INSTANT\n          </div>\n</div>\n</div>\n</section>\n<!-- SECTION 01: GOOGLE ADSENSE & THIRD-PARTY COOKIES -->\n<article class=\"border border-outline-variant bg-surface-container-lowest\" id=\"adsense\">\n<header class=\"border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold\">SEC-01</span>\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight\">\n            GOOGLE ADSENSE &amp; THIRD-PARTY COOKIES (구글 애드센스 맞춤형 광고 및 제3자 쿠키 규정)\n          </h2>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline\">[STATUS: MONITORED]</span>\n</header>\n<div class=\"p-6 md:p-8 space-y-6\">\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          본 플랫폼은 서버 호스팅 유지 비용 및 오프라인 배포 CDN 대역폭 비용을 충당하기 위해 Google AdSense를 이용할 수 있습니다. \n          Google을 포함한 제3자 공급업체는 사용자가 본 웹사이트 또는 다른 웹사이트를 이전에 방문한 정보를 바탕으로 맞춤형 광고를 게재하기 위해 쿠키(Cookie)를 사용합니다.\n        </p>\n<div class=\"space-y-4\">\n<div class=\"font-label-md text-label-md text-primary uppercase font-bold border-l-2 border-outline pl-2\">\n            광고 개인 최적화 및 제3자 공급업체 고지 (Google Publisher Policies)\n          </div>\n<ul class=\"space-y-2 font-body-sm text-body-sm text-on-surface-variant list-none pl-0\">\n<li class=\"flex items-start gap-2\">\n<span class=\"text-primary font-bold\">▪</span>\n<span><strong>광고 쿠키 사용:</strong> Google의 광고 쿠키를 통해 Google 및 그 파트너는 귀하의 방문 기록을 기반으로 관련성 높은 비상 물자 안내 및 일반 상업 광고를 표시할 수 있습니다.</span>\n</li>\n<li class=\"flex items-start gap-2\">\n<span class=\"text-primary font-bold\">▪</span>\n<span><strong>제3자 광고 네트워크:</strong> Google 공인 제3자 공급업체 또는 광고 네트워크의 쿠키 역시 트래픽 측정 및 광고 노출을 위해 활용될 수 있습니다.</span>\n</li>\n<li class=\"flex items-start gap-2\">\n<span class=\"text-primary font-bold\">▪</span>\n<span><strong>쿠키 거부권 (Opt-Out Protocol):</strong> 귀하는 언제든지 개인 맞춤 광고 수신을 거부할 수 있으며, 이 경우 일반 비맞춤형 광고만 노출됩니다.</span>\n</li>\n</ul>\n</div>\n<!-- TECHNICAL COOKIE SPECIFICATION TABLE -->\n<div class=\"border border-outline-variant bg-surface-container-low overflow-x-auto\">\n<table class=\"w-full text-left font-body-sm text-body-sm border-collapse\">\n<thead>\n<tr class=\"border-b border-outline-variant bg-surface-container font-label-sm text-label-sm text-primary uppercase\">\n<th class=\"p-3\">식별자 (Cookie Key)</th>\n<th class=\"p-3\">공급자</th>\n<th class=\"p-3\">목적 및 기능</th>\n<th class=\"p-3\">보존 기간</th>\n<th class=\"p-3\">차단 및 거부 프로토콜</th>\n</tr>\n</thead>\n<tbody class=\"divide-y divide-outline-variant font-label-md text-label-md\">\n<tr class=\"hover:bg-surface-container transition-none\">\n<td class=\"p-3 font-bold text-primary font-mono\">_gads, _gac_gb</td>\n<td class=\"p-3 text-on-surface\">Google LLC</td>\n<td class=\"p-3 text-on-surface-variant\">광고 게재 빈도 제어 및 광고 사기 방지</td>\n<td class=\"p-3 text-on-surface\">최대 13개월</td>\n<td class=\"p-3 text-emerald-400\">구글 광고 설정 차단 가능</td>\n</tr>\n<tr class=\"hover:bg-surface-container transition-none\">\n<td class=\"p-3 font-bold text-primary font-mono\">IDE / DSID</td>\n<td class=\"p-3 text-on-surface\">Doubleclick.net</td>\n<td class=\"p-3 text-on-surface-variant\">타사 도메인 간 타겟팅 광고 및 전환 분석</td>\n<td class=\"p-3 text-on-surface\">1년 (갱신형)</td>\n<td class=\"p-3 text-emerald-400\">AboutAds.info 옵트아웃</td>\n</tr>\n<tr class=\"hover:bg-surface-container transition-none\">\n<td class=\"p-3 font-bold text-primary font-mono\">_ga, _ga_*</td>\n<td class=\"p-3 text-on-surface\">Google Analytics</td>\n<td class=\"p-3 text-on-surface-variant\">익명 트래픽 통계 및 이탈률 계산</td>\n<td class=\"p-3 text-on-surface\">2년 (비식별화)</td>\n<td class=\"p-3 text-emerald-400\">GA 차단 브라우저 부가기능</td>\n</tr>\n</tbody>\n</table>\n</div>\n<!-- OPT-OUT EXTERNAL ROUTE ACTIONS -->\n<div class=\"flex flex-wrap gap-3 pt-2\">\n<a class=\"border border-outline-variant bg-surface-container hover:bg-surface-container-high hover:border-primary text-primary px-4 py-2 font-label-md text-label-md uppercase transition-none inline-flex items-center gap-2\" href=\"https://adssettings.google.com\" rel=\"noopener noreferrer\" target=\"_blank\">\n<span>[EXECUTE] GOOGLE ADS SETTINGS (맞춤 광고 차단)</span>\n<span class=\"material-symbols-outlined text-[14px]\">open_in_new</span>\n</a>\n<a class=\"border border-outline-variant bg-surface-container hover:bg-surface-container-high hover:border-primary text-primary px-4 py-2 font-label-md text-label-md uppercase transition-none inline-flex items-center gap-2\" href=\"https://www.aboutads.info/choices\" rel=\"noopener noreferrer\" target=\"_blank\">\n<span>[EXECUTE] ABOUTADS.INFO OPT-OUT (제3자 광고 집합 거부)</span>\n<span class=\"material-symbols-outlined text-[14px]\">open_in_new</span>\n</a>\n</div>\n</div>\n</article>\n<!-- SECTION 02: GOOGLE ANALYTICS 4 & ANONYMIZED TRAFFIC -->\n<article class=\"border border-outline-variant bg-surface-container-lowest\" id=\"telemetry\">\n<header class=\"border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold\">SEC-02</span>\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight\">\n            GOOGLE ANALYTICS 4 &amp; ANONYMIZED TRAFFIC (GA4 익명 트래픽 통계 규정)\n          </h2>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline\">[IP ANONYMIZATION: TRUE]</span>\n</header>\n<div class=\"p-6 md:p-8 space-y-5\">\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          SURVIVAL PROTOCOL은 비상 상황 시 어떤 생존 기술 문서가 가장 많이 조회되는지, 정전 시 어떤 디바이스(스마트폰 저전력 브라우저, 전자책 단말기, 데스크톱)로 트래픽이 유입되는지 파악하기 위해 Google Analytics 4(GA4)를 제한적으로 가동합니다.\n        </p>\n<div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n<div class=\"border border-outline-variant bg-surface-container-low p-4 space-y-2\">\n<div class=\"font-label-md text-label-md text-primary font-bold uppercase flex items-center gap-1.5\">\n<span class=\"material-symbols-outlined text-emerald-400 text-[16px]\">security</span>\n              수집 목적 (Technical Telemetry)\n            </div>\n<ul class=\"text-body-sm text-on-surface-variant space-y-1 list-disc pl-4\">\n<li>국가/지역별 위기 발생 시 생존 매뉴얼 트래픽 폭주 모니터링</li>\n<li>대역폭 과부하 방지 및 서버 로드밸런싱 최적화</li>\n<li>평균 체류 시간 및 문서 가독성 검증</li>\n</ul>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-low p-4 space-y-2\">\n<div class=\"font-label-md text-label-md text-primary font-bold uppercase flex items-center gap-1.5\">\n<span class=\"material-symbols-outlined text-emerald-400 text-[16px]\">lock</span>\n              기술적 안전 조치 (Technical Safeguards)\n            </div>\n<ul class=\"text-body-sm text-on-surface-variant space-y-1 list-disc pl-4\">\n<li><strong>IP Anonymization:</strong> 전송 즉시 마지막 옥텟(Octet) 마스킹 처리</li>\n<li>사용자 식별자(User-ID) 비활성화 및 기기 지문 채취(Fingerprinting) 금지</li>\n<li>Google 신호 기반 데이터(Google Signals) 수집 기능 비활성화</li>\n</ul>\n</div>\n</div>\n</div>\n</article>\n<!-- SECTION 03: FIREBASE REALTIME TELEMETRY -->\n<article class=\"border border-outline-variant bg-surface-container-lowest\">\n<header class=\"border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold\">SEC-03</span>\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight\">\n            FIREBASE REALTIME TELEMETRY (익명 카운터 및 생존 확인 지표)\n          </h2>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline\">[STATELESS COUNTER]</span>\n</header>\n<div class=\"p-6 md:p-8 space-y-4\">\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          본 플랫폼의 문서별 [생존 확인 완료] 버튼, 실시간 열람 카운터 및 익명 생존자 피드백(댓글)은 Google Cloud Firebase Realtime Database를 통해 개인 식별 정보(PII) 없이 작동합니다.\n        </p>\n<div class=\"border border-outline-variant bg-surface-container p-4 font-mono text-body-sm space-y-2 text-on-surface\">\n<div class=\"text-outline font-label-sm text-label-sm\">// FIREBASE TELEMETRY PAYLOAD SCHEMA</div>\n<div class=\"text-primary\">{</div>\n<div class=\"pl-4 text-emerald-400\">\"document_id\": \"DOC-089-RIGGING\",</div>\n<div class=\"pl-4 text-emerald-400\">\"timestamp\": 1774849200,</div>\n<div class=\"pl-4 text-emerald-400\">\"verified_survivors_count\": \"+1\"</div>\n<div class=\"text-primary\">}</div>\n<div class=\"text-outline font-label-sm text-label-sm\">// 클라이언트 IP, 쿠키, 하드웨어 UUID 등 메타데이터 일체 누락 전송</div>\n</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n          이 데이터베이스 트랜잭션에는 캔버스 해시나 하드웨어 지문(Fingerprinting) 메타데이터가 일체 첨부되지 않으며, 익명 피드백의 수정·삭제 권한 검증 역시 난수 토큰과 4자리 PIN을 결합한 단방향 SHA-256 해시(읽기 비공개 노드) 및 1회용 검증 토큰으로만 처리됩니다. 또한 사용자가 댓글의 [번역 보기] 버튼을 직접 클릭한 경우에 한하여, 해당 댓글 문자열만 외부 번역 API(<code>translate.googleapis.com</code> 및 폴백 <code>api.mymemory.translated.net</code>)로 전송되어 즉시 번역 후 브라우저 세션에만 임시 캐시됩니다.\n        </p>\n</div>\n</article>\n<!-- SECTION 04: PWA LOCAL STORAGE & CLIENT-SIDE CACHING -->\n<article class=\"border border-outline-variant bg-surface-container-lowest\" id=\"storage\">\n<header class=\"border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold\">SEC-04</span>\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight\">\n            PWA LOCAL STORAGE &amp; AIR-GAPPED CACHING (오프라인 캐시 및 브라우저 로컬 저장소)\n          </h2>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline\">[HARDWARE RESIDENCY: 100%]</span>\n</header>\n<div class=\"p-6 md:p-8 space-y-6\">\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          SURVIVAL PROTOCOL은 전자기 펄스(EMP) 또는 통신망 물리 단절 상태를 대비하여 Progressive Web App (PWA) 기술로 구동됩니다. \n          따라서 모든 필수 교범, 단계별 3D 벡터 청사진, 체크리스트 진행률, 비상 의약품 계산 결과는 사용자의 단말기 내부 저장소(LocalStorage 및 Cache Storage API)에만 물리적으로 저장됩니다.\n        </p>\n<div class=\"grid grid-cols-1 md:grid-cols-3 gap-3\">\n<div class=\"border border-outline-variant bg-surface-container p-4\">\n<div class=\"font-label-md text-label-md text-primary font-bold uppercase mb-1\">LOCALSTORAGE</div>\n<div class=\"font-label-sm text-label-sm text-emerald-400 mb-2\">[AIR-GAPPED SCOPE]</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">체크리스트 체크 여부, 다국어·테마 설정, 익명 댓글 소유권 난수 토큰(<code>ps_comment_device_token</code>) 및 로컬 캐시(<code>ps_comments_cache_*</code>).</p>\n</div>\n<div class=\"border border-outline-variant bg-surface-container p-4\">\n<div class=\"font-label-md text-label-md text-primary font-bold uppercase mb-1\">SERVICE WORKER</div>\n<div class=\"font-label-sm text-label-sm text-emerald-400 mb-2\">[OFFLINE ROUTING]</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">인터넷 단절 감지 시 즉각 로컬 캐시 라우팅 모드로 자동 전환하여 무제한 오프라인 열람 보장.</p>\n</div>\n<div class=\"border border-outline-variant bg-surface-container p-4\">\n<div class=\"font-label-md text-label-md text-primary font-bold uppercase mb-1\">CACHE STORAGE</div>\n<div class=\"font-label-sm text-label-sm text-emerald-400 mb-2\">[STATIC VECTOR BLUEPRINTS]</div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">폰트, SVG 테크니컬 드로잉, 응급 수술 매뉴얼 정적 에셋의 무손실 로컬 보관.</p>\n</div>\n</div>\n<div class=\"border-l-2 border-amber-500 bg-surface-container-low p-4 font-body-sm text-body-sm text-on-surface\">\n<strong>외부 전송 불가 보증 (Exfiltration Zero):</strong> \n          귀하의 단말기 브라우저에 저장된 생존 매뉴얼의 진행 기록과 설정값은 외부 중앙 서버로 재전송되거나 싱크되지 않습니다. 귀하가 브라우저를 닫거나 단말기를 파기하면 해당 기록은 완벽히 소멸됩니다.\n        </div>\n</div>\n</article>\n<!-- SECTION 05: DATA SUBJECT RIGHTS & HARD PURGE -->\n<article class=\"border border-outline-variant bg-surface-container-lowest\" id=\"rights\">\n<header class=\"border-b border-outline-variant bg-surface-container px-4 md:px-6 py-3 flex flex-wrap justify-between items-center gap-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-sm text-label-sm px-1.5 py-0.5 bg-primary text-surface-container-lowest font-bold\">SEC-05</span>\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase font-bold tracking-tight\">\n            DATA SUBJECT RIGHTS &amp; HARD PURGE (이용자의 권리 및 데이터 삭제·거부권)\n          </h2>\n</div>\n<span class=\"font-label-sm text-label-sm text-emerald-400\">[RIGHT TO ERASURE]</span>\n</header>\n<div class=\"p-6 md:p-8 space-y-6\">\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n          귀하는 대한민국 개인정보보호법 제35조~제37조, EU GDPR 제17조(잊힐 권리/삭제권), 캘리포니아 CCPA에 의거하여 당 플랫폼에 저장된 로컬 데이터 및 캐시를 언제든지 열람, 거부, 즉각 삭제할 권리가 있습니다. \n          중앙 수집 서버가 없으므로 별도의 고객센터 승인 절차 없이, 귀하는 본 화면에서 단 1회의 물리적 클릭으로 로컬 샌드박스를 완벽 파기할 수 있습니다.\n        </p>\n<!-- HARD PURGE INTERACTIVE MODULE -->\n<div class=\"border border-outline bg-surface-container-low p-5 space-y-4\">\n<div class=\"flex flex-col md:flex-row md:items-center justify-between gap-4\">\n<div class=\"space-y-1\">\n<div class=\"font-label-md text-label-md uppercase text-primary font-bold flex items-center gap-2\">\n<span class=\"material-symbols-outlined text-rose-500 text-[18px]\">delete_forever</span>\n                클라이언트 로컬 캐시 및 브라우저 세션 영구 파기 (HARD PURGE TRIGGER)\n              </div>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                클릭 시 본 브라우저에 적재된 LocalStorage, SessionStorage 및 서비스 워커 Cache Registry를 즉각 포맷합니다. (주의: 초기화 시 익명 댓글 소유권 난수 토큰도 함께 파기되므로, 이전에 작성한 댓글의 수정·삭제가 필요한 경우 초기화 전에 먼저 삭제하십시오.)\n              </p>\n</div>\n<button class=\"border border-rose-600 bg-surface text-rose-400 hover:bg-rose-600 hover:text-black font-label-md text-label-md font-bold px-5 py-3 uppercase tracking-wider transition-none flex items-center justify-center gap-2 shrink-0\" id=\"purgeBtn\" onclick=\"executeHardPurge()\">\n<span class=\"material-symbols-outlined text-[18px]\">dangerous</span>\n<span>[로컬 데이터 즉각 초기화 (PURGE STORAGE)]</span>\n</button>\n</div>\n<div class=\"hidden p-3 border border-emerald-500 bg-surface-dim font-label-sm text-label-sm text-emerald-400 flex items-center gap-2\" id=\"purgeStatus\">\n<span class=\"material-symbols-outlined text-[16px]\">check_circle</span>\n<span>STATUS: ALL CLIENT-SIDE STORAGE &amp; LOCAL DATA ERASED SUCCESSFULLY. SYSTEM STANDBY.</span>\n</div>\n</div>\n</div>\n</article>\n<!-- DATA CONTROLLER & PHYSICAL HOSTING INFRASTRUCTURE -->\n<section class=\"border border-outline-variant bg-surface-container-lowest p-6 md:p-8 space-y-6\">\n<div class=\"border-b border-outline-variant pb-3 flex justify-between items-center\">\n<h3 class=\"font-headline-md text-headline-md text-primary uppercase font-bold\">\n          DATA CONTROLLER &amp; TECHNICAL DISCLOSURE (책임자 및 호스팅 인프라)\n        </h3>\n<span class=\"font-label-sm text-label-sm text-outline\">[OPEN REPOSITORY]</span>\n</div>\n<div class=\"grid grid-cols-1 md:grid-cols-3 gap-6 font-body-sm text-body-sm\">\n<div class=\"space-y-2 border-l border-outline-variant pl-4\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">01 // DATA PROTECTION OFFICER</div>\n<div class=\"text-primary font-bold\">생존 프로토콜 익명성 감독관</div>\n<div class=\"text-on-surface-variant font-mono\">CHANNEL: privacy@survival-protocol.com</div>\n<div class=\"text-on-surface-variant\">GDPR Art. 37 &amp; 대한민국 개인정보보호책임자</div>\n</div>\n<div class=\"space-y-2 border-l border-outline-variant pl-4\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">02 // PHYSICAL HOSTING NETWORK</div>\n<div class=\"text-primary font-bold\">Vercel Edge &amp; GitHub Pages</div>\n<div class=\"text-on-surface-variant\">Anycast Global Edge Network / Serverless Runtime</div>\n<div class=\"text-on-surface-variant\">미국 캘리포니아 및 전 세계 분산 CDN 노드</div>\n</div>\n<div class=\"space-y-2 border-l border-outline-variant pl-4\">\n<div class=\"font-label-sm text-label-sm text-outline uppercase\">03 // LEGAL DOCTRINE &amp; LICENSE</div>\n<div class=\"text-primary font-bold\">인도주의 비상 공공 저작물</div>\n<div class=\"text-on-surface-variant\">CC0 1.0 Universal (Public Domain Dedication)</div>\n<div class=\"text-on-surface-variant\">재난 시 상업·비상업 무제한 복제 및 배포 승인</div>\n</div>\n</div>\n</section>\n<!-- AIR-GAPPED VERIFICATION BADGE -->\n<div class=\"border border-outline-variant bg-surface-container-low p-4 flex flex-col sm:flex-row justify-between items-center gap-3 font-label-sm text-label-sm\">\n<div class=\"flex items-center space-x-3 text-on-surface\">\n<span class=\"w-3 h-3 bg-emerald-500 inline-block\"></span>\n<span>SECURITY VERIFICATION: ZERO TRACKERS BEYOND DECLARED GOOGLE ADSENSE &amp; GA4.</span>\n</div>\n<div class=\"text-outline font-mono\">\n        NEXT AUDIT CYCLE: 2026.Q4 // PWA CACHE VERIFIED\n      </div>\n</div>\n</main>";
+  <!-- 히어로 헤더 카드 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-[#fde68a] px-2.5 py-1">
+        <span aria-hidden="true" class="w-1.5 h-1.5 bg-emerald-400"></span>
+        <span>공익 재난 대비 가이드 소개 · 오프라인 열람 지원</span>
+      </div>
+      <span class="font-mono text-[11px] text-neutral-400">
+        CC0 1.0 공공 도메인 · 무료 개방
+      </span>
+    </div>
 
-export const TERMS_MAIN_CONTENT = "<main class=\"max-w-[1536px] mx-auto px-margin-desktop py-space-xl space-y-space-xl\">\n<!-- Hero Header Block -->\n<div class=\"border border-outline-variant bg-surface p-space-lg relative\">\n<!-- Corner Accents -->\n<div class=\"absolute -top-[1px] -left-[1px] text-primary font-mono text-[10px] leading-none select-none\">+</div>\n<div class=\"absolute -top-[1px] -right-[1px] text-primary font-mono text-[10px] leading-none select-none\">+</div>\n<div class=\"absolute -bottom-[1px] -left-[1px] text-primary font-mono text-[10px] leading-none select-none\">+</div>\n<div class=\"absolute -bottom-[1px] -right-[1px] text-primary font-mono text-[10px] leading-none select-none\">+</div>\n<!-- Protocol Metadata Header -->\n<div class=\"flex flex-wrap items-center justify-between pb-space-md border-b border-outline-variant gap-2\">\n<div class=\"flex items-center space-x-space-sm flex-wrap\">\n<span class=\"bg-surface-container-high border border-outline-variant px-space-sm py-space-xs font-label-sm text-label-sm text-primary tracking-wider uppercase\">\n            [REGULATORY COMPLIANCE PROTOCOL // TERMS-SPEC-2026.10]\n          </span>\n<span class=\"font-label-sm text-label-sm text-outline px-space-xs\">\n            DOC_REF: POL-901-REV24\n          </span>\n</div>\n<div class=\"font-label-sm text-label-sm text-on-surface-variant\">\n          REVISION: POST-COLLAPSE DOCTRINE v2.4\n        </div>\n</div>\n<!-- Main Headline -->\n<div class=\"pt-space-lg pb-space-md\">\n<h1 class=\"font-headline-xl text-headline-xl tracking-tight text-primary uppercase\">\n          SURVIVAL EDUCATION &amp; SAFETY LIABILITY LIMITATION DOCTRINE\n        </h1>\n<p class=\"font-headline-md text-headline-md text-on-surface-variant mt-space-xs\">\n          재난 대비 생존 교육 및 야전 안전 면책 조항\n        </p>\n</div>\n<!-- Core Mandatory Notice Warning Box -->\n<div class=\"mt-space-md border border-outline-variant bg-surface-container-lowest p-space-md relative border-l-4 border-l-primary\">\n<div class=\"flex items-center space-x-space-xs font-label-md text-label-md text-primary font-bold uppercase tracking-wider mb-space-sm\">\n<span class=\"material-symbols-outlined text-[16px] text-primary\">warning</span>\n<span>[CRITICAL MANDATORY NOTICE // 핵심 면책 선언문]</span>\n</div>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed text-justify\">\n          본 생존 교범(SURVIVAL PROTOCOL // DOC-089)은 국가 기간 인프라 마비, 전력망 붕괴, 전시 및 극한 야생 조난 상황에서 인간의 생명을 보존하기 위해 학술 및 야전 공학 연구 목적으로 편찬된 오픈소스 비영리 생존 기록서입니다. 본 교범에 수록된 모든 물리 화학적 메커니즘은 극한 환경 하의 학술 원리를 기반으로 하며, 평시 환경에서의 무단 야전 실습 시 발생할 수 있는 신체적 부상, 화재, 중독, 장비 손상 및 현행 산림보호법·환경보전법 위반에 대한 민·형사상 법적 책임은 전적으로 실행자 본인에게 있습니다.\n        </p>\n</div>\n</div>\n<!-- 4-Column Quick Metrics Grid -->\n<div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-outline-variant\">\n<!-- Metric 1 -->\n<div class=\"border-r border-b border-outline-variant p-space-md bg-surface flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs\">\n            INDEX 01 // NATURE\n          </div>\n<div class=\"font-headline-md text-headline-md text-primary tracking-tight font-mono uppercase\">\n            [NON-COMMERCIAL]\n          </div>\n</div>\n<div class=\"mt-space-md pt-space-xs border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant\">\n          공공 인도주의 비영리 연구 목적 100% 영구 귀속\n        </div>\n</div>\n<!-- Metric 2 -->\n<div class=\"border-r border-b border-outline-variant p-space-md bg-surface flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs\">\n            INDEX 02 // RISK PROFILE\n          </div>\n<div class=\"font-headline-md text-headline-md text-primary tracking-tight font-mono uppercase\">\n            [HIGH-RISK FIELD]\n          </div>\n</div>\n<div class=\"mt-space-md pt-space-xs border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant\">\n          야전 발화, 정수 여과, 출혈 지혈 및 응급 처치의 고위험성 고지\n        </div>\n</div>\n<!-- Metric 3 -->\n<div class=\"border-r border-b border-outline-variant p-space-md bg-surface flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs\">\n            INDEX 03 // WARRANTY\n          </div>\n<div class=\"font-headline-md text-headline-md text-primary tracking-tight font-mono uppercase\">\n            [ZERO WARRANTY]\n          </div>\n</div>\n<div class=\"mt-space-md pt-space-xs border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant\">\n          자연 환경 변수에 따른 생존 결과 무보증 원칙 명시\n        </div>\n</div>\n<!-- Metric 4 -->\n<div class=\"border-r border-b border-outline-variant p-space-md bg-surface flex flex-col justify-between\">\n<div>\n<div class=\"font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs\">\n            INDEX 04 // JURISDICTION\n          </div>\n<div class=\"font-headline-md text-headline-md text-primary tracking-tight font-mono uppercase\">\n            [OPEN DOCTRINE]\n          </div>\n</div>\n<div class=\"mt-space-md pt-space-xs border-t border-outline-variant/50 font-body-sm text-body-sm text-on-surface-variant\">\n          CC0 1.0 / MIT 오픈소스 및 무제한 오프라인 인쇄 배포\n        </div>\n</div>\n</div>\n<!-- ========================================== -->\n<!-- 4. 5-SECTION DETAILED LEGAL SPECIFICATION -->\n<!-- ========================================== -->\n<div class=\"space-y-space-lg\">\n<!-- Section Title Anchor -->\n<div class=\"flex items-center justify-between border-b border-outline-variant pb-space-xs\">\n<span class=\"font-label-sm text-label-sm uppercase tracking-widest text-primary flex items-center gap-2\">\n<span class=\"w-2 h-2 bg-primary inline-block\"></span>\n          ARTICLES OF PROTOCOL EXECUTION // 5 CODES OF COMPLIANCE\n        </span>\n<span class=\"font-label-sm text-label-sm text-outline font-mono\">\n          PARSER_READY: TRUE\n        </span>\n</div>\n<!-- SEC-01 -->\n<div class=\"border border-outline-variant bg-surface\">\n<!-- Module Header Rail -->\n<div class=\"px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between flex-wrap\">\n<div class=\"font-label-md text-label-md text-primary uppercase tracking-wider font-semibold\">\n            SEC-01 // NON-COMMERCIAL HUMANITARIAN PURPOSE\n          </div>\n<div class=\"flex items-center space-x-space-sm text-label-sm font-label-sm text-outline\">\n<span>CLEARANCE: GENERAL ACCESS</span>\n<span>//</span>\n<span>ARTICLE_ID: NH-01</span>\n</div>\n</div>\n<div class=\"p-space-lg space-y-space-md\">\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase\">\n            1. 공공 인도주의 목적 및 비영리 교육 원칙\n          </h2>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            인류 생존 지식의 공공재화 선언. 상업적 유료 결제벽(Paywall), 라이선스 제약, 광고 유료화를 원천 배제합니다. 본 시스템은 사회 기반 시설이 마비되거나 통신망이 단절된 비상 사태에서 모든 인류 구성원이 차별 없이 생존 원리를 습득할 수 있도록 편성되었습니다.\n          </p>\n<div class=\"grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs border-t border-outline-variant\">\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-md\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">CLAUSE 1.1 // PERPETUAL ZERO-COST ACCESS</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                어떠한 영리 기업, 재단, 개인도 본 교범의 내용을 유료 독점 상품화하거나 열람을 대가로 금전적 이익을 취득할 수 없습니다.\n              </p>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-md\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">CLAUSE 1.2 // PHYSICAL PRINT SOVEREIGNTY</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                재난 대비용 개인 제본, 방수지 인쇄, 비상 배낭 탑재용 오프라인 문서 출력은 어떠한 저작권 승인 절차 없이 무제한 허용됩니다.\n              </p>\n</div>\n</div>\n</div>\n</div>\n<!-- SEC-02 -->\n<div class=\"border border-outline-variant bg-surface\">\n<div class=\"px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between flex-wrap\">\n<div class=\"font-label-md text-label-md text-primary uppercase tracking-wider font-semibold flex items-center gap-2\">\n<span class=\"w-1.5 h-1.5 bg-primary\"></span>\n            SEC-02 // HIGH-RISK YMYL FIELD PRACTICE WARNING\n          </div>\n<div class=\"flex items-center space-x-space-sm text-label-sm font-label-sm text-outline\">\n<span class=\"text-primary font-bold\">[MANDATORY PROTOCOL]</span>\n<span>//</span>\n<span>ARTICLE_ID: FP-02</span>\n</div>\n</div>\n<div class=\"p-space-lg space-y-space-md\">\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase\">\n            2. 고위험 야전 실습 안전 수칙 및 법령 준수 의무\n          </h2>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            본 교범에 기술된 마찰열·집광 발화법, 급조 난로·필터 정수, 비상 지혈대 및 외상 응급 처치는 현장 통제력이 상실될 경우 화재 발생, 화학적 중독 또는 치명적 낙하 충격을 유발할 수 있는 고위험 행위입니다. 사용자는 실습 전후 아래 통제 수칙을 절대적으로 준수해야 합니다.\n          </p>\n<div class=\"space-y-space-xs pt-space-xs\">\n<div class=\"p-space-md bg-surface-container-lowest border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-2\">\n<div class=\"space-y-1\">\n<span class=\"font-label-sm text-label-sm text-primary font-mono font-bold block\">SUB-SEC 2.A // FIRE DISPERSAL PREVENTION (산불 및 비산 화재 통제)</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                  마찰열 발화 및 불씨 취급 시 주변 반경 5m 내 가연물(마른 솔잎, 낙엽)을 완벽히 제거해야 하며, 3중 잔류 잠열 소화(물 도포 → 모래 피복 → 심부 온도 40℃ 이하 확인)를 완료하지 않은 상태에서의 실습지 이탈을 절대 금지합니다.\n                </p>\n</div>\n<span class=\"font-label-sm text-label-sm text-primary border border-outline-variant px-space-xs py-0.5 whitespace-nowrap self-start md:self-auto\">MANDATORY</span>\n</div>\n<div class=\"p-space-md bg-surface-container-lowest border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-2\">\n<div class=\"space-y-1\">\n<span class=\"font-label-sm text-label-sm text-primary font-mono font-bold block\">SUB-SEC 2.B // TOXIC BOTANY &amp; ENCLOSED ASPHYXIATION (유독 수목 및 밀폐 질식 방호)</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                  옻나무속(Toxicodendron) 등 유독 수목 가공 시 발생하는 연기는 치명적인 기도 점막 손상을 일으킬 수 있습니다. 또한 텐트나 은신처 내부에서 생존 스토브 및 숯을 이용한 연소 행위 시 불완전 연소로 인한 일산화탄소(CO) 급성 중독 질식 위험을 엄격히 방지하십시오.\n                </p>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline border border-outline-variant px-space-xs py-0.5 whitespace-nowrap self-start md:self-auto\">CRITICAL RISK</span>\n</div>\n<div class=\"p-space-md bg-surface-container-lowest border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-2\">\n<div class=\"space-y-1\">\n<span class=\"font-label-sm text-label-sm text-primary font-mono font-bold block\">SUB-SEC 2.C // JURISDICTIONAL STATUTE ADHERENCE (평시 국내외 관계 법령 준수)</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                  현행 평시 환경에서는 「산림자원의 조성 및 관리에 관한 법률」, 「자연공원법」, 「야생생물 보호 및 관리에 관한 법률」이 우선 적용됩니다. 국가 지정 보호구역 내 무단 입산, 수목 벌채, 취사 및 덫 설치는 엄격한 형사 처벌 대상이며, 본 교범의 학술적 연구 기록은 불법 행위의 면책 사유가 될 수 없습니다.\n                </p>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline border border-outline-variant px-space-xs py-0.5 whitespace-nowrap self-start md:self-auto\">LEGAL ENFORCEMENT</span>\n</div>\n</div>\n</div>\n</div>\n<!-- SEC-03 -->\n<div class=\"border border-outline-variant bg-surface\">\n<div class=\"px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between flex-wrap\">\n<div class=\"font-label-md text-label-md text-primary uppercase tracking-wider font-semibold\">\n            SEC-03 // ZERO WARRANTY OF SURVIVAL OUTCOME\n          </div>\n<div class=\"flex items-center space-x-space-sm text-label-sm font-label-sm text-outline\">\n<span>LEGAL LIMITATION</span>\n<span>//</span>\n<span>ARTICLE_ID: ZW-03</span>\n</div>\n</div>\n<div class=\"p-space-lg space-y-space-md\">\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase\">\n            3. 생존 결과에 대한 무보증 원칙 (AS-IS BASIS)\n          </h2>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            극한 조난 상황에서의 생존 확률은 기온, 기압, 상대습도, 풍속, 지형 기복뿐만 아니라 작업자의 신체 대사량, 탈수율, 기저 질환, 사용 가능한 천연 재료의 세포질 밀도 등 통제 불가능한 자연 변수에 의해 결정됩니다.\n          </p>\n<div class=\"p-space-md border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant leading-relaxed\">\n            교범 내 기재된 수치, 각도, 도면, 여과재 비율은 통제된 시험 환경에서 도출된 <span class=\"text-primary font-mono font-semibold\">‘공학적 참조 모델(Engineering Baseline)’</span>에 불과하며, 어떠한 환경 조건에서도 특정 생존 결과를 100% 보증하지 않습니다. 편찬진 및 오픈소스 기여 그룹은 사용자의 야전 적용 실패로 인한 직·간접적 인명 손실, 장비 고장, 생리학적 쇼크에 대해 법적 구제 및 배상 책임을 지지 않습니다.\n          </div>\n</div>\n</div>\n<!-- SEC-04 -->\n<div class=\"border border-outline-variant bg-surface\">\n<div class=\"px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between flex-wrap\">\n<div class=\"font-label-md text-label-md text-primary uppercase tracking-wider font-semibold\">\n            SEC-04 // OPEN SOURCE DOCUMENTATION &amp; ATTRIBUTION\n          </div>\n<div class=\"flex items-center space-x-space-sm text-label-sm font-label-sm text-outline\">\n<span>PUBLIC DOMAIN DEDICATION</span>\n<span>//</span>\n<span>ARTICLE_ID: OS-04</span>\n</div>\n</div>\n<div class=\"p-space-lg space-y-space-md\">\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase\">\n            4. 오픈소스 라이선스 및 출처 표기 규준\n          </h2>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            본 문서의 텍스트, 벡터 다이어그램, 물리 역학 계산식은 <span class=\"text-primary font-mono font-bold\">Creative Commons CC0 1.0 Universal (Public Domain Dedication)</span> 및 <span class=\"text-primary font-mono font-bold\">MIT License</span>를 준용하여 영구적으로 인류 공공 지적 자산으로 귀속되었습니다.\n          </p>\n<div class=\"grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs\">\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">01 // REPRODUCTION</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                상업적·비영리적 가공, 번역, 압축 데이터베이스 재구축의 자유로운 허용.\n              </p>\n</div>\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">02 // ATTRIBUTION</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                ‘SURVIVAL PROTOCOL // DOC-089’ 원본 레포지토리 식별자의 명시적 표기 권장.\n              </p>\n</div>\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">03 // MIRRORING</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant\">\n                오프라인 LoRaWAN 망, 단파 라디오 전송 패킷, 마이크로필름 복제 무제한 허용.\n              </p>\n</div>\n</div>\n</div>\n</div>\n<!-- SEC-05 -->\n<div class=\"border border-outline-variant bg-surface\">\n<div class=\"px-space-md py-space-xs bg-surface-container border-b border-outline-variant flex items-center justify-between flex-wrap\">\n<div class=\"font-label-md text-label-md text-primary uppercase tracking-wider font-semibold\">\n            SEC-05 // AMENDMENT OF DOCTRINE &amp; PEER REVIEW\n          </div>\n<div class=\"flex items-center space-x-space-sm text-label-sm font-label-sm text-outline\">\n<span>INTEGRITY VERIFICATION</span>\n<span>//</span>\n<span>ARTICLE_ID: PR-05</span>\n</div>\n</div>\n<div class=\"p-space-lg space-y-space-md\">\n<h2 class=\"font-headline-md text-headline-md text-primary uppercase\">\n            5. 교범의 지속적 개정 및 레드팀 피어 리뷰\n          </h2>\n<p class=\"font-body-md text-body-md text-on-surface leading-relaxed\">\n            모든 생존 프로토콜은 고립 야전 환경에서의 실증 검증 데이터에 따라 가변적으로 업그레이드됩니다. 생존 연구원 및 독자 커뮤니티는 오류 보고 및 안전 마진 개선 제안을 제출할 수 있으며, 엄격한 레드팀 피어 리뷰(Red-Team Safety Audit)를 통과한 패치만이 다음 배포본에 병합됩니다. 또한 문서 하단 익명 현장 피드백(댓글)에는 외부 URL 링크, 불법·도박·성인 스팸, 타인의 개인정보(연락처·실명) 게시가 엄격히 금지되며, 다수(3회 이상)의 커뮤니티 신고 누적 시 자동 블라인드 및 무통보 삭제 처리됩니다.\n          </p>\n<div class=\"border-l-2 border-primary pl-space-md py-space-xs bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-primary block uppercase\">CONTINUOUS FIELD AUDIT PIPELINE</span>\n<span class=\"font-body-sm text-body-sm text-outline block mt-0.5\">\n              오차 발생 시 즉각적인 롤백 및 긴급 정오표(ERRATA) 발행 프로토콜 활성화.\n            </span>\n</div>\n</div>\n</div>\n</div>\n<!-- ========================================== -->\n<!-- 5. LEGAL REVIEW BOARD & CONTACT DISCLOSURE -->\n<!-- ========================================== -->\n<div class=\"border border-outline-variant bg-surface p-space-lg relative\">\n<div class=\"border-b border-outline-variant pb-space-xs mb-space-md flex justify-between items-center\">\n<span class=\"font-label-sm text-label-sm uppercase tracking-widest text-primary flex items-center gap-2\">\n<span class=\"w-2 h-2 bg-primary inline-block\"></span>\n          GOVERNANCE &amp; DIRECTORY DISCLOSURE // 법무 책임 부서 및 의견 수렴처\n        </span>\n<span class=\"font-label-sm text-label-sm text-outline font-mono\">[PUBLIC DIRECTORY]</span>\n</div>\n<div class=\"grid grid-cols-1 md:grid-cols-3 gap-space-md font-mono\">\n<!-- Review Board 1 -->\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block\">LEGAL REVIEW BOARD</span>\n<span class=\"font-label-md text-label-md text-primary font-bold block mt-1\">legal@survival-protocol.com</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant font-sans mt-space-xs\">\n            면책 조항 관련 문의, 라이선스 해석 질의, 국제 공공 도메인 법무 검토\n          </p>\n</div>\n<!-- Review Board 2 -->\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block\">HOSTING &amp; DISPERSAL</span>\n<span class=\"font-label-md text-label-md text-primary font-bold block mt-1\">Air-gapped Edge CDN &amp; PWA Local Sandbox</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant font-sans mt-space-xs\">\n            중앙 검열 불가능한 탈중앙화 P2P 오프라인 캐시 및 정적 자산 로컬 샌드박스\n          </p>\n</div>\n<!-- Review Board 3 -->\n<div class=\"border border-outline-variant p-space-md bg-surface-container-lowest\">\n<span class=\"font-label-sm text-label-sm text-outline block\">PEER AUDIT COMMITTEE</span>\n<span class=\"font-label-md text-label-md text-primary font-bold block mt-1\">Red-Team Safety Verification Directorate</span>\n<p class=\"font-body-sm text-body-sm text-on-surface-variant font-sans mt-space-xs\">\n            야전 안전 위험도 재평가 및 수치 검증 위원회 (반기별 정기 재실사)\n          </p>\n</div>\n</div>\n</div>\n</main>";
+    <div class="space-y-3">
+      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
+        <span class="hidden md:inline">운영 목적 및 </span>검증 체계
+      </h1>
+      <p class="font-body text-body-md text-neutral-300 leading-relaxed max-w-3xl">
+        재난·정전·단수·통신 두절 상황에 대비하는 과학 기반 공익 생존 가이드입니다.
+        특정 제품 홍보나 공포 조장 없이, 위기 상황에서 누구나 주변 생활 자재와 자연물을 활용해
+        안전하게 기본 생존 요소를 확보하는 실용 원리를 기록하고 무료로 공개합니다.
+      </p>
+    </div>
 
-export const CONTACT_MAIN_CONTENT = "<main class=\"w-full flex-grow px-margin-desktop py-space-xl max-w-7xl mx-auto space-y-space-xl\">\n<!-- 01 HERO SECTION: DISPATCH REGISTRY -->\n<section class=\"border border-outline-variant bg-surface-container-low p-space-lg relative\">\n<div class=\"flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-outline-variant pb-space-md mb-space-md\">\n<div>\n<div class=\"inline-flex items-center space-x-2 px-2 py-0.5 bg-surface-container-highest border border-outline text-emerald-400 font-label-sm text-label-sm mb-3\">\n<span class=\"w-1.5 h-1.5 bg-emerald-400\"></span>\n<span>[COMMS CHANNEL: OPEN // ENCRYPTED &amp; CLEARNET DUAL-BAND]</span>\n</div>\n<h1 class=\"font-headline-xl text-headline-xl text-primary tracking-tight uppercase\">\n            TACTICAL DISPATCH &amp; PEER REVIEW REGISTRY\n          </h1>\n<p class=\"font-headline-md text-headline-md text-on-surface-variant mt-1\">\n            야전 생존 기술 제보 및 긴급 통신 레지스트리\n          </p>\n</div>\n<div class=\"text-right font-label-sm text-label-sm text-on-surface-variant hidden md:block\">\n<p>REGISTRY REF: <span class=\"text-primary font-bold\">#DS-990-KR</span></p>\n<p>CIPHER: AES-256-GCM / ED25519</p>\n<p>LOC: AIR-GAPPED VAULT 04</p>\n</div>\n</div>\n<!-- Mission Statement Box -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-space-md font-body-md text-on-surface leading-relaxed mb-space-md\">\n<p class=\"text-primary font-label-sm text-label-sm uppercase tracking-wider text-outline mb-1.5\">\n          [OPERATIONAL MANDATE // 교범 운영 원칙]\n        </p>\n<p class=\"text-on-surface\">\n          An open humanitarian channel for field researchers, survivalists, and civil defense volunteers to report errata, submit verified primitive engineering protocols, and coordinate emergency offline archives.\n        </p>\n<p class=\"text-on-surface-variant mt-1.5\">\n          (현장 생존 연구원, 야전 탐사대원 및 민간 방재 자원봉사자를 위한 개방형 통신 채널입니다. 현장 검증된 원시 생존 기술 제안, 교범 오류 정정(Errata) 및 긴급 연대를 지원합니다.)\n        </p>\n</div>\n<!-- Quick Metric Badges in 4-Grid -->\n<div class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2\">\n<div class=\"border border-outline-variant bg-surface-container-lowest p-2.5 flex flex-col justify-between\">\n<span class=\"font-label-sm text-label-sm text-outline\">INDEX 01 // ENCRYPTION</span>\n<span class=\"font-label-md text-label-md text-primary font-bold mt-1\">[PGP 4096-BIT / ZERO-LOG]</span>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-2.5 flex flex-col justify-between\">\n<span class=\"font-label-sm text-label-sm text-outline\">INDEX 02 // CHANNELS</span>\n<span class=\"font-label-md text-label-md text-primary font-bold mt-1\">[3 DUAL-BAND PATHS]</span>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-2.5 flex flex-col justify-between\">\n<span class=\"font-label-sm text-label-sm text-outline\">INDEX 03 // AUDIT SLA</span>\n<span class=\"font-label-md text-label-md text-amber-300 font-bold mt-1\">[48H RED-TEAM REVIEW]</span>\n</div>\n<div class=\"border border-outline-variant bg-surface-container-lowest p-2.5 flex flex-col justify-between\">\n<span class=\"font-label-sm text-label-sm text-outline\">INDEX 04 // REPO</span>\n<span class=\"font-label-md text-label-md text-emerald-400 font-bold mt-1\">[CC0 / OPEN-SOURCE GIT]</span>\n</div>\n</div>\n</section>\n<!-- 02 3-COLUMN COMMUNICATIONS MATRIX -->\n<section class=\"space-y-space-sm\">\n<div class=\"flex items-center justify-between border-b border-outline-variant pb-2\">\n<div class=\"flex items-center space-x-2\">\n<span class=\"font-label-md text-label-md text-primary uppercase font-bold tracking-wider\">// DUAL-BAND COMMUNICATIONS MATRIX</span>\n<span class=\"font-label-sm text-label-sm text-on-surface-variant\">3 독립 수신 채널 연동</span>\n</div>\n<span class=\"font-label-sm text-label-sm text-outline hidden sm:inline\">[FAILOVER: HIGH-AVAILABILITY]</span>\n</div>\n<div class=\"grid grid-cols-1 lg:grid-cols-3 gap-space-md\">\n<!-- Column 01: Direct Field Dispatch -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between hover:border-outline\">\n<div class=\"border-b border-outline-variant px-space-md py-space-sm bg-surface-container flex items-center justify-between\">\n<span class=\"font-label-md text-label-md text-primary font-bold flex items-center space-x-2\">\n<span class=\"material-symbols-outlined text-base\">terminal</span>\n<span>CHANNEL 01 // DIRECT FIELD DISPATCH</span>\n</span>\n<span class=\"font-label-sm text-label-sm text-emerald-400\">[ONLINE]</span>\n</div>\n<div class=\"p-space-md space-y-space-md flex-grow font-body-sm\">\n<div class=\"font-label-sm text-label-sm text-on-surface-variant\">\n              (전자우편 및 보안 서신 - Field Inquiries &amp; Legal Audit)\n            </div>\n<!-- Email Endpoints -->\n<div class=\"space-y-2 border border-outline-variant bg-surface-container-lowest p-3\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline block\">GENERAL INQUIRIES:</span>\n<span class=\"font-label-md text-label-md text-primary select-all\">contact@survival-protocol.com</span>\n</div>\n<div class=\"pt-2 border-t border-outline-variant\">\n<span class=\"font-label-sm text-label-sm text-outline block\">SAFETY &amp; LEGAL AUDIT:</span>\n<span class=\"font-label-md text-label-md text-primary select-all\">legal@survival-protocol.com</span>\n</div>\n</div>\n<!-- PGP Fingerprint Box -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-3 space-y-1\">\n<span class=\"font-label-sm text-label-sm text-outline block\">PUBLIC PGP FINGERPRINT:</span>\n<p class=\"font-label-sm text-label-sm text-primary tracking-wider break-all select-all font-mono\">\n                B4E8 2901 A7D2 91F4 C821 00E3 9D4F C72A\n              </p>\n</div>\n<!-- SLA Note -->\n<div class=\"text-on-surface-variant\">\n<span class=\"text-outline font-label-sm text-label-sm block\">OPERATIONAL SLA:</span>\n<p class=\"text-on-surface mt-0.5\">48시간 이내 암호화 또는 일반 회신. 보안 사안은 PGP 서명 필수 첨부.</p>\n</div>\n</div>\n<div class=\"p-space-md pt-0\">\n<a class=\"w-full inline-flex justify-center items-center py-2.5 px-4 bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary hover:text-surface-container-lowest hover:border-primary font-label-md text-label-md font-bold uppercase\" href=\"mailto:contact@survival-protocol.com\">\n<span>[OPEN SECURE DISPATCH →]</span>\n</a>\n</div>\n</div>\n<!-- Column 02: GitHub Repository & Red-Team -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between hover:border-outline\">\n<div class=\"border-b border-outline-variant px-space-md py-space-sm bg-surface-container flex items-center justify-between\">\n<span class=\"font-label-md text-label-md text-primary font-bold flex items-center space-x-2\">\n<span class=\"material-symbols-outlined text-base\">code</span>\n<span>CHANNEL 02 // GITHUB REPOSITORY</span>\n</span>\n<span class=\"font-label-sm text-label-sm text-emerald-400\">[ACTIVE CI/CD]</span>\n</div>\n<div class=\"p-space-md space-y-space-md flex-grow font-body-sm\">\n<div class=\"font-label-sm text-label-sm text-on-surface-variant\">\n              (공식 코드 및 교범 저장소 - Errata &amp; Schematics PR)\n            </div>\n<!-- Repository URL -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-3 space-y-1\">\n<span class=\"font-label-sm text-label-sm text-outline block\">OFFICIAL REPO PATH:</span>\n<span class=\"font-label-md text-label-md text-primary select-all\">github.com/zozero94/survival-protocol</span>\n</div>\n<!-- Functions Checklist -->\n<div class=\"space-y-1.5 border border-outline-variant bg-surface-container-lowest p-3\">\n<span class=\"font-label-sm text-label-sm text-outline block mb-1\">MANDATED PEER-REVIEW TASKS:</span>\n<div class=\"flex items-start space-x-2 text-on-surface\">\n<span class=\"font-mono text-outline\">01</span>\n<span>Errata 제보 및 오탈자 정정 패치</span>\n</div>\n<div class=\"flex items-start space-x-2 text-on-surface\">\n<span class=\"font-mono text-outline\">02</span>\n<span>기술 도면 SVG PR 제출 및 벡터 검증</span>\n</div>\n<div class=\"flex items-start space-x-2 text-on-surface\">\n<span class=\"font-mono text-outline\">03</span>\n<span>취약점 및 피직스 시뮬레이션 코드 감사</span>\n</div>\n</div>\n<!-- Status Tag -->\n<div>\n<span class=\"text-outline font-label-sm text-label-sm block\">LICENSE STATUS:</span>\n<span class=\"font-label-md text-label-md text-primary block mt-0.5\">[ACTIVE CI/CD // CC0 DEDICATION]</span>\n</div>\n</div>\n<div class=\"p-space-md pt-0\">\n<a class=\"w-full inline-flex justify-center items-center py-2.5 px-4 bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary hover:text-surface-container-lowest hover:border-primary font-label-md text-label-md font-bold uppercase\" href=\"https://github.com/zozero94/survival-protocol\" rel=\"noopener noreferrer\" target=\"_blank\">\n<span>[ACCESS GITHUB REPO →]</span>\n</a>\n</div>\n</div>\n<!-- Column 03: Telegram Air-Gapped Dispatch -->\n<div class=\"border border-outline-variant bg-surface-container-low flex flex-col justify-between hover:border-outline\">\n<div class=\"border-b border-outline-variant px-space-md py-space-sm bg-surface-container flex items-center justify-between\">\n<span class=\"font-label-md text-label-md text-primary font-bold flex items-center space-x-2\">\n<span class=\"material-symbols-outlined text-base\">cell_tower</span>\n<span>CHANNEL 03 // TELEGRAM AIR-GAPPED</span>\n</span>\n<span class=\"font-label-sm text-label-sm text-amber-300\">[BROADCAST]</span>\n</div>\n<div class=\"p-space-md space-y-space-md flex-grow font-body-sm\">\n<div class=\"font-label-sm text-label-sm text-on-surface-variant\">\n              (비상 긴급 피드 및 암호 봇 - Realtime Protocol Broadcast)\n            </div>\n<!-- Channel Handle -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-3 space-y-1\">\n<span class=\"font-label-sm text-label-sm text-outline block\">CHANNEL HANDLE:</span>\n<span class=\"font-label-md text-label-md text-primary select-all\">@SurvivalProtocol_Dispatch</span>\n</div>\n<!-- Operational Scope -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-3 space-y-1\">\n<span class=\"font-label-sm text-label-sm text-outline block\">OPERATIONAL SCOPE:</span>\n<p class=\"text-on-surface leading-snug\">\n                국가 단위 통신 두절 대비 LoRa/단파 긴급 패킷 동기화 공지 및 실시간 교범 배포 피드.\n              </p>\n</div>\n<!-- Security Features -->\n<div>\n<span class=\"text-outline font-label-sm text-label-sm block\">INTEGRITY &amp; RETENTION:</span>\n<span class=\"font-label-md text-label-md text-primary block mt-0.5\">[E2EE SECRET CHAT / SELF-DESTRUCT]</span>\n</div>\n</div>\n<div class=\"p-space-md pt-0\">\n<a class=\"w-full inline-flex justify-center items-center py-2.5 px-4 bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary hover:text-surface-container-lowest hover:border-primary font-label-md text-label-md font-bold uppercase\" href=\"https://t.me/SurvivalProtocol_Dispatch\" rel=\"noopener noreferrer\" target=\"_blank\">\n<span>[CONNECT TO TELEGRAM →]</span>\n</a>\n</div>\n</div>\n</div>\n</section>\n<!-- 03 INTERACTIVE PROTOCOL SUBMISSION FORM & ERRATA REPORT BOX -->\n<section class=\"border border-outline-variant bg-surface-container-low p-space-lg space-y-space-md\">\n<!-- Terminal Form Header -->\n<div class=\"border-b border-outline-variant pb-space-sm flex flex-col md:flex-row justify-between md:items-center gap-2\">\n<div>\n<span class=\"font-label-sm text-label-sm text-outline tracking-wider block\">\n            [FORM-SPEC // FIELD PROTOCOL SUBMISSION &amp; ERRATA DISPATCH]\n          </span>\n<h2 class=\"font-headline-lg text-headline-lg text-primary uppercase mt-1\">\n            야전 교범 제보 및 정오표(Errata) 보고서 작성\n          </h2>\n</div>\n<div class=\"font-label-sm text-label-sm text-on-surface-variant flex items-center space-x-2\">\n<span class=\"w-2 h-2 bg-amber-400\"></span>\n<span>CLIENT SANDBOX ISOLATED // NO PERSISTENT TRACKING</span>\n</div>\n</div>\n<!-- Tactical Form Inputs -->\n<form class=\"space-y-space-md\" id=\"dispatchForm\" onsubmit=\"handleDispatch(event)\">\n<div class=\"grid grid-cols-1 md:grid-cols-2 gap-space-md\">\n<!-- Field 01: Subject/Protocol ID -->\n<div class=\"space-y-1.5\">\n<label class=\"font-label-sm text-label-sm text-outline uppercase flex items-center justify-between\" for=\"protocolId\">\n<span>01 // PROTOCOL ID OR SUBJECT</span>\n<span class=\"text-primary-container\">[MANDATORY]</span>\n</label>\n<input class=\"w-full bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md p-3 focus:outline-none focus:border-primary placeholder:text-on-surface-variant/40\" id=\"protocolId\" placeholder=\"e.g., PR-02 Friction Fire Errata or 신규: 지하 수맥 탐지법 제안\" required=\"\" type=\"text\"/>\n</div>\n<!-- Field 02: Sender Codename / Email -->\n<div class=\"space-y-1.5\">\n<label class=\"font-label-sm text-label-sm text-outline uppercase flex items-center justify-between\" for=\"senderId\">\n<span>02 // SENDER CODENAME / CONTACT EMAIL</span>\n<span class=\"text-outline\">[OPTIONAL / ANONYMOUS]</span>\n</label>\n<input class=\"w-full bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md p-3 focus:outline-none focus:border-primary placeholder:text-on-surface-variant/40\" id=\"senderId\" placeholder=\"e.g., Field-Researcher-07 // operator@domain.com\" type=\"text\"/>\n</div>\n</div>\n<!-- Field 03: Field Report & Empirical Evidence -->\n<div class=\"space-y-1.5\">\n<label class=\"font-label-sm text-label-sm text-outline uppercase flex items-center justify-between\" for=\"fieldReport\">\n<span>03 // FIELD REPORT &amp; EMPIRICAL EVIDENCE</span>\n<span class=\"text-primary-container\">[RAW OBSERVATIONAL DATA]</span>\n</label>\n<textarea class=\"w-full bg-surface-container-lowest border border-outline-variant text-primary font-body-sm text-body-sm p-3 focus:outline-none focus:border-primary placeholder:text-on-surface-variant/40 leading-relaxed font-mono\" id=\"fieldReport\" placeholder=\"관측된 수종(Wood Species), 주변 온습도, 실패/성공 여부, 물리학적 결함 또는 제안 메커니즘을 상세히 기록하십시오. (수치 기반의 실험 결과 첨부 권장)\" required=\"\" rows=\"6\"></textarea>\n</div>\n<!-- Field 04: Data License Confirmation Checkbox -->\n<div class=\"border border-outline-variant bg-surface-container-lowest p-3 flex items-start space-x-3\">\n<div class=\"pt-0.5\">\n<input class=\"w-4 h-4 bg-surface-container-lowest border border-outline-variant focus:ring-0 focus:ring-offset-0 cursor-pointer\" id=\"licenseAgreement\" required=\"\" type=\"checkbox\"/>\n</div>\n<label class=\"font-label-sm text-label-sm text-on-surface cursor-pointer select-none leading-relaxed\" for=\"licenseAgreement\">\n<span class=\"text-primary font-bold\">[04 // CC0 WAIVER VERIFICATION]</span>\n            본인이 작성한 모든 기술 데이터 및 제보 내용은 전 인류의 생존 지식 보전을 위해 <span class=\"text-primary underline\">CC0 1.0 Universal 공공 도메인</span>으로 기증되며, 어떠한 독점적 권리도 주장하지 않음에 동의합니다.\n          </label>\n</div>\n<!-- Action Trigger & Local Feedback Bar -->\n<div class=\"pt-2 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4\">\n<button class=\"bg-primary text-surface-container-lowest hover:bg-surface-container-high hover:text-primary hover:border hover:border-primary font-label-md text-label-md font-bold uppercase py-3.5 px-8 flex items-center space-x-2 tracking-wider\" type=\"submit\">\n<span class=\"material-symbols-outlined text-lg\">send</span>\n<span>[TRANSMIT REPORT // 야전 보고서 발송 (MOCK_DISPATCH)]</span>\n</button>\n<span class=\"font-label-sm text-label-sm text-emerald-400 hidden\" id=\"formFeedback\">\n            [TRANSMISSION BUFFERED // PENDING LOCAL CIPHER WRAP]\n          </span>\n</div>\n<!-- Data Safeguard Notice Box at bottom -->\n<div class=\"border-t border-outline-variant pt-space-md text-on-surface-variant font-label-sm text-label-sm flex items-start space-x-2\">\n<span class=\"material-symbols-outlined text-base text-outline shrink-0\">shield</span>\n<p>\n<span class=\"text-primary font-bold\">[SECURITY SAFEGUARD]</span>\n            귀하의 보고서는 브라우저 로컬 샌드박스에서 즉시 암호화되며, 제3자 추적 쿠키나 기기 식별자를 일체 수집하지 않습니다. 전송 중단 시 로컬 메모리 버퍼는 페이지 리로드와 함께 즉시 소각됩니다.\n          </p>\n</div>\n</form>\n</section>\n<!-- 04 EMERGENCY FREQUENCY INDEX / SHORTWAVE MANIFEST (Ledger layout) -->\n<section class=\"border border-outline-variant bg-surface-container-low p-space-md space-y-space-sm\">\n<div class=\"flex items-center justify-between border-b border-outline-variant pb-2\">\n<span class=\"font-label-md text-label-md text-primary font-bold uppercase tracking-wider\">\n          // AUXILIARY ANALOG DISPATCH BEACON MATRIX\n        </span>\n<span class=\"font-label-sm text-label-sm text-outline\">[CARRIER FREQ: HF/VHF]</span>\n</div>\n<div class=\"overflow-x-auto\">\n<table class=\"w-full text-left font-label-sm text-label-sm border-collapse\">\n<thead>\n<tr class=\"border-b border-outline-variant text-outline bg-surface-container\">\n<th class=\"p-2\">BAND ID</th>\n<th class=\"p-2\">FREQUENCY</th>\n<th class=\"p-2\">MODULATION</th>\n<th class=\"p-2\">INTERVAL</th>\n<th class=\"p-2\">BEACON PAYLOAD</th>\n<th class=\"p-2 text-right\">OPERATIONAL STATUS</th>\n</tr>\n</thead>\n<tbody class=\"divide-y divide-surface-container-high font-mono\">\n<tr class=\"hover:bg-surface-container-highest\">\n<td class=\"p-2 text-primary font-bold\">HF-BEACON-01</td>\n<td class=\"p-2 text-primary\">7.040 MHz (40m)</td>\n<td class=\"p-2 text-on-surface-variant\">CW / Morse Code</td>\n<td class=\"p-2 text-on-surface-variant\">Every 00:00 UTC</td>\n<td class=\"p-2 text-on-surface-variant\">DOC-089 REV CHECKSUM &amp; INDEX CRC</td>\n<td class=\"p-2 text-right text-emerald-400\">[ACTIVE BROADCAST]</td>\n</tr>\n<tr class=\"hover:bg-surface-container-highest\">\n<td class=\"p-2 text-primary font-bold\">HF-BEACON-02</td>\n<td class=\"p-2 text-primary\">14.070 MHz (20m)</td>\n<td class=\"p-2 text-on-surface-variant\">PSK31 / Digital</td>\n<td class=\"p-2 text-on-surface-variant\">Every 06:00 UTC</td>\n<td class=\"p-2 text-on-surface-variant\">AIR-GAPPED TELEMETRY &amp; ERRATA LOGS</td>\n<td class=\"p-2 text-right text-emerald-400\">[ACTIVE BROADCAST]</td>\n</tr>\n<tr class=\"hover:bg-surface-container-highest\">\n<td class=\"p-2 text-primary font-bold\">VHF-LOCAL-99</td>\n<td class=\"p-2 text-primary\">145.500 MHz (2m)</td>\n<td class=\"p-2 text-on-surface-variant\">FM Voice / Packet</td>\n<td class=\"p-2 text-on-surface-variant\">On Disaster Event</td>\n<td class=\"p-2 text-on-surface-variant\">LOCAL DEFENSE FREQ RELAY &amp; EVAC GPS</td>\n<td class=\"p-2 text-right text-amber-300\">[STANDBY CONTINGENCY]</td>\n</tr>\n</tbody>\n</table>\n</div>\n</section>\n</main>";
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#2a2a2a]">
+      <div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
+        <div class="font-mono text-[11px] text-neutral-400">핵심 기준</div>
+        <div class="font-mono text-sm font-bold text-white">공인 재난 교범 대조</div>
+        <p class="text-xs text-neutral-400 leading-relaxed">국민재난안전포털·FM 21-76·WHO 지침 기반 교차 확인</p>
+      </div>
+      <div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
+        <div class="font-mono text-[11px] text-neutral-400">정기 검수 주기</div>
+        <div class="font-mono text-sm font-bold text-white">분기별(연 4회) 정기 검수</div>
+        <p class="text-xs text-neutral-400 leading-relaxed">안전 경고 보강, 법령 변경 사항 반영, 오류 수정</p>
+      </div>
+      <div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
+        <div class="font-mono text-[11px] text-neutral-400">독자 제보 처리</div>
+        <div class="font-mono text-sm font-bold text-white">72시간 이내 검토·반영</div>
+        <p class="text-xs text-neutral-400 leading-relaxed">안전 오류·오탈자 제보 접수 시 우선 확인 후 수정</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 운영 목적 및 편집 철학 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
+    <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-headline text-headline-md text-white font-bold">1. 운영 목적 및 콘텐츠 작성 원칙</h2>
+      <span class="font-mono text-[11px] text-neutral-400">목적 · 접근성 · 실용성</span>
+    </div>
+
+    <div class="space-y-4 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        도시 기반 시설이 정상 작동할 때는 스마트폰 검색과 시판 안전용품이 가장 빠르고 안전합니다.
+        따라서 본 사이트는 평시 대피와 기본 재난 대비 시 <strong>공인 기관 안내 및 검증된 시판 안전 장비 사용을 최우선으로 권장</strong>합니다.
+        모든 문서는 비상용 장비가 훼손되거나 물류·통신이 일시 마비된 예외적 고립 상황에서만 참고할 수 있도록 작성되었습니다.
+      </p>
+      <p>
+        어려운 전문 한자어나 추상적인 설명을 피하고, 가정·학교·야외 활동 중에도 누구나 원리를 이해할 수 있는
+        단계별 실행 절차와 시각 도면, 돌발 상황 Q&amp;A, 주의해야 할 치명적 실수 안내를 함께 제공합니다.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <div class="font-mono text-xs font-bold text-[#fde68a]">01 // 물·식량·보존 (FOOD)</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          탁도 저감 간이 여과, 끓여 소독하기, 태양열 응축 증류, 장기 보존 식수 위생 등 수인성 감염병 예방에 초점을 맞춘 절차입니다.
+        </p>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <div class="font-mono text-xs font-bold text-[#fde68a]">02 // 불·거처·보온 (SHELTER)</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          저체온증 예방을 위한 단열 쉼터 구조, 안전한 착화 및 소형 화덕 운용, 일산화탄소 환기 및 산불 확산 방지 수칙을 다룹니다.
+        </p>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <div class="font-mono text-xs font-bold text-[#fde68a]">03 // 도구·의복·공작 (TOOLS)</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          생활 자재와 자연 소재를 활용한 고정·지지 구조, 비상 수선 및 작업 시 손·시력 보호 안전 수칙을 안내합니다.
+        </p>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <div class="font-mono text-xs font-bold text-[#fde68a]">04~05 // 소재 · 의약·위생 (MATERIALS · MEDICINE)</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          기초 생활 위생, 상처 1차 오염 세척, 독성 식물·화학물질 접촉 회피 기준을 제시하며, 실제 중상 시 즉시 의료기관 이송을 권고합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. E-E-A-T 공인 참고 교범 및 정기 검수 원칙 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
+    <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-headline text-headline-md text-white font-bold">2. 공인 참고 문헌 및 정기 검수 원칙 (E-E-A-T)</h2>
+      <span class="font-mono text-[11px] text-[#fde68a]">신뢰성 · 안전 고증</span>
+    </div>
+
+    <div class="space-y-4 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        본 아카이브의 모든 문서는 자의적인 경험담이나 검증되지 않은 민간요법을 배제하고,
+        아래의 국내외 공인 재난·응급 문헌을 교차 참조하여 작성·검수합니다.
+      </p>
+
+      <ul class="space-y-2.5 bg-[#141414] border border-[#2d2d2d] p-4 sm:p-5 text-xs sm:text-sm text-neutral-300 list-disc pl-8">
+        <li>
+          <strong class="text-white">대한민국 행정안전부 국민재난안전포털</strong> — 자연재난(태풍·호우·폭염·한파) 및 사회재난(정전·단수·화재) 국민행동요령
+        </li>
+        <li>
+          <strong class="text-white">미 육군 야전 생존교범 FM 21-76 / FM 3-05.70</strong> — 식수 정화, 화덕·연소 물리, 대피소 단열, 도구·구조물 기초 원리
+        </li>
+        <li>
+          <strong class="text-white">세계보건기구(WHO) 식수 수질 가이드라인</strong> — 재난 시 끓이기 소독 온도·시간 기준 및 간이 탁도 개선 원칙
+        </li>
+        <li>
+          <strong class="text-white">대한적십자사 및 국제적십자사연맹(IFRC) 응급처치 지침</strong> — 1차 세척·지혈·저체온증 대처 및 감염 예방 기준
+        </li>
+        <li>
+          <strong class="text-white">대한민국 소방청·산림청·질병관리청·국립산림과학원 공개 안내</strong> — 일산화탄소 중독 예방, 산불 방지 및 현행 법령 준수 기준
+        </li>
+      </ul>
+
+      <div class="bg-[#141414] border-l-2 border-[#f59e0b] p-4 space-y-2">
+        <h3 class="font-mono text-xs font-bold text-[#fde68a]">정기 검수 및 정오표(Errata) 반영 원칙</h3>
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          편집부는 <strong>분기별(연 4회) 정기 검수</strong>를 통해 공인 지침 개정, 법령 변화, 안전 주의사항 보강 여부를 점검합니다.
+          또한 독자로부터 안전 위험이나 오류 정정 제보가 접수되면 <strong>72시간 이내에 원문을 재검토</strong>하고,
+          확인이 완료된 수정 사항은 즉시 문서에 반영하여 모든 페이지의 최신 수정일시를 갱신합니다.
+        </p>
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          ※ 독립 공익 안내: 본 사이트는 상기 기관의 문헌을 참고하여 제작된 독립 교육 아카이브이며, 특정 정부 기관이나 군 조직과 공식 제휴·인증 관계가 아닙니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 오프라인 기술 구조 및 오픈소스 공개 원칙 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
+    <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-headline text-headline-md text-white font-bold">3. 오프라인 열람 기술 및 공공 도메인 배포</h2>
+      <span class="font-mono text-[11px] text-neutral-400">PWA · CC0 1.0</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <h3 class="font-mono text-xs font-bold text-white">1회 방문 오프라인 보존 (PWA)</h3>
+        <p class="text-neutral-400 text-xs leading-relaxed">
+          서비스 워커(Service Worker)를 통해 정적 HTML 페이지, 벡터(SVG)·WebP 도면, 오프라인 검색 인덱스, 다국어 사전을 브라우저 로컬 캐시에 저장하여 비행기 모드나 통신 장애 시에도 열람할 수 있으며, A4/PDF 인쇄 모드를 기본 지원합니다.
+        </p>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <h3 class="font-mono text-xs font-bold text-white">CC0 1.0 공공 도메인 &amp; 광고 운영 안내</h3>
+        <p class="text-neutral-400 text-xs leading-relaxed">
+          모든 교육 텍스트와 자체 도면은 CC0 1.0 공공 도메인 라이선스로 무료 개방됩니다. 서버·호스팅 및 지속적인 문서 검수·번역 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 광고가 표시될 수 있으나, 문서의 접근과 오프라인 저장은 모두에게 무료로 제공됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#2a2a2a] text-xs font-mono">
+      <a href="/privacy" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">개인정보처리방침 보기</a>
+      <a href="/terms" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">이용약관 및 안전 면책 보기</a>
+      <a href="/contact" class="px-3 py-2 border border-[#4a3b1a] bg-[#221f14] hover:bg-[#302b1b] text-[#fde68a]">문의 및 오류 제보하기</a>
+    </div>
+  </section>
+
+</main>
+`;
+
+export const PRIVACY_MAIN_CONTENT = `
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+
+  <!-- 상단 고지 헤더 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-emerald-400 px-2.5 py-1">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+        <span>개인정보보호 규정 및 광고 쿠키 고지</span>
+      </div>
+      <span class="font-mono text-[11px] text-neutral-400">최종 개정일: 2026년 12월 6일</span>
+    </div>
+
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">개인정보처리방침 (Privacy Policy)</h1>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">
+      생존 교범(survival-protocol.com, 이하 "본 사이트")은 회원가입이나 로그인을 요구하지 않으며,
+      이용자의 성명·주민등록번호·연락처 등 직접적인 개인식별정보(PII)를 수집하거나 판매하지 않습니다.
+      다만 무료 공익 서비스 운영 및 광고·통계·댓글 기능 제공을 위해 제3자 광고 쿠키와 익명 기술 지표가 처리되므로, 그 항목과 거부 방법을 투명하게 공개합니다.
+    </p>
+  </section>
+
+  <!-- 1. Google AdSense & DART 쿠키 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      1. Google AdSense 및 제3자 광고 쿠키(DART 쿠키) 안내
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        본 사이트는 무료 콘텐츠 운영과 호스팅 유지를 위해 제3자 광고 사업자인 <strong>Google LLC (Google AdSense)</strong>의 광고를 게재합니다.
+        Google을 포함한 제3자 공급업체는 이용자가 본 사이트 및 다른 웹사이트를 이전에 방문한 기록을 기반으로 관심사에 맞는 광고를 게재하기 위해 <strong>쿠키(DART 쿠키 등, 예: <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong>를 사용할 수 있습니다.
+      </p>
+      <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 text-xs sm:text-sm text-neutral-300 list-disc pl-6">
+        <li>Google의 광고 쿠키 사용으로 인해 Google 및 파트너는 이용자의 본 사이트 또는 인터넷상의 다른 사이트 방문 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.</li>
+        <li><strong>맞춤형 광고 해제(Opt-Out):</strong> 이용자는 아래 링크를 통해 언제든지 맞춤형 광고 게재를 비활성화할 수 있습니다.</li>
+        <li><strong>EEA(유럽경제지역) 및 영국 방문자:</strong> 현지 개인정보 법령(GDPR 등)이 적용되는 지역에서는 Google의 동의 관리 기준에 따라 맞춤형 광고 또는 비맞춤형 광고 선택권이 적용됩니다.</li>
+      </ul>
+
+      <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#221f14] border border-[#4a3b1a] text-[#fde68a] hover:bg-[#302b1b]">
+          Google 광고 설정에서 맞춤형 광고 해제 ↗
+        </a>
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
+          Google 광고 및 쿠키 기술 정책 ↗
+        </a>
+        <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
+          제3자 맞춤형 광고 일괄 거부 (AboutAds) ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GA4 및 Firebase 익명 통계 / 댓글 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      2. 익명 방문 통계(GA4) 및 실시간 상호작용(Firebase) 처리
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
+      <p>
+        문서 가독성 개선과 인기 가이드 집계, 익명 피드백 기능을 위해 아래와 같이 개인을 직접 식별할 수 없는 최소한의 기술 데이터만 처리합니다.
+      </p>
+      <div class="overflow-x-auto border border-[#2d2d2d]">
+        <table class="w-full text-left text-xs font-mono border-collapse">
+          <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
+            <tr>
+              <th class="p-3">서비스 / 기능</th>
+              <th class="p-3">처리 항목</th>
+              <th class="p-3">보관 및 이용 목적</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
+            <tr>
+              <td class="p-3 font-bold text-white">Google Analytics 4</td>
+              <td class="p-3">페이지 열람 경로, 언어 설정, 브라우저/기기 유형, 대략적 지역 통계</td>
+              <td class="p-3">IP 마스킹 기반 익명 트래픽 분석 및 콘텐츠 품질 개선</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Firebase Realtime Database</td>
+              <td class="p-3">문서별 누적 조회수·좋아요 카운터, 익명 피드백(닉네임·댓글·4자리 PIN 해시·기기 토큰 해시)</td>
+              <td class="p-3">피드 정렬 지표 제공 및 작성자 본인 수정·삭제·신고 검증</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Google Translate (GTX) / MyMemory</td>
+              <td class="p-3">사용자가 "번역 보기"를 클릭한 댓글 원문 텍스트(요청 시에만 1차 Google GTX, 폴백 시 MyMemory로 전송)</td>
+              <td class="p-3">7개국어 이용자 간 현장 피드백 번역 표시 및 세션 캐시 저장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 로컬 스토리지 및 PWA 오프라인 저장소 + 즉시 초기화 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      3. 브라우저 로컬 저장소 및 오프라인 캐시(PWA) 목록
+    </h2>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
+      본 사이트는 외부 네트워크 연결이 끊긴 재난·비행기 모드에서도 가이드를 열람할 수 있도록 브라우저의
+      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>만을 사용합니다.
+      실제 저장되는 로컬 데이터 키는 아래와 같습니다.
+    </p>
+    <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
+      <div>• <strong class="text-white">ps_feed_metrics_v1</strong> : 메인 피드 정렬 성능 향상을 위한 조회·좋아요·댓글 수 단기 캐시 (5분)</div>
+      <div>• <strong class="text-white">ps_view_* / ps_liked_*</strong> : 24시간 내 조회수 중복 방지 타임스탬프 및 "생존 확인(좋아요)" 상태 기록</div>
+      <div>• <strong class="text-white">ps_comment_device_token / ps_comment_nick / ps_comment_last_post_ts</strong> : 댓글 기기 토큰, 마지막 닉네임, 15초 도배 방지 타임스탬프</div>
+      <div>• <strong class="text-white">ps_comments_cache_* / ps_csec_* / ps_cdel_* / ps_creport_* / ps_cpend_*</strong> : 오프라인 댓글 캐시, 4자리 PIN 해시, 삭제·신고 이력 및 재연결 대기열</div>
+      <div>• <strong class="text-white">ps_trans_* (sessionStorage) / ps_analytics_consent</strong> : 댓글 번역 결과 임시 캐시 및 방문자의 통계·광고 동의 설정</div>
+      <div>• <strong class="text-white">Cache Storage (survival-*)</strong> : 오프라인 열람용 정적 HTML, SVG/WebP 도면, 검색 인덱스, 다국어 UI 사전</div>
+    </div>
+
+    <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
+      <div class="text-xs font-mono text-neutral-300">
+        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 모든 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제하거나, 방문 통계(GA4) 동의를 전환할 수 있습니다.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+          <span>로컬 저장 데이터 및 오프라인 캐시 즉시 삭제</span>
+        </button>
+        <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span>통계(GA4) 수신 설정 전환</span>
+        </button>
+        <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
+          이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 개인정보의 국외 이전, 이용자 권리 및 보호책임자 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      4. 개인정보의 국외 이전, 권익구제 및 관리책임자
+    </h2>
+    <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed text-xs sm:text-sm">
+      <p>
+        정적 웹 호스팅, 광고 송출, 통계 및 실시간 피드백 처리를 위해 아래와 같이 해외 클라우드 인프라를 경유할 수 있습니다(개인정보보호법 제28조의8 안내).
+      </p>
+      <div class="overflow-x-auto border border-[#2d2d2d]">
+        <table class="w-full text-left text-xs font-mono border-collapse">
+          <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
+            <tr>
+              <th class="p-3">이전 받는 자 / 국가</th>
+              <th class="p-3">이전 항목 및 방법</th>
+              <th class="p-3">목적 및 보유기간</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
+            <tr>
+              <td class="p-3">Google LLC (미국 등 글로벌 리전)</td>
+              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 번역 요청 원문(Google GTX, HTTPS 전송)</td>
+              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, 1차 댓글 번역 (서비스 종료 또는 삭제 요청 시까지)</td>
+            </tr>
+            <tr>
+              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN)</td>
+              <td class="p-3">HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
+              <td class="p-3">정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)</td>
+            </tr>
+            <tr>
+              <td class="p-3">MyMemory (이탈리아 등 EU)</td>
+              <td class="p-3">이용자가 번역 요청한 댓글 텍스트</td>
+              <td class="p-3">실시간 다국어 번역 반환 (비회원 즉시 응답)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
+        <div>• <strong>운영 및 개인정보 관리책임자:</strong> 생존 교범 운영팀 (<a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>)</div>
+        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 기타 권리 행사 및 삭제 요청은 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
+        <div>• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+`;
+
+export const TERMS_MAIN_CONTENT = `
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+
+  <!-- 히어로 카드 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
+      <span class="font-mono text-[11px] text-[#fde68a] bg-[#221f14] border border-[#4a3b1a] px-2.5 py-1">
+        이용약관 및 안전 면책고지
+      </span>
+      <span class="font-mono text-[11px] text-neutral-400">개정일: 2026년 12월 6일</span>
+    </div>
+
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
+      재난 대비 생존 교육 및 야전 안전 면책 조항
+    </h1>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">
+      생존 교범(survival-protocol.com)을 열람하거나 오프라인으로 저장하여 이용하는 경우 아래 약관과 안전 면책 기준에 동의한 것으로 간주합니다.
+    </p>
+  </section>
+
+  <!-- 1. 공익 교육 목적 및 무료 개방·광고 운영 원칙 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+      1. 공익 교육 목적 및 광고 기반 무료 공개 원칙
+    </h2>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
+      본 사이트의 모든 콘텐츠는 정전·단수·자연재해 등 비상 상황에 대비하기 위한 <strong>공익적 재난 안전 교육 및 학술 참고 목적</strong>으로 제작되었습니다.
+      이용자에게 유료 구독료나 콘텐츠 열람료를 부과하지 않으며 누구나 무료로 열람하고 오프라인으로 보관할 수 있습니다.
+      다만 도메인·서버·지속적인 콘텐츠 검수 및 다국어 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 등 제3자 광고가 게재될 수 있습니다.
+    </p>
+  </section>
+
+  <!-- 2. 의료 및 응급처치 면책 / 전문의 대체 불가 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+      2. 의학적 진단·전문의 진료 대체 불가 및 응급처치 한계
+    </h2>
+    <div class="bg-[#141414] border-l-2 border-[#E02424] p-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+      <p>
+        본 사이트의 의약·위생·응급처치 관련 안내는 <strong>전문의의 의학적 진단·처방·수술 또는 119 전문 응급의료 체계를 대체할 수 없습니다.</strong>
+      </p>
+      <p>
+        실제 재난이나 사고로 중상, 출혈, 호흡곤란, 중독, 고열, 감염 징후가 발생한 경우에는 본 문서의 자가 조치를 시도하기 전에
+        <strong>즉시 119(해외 911/112) 등 공식 응급의료기관과 구조 당국에 연락</strong>해야 합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. 실습 안전 수칙 및 현행 법령 준수 의무 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+      3. 평시 실습 안전 수칙 및 현행 법령 준수 의무
+    </h2>
+    <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-5">
+      <li>
+        <strong class="text-white">화재·화상·질식 예방:</strong> 불 피우기, 숯·가연물 연소, 밀폐 공간 난방 등은 일산화탄소 중독과 산불·화재 위험이 높으므로 반드시 허가된 야외 공간과 충분한 환기·소화 장비를 확보한 상태에서만 안전하게 이해·실습해야 합니다.
+      </li>
+      <li>
+        <strong class="text-white">야생 식물·버섯·어류 오식 및 수질 주의:</strong> 독성 식물·버섯의 섭취나 오염된 식수의 불충분한 소독은 치명적인 중독과 수인성 질환을 유발할 수 있습니다.
+      </li>
+      <li>
+        <strong class="text-white">현행 법령 준수:</strong> 평시 모든 실습과 야외 활동 시 대한민국 산림보호법(입산 통제 및 화기 소지 금지), 소방법, 자연환경보전법, 야생생물 보호 및 관리에 관한 법률, 내수면어업법 및 거주 국가의 지방 조례를 반드시 준수해야 하며, 위법 행위에 대한 책임은 전적으로 행위자 본인에게 있습니다.
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4. 무보증 원칙(AS-IS) 및 책임 제한 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+      4. 결과 무보증 원칙 (AS-IS) 및 책임 제한
+    </h2>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
+      본 사이트의 모든 가이드는 일반적인 공학적·문헌적 원리에 기반하여 "있는 그대로(AS-IS)" 제공됩니다.
+      현장의 기후, 재료 상태, 사용자 숙련도에 따라 결과가 달라질 수 있으므로 특정 상황에서의 생존이나 성공을 법적으로 보증하지 않으며,
+      문서 활용 과정에서 발생한 직·간접적 손해나 안전사고에 대해 운영자는 법적 책임을 지지 않습니다.
+    </p>
+  </section>
+
+  <!-- 5. 라이선스 및 정기 검수 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+      5. 오픈소스 라이선스 (CC0 1.0) 및 정기 개정 원칙
+    </h2>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
+      별도 표기가 없는 본 사이트의 텍스트 및 자체 제작 도면은 Creative Commons Zero 1.0 (CC0 1.0) 공공 도메인으로 배포되어 출처 표기 여부에 관계없이 자유롭게 복제·인쇄·교육 자료로 활용할 수 있습니다(단, 외부 기관의 고유 상표나 별도 저작물이 인용된 경우 해당 권리를 존중해야 합니다).
+      편집부는 <strong>분기별(연 4회) 정기 검수</strong>를 통해 문서의 정확성과 안전 고지를 점검하며, 오류 제보 접수 시 <strong>72시간 이내에 검토·반영</strong>합니다.
+    </p>
+    <p class="font-mono text-xs text-neutral-400 pt-2">
+      약관 및 면책 관련 문의: <a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>
+    </p>
+  </section>
+
+</main>
+`;
+
+export const CONTACT_MAIN_CONTENT = `
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+
+  <!-- 상단 안내 헤더 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
+      <span class="font-mono text-[11px] text-[#fde68a] bg-[#221f14] border border-[#4a3b1a] px-2.5 py-1">
+        문의 및 오류 정정 안내 (Contact &amp; Errata)
+      </span>
+      <span class="font-mono text-[11px] text-neutral-400">검토 기준: 영업일 포함 72시간 이내</span>
+    </div>
+
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
+      문의 및 오류·안전 제보 채널
+    </h1>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">
+      생존 가이드 본문의 오탈자, 과학적·공학적 오류 정정 요청, 안전 주의사항 보강 제안, 저작권·개인정보 관련 문의를 접수하는 공식 창구입니다.
+    </p>
+
+    <!-- YMYL 119 긴급 안내 배너 -->
+    <div class="bg-[#141414] border-l-2 border-[#E02424] p-4 space-y-1">
+      <div class="font-mono text-xs font-bold text-[#ff8888]">
+        실제 재난·응급 환자 발생 시 이용 안내
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+        본 연락처는 교육 콘텐츠 편집·운영 문의 전용이며 실시간 구조 핫라인이 아닙니다.
+        실제 위급 상황이나 인명 피해 발생 시 즉시 <strong>119(화재·구조·구급)</strong>, <strong>112(범죄·긴급신고)</strong> 또는 현지 공식 긴급구조 기관에 연락하십시오.
+      </p>
+    </div>
+  </section>
+
+  <!-- 공식 연락 채널 2종 -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- 채널 1: 공식 이메일 -->
+    <div class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-7 flex flex-col justify-between space-y-5">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between border-b border-[#2d2d2d] pb-2.5">
+          <span class="font-mono text-xs font-bold text-[#fde68a]">CHANNEL 01 // 공식 이메일</span>
+          <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">mail</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-white font-bold">전자우편 문의 및 정정 요청</h2>
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          오류 정정(Errata), 안전 주의사항 보강 제안, 개인정보 삭제 요청, 광고 및 운영 문의를 이메일로 직접 접수합니다.
+        </p>
+        <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
+          contact@survival-protocol.com
+        </div>
+      </div>
+      <a
+        href="mailto:contact@survival-protocol.com?subject=%5B%EC%83%9D%EC%A1%B4%20%EA%B5%90%EB%B2%94%5D%20%EC%98%A4%EB%A5%98%20%EC%A0%95%EC%A0%95%20%EB%B0%8F%20%EB%AC%B8%EC%9D%98"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#221f14] hover:bg-[#302b1b] border border-[#4a3b1a] text-[#fde68a] font-mono text-xs font-bold text-center"
+      >
+        <span>이메일 앱으로 바로 문의 보내기 ↗</span>
+      </a>
+    </div>
+
+    <!-- 채널 2: 공식 GitHub 저장소 -->
+    <div class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-7 flex flex-col justify-between space-y-5">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between border-b border-[#2d2d2d] pb-2.5">
+          <span class="font-mono text-xs font-bold text-emerald-400">CHANNEL 02 // GITHUB ISSUES</span>
+          <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">terminal</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-white font-bold">공개 이슈 &amp; 기술·도면 피드백</h2>
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          프로토콜 본문 수치 검증, SVG/WebP 도면 개선 제안, 다국어 번역 교정, PWA 오프라인 버그 제보는 GitHub Issues를 통해 공개적으로 제출하고 처리 현황을 추적할 수 있습니다.
+        </p>
+        <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
+          https://github.com/zozero94/survival-protocol/issues
+        </div>
+      </div>
+      <a
+        href="https://github.com/zozero94/survival-protocol/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#141414] hover:bg-[#222222] border border-[#333333] text-white font-mono text-xs font-bold text-center"
+      >
+        <span>GitHub Issues에서 새 제보 등록하기 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 제보 시 포함 권장 항목 및 처리 기준 -->
+  <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+      제보 접수 시 포함 권장 사항 및 처리 기준
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+      <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 list-disc pl-6">
+        <li><strong class="text-white">대상 문서 주소 또는 제목:</strong> 예) /protocol-01 또는 문서명</li>
+        <li><strong class="text-white">수정·보강이 필요한 내용:</strong> 안전상 위험 요소, 수치 오류, 번역 오역 등 구체적 설명</li>
+        <li><strong class="text-white">참고 근거 자료 (선택):</strong> 공인 기관 지침 URL, 학술·교범 문헌 출처</li>
+      </ul>
+      <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
+        <div class="font-mono text-xs font-bold text-[#fde68a]">처리 절차 및 소요 기간 (About·Terms 동일 기준)</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">
+          접수된 오류·안전 제보는 운영진이 <strong>72시간 이내에 검토</strong>하며,
+          확인된 사항은 즉시 원문을 수정하고 정기 검수(<a href="/about" class="text-[#fde68a] underline">분기별 연 4회</a>) 기록과 함께 반영합니다.
+          이메일 회신이 필요한 문의는 접수 순서에 따라 순차 회신드립니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+`;

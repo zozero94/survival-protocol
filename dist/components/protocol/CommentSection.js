@@ -42,7 +42,7 @@ export function renderCommentSection(defaultLocale                  = 'ko')     
     <div class="flex items-center gap-2 text-xs text-zinc-400">
       <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.07]">
         <span id="comment-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span data-i18n="commentFeedBadge">${escapeHtml(ui.commentFeedBadge)}</span>
+        <span id="comment-feed-badge-text" data-i18n="commentFeedBadge">${escapeHtml(ui.commentFeedBadge)}</span>
       </span>
     </div>
   </div>

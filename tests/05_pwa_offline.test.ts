@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
 import { PwaService } from '../src/services/pwa.service.ts';
 import { getPwaRuntimeScript } from '../src/state/pwa.state.ts';
 import { SITE_META, PWA_PATHS, EXTERNAL_RUNTIME_ASSETS } from '../src/site.config.ts';
@@ -30,22 +33,26 @@ test('PWA Suite: computeCacheVersion은 결정론적이며 변경에 민감해�
   assert.notEqual(version1, versionModified, '콘텐츠가 1바이트라도 변경되면 캐시 버전이 달라져야 합니다.');
 });
 
-test('PWA Suite: buildServiceWorker는 필수 생명주기와 오프라인 캐시 전략을 온전히 포함해야 한다', () => {
+test('PWA Suite: buildServiceWorker는 필수 생명주기와 오프라인 캐시 전략(cleanUrls, ui-strings Network-First, catch 격리)을 포함해야 한다', () => {
   const swCode = PwaService.buildServiceWorker({
     cacheVersion: 'survival-test123456',
-    precacheUrls: ['/protocol-01.html', '/index.html', '/'],
+    precacheUrls: ['/protocol-01', '/'],
     externalUrls: [EXTERNAL_RUNTIME_ASSETS.tailwindCdn],
-    navigationFallback: '/protocol-01.html',
+    navigationFallback: '/',
   });
 
   assert.ok(swCode.includes('CACHE_VERSION = "survival-test123456"'), '버전 상수가 주입되어야 합니다.');
-  assert.ok(swCode.includes('/protocol-01.html'), '사전 캐시 URL이 포함되어야 합니다.');
-  assert.ok(swCode.includes('addEventListener(\'install\''), 'install 이벤트 핸들러가 존재해야 합니다.');
-  assert.ok(swCode.includes('addEventListener(\'activate\''), 'activate 이벤트 핸들러가 존재해야 합니다.');
-  assert.ok(swCode.includes('addEventListener(\'fetch\''), 'fetch 이벤트 핸들러가 존재해야 합니다.');
+  assert.ok(swCode.includes('"/protocol-01"'), '클린 URL 사전 캐시 경로가 포함되어야 합니다.');
+  assert.ok(swCode.includes("addEventListener('install'"), 'install 이벤트 핸들러가 존재해야 합니다.');
+  assert.ok(swCode.includes("addEventListener('activate'"), 'activate 이벤트 핸들러가 존재해야 합니다.');
+  assert.ok(swCode.includes("addEventListener('fetch'"), 'fetch 이벤트 핸들러가 존재해야 합니다.');
   assert.ok(swCode.includes('skipWaiting()'), '즉시 활성화를 위한 skipWaiting이 있어야 합니다.');
   assert.ok(swCode.includes('clients.claim()'), '즉시 제어를 위한 clients.claim이 있어야 합니다.');
-  assert.ok(swCode.includes('request.mode === \'navigate\''), '네비게이션 요청 처리가 분기되어야 합니다.');
+  assert.ok(swCode.includes("request.mode === 'navigate'"), '네비게이션 요청 처리가 분기되어야 합니다.');
+  assert.ok(swCode.includes("url.pathname === '/assets/ui-strings.js'"), 'ui-strings.js Network-First 분기가 존재해야 합니다.');
+  assert.ok(swCode.includes('cleanPrecacheResponse'), 'Vercel cleanUrls 리디렉트 응답 복제 처리가 있어야 합니다.');
+  assert.ok(swCode.includes(".replace(/\\.html$/, '')"), 'matchNavigation에서 .html 역정규화가 존재해야 합니다.');
+  assert.ok(swCode.includes('.catch(() => offlineResponse())'), '동일 출처 비프리캐시 자산 오프라인 실패 격리가 있어야 합니다.');
 });
 
 test('PWA Suite: buildManifest는 유효한 Web App Manifest JSON을 생성해야 한다', () => {
@@ -59,6 +66,25 @@ test('PWA Suite: buildManifest는 유효한 Web App Manifest JSON을 생성해�
   assert.equal(manifest.theme_color, SITE_META.themeColor);
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0, '아이콘 배열이 포함되어야 합니다.');
   assert.equal(manifest.icons[0].src, PWA_PATHS.icon);
+  assert.ok(manifest.icons.some((i: any) => i.type === 'image/png' && i.sizes === '192x192'), '192x192 PNG 아이콘이 등록되어야 합니다.');
+  assert.ok(manifest.icons.some((i: any) => i.type === 'image/png' && i.sizes === '512x512'), '512x512 PNG 아이콘이 등록되어야 합니다.');
+});
+
+test('PWA Suite: 빌드된 public/sw.js 문법 무결성 및 PRECACHE_URLS 디스크 실존 검증', () => {
+  const publicDir = path.resolve(import.meta.dirname, '../public');
+  const swPath = path.join(publicDir, 'sw.js');
+  const swCode = fs.readFileSync(swPath, 'utf-8');
+  assert.doesNotThrow(() => new vm.Script(swCode, { filename: 'public/sw.js' }), 'public/sw.js에 JS 구문 오류가 없어야 함');
+  const match = swCode.match(/const PRECACHE_URLS = (\[[\s\S]*?\]);/);
+  assert.ok(match, 'PRECACHE_URLS 배열이 sw.js에 존재해야 함');
+  const urls: string[] = JSON.parse(match[1]);
+  assert.ok(urls.length >= 80, `PRECACHE_URLS가 충분히 등록되어야 함 (${urls.length})`);
+  for (const u of urls) {
+    const clean = u === '/' ? '/index.html' : u;
+    const directPath = path.join(publicDir, clean);
+    const htmlPath = path.join(publicDir, `${clean}.html`);
+    assert.ok(fs.existsSync(directPath) || fs.existsSync(htmlPath), `PRECACHE 대상 실존 확인 실패: ${u}`);
+  }
 });
 
 test('PWA Suite: buildIconSvg는 표준 SVG 문법을 만족해야 한다', () => {

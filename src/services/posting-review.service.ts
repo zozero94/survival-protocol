@@ -299,12 +299,15 @@ export class PostingReviewService {
         warnings.push(`[${lang}] 카테고리 불일치 (마스터: ${masterProtocol.category}, ${lang}: ${loc.category})`);
       }
 
-      // 한글 잔존 여부 검사 (번역 누락 탐지)
+      // 한글 잔존 여부 검사 (번역 누락 탐지 — deepDive, fatalMistake, outcome, faqs 포함)
       const locText = [
         loc.title,
         loc.summary,
         ...loc.materials.map((m) => `${m.name} ${m.desc}`),
-        ...loc.steps.map((s) => `${s.title} ${s.description} ${s.actionNote}`),
+        ...loc.steps.map((s) => `${s.title} ${s.description} ${s.actionNote} ${(s.svgLabels || []).join(' ')} ${(s.diagramLegend || []).join(' ')} ${s.deepDive ? `${s.deepDive.badge || ''} ${s.deepDive.title || ''} ${s.deepDive.text || ''} ${(s.deepDive.fieldSpecs || []).map((fsSpec) => `${fsSpec.name} ${fsSpec.categoryTag || ''} ${fsSpec.fieldUse || ''} ${(fsSpec.traits || []).map((tr) => `${tr.label} ${tr.value}`).join(' ')}`).join(' ')}` : ''}`),
+        loc.fatalMistake ? `${loc.fatalMistake.title} ${loc.fatalMistake.description} ${loc.fatalMistake.consequence}` : '',
+        loc.outcome ? `${loc.outcome.title} ${(loc.outcome as { standard?: string }).standard || ''} ${loc.outcome.description || ''} ${(loc.outcome.svgLabels || []).join(' ')} ${(loc.outcome.diagramLegend || []).join(' ')}` : '',
+        ...(loc.faqs || []).map((f) => `${f.question} ${f.causeDiagnostic || ''} ${f.resolution}`),
       ].join(' ');
 
       if (/[가-힣]/.test(locText)) {
@@ -495,8 +498,8 @@ export class PostingReviewService {
         checks.push(`빌드된 HTML 내 모든 data-i18n 키(${usedKeys.size}종)의 UI_STRINGS 100% 매핑 확인`);
       }
 
-      // 4. 빌드된 HTML 텍스트 노드 내 미변환 마크다운 링크([텍스트](/protocol-XX)) 잔존 전수 검사
-      const unparsedLinkRegex = /\[([^\]]+)\]\((?:\/protocol-\d{2}(?:\.html)?|https?:\/\/[^)]+)\)/g;
+      // 4. 빌드된 HTML 텍스트 노드 내 미변환 마크다운 링크([텍스트](/protocol-XX)) 잔존 전수 검사 (/g 없이 .test() 상태 누수 방지)
+      const unparsedLinkRegex = /\[([^\]]+)\]\((?:\/protocol-\d{2}(?:\.html)?|https?:\/\/[^)]+)\)/;
       const filesWithUnparsedLinks: string[] = [];
       for (const fileName of htmlFiles) {
         const content = fs.readFileSync(path.join(targetDir, fileName), 'utf-8');

@@ -11,6 +11,7 @@ import {
   renderStepCards,
   renderFatalWarning,
   renderFaqSection,
+  renderReferenceSafetySection,
   renderCommentSection,
   renderSearchModal,
   renderCrosslinkPopover,
@@ -18,6 +19,7 @@ import {
 } from './components/index.js';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, ADSENSE_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.js';
 import { SeoService } from './services/seo.service.js';
+import { escapeHtml, escapeJsonForScript, isSafeAssetFileName } from './utils/sanitize.util.js';
 import { PROTOCOL_FAQS } from './content/protocol-faqs.js';
 import { SearchService,                     } from './services/search.service.js';
 import {
@@ -99,9 +101,27 @@ export function renderCanonicalProtocolPage(
   const fatalHtml = renderFatalWarning(master.fatalMistake);
   const faqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
   const faqHtml = renderFaqSection(faqs);
+  const referenceSafetyHtml = renderReferenceSafetySection(master.category, defaultLocale);
   const commentSectionHtml = renderCommentSection(defaultLocale);
   const faqJsonLd = SeoService.generateFaqJsonLd(faqs);
+
+  const firstFieldSpecImg = master.steps
+    .flatMap((s) => s.deepDive?.fieldSpecs || [])
+    .map((sp) => sp.imageFileName)
+    .find((name) => isSafeAssetFileName(name));
+  const resolvedImageFile = isSafeAssetFileName(master.outcome?.imageFileName)
+    ? master.outcome .imageFileName 
+    : firstFieldSpecImg;
+  const ogImagePath = resolvedImageFile ? `/images/${resolvedImageFile}` : SEO_CONFIG.defaultOgImage;
+  const isDefaultOg = ogImagePath === SEO_CONFIG.defaultOgImage;
+  const fullOgImageUrl = `${SITE_META.siteUrl}${ogImagePath}`;
+  const articleJsonLd = SeoService.generateArticleJsonLd(master, SITE_META.siteUrl, fullOgImageUrl);
   const actionHtml = renderStickyActionBar(nextProtocolTitle || master.nextProtocolTitle, nextProtocolHref);
+
+  const cleanProtoUrl = `${SITE_META.siteUrl}/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}`;
+  const plainDesc = SeoService.stripMarkdown(master.summary);
+  const metaDesc = SeoService.truncateMetaDescription(plainDesc, 155);
+  const safeTitleTag = `${SITE_META.shortName} // ${master.title}`;
 
   const themeScript = getThemeRuntimeScript();
   const checklistScript = getChecklistRuntimeScript();
@@ -113,30 +133,33 @@ export function renderCanonicalProtocolPage(
   const commentScript = getCommentRuntimeScript();
 
   return `<!DOCTYPE html>
-<html class="dark" lang="${defaultLocale}">
+<html class="dark" lang="${escapeHtml(defaultLocale)}">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title data-proto="title">${SITE_META.shortName} // ${master.title}</title>
-  <meta name="description" content="${SeoService.stripMarkdown(master.summary)}">
-  <meta name="keywords" content="${master.title}, 재난에서 살아남기, 포스트 아포칼립스, 전시 생존, 비상사태, ${master.category}, survival protocol">
-  <meta name="theme-color" content="${SITE_META.themeColor}">
-  <link rel="canonical" href="${SITE_META.siteUrl}/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <title data-proto="title">${escapeHtml(safeTitleTag)}</title>
+  <meta name="description" content="${escapeHtml(metaDesc)}">
+  <meta name="keywords" content="${escapeHtml(master.title)}, 재난에서 살아남기, 비상대처, 비상사태, ${escapeHtml(master.category)}, survival protocol">
+  <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
+  <link rel="canonical" href="${escapeHtml(cleanProtoUrl)}">
   ${SeoService.renderHreflangTags(`/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}`)}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
-  <meta property="og:site_name" content="${SITE_META.name}">
-  <meta property="og:title" content="${SITE_META.shortName} // ${master.title}">
-  <meta property="og:description" content="${SeoService.stripMarkdown(master.summary)}">
+  <meta property="og:site_name" content="${escapeHtml(SITE_META.name)}">
+  <meta property="og:title" content="${escapeHtml(safeTitleTag)}">
+  <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="${SITE_META.siteUrl}/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}">
-  <meta property="og:image" content="${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}">
+  <meta property="og:url" content="${escapeHtml(cleanProtoUrl)}">
+  <meta property="og:image" content="${escapeHtml(fullOgImageUrl)}">
+  <meta property="og:image:alt" content="${escapeHtml(safeTitleTag)}">
+${isDefaultOg ? `  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">` : ''}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${SITE_META.shortName} // ${master.title}">
-  <meta name="twitter:description" content="${SeoService.stripMarkdown(master.summary)}">
-  <meta name="twitter:image" content="${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}">
+  <meta name="twitter:title" content="${escapeHtml(safeTitleTag)}">
+  <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
+  <meta name="twitter:image" content="${escapeHtml(fullOgImageUrl)}">
 
   <!-- Search Engine Verifications -->
   ${SeoService.renderVerificationMetaTags()}
@@ -146,7 +169,11 @@ export function renderCanonicalProtocolPage(
 
   <!-- Schema.org JSON-LD HowTo Structured Data -->
   <script type="application/ld+json">
-${SeoService.generateJsonLd(master, SITE_META.siteUrl)}
+${SeoService.generateJsonLd(master, SITE_META.siteUrl, fullOgImageUrl)}
+  </script>
+  <!-- Schema.org JSON-LD TechArticle Structured Data -->
+  <script type="application/ld+json" id="article-json-ld">
+${articleJsonLd}
   </script>
 ${faqJsonLd ? `  <!-- Schema.org JSON-LD FAQPage Structured Data -->
   <script type="application/ld+json" id="faq-json-ld">
@@ -170,9 +197,10 @@ ${faqJsonLd}
     })();
   </script>
 
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <script src="${EXTERNAL_RUNTIME_ASSETS.tailwindCdn}"></script>
-  <script src="/assets/fuse.basic.min.js"></script>
-  <script src="/assets/search-index.js"></script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
@@ -208,42 +236,54 @@ ${faqJsonLd}
     body { background-color: #131313; color: #F5F5F5; font-family: 'Chivo', 'Noto Sans KR', sans-serif; line-height: 1.7; }
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; color: black !important; }
+      body, main, section, article { background: white !important; color: black !important; border-color: #444 !important; }
+      article, details, section { break-inside: avoid; page-break-inside: avoid; }
+      h1, h2, h3, p, li, span, div { color: #111 !important; }
       details { display: block !important; }
       details > div { display: block !important; background: transparent !important; color: black !important; }
       details summary [data-i18n="faqExpandText"],
       details summary [data-i18n="faqCollapseText"] { display: none !important; }
+      #reference-safety-section,
+      #reference-safety-section > div { background: transparent !important; border-color: #333 !important; color: #000 !important; }
+      #reference-safety-section h2,
+      #reference-safety-section h3,
+      #reference-safety-section p,
+      #reference-safety-section li,
+      #reference-safety-section span { background: transparent !important; color: #000 !important; border-color: #333 !important; }
     }
   </style>
 </head>
 <body class="bg-[#131313] text-[#F5F5F5] min-h-screen selection:bg-white selection:text-black antialiased flex flex-col justify-between pb-24">
-  <div id="offline-banner" data-i18n="offlineBanner" class="bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold sticky top-0 z-50">
-    ⚡ [통신 두절 감지] 외부 네트워크 단절 // 로컬 오프라인 캐시 교범으로 작동 중
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml((UI_STRINGS[defaultLocale] || UI_STRINGS.ko).skipToContent)}</a>
+  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
+    ${escapeHtml((UI_STRINGS[defaultLocale] || UI_STRINGS.ko).offlineBanner)}
   </div>
   ${headerHtml}
   ${searchModalHtml}
   ${crosslinkPopoverHtml}
 
-  <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-6 flex-1 pb-16">
+  <main id="main-content" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-6 flex-1 pb-16">
     ${heroHtml}
     ${outcomeHtml}
     ${checklistHtml}
     ${stepCardsHtml}
     ${fatalHtml}
     ${faqHtml}
+    ${referenceSafetyHtml}
     ${commentSectionHtml}
   </main>
 
-  ${renderFooter('protocol')}
+  ${renderFooter('protocol', defaultLocale)}
 
   ${actionHtml}
 
   <div class="fixed top-16 right-4 z-50 bg-white text-black font-mono text-xs font-bold px-4 py-2 border-2 border-black hidden shadow-lg" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="/assets/ui-strings.js"></script>
   <script>
     // 1. 다국어 데이터셋 인메모리 임베딩 (Single Source of Truth)
-    window.__PROTOCOLS__ = ${JSON.stringify(protocolsMap)};
-    window.__PROTOCOL_ID__ = '${master.protocolId}';
+    window.__PROTOCOLS__ = ${escapeJsonForScript(protocolsMap)};
+    window.__PROTOCOL_ID__ = ${escapeJsonForScript(master.protocolId)};
 
     // 2. State Layer 직렬화 런타임 스크립트 실행
     ${themeScript}

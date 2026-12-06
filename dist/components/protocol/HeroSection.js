@@ -1,5 +1,6 @@
-                                                              
+import { isProtocolCategory,               } from '../../types/protocol.types.js';
 import { UI_STRINGS } from '../../i18n/ui-strings.js';
+import { escapeHtml } from '../../utils/sanitize.util.js';
 import { highlightTechnicalTerms } from './StepCard.js';
 
 function formatDate(iso         )         {
@@ -32,12 +33,13 @@ function formatDateTime(iso         )         {
  * 선언적 data-i18n 및 data-proto 속성 100% 탑재 + 등록/최종 수정 일시 배지
  */
 export function renderHeroSection(protocol          )         {
+  const safeCategory = isProtocolCategory(protocol.category) ? protocol.category : 'FOOD';
   const dateStr = formatDate(protocol.createdAt);
-  const dateHtml = `<span class="${dateStr ? '' : 'hidden '}border border-[#333] text-[#888] px-1.5 py-0.5 text-[11px] font-mono"><span data-i18n="createdPrefix">등록</span>: <span id="proto-date" data-proto="createdAt">${dateStr || ''}</span></span>`;
+  const dateHtml = `<span class="${dateStr ? '' : 'hidden '}border border-[#333] text-[#a3a3a3] px-1.5 py-0.5 text-[11px] font-mono"><span data-i18n="createdPrefix">등록</span>: <span id="proto-date" data-proto="createdAt">${dateStr || ''}</span></span>`;
 
   const updatedDateStr = formatDateTime(protocol.updatedAt);
-  const updatedHtml = `<div id="proto-updated-container" class="${updatedDateStr ? 'flex' : 'hidden'} items-center gap-1.5 bg-[#141414] text-[#888] border border-[#333] px-2 py-0.5 text-xs font-mono tracking-wider rounded-none">
-      <svg class="w-3 h-3 text-[#777] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+  const updatedHtml = `<div id="proto-updated-container" class="${updatedDateStr ? 'flex' : 'hidden'} items-center gap-1.5 bg-[#141414] text-[#a3a3a3] border border-[#333] px-2 py-0.5 text-xs font-mono tracking-wider rounded-none">
+      <svg aria-hidden="true" class="w-3 h-3 text-[#a3a3a3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span><span data-i18n="updatedPrefix">최종 수정</span>: <span id="proto-updated" data-proto="updatedAt">${updatedDateStr || ''}</span></span>
     </div>`;
 
@@ -53,14 +55,14 @@ export function renderHeroSection(protocol          )         {
   <div class="flex items-center justify-between mb-3.5 font-mono text-xs flex-wrap gap-2">
     <div class="flex items-center gap-2 flex-wrap">
       <span id="proto-threat-badge" data-proto="threatLevelText" class="bg-white text-black font-bold px-1.5 py-0.5 tracking-tight uppercase">
-        ${protocol.threatLevelText}
+        ${escapeHtml(protocol.threatLevelText)}
       </span>
       <span class="border border-[#444] text-[#ccc] px-1.5 py-0.5 text-[11px] uppercase">
-        <span id="proto-hero-category" data-proto="category" data-i18n="cat_${protocol.category}">${(UI_STRINGS.ko                                     )['cat_' + protocol.category] || protocol.category}</span>
+        <span id="proto-hero-category" data-proto="category" data-i18n="cat_${safeCategory}">${escapeHtml((UI_STRINGS.ko                                     )['cat_' + safeCategory] || safeCategory)}</span>
       </span>
       ${dateHtml}
-      <span class="border border-[#333] text-[#999] px-1.5 py-0.5 text-[11px] font-mono flex items-center gap-1 rounded-none">
-        <svg class="w-3 h-3 text-[#777] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+      <span class="border border-[#333] text-[#a3a3a3] px-1.5 py-0.5 text-[11px] font-mono flex items-center gap-1 rounded-none">
+        <svg aria-hidden="true" class="w-3 h-3 text-[#a3a3a3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
         <span data-i18n="viewsPrefix">열람</span>: <span id="proto-views-count" class="text-white font-bold tabular-nums min-w-[20px] inline-block text-right">-</span>
       </span>
     </div>
@@ -69,7 +71,7 @@ export function renderHeroSection(protocol          )         {
 
   <!-- Large Bold Title -->
   <h1 id="proto-main-title" data-proto="title" class="font-title text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-3.5 uppercase">
-    ${protocol.title}
+    ${escapeHtml(protocol.title)}
   </h1>
 
   <!-- Clean Summary Paragraph with Left Accent Border -->
@@ -82,20 +84,20 @@ export function renderHeroSection(protocol          )         {
   <!-- Minimal 4-column Spec Strip -->
   <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-3 border-t border-[#2e2e2e] font-mono text-center text-xs">
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="timeRequired" class="block text-[10px] text-[#777] uppercase tracking-tighter">걸리는 시간</span>
-      <span id="proto-time" data-proto="timeRequired" class="text-white font-bold text-xs sm:text-sm">${protocol.timeRequired}</span>
+      <span data-i18n="timeRequired" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">걸리는 시간</span>
+      <span id="proto-time" data-proto="timeRequired" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.timeRequired)}</span>
     </div>
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="successRate" class="block text-[10px] text-[#777] uppercase tracking-tighter">성공 확률</span>
-      <span id="proto-success" data-proto="successRate" class="text-white font-bold text-xs sm:text-sm">${protocol.successRate}</span>
+      <span data-i18n="successRate" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">성공 확률</span>
+      <span id="proto-success" data-proto="successRate" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.successRate)}</span>
     </div>
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="difficulty" class="block text-[10px] text-[#777] uppercase tracking-tighter">난이도</span>
-      <span id="proto-difficulty" data-proto="difficulty" class="text-white font-bold text-xs sm:text-sm">${protocol.difficulty}</span>
+      <span data-i18n="difficulty" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">난이도</span>
+      <span id="proto-difficulty" data-proto="difficulty" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.difficulty)}</span>
     </div>
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="outputPerHour" class="block text-[10px] text-[#777] uppercase tracking-tighter">결과물</span>
-      <span id="proto-output" data-proto="outputPerHour" class="text-white font-bold text-xs sm:text-sm">${protocol.outputPerHour || '1.5L / h'}</span>
+      <span data-i18n="outputPerHour" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">결과물</span>
+      <span id="proto-output" data-proto="outputPerHour" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.outputPerHour || '1.5L / h')}</span>
     </div>
   </div>
 </section>

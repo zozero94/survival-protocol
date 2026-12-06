@@ -5,7 +5,7 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 6;
+export const SW_TEMPLATE_REVISION = 8;
 
 export interface PrecacheEntry {
   url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01.html')
@@ -69,8 +69,19 @@ function isCacheable(response) {
   return Boolean(response) && (response.ok || response.type === 'opaque');
 }
 
-async function fetchAndStore(cache, key, request) {
-  const response = await fetch(request);
+async function fetchWithTimeout(request, timeoutMs) {
+  if (typeof AbortController !== 'function') return fetch(request);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchAndStore(cache, key, request, timeoutMs) {
+  const response = timeoutMs ? await fetchWithTimeout(request, timeoutMs) : await fetch(request);
   if (isCacheable(response)) {
     await cache.put(key, response.clone());
   }
@@ -84,10 +95,21 @@ function offlineResponse() {
   });
 }
 
+function cleanPrecacheResponse(response) {
+  if (!response || !response.redirected) return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
 async function matchNavigation(cache, url) {
-  const exact = await cache.match(url.origin + url.pathname);
-  if (exact) return exact;
-  // 확장자 없는 주소(/protocol-01, /)도 저장된 .html 파일로 연결
+  const cleanPath = (url.pathname.replace(/\\/index\\.html$/, '/').replace(/\\.html$/, '')) || '/';
+  const exactClean = await cache.match(url.origin + cleanPath);
+  if (exactClean) return exactClean;
+  const exactRaw = await cache.match(url.origin + url.pathname);
+  if (exactRaw) return exactRaw;
   const alt = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname + '.html';
   return cache.match(url.origin + alt);
 }
@@ -95,7 +117,18 @@ async function matchNavigation(cache, url) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    await cache.addAll(PRECACHE_URLS.map((path) => new Request(toAbsolute(path), { cache: 'reload' })));
+    const BATCH_SIZE = 8;
+    for (let i = 0; i < PRECACHE_URLS.length; i += BATCH_SIZE) {
+      const batch = PRECACHE_URLS.slice(i, i + BATCH_SIZE);
+      await Promise.all(batch.map(async (path) => {
+        const req = new Request(toAbsolute(path), { cache: 'reload' });
+        const res = await fetch(req);
+        if (!res || !res.ok) {
+          throw new Error('Precache failed for ' + path + ' (' + (res ? res.status : 'no response') + ')');
+        }
+        await cache.put(req.url, cleanPrecacheResponse(res));
+      }));
+    }
     // 외부 자원은 실패해도 설치를 막지 않는다 (네트워크 불안정 대비)
     await Promise.all(EXTERNAL_URLS.map(async (url) => {
       try {
@@ -129,8 +162,8 @@ self.addEventListener('fetch', (event) => {
     const key = url.origin + url.pathname;
     event.respondWith(cachePromise.then(async (cache) => {
       try {
-        const fresh = await fetchAndStore(cache, key, request);
-        if (fresh) return fresh;
+        const fresh = await fetchAndStore(cache, key, request, 4000);
+        if (fresh && fresh.ok) return fresh;
       } catch (error) {}
       const cached = await matchNavigation(cache, url);
       if (cached) return cached;
@@ -140,11 +173,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    if (url.pathname === '/assets/search-index.js') {
+    if (url.pathname === '/assets/search-index.js' || url.pathname === '/assets/ui-strings.js') {
       event.respondWith(cachePromise.then(async (cache) => {
         try {
-          const fresh = await fetchAndStore(cache, request.url, request);
-          if (fresh) return fresh;
+          const fresh = await fetchAndStore(cache, request.url, request, 4000);
+          if (fresh && fresh.ok) return fresh;
         } catch (error) {}
         return (await cache.match(request.url)) || offlineResponse();
       }));
@@ -152,7 +185,7 @@ self.addEventListener('fetch', (event) => {
     }
     event.respondWith(cachePromise.then(async (cache) => {
       const cached = await cache.match(request.url);
-      return cached || fetchAndStore(cache, request.url, request);
+      return cached || fetchAndStore(cache, request.url, request).catch(() => offlineResponse());
     }));
     return;
   }
@@ -185,6 +218,8 @@ self.addEventListener('fetch', (event) => {
       theme_color: SITE_META.themeColor,
       icons: [
         { src: PWA_PATHS.icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
       ],
     };
     return JSON.stringify(manifest, null, 2);

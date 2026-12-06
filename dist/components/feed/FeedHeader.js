@@ -32,20 +32,22 @@ function renderSortOptionButtons()         {
  * SSOT 기반 5대 핵심 카테고리 필터 칩 + 오프라인 펄스 인디케이터 + 킬러 대문 선언문
  */
 export function renderFeedHeader(totalCount        )         {
+  const ui = UI_STRINGS.ko;
   const categoryTabs = FEED_CATEGORY_KEYS.map((key, idx) => {
     const defaultLabel = (UI_STRINGS.ko                                     )[`cat_${key}`] || `[${key}]`;
     return `
-    <button type="button"
+    <a href="${key === 'ALL' ? '/' : `/?cat=${key}`}"
       data-action="filter-category"
       data-category="${key}"
       data-i18n="cat_${key}"
-      class="px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
+      aria-pressed="${idx === 0 ? 'true' : 'false'}"
+      class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
         idx === 0
           ? 'bg-white text-black font-bold'
           : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
       }">
       ${defaultLabel}
-    </button>
+    </a>
   `;
   }).join('');
 
@@ -55,17 +57,18 @@ export function renderFeedHeader(totalCount        )         {
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5 min-w-0">
       <div class="flex items-center gap-2">
-        <span data-i18n="feedHeaderTitle" class="font-mono text-xs sm:text-sm font-black tracking-widest text-white uppercase truncate">[생존 교범 // SURVIVAL PROTOCOL]</span>
+        <span data-i18n="feedHeaderTitle" class="font-mono text-xs sm:text-sm font-black tracking-widest text-white uppercase truncate">${ui.feedHeaderTitle}</span>
       </div>
       <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-400 truncate">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-        <span data-i18n="feedCacheActive" class="truncate">오프라인 자동 저장 켜짐 (인터넷이 끊겨도 언제든 볼 수 있습니다)</span>
+        <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span data-i18n="feedCacheActive" class="truncate">${ui.feedCacheActive}</span>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       ${renderSearchTriggerButton()}
-      <div class="font-mono text-[11px] text-neutral-400 border border-neutral-800 px-2 py-1 hidden md:block">
-        CATALOG: <span class="text-white font-bold">${totalCount}</span> PROTOCOLS
+      <div class="font-mono text-[11px] text-neutral-400 border border-neutral-800 px-2.5 py-1 hidden md:flex items-center gap-1.5 whitespace-nowrap">
+        <span data-i18n="catalogCountPrefix">${ui.catalogCountPrefix}</span>
+        <span><span class="text-white font-bold">${totalCount}</span><span data-i18n="catalogCountSuffix">${ui.catalogCountSuffix}</span></span>
       </div>
     </div>
   </div>
@@ -74,21 +77,19 @@ export function renderFeedHeader(totalCount        )         {
 <!-- 메인 선언문 배너 -->
 <section class="max-w-5xl mx-auto w-full px-4 sm:px-8 pt-8 pb-4">
   <div class="border-b-2 border-white/20 pb-6">
-    <div class="font-mono text-[11px] text-neutral-500 uppercase tracking-widest mb-2">
-      SURVIVAL GUIDE // FIELD MANUAL
+    <div data-i18n="feedHeroEyebrow" class="font-mono text-[11px] text-neutral-400 tracking-wider mb-2">
+      ${ui.feedHeroEyebrow}
     </div>
     <h1 data-i18n="feedHeroHeadline" class="text-2xl sm:text-3xl md:text-4xl font-black font-mono tracking-tight text-white uppercase leading-snug">
-      재난에서 살아남기
+      ${ui.feedHeroHeadline}
     </h1>
     <p data-i18n="feedHeroSubtext" class="text-neutral-400 text-xs sm:text-sm mt-3 max-w-2xl leading-relaxed">
-      문명이 멈추고 전기와 수도가 끊긴 극한의 재난·전쟁·도시 마비 위기에서 살아남는 실전 행동 수칙입니다.
-      주변의 버려진 생활용품(깡통·페트병·비닐·호일)과 자연물만으로 물, 불, 난방, 조리, 방호 문제를 해결하는 기술을 기록합니다.
-      (포스트 아포칼립스 생존 아카이브 / 1회 방문 시 오프라인 영구 보존)
+      ${ui.feedHeroSubtext}
     </p>
   </div>
 </section>
 
-<!-- 카테고리 필터 칩 레일 + 5종 전술 정렬 드롭다운 -->
+<!-- 카테고리 필터 칩 레일 + 5종 정렬 드롭다운 -->
 <section class="no-print max-w-5xl mx-auto w-full px-4 sm:px-8 py-3">
   <div class="flex items-center justify-between gap-3 flex-wrap">
     <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none basis-full sm:basis-0 sm:flex-1 min-w-0" id="category-filter">
@@ -102,9 +103,9 @@ export function renderFeedHeader(totalCount        )         {
         aria-haspopup="listbox"
         aria-expanded="false"
         aria-controls="sort-dropdown-menu"
-        class="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-0 font-mono text-xs uppercase tracking-wider bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500 cursor-pointer transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
-        <span class="text-neutral-500 text-[10px]">SORT:</span>
-        <span id="sort-toggle-label" data-i18n="sort_latest">최신순</span>
+        class="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs uppercase tracking-wider bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500 cursor-pointer transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+        <span data-i18n="sortPrefix" class="text-neutral-400 text-[10px]">${ui.sortPrefix}</span>
+        <span id="sort-toggle-label" data-i18n="sort_latest">${ui.sort_latest}</span>
         <span id="sort-toggle-arrow" aria-hidden="true" class="text-[10px] text-neutral-400">▼</span>
       </button>
       <div id="sort-dropdown-menu" role="listbox" aria-labelledby="sort-toggle-btn" class="hidden absolute right-0 top-full mt-1 min-w-[13.5rem] w-max max-w-[calc(100vw-2rem)] bg-[#121212] border border-[#404040] shadow-2xl z-30 flex flex-col font-mono text-xs">${renderSortOptionButtons()}

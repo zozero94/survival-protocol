@@ -152,7 +152,7 @@ export async function buildSite(options                                         
     const num = proto.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
     const pMap                                             = { ko: JSON.parse(JSON.stringify(proto)) };
     for (const [baseKey, langObj] of Object.entries(localesCache)) {
-      if (baseKey.startsWith(num) || baseKey.includes(proto.protocolId.toLowerCase())) {
+      if (baseKey.startsWith(`${num}-`) || baseKey.toLowerCase().includes(proto.protocolId.toLowerCase())) {
         for (const [lKey, lProto] of Object.entries(langObj)) {
           const localizedClone           = JSON.parse(JSON.stringify(lProto));
           localizedClone.protocolId = localizedClone.protocolId || proto.protocolId;
@@ -198,9 +198,8 @@ export async function buildSite(options                                         
   fs.writeFileSync(path.join(publicDir, 'index.html'), indexHtml, 'utf-8');
   log(`📑 [3/4 Presentational] 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편, 최신순 정렬, 5개 페이징 탑재): public/index.html`);
 
-  // 3-2. 프로토콜 상세 페이지 전수 컴파일 (다국어 맵 동적 자동 결합)
+  // 3-2. 프로토콜 상세 페이지 전수 컴파일 (Vercel cleanUrls:true 정합 클린 URL만 사전 캐시)
   const precacheEntries = [
-    { url: '/index.html', content: indexHtml },
     { url: '/', content: indexHtml },
   ];
   const compiledPages           = ['index.html'];
@@ -226,12 +225,26 @@ export async function buildSite(options                                         
   fs.writeFileSync(fuseAssetPath, fuseBrowserScript, 'utf-8');
   precacheEntries.push({ url: '/assets/fuse.basic.min.js', content: fuseBrowserScript });
 
-  // 3-3-1. 7개국어 검색 슬림 인덱스 정적 JS 번들 배포 및 PWA 사전 캐시 등록 (HTML 페이로드 ~276KB 절감)
+  // 3-3-1. 7개국어 검색 슬림 인덱스 및 UI 다국어 사전 정적 JS 번들 배포 (HTML 페이로드 대폭 절감)
   const searchIndexJs = `/* Primitive Survival 100% Offline Search Index (7 Locales) */\nwindow.__SEARCH_DOCS__ = ${JSON.stringify(searchDocsByLocale)};\n`;
   const searchIndexPath = path.join(fuseAssetDir, 'search-index.js');
   fs.writeFileSync(searchIndexPath, searchIndexJs, 'utf-8');
   precacheEntries.push({ url: '/assets/search-index.js', content: searchIndexJs });
-  log(`🔍 [Search Service] 인메모리 검색 엔진 배포 완료: public/assets/fuse.basic.min.js & search-index.js (7개국어 슬림 인덱스 탑재)`);
+
+  const uiStringsJs = `/* Primitive Survival 7-Locale UI Strings */\nwindow.__UI_STRINGS__ = ${JSON.stringify(UI_STRINGS)};\n`;
+  const uiStringsPath = path.join(fuseAssetDir, 'ui-strings.js');
+  fs.writeFileSync(uiStringsPath, uiStringsJs, 'utf-8');
+  precacheEntries.push({ url: '/assets/ui-strings.js', content: uiStringsJs });
+  log(`🔍 [Search & i18n] 정적 번들 배포 완료: public/assets/fuse.basic.min.js, search-index.js & ui-strings.js`);
+
+  const activeProtoFiles = new Set(
+    allMasterProtocols.map((p) => `protocol-${p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}.html`)
+  );
+  for (const existingFile of fs.readdirSync(publicDir)) {
+    if (/^protocol-\d+\.html$/.test(existingFile) && !activeProtoFiles.has(existingFile)) {
+      fs.unlinkSync(path.join(publicDir, existingFile));
+    }
+  }
 
   for (let i = 0; i < allMasterProtocols.length; i++) {
     const proto = allMasterProtocols[i];
@@ -257,7 +270,6 @@ export async function buildSite(options                                         
     const nextTitleKo = pMap.ko?.nextProtocolTitle;
     const html = renderCanonicalProtocolPage(pMap, svgsMap, 'ko', nextTitleKo, nextHref, searchDocsByLocale);
     fs.writeFileSync(path.join(publicDir, fileName), html, 'utf-8');
-    precacheEntries.push({ url: `/${fileName}`, content: html });
     precacheEntries.push({ url: `/protocol-${num}`, content: html });
     compiledPages.push(fileName);
   }
@@ -278,16 +290,35 @@ export async function buildSite(options                                         
 
   for (const pol of policyFiles) {
     fs.writeFileSync(path.join(publicDir, pol.name), pol.html, 'utf-8');
-    precacheEntries.push({ url: `/${pol.name}`, content: pol.html });
     precacheEntries.push({ url: pol.path, content: pol.html });
     compiledPages.push(pol.name);
   }
   log(`⚖️ [3/4 Presentational] Google AdSense 4대 신뢰성 규정 페이지 컴파일 완료 (about, privacy, terms, contact)`);
 
   // 4. PWA 오프라인 캐시 시스템 빌드 (Service Worker, Manifest, Icon)
+  const manifestCode = PwaService.buildManifest('/');
+  const iconSvgCode = PwaService.buildIconSvg();
+  fs.writeFileSync(path.join(publicDir, 'manifest.webmanifest'), manifestCode, 'utf-8');
+  const iconsDir = path.join(publicDir, 'icons');
+  fs.mkdirSync(iconsDir, { recursive: true });
+  fs.writeFileSync(path.join(iconsDir, 'icon.svg'), iconSvgCode, 'utf-8');
+  precacheEntries.push({ url: '/manifest.webmanifest', content: manifestCode });
+  precacheEntries.push({ url: '/icons/icon.svg', content: iconSvgCode });
+
+  // 래스터 PWA 아이콘(192x192, 512x512 PNG) 복사 및 사전 캐시 등록
+  for (const iconName of ['icon-192.png', 'icon-512.png']) {
+    const srcIconPath = path.join(root, 'content/assets', iconName);
+    if (fs.existsSync(srcIconPath)) {
+      const iconBuf = fs.readFileSync(srcIconPath);
+      fs.writeFileSync(path.join(fuseAssetDir, iconName), iconBuf);
+      precacheEntries.push({ url: `/assets/${iconName}`, content: iconBuf.toString('base64') });
+    }
+  }
+
   const externalUrls = [
     EXTERNAL_RUNTIME_ASSETS.tailwindCdn,
     EXTERNAL_RUNTIME_ASSETS.googleFontsCss,
+    EXTERNAL_RUNTIME_ASSETS.materialSymbolsCss,
   ];
   const cacheVersion = PwaService.computeCacheVersion(precacheEntries, externalUrls);
   const precacheUrls = precacheEntries.map((e) => e.url);
@@ -296,16 +327,10 @@ export async function buildSite(options                                         
     cacheVersion,
     precacheUrls,
     externalUrls,
-    navigationFallback: '/index.html',
+    navigationFallback: '/',
   });
-  const manifestCode = PwaService.buildManifest('/index.html');
-  const iconSvgCode = PwaService.buildIconSvg();
 
   fs.writeFileSync(path.join(publicDir, 'sw.js'), swCode, 'utf-8');
-  fs.writeFileSync(path.join(publicDir, 'manifest.webmanifest'), manifestCode, 'utf-8');
-  const iconsDir = path.join(publicDir, 'icons');
-  fs.mkdirSync(iconsDir, { recursive: true });
-  fs.writeFileSync(path.join(iconsDir, 'icon.svg'), iconSvgCode, 'utf-8');
   log(`📶 [4/4 PWA Service] 1회 방문 오프라인 영구 보존 캐시 구축 완료 (${cacheVersion}, ${precacheUrls.length}개 경로 사전 캐시)`);
 
   // 5. SEO & Google AdSense 정적 파일 생성 (sitemap.xml, robots.txt, ads.txt)

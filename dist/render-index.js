@@ -3,6 +3,8 @@
 import { CLIENT_LOCALE_DETECTOR_BODY, SUPPORTED_LOCALES } from './i18n/locales.js';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.js';
 import { SeoService } from './services/seo.service.js';
+import { UI_STRINGS } from './i18n/ui-strings.js';
+import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.js';
 import {
   renderFeedHeader,
   renderProtocolCard,
@@ -72,31 +74,37 @@ export function renderIndexPage(
   const crosslinkScript = getCrosslinkRuntimeScript();
   const firebaseScript = getFirebaseRuntimeScript('feed');
 
+  const canonicalIndex = `${SITE_META.siteUrl}/`;
+  const ogImageUrl = `${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}`;
+
   return `<!DOCTYPE html>
 <html class="dark" lang="ko">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-  <title data-i18n="feedHeaderTitle">${SITE_META.name} // [생존 교범 // SURVIVAL PROTOCOL]</title>
-  <meta name="description" content="${SITE_META.description}">
+  <title data-i18n="feedHeaderTitle">${escapeHtml(`${SITE_META.name} // ${UI_STRINGS.ko.feedHeaderTitle}`)}</title>
+  <meta name="description" content="${escapeHtml(SITE_META.description)}">
   <meta name="keywords" content="재난에서 살아남기, 포스트 아포칼립스, 전쟁 생존, 비상사태 생존법, 도시 재난, 단수 대처, 정전 난방, 생존 교범, 서바이벌 프로토콜, survival protocol, post-apocalypse, emergency preparedness">
-  <meta name="theme-color" content="${SITE_META.themeColor}">
-  <link rel="canonical" href="${SITE_META.siteUrl}/">
+  <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
+  <link rel="canonical" href="${escapeHtml(canonicalIndex)}">
   ${SeoService.renderHreflangTags('/')}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
-  <meta property="og:site_name" content="${SITE_META.name}">
-  <meta property="og:title" content="${SITE_META.name} // SURVIVAL PROTOCOL">
-  <meta property="og:description" content="${SITE_META.description}">
+  <meta property="og:site_name" content="${escapeHtml(SITE_META.name)}">
+  <meta property="og:title" content="${escapeHtml(`${SITE_META.name} // SURVIVAL PROTOCOL`)}">
+  <meta property="og:description" content="${escapeHtml(SITE_META.description)}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${SITE_META.siteUrl}/">
-  <meta property="og:image" content="${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}">
+  <meta property="og:url" content="${escapeHtml(canonicalIndex)}">
+  <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${SITE_META.name} // SURVIVAL PROTOCOL">
-  <meta name="twitter:description" content="${SITE_META.description}">
-  <meta name="twitter:image" content="${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}">
+  <meta name="twitter:title" content="${escapeHtml(`${SITE_META.name} // SURVIVAL PROTOCOL`)}">
+  <meta name="twitter:description" content="${escapeHtml(SITE_META.description)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
 
   <!-- Search Engine Verifications -->
   ${SeoService.renderVerificationMetaTags()}
@@ -127,9 +135,10 @@ export function renderIndexPage(
     })();
   </script>
 
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <script src="${EXTERNAL_RUNTIME_ASSETS.tailwindCdn}"></script>
-  <script src="/assets/fuse.basic.min.js"></script>
-  <script src="/assets/search-index.js"></script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
@@ -154,8 +163,9 @@ export function renderIndexPage(
   </script>
 </head>
 <body class="bg-[#131313] text-[#e5e2e1] font-body min-h-screen selection:bg-white selection:text-black flex flex-col justify-between">
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(UI_STRINGS.ko.skipToContent)}</a>
   <!-- 비상 오프라인 모드 감지 배너 -->
-  <div id="offline-banner" data-i18n="offlineBanner" class="bg-red-950/90 border-b border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold sticky top-0 z-50">
+  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
     ⚡ [인터넷 연결 끊김] 저장된 오프라인 화면으로 보는 중입니다
   </div>
 
@@ -163,7 +173,7 @@ export function renderIndexPage(
   ${searchModalHtml}
   ${crosslinkPopoverHtml}
 
-  <main class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-2 flex-1 pb-16">
+  <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-2 flex-1 pb-16">
     <!-- 피드 카드 컨테이너 (한 페이지당 5개 노출) -->
     <div id="protocol-feed-container" class="flex flex-col gap-3">
       ${cardsHtml}
@@ -176,8 +186,9 @@ export function renderIndexPage(
   <!-- Stitch Tactical HUD Global Footer -->
   ${renderFooter('index')}
 
+  <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__FEED_PROTOCOLS__ = ${JSON.stringify(feedProtocolsMap)};
+    window.__FEED_PROTOCOLS__ = ${escapeJsonForScript(feedProtocolsMap)};
     ${themeScript}
     ${pwaScript}
     ${feedScript}

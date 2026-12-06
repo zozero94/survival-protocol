@@ -1,4 +1,5 @@
 import type { ProtocolOutcome } from '../../types/protocol.types.ts';
+import { escapeHtml, isSafeAssetFileName } from '../../utils/sanitize.util.ts';
 import { renderDiagramLegendHtml } from './StepCard.ts';
 
 /**
@@ -22,7 +23,7 @@ export function renderOutcomePreview(
   });
 
   let visualContent = '';
-  if (outcome.imageFileName) {
+  if (outcome.imageFileName && isSafeAssetFileName(outcome.imageFileName)) {
     const legendHtml = renderDiagramLegendHtml(
       outcome.diagramLegend || outcome.svgLabels,
       (lIdx) => `data-svg-legend-outcome-idx="${lIdx}"`,
@@ -30,7 +31,7 @@ export function renderOutcomePreview(
     );
     visualContent = `
       <div class="w-full flex flex-col items-center gap-3">
-        <img src="/images/${outcome.imageFileName}" alt="${String(outcome.title || '').replace(/"/g, '&quot;')}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
+        <img src="/images/${outcome.imageFileName}" width="1024" height="1024" alt="${escapeHtml(String(outcome.title || ''))}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
         ${processedSvg ? `<div style="display:none;" class="w-full [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : ''}
         ${legendHtml}
       </div>
@@ -48,15 +49,15 @@ export function renderOutcomePreview(
   <div class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-white"></div>
 
   <!-- Header Strip -->
-  <div class="flex items-center justify-between pb-2.5 mb-3.5 border-b border-[#2d2d2d] font-mono text-xs">
-    <div class="flex items-center gap-2">
-      <span class="inline-block w-2 h-2 bg-[#E02424]"></span>
-      <h2 id="ui-outcome-title" data-i18n="outcomeTitle" class="font-bold text-white tracking-wider uppercase">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-[#2d2d2d] font-mono text-xs">
+    <div class="flex items-center gap-2 min-w-0">
+      <span aria-hidden="true" class="inline-block w-2 h-2 bg-[#E02424] shrink-0"></span>
+      <h2 id="ui-outcome-title" data-i18n="outcomeTitle" class="font-bold text-white tracking-wider uppercase shrink-0">
         최종 완성 형태
       </h2>
-      <span class="text-[#777] hidden sm:inline">//</span>
+      <span class="text-[#777] hidden sm:inline shrink-0">//</span>
       <span id="proto-outcome-title" data-proto-outcome="title" class="text-neutral-300 font-sans font-bold text-xs sm:text-sm truncate max-w-[200px] sm:max-w-md">
-        ${outcome.title}
+        ${escapeHtml(outcome.title)}
       </span>
     </div>
     <span class="text-[11px] text-white border border-[#444] px-1.5 py-0.5 bg-[#222] font-mono tracking-tight shrink-0" data-i18n="outcomeBadge">
@@ -81,7 +82,7 @@ export function renderOutcomePreview(
       <span data-i18n="outcomeStandard">완성 검수 기준</span>
     </div>
     <p id="proto-outcome-desc" data-proto-outcome="description" class="text-xs sm:text-sm text-[#e0e0e0]">
-      ${outcome.description || (outcome as unknown as { standard?: string }).standard || ''}
+      ${escapeHtml(outcome.description || (outcome as unknown as { standard?: string }).standard || '')}
     </p>
   </div>
 </section>

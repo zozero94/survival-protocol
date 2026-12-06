@@ -13,16 +13,17 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
     const isCurrent = i === currentPage;
     const padNum = String(i).padStart(2, '0');
     pageButtons.push(`
-      <button type="button"
+      <a href="${i === 1 ? '/' : `/?page=${i}`}"
         data-action="goto-page"
         data-page-target="${i}"
-        class="px-3 py-1.5 font-mono text-xs transition-none ${
+        ${isCurrent ? 'aria-current="page"' : ''}
+        class="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
           isCurrent
             ? 'bg-white text-black font-bold border border-white'
             : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
         }">
         ${padNum}
-      </button>
+      </a>
     `);
   }
 
@@ -39,15 +40,15 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-pagination="prev"
       data-page-target="${currentPage - 1}"
       ${prevDisabled ? 'disabled' : ''}
-      class="px-3 py-1.5 font-mono text-xs transition-none ${
+      class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         prevDisabled
-          ? 'bg-black text-neutral-700 border border-neutral-900 cursor-not-allowed'
+          ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
           : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
       }">
       [←]
     </button>
 
-    <!-- 페이지 번호 버튼 목록 -->
+    <!-- 페이지 번호 링크 목록 -->
     <div id="pagination-pages-container" class="flex items-center gap-1">
       ${pageButtons.join('')}
     </div>
@@ -59,16 +60,16 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-pagination="next"
       data-page-target="${currentPage + 1}"
       ${nextDisabled ? 'disabled' : ''}
-      class="px-3 py-1.5 font-mono text-xs transition-none ${
+      class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         nextDisabled
-          ? 'bg-black text-neutral-700 border border-neutral-900 cursor-not-allowed'
+          ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
           : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
       }">
       [→]
     </button>
   </div>
 
-  <div id="pagination-summary-label" class="text-neutral-500 font-mono text-xs">
+  <div id="pagination-summary-label" class="text-neutral-400 font-mono text-xs">
     <span data-i18n="paginationRecordPrefix">기록</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">${startIdx} - ${endIdx}</span> <span data-i18n="paginationTotalPrefix">/ 총</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">${totalItems}</span><span data-i18n="paginationTotalSuffix">건</span>
   </div>
 </section>

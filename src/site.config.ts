@@ -33,7 +33,7 @@ export const ADSENSE_CONFIG = {
 export const SEO_CONFIG = {
   googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
   naverSiteVerification: process.env.NAVER_SITE_VERIFICATION || '',
-  defaultOgImage: '/icons/icon.svg',
+  defaultOgImage: '/images/og-default.jpg',
 } as const;
 
 /**
@@ -60,5 +60,7 @@ export const EXTERNAL_RUNTIME_ASSETS = {
   tailwindCdn: 'https://cdn.tailwindcss.com',
   googleFontsCss:
     'https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap',
+  materialSymbolsCss:
+    'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200',
 } as const;
 

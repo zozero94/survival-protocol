@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execSync, execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -70,7 +70,14 @@ export class DeployService {
     const githubToken = options.githubToken || process.env.GITHUB_TOKEN || '';
 
     // 서버리스 환경이거나 명시적 원격 파일 변경 목록이 전달된 경우 GitHub API 사용
-    if ((!this.hasLocalGit(cwd) || options.files || options.deletedPaths) && githubToken) {
+    if (!this.hasLocalGit(cwd) || options.files || options.deletedPaths) {
+      if (!githubToken) {
+        return {
+          success: false,
+          pushed: false,
+          error: '서버리스 환경 또는 원격 배포 모드에서는 GITHUB_TOKEN이 필수입니다.',
+        };
+      }
       return this.commitViaGitHubApi({
         commitMessage,
         githubToken,
@@ -95,9 +102,8 @@ export class DeployService {
       // 2. 전체 스테이징
       execSync('git add -A', { cwd, stdio: 'pipe' });
 
-      // 3. 커밋 생성
-      const safeMessage = commitMessage.replace(/"/g, '\\"');
-      execSync(`git commit -m "${safeMessage}"`, { cwd, stdio: 'pipe' });
+      // 3. 커밋 생성 (execFileSync로 쉘 인젝션 원천 차단)
+      execFileSync('git', ['commit', '-m', commitMessage], { cwd, stdio: 'pipe' });
 
       const hash = execSync('git rev-parse --short HEAD', { cwd, encoding: 'utf-8' }).trim();
 
@@ -246,11 +252,12 @@ export class DeployService {
   }
 
   /**
-   * 작업 디렉토리(예: /tmp/survival-workspace)에서 생성된 content/ 및 public/ 파일들을 수집하여 GitHub API용 배열로 변환
+   * 작업 디렉토리(예: /tmp/survival-workspace)에서 생성된 소스 에셋(content/)을 수집하여 GitHub API용 배열로 변환
+   * (public/ 정적 산출물은 Vercel CI npm run build로 자동 컴파일되므로 대용량 트리를 제외한다)
    */
   public static collectWorkspaceFiles(workDir: string): GitHubFileChange[] {
     const changes: GitHubFileChange[] = [];
-    const targetDirs = ['content/protocols', 'content/svgs', 'public'];
+    const targetDirs = ['content/protocols', 'content/svgs'];
 
     const walk = (relDir: string) => {
       const absDir = path.join(workDir, relDir);
@@ -259,8 +266,10 @@ export class DeployService {
         const relPath = path.posix.join(relDir, entry.name);
         const absPath = path.join(absDir, entry.name);
         if (entry.isDirectory()) {
+          if (entry.name === '_archived_shells' || relPath === 'public/images') continue;
           walk(relPath);
         } else if (entry.isFile()) {
+          if (/\.(jpg|jpeg|png|webp|gif|ico|woff2?|ttf|pdf)$/i.test(entry.name)) continue;
           changes.push({
             path: relPath,
             content: fs.readFileSync(absPath, 'utf-8'),
