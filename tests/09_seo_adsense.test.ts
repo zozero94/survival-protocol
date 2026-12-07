@@ -184,6 +184,10 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
   it('전체 프로토콜 HTML(전 38편)은 접이식 FAQ, 마크다운 정제된 JSON-LD, HowTo.totalTime, 보안 유틸 무결성을 탑재해야 한다', () => {
     assert.strictEqual(SeoService.parseIsoDuration('30분'), 'PT30M');
     assert.strictEqual(SeoService.parseIsoDuration('1시간 20분'), 'PT1H20M');
+    assert.strictEqual(SeoService.parseIsoDuration('2시간 (대나무 40분 + 냉각 20분 + 끓이기 1시간)'), 'PT2H');
+    assert.strictEqual(SeoService.parseIsoDuration('여과 2시간 + 햇빛 살균 6시간 (포함)'), 'PT8H');
+    assert.strictEqual(SeoService.parseIsoDuration('바닥 깔창 제작 15분 / 3~4시간 주기 교체 2분'), 'PT15M');
+    assert.strictEqual(SeoService.parseIsoDuration('즉각 대응 (3분 + 20~40분 집중 냉각)'), 'PT23M');
     assert.strictEqual(SeoService.parseIsoDuration('invalid'), undefined);
     assert.doesNotThrow(() => escapeJsonForScript(undefined));
     assert.strictEqual(escapeJsonForScript(undefined), 'null');
@@ -199,6 +203,7 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
       assert.ok(fs.existsSync(filePath), `HTML 파일이 존재해야 합니다: ${filePath}`);
 
       const html = fs.readFileSync(filePath, 'utf-8');
+      assert.strictEqual(/Step \d+:\s*(?:\d+단계|Step \d+)/.test(html), false, `[${p.protocolId}] HowToStep.name 접두사 중복 금지`);
 
       // 1. FAQ 섹션 마크업 존재 여부
       assert.ok(
@@ -218,12 +223,12 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
       // 3. Schema.org HowTo totalTime & FAQPage JSON-LD (마크다운 ** 미노출)
       assert.ok(
-        /"totalTime": "P(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?)?"/.test(html),
+        /"totalTime":\s*"P(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?)?"/.test(html),
         `[${p.protocolId}] HowTo JSON-LD totalTime(ISO 8601)이 누락되었습니다.`
       );
       const faqLdMatch = html.match(/id="faq-json-ld"[^>]*>([\s\S]*?)<\/script>/);
       assert.ok(faqLdMatch, `[${p.protocolId}] Schema.org FAQPage JSON-LD가 누락되었습니다.`);
-      assert.ok(faqLdMatch[1].includes('"@type": "FAQPage"'));
+      assert.ok(/"@type":\s*"FAQPage"/.test(faqLdMatch[1]));
       assert.strictEqual(/\*\*/.test(faqLdMatch[1]), false, `[${p.protocolId}] FAQPage JSON-LD에 마크다운 **가 남지 않아야 함`);
     });
   });

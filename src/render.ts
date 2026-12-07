@@ -46,10 +46,20 @@ export function renderCanonicalProtocolPage(
   nextProtocolHref: string = '/',
   searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {}
 ): string {
-  const master = protocolsMap[defaultLocale] || Object.values(protocolsMap)[0];
-  if (!master) {
+  const rawMaster = protocolsMap[defaultLocale] || Object.values(protocolsMap)[0];
+  if (!rawMaster) {
     throw new Error('프로토콜 데이터셋이 비어 있습니다.');
   }
+  const clonedMap: typeof protocolsMap = {};
+  for (const [k, p] of Object.entries(protocolsMap)) {
+    if (p) {
+      clonedMap[k as SupportedLocale] = {
+        ...p,
+        steps: Array.isArray(p.steps) ? p.steps.map((s) => ({ ...s })) : p.steps,
+      };
+    }
+  }
+  const master = clonedMap[defaultLocale] || Object.values(clonedMap)[0]!;
 
   // 마스터 프로토콜의 FAQ 기본값(PROTOCOL_FAQS)을 master.faqs에 확정 연결
   const defaultFaqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
@@ -58,7 +68,7 @@ export function renderCanonicalProtocolPage(
   }
 
   // 마스터(또는 svgLabels가 비어있는 로케일)의 step.svgLabels를 원본 SVG <text>에서 자동 추출·보강
-  for (const proto of Object.values(protocolsMap)) {
+  for (const proto of Object.values(clonedMap)) {
     if (!proto || !Array.isArray(proto.steps)) continue;
     for (const step of proto.steps) {
       if (!Array.isArray(step.svgLabels) || step.svgLabels.length === 0) {
@@ -87,7 +97,7 @@ export function renderCanonicalProtocolPage(
   // 검색 전용 인메모리 슬림 인덱스 준비 (100% 오프라인 지원)
   const resolvedSearchDocs = { ...searchDocsByLocale };
   if (!resolvedSearchDocs[defaultLocale] || resolvedSearchDocs[defaultLocale]!.length === 0) {
-    const list = Object.values(protocolsMap).filter(Boolean) as Protocol[];
+    const list = Object.values(clonedMap).filter(Boolean) as Protocol[];
     resolvedSearchDocs[defaultLocale] = SearchService.buildSlimIndex(list, defaultLocale);
   }
 
@@ -282,7 +292,7 @@ ${faqJsonLd}
   <script src="/assets/ui-strings.js"></script>
   <script>
     // 1. 다국어 데이터셋 인메모리 임베딩 (Single Source of Truth)
-    window.__PROTOCOLS__ = ${escapeJsonForScript(protocolsMap)};
+    window.__PROTOCOLS__ = ${escapeJsonForScript(clonedMap)};
     window.__PROTOCOL_ID__ = ${escapeJsonForScript(master.protocolId)};
 
     // 2. State Layer 직렬화 런타임 스크립트 실행

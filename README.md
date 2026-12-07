@@ -96,7 +96,7 @@ primitive-survival/
 │   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, CommentSection
 │   ├── services/          # [Service Layer]
 │   │   ├── search.service.ts # Fuse.js 퍼지 검색, 슬림 인덱스 구축, 택티컬 하이라이팅 및 스니펫
-│   │   ├── posting-review.service.ts # 4대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화)
+│   │   ├── posting-review.service.ts # 5대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화, 법무/AdSense 정책)
 │   │   ├── content-enrichment.service.ts # 문맥 하이퍼텍스트 크로스링커 & 콘텐츠/벡터/실사 보강 감수 엔진
 │   │   ├── gemini-model-resolver.service.ts # Gemini 텍스트·이미지·TTS 최신 모델 동적 자동 리졸버
 │   │   ├── pwa.service.ts # 결정론적 Service Worker 캐시 생성
@@ -126,7 +126,7 @@ primitive-survival/
 ├── api/                   # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js        # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
 ├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 15대 테스트 스위트 (전수 PASS)
+└── tests/                 # [Quality Audit] 21개 테스트 파일 (전수 PASS)
 ```
 
 ---
@@ -155,7 +155,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(206개 전수 테스트: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~13 Option A+ 도면/범례 검증, 5) 5개 페이징 & 피드, 6) PWA 오프라인 캐시, 7) 텔레그램 봇 인가 제어, 8) 자동 생성 파이프라인, 9) SEO & AdSense 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성)*
+*(21개 테스트 파일 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~13 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 7) 텔레그램 봇 인가 제어 & 웹훅, 8) 자동 생성 파이프라인, 9) SEO & AdSense 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash

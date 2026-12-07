@@ -192,4 +192,36 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
       assert.equal(sw.includes(`"/${p.file}"`), false, `sw.js에 cleanUrls 308 유발 .html 경로(/${p.file})가 없어야 함`);
     }
   });
+
+  it('19-9: EEA 방문자의 Consent Mode v2 첫 클릭 시 granted 전환 및 executeHardPurge 시 denied 설정 보존을 검증해야 한다', () => {
+    const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf-8');
+    const consentScriptMatch = html.match(/function getEffectiveAnalyticsConsent\(\)[\s\S]*?\n\s{4}syncConsentStatusLabel\(\);/);
+    assert.ok(consentScriptMatch, 'privacy.html에 EEA 동의 전환 스크립트가 존재해야 함');
+
+    const store: Record<string, string> = {};
+    const consentCalls: any[] = [];
+    const statusBox = { textContent: '', classList: { remove() {}, add() {} } };
+    const eeaSandbox: Record<string, any> = {
+      localStorage: {
+        getItem: (k: string) => (k in store ? store[k] : null),
+        setItem: (k: string, v: string) => { store[k] = String(v); },
+        clear: () => { Object.keys(store).forEach((k) => delete store[k]); },
+      },
+      sessionStorage: { clear: () => {} },
+      Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: 'Atlantic/Reykjavik' }) }) },
+      gtag: (...args: any[]) => consentCalls.push(args),
+      document: {
+        getElementById: (id: string) => (id === 'purgeStatus' ? statusBox : null),
+      },
+      console,
+    };
+    eeaSandbox.window = eeaSandbox;
+    vm.runInNewContext(`${consentScriptMatch[0]}; toggleAnalyticsConsent();`, eeaSandbox);
+    assert.equal(store.ps_analytics_consent, 'granted', 'EEA(Atlantic/Reykjavik) 미설정 첫 클릭 시 denied->granted로 전환되어야 함');
+    assert.equal(consentCalls[0][2].ad_storage, 'granted');
+
+    // 거부 전환 후 executeHardPurge() 실행 시 거부 설정 유지
+    vm.runInNewContext('toggleAnalyticsConsent(); executeHardPurge();', eeaSandbox);
+    assert.equal(store.ps_analytics_consent, 'denied', 'executeHardPurge() 후에도 ps_analytics_consent=denied는 보존되어야 함');
+  });
 });

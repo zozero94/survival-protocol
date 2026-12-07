@@ -5,10 +5,10 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 8;
+export const SW_TEMPLATE_REVISION = 9;
 
 export interface PrecacheEntry {
-  url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01.html')
+  url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01')
   content: string;  // 파일 내용 (캐시 버전 해시 계산용)
 }
 
@@ -83,7 +83,7 @@ async function fetchWithTimeout(request, timeoutMs) {
 async function fetchAndStore(cache, key, request, timeoutMs) {
   const response = timeoutMs ? await fetchWithTimeout(request, timeoutMs) : await fetch(request);
   if (isCacheable(response)) {
-    await cache.put(key, response.clone());
+    await cache.put(key, cleanPrecacheResponse(response.clone()));
   }
   return response;
 }
@@ -117,16 +117,23 @@ async function matchNavigation(cache, url) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
+    const CORE_REQUIRED_PATHS = new Set(['/', '/assets/fuse.basic.min.js', '/assets/search-index.js', '/assets/ui-strings.js']);
     const BATCH_SIZE = 8;
     for (let i = 0; i < PRECACHE_URLS.length; i += BATCH_SIZE) {
       const batch = PRECACHE_URLS.slice(i, i + BATCH_SIZE);
       await Promise.all(batch.map(async (path) => {
-        const req = new Request(toAbsolute(path), { cache: 'reload' });
-        const res = await fetch(req);
-        if (!res || !res.ok) {
-          throw new Error('Precache failed for ' + path + ' (' + (res ? res.status : 'no response') + ')');
+        try {
+          const req = new Request(toAbsolute(path), { cache: 'reload' });
+          const res = await fetch(req);
+          if (!res || !res.ok) {
+            throw new Error('Precache failed for ' + path + ' (' + (res ? res.status : 'no response') + ')');
+          }
+          await cache.put(req.url, cleanPrecacheResponse(res));
+        } catch (err) {
+          if (CORE_REQUIRED_PATHS.has(path)) {
+            throw err;
+          }
         }
-        await cache.put(req.url, cleanPrecacheResponse(res));
       }));
     }
     // 외부 자원은 실패해도 설치를 막지 않는다 (네트워크 불안정 대비)

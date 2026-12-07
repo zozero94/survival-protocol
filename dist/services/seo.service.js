@@ -1,6 +1,12 @@
                                                                    
 import { SITE_META, ADSENSE_CONFIG, SEO_CONFIG } from '../site.config.js';
-import { escapeHtml } from '../utils/sanitize.util.js';
+import { escapeHtml, escapeJsonForScript } from '../utils/sanitize.util.js';
+
+/**
+ * EEA/UK 기본 거부(Consent Mode v2 opt-in) 대상 시간대 정규식 리터럴 (SSOT)
+ */
+export const EEA_TIMEZONE_REGEX_LITERAL =
+  '/^(?:Europe\\/|Atlantic\\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i';
 
 /**
  * [Service Layer]
@@ -121,20 +127,34 @@ Sitemap: ${siteUrl}/sitemap.xml
   }
 
   /**
-   * 소요 시간 문자열("30분", "1시간 20분", "45 mins" 등)을 ISO 8601 Duration으로 변환
-   * (한글 비ASCII 문자 뒤에서는 \\b가 동작하지 않으므로 영어 단위에만 \\b 적용)
+   * 소요 시간 문자열("30분", "1시간 20분", "45 mins", "2시간 (소분 40분...)" 등)을 ISO 8601 Duration으로 변환
+   * - 슬래시(`/`) 이후 보조 주기 설명과 괄호(`(...)`) 세부 내역을 우선 제외해 중복 합산 방지
+   * - 괄호 제외 시 시간 단위가 사라지면 괄호 내부 텍스트(예: PR-19, PR-23, PR-39)에서 합산
    */
          static parseIsoDuration(timeRequired         )                     {
     if (!timeRequired) return undefined;
-    const dayMatch = timeRequired.match(/(\d+)(?:\s*[~-]\s*\d+)?\s*(?:일|days?\b|d\b)/i);
-    const hrMatch = timeRequired.match(/(\d+)(?:\s*[~-]\s*\d+)?\s*(?:시간|hours?\b|hrs?\b|h\b)/i);
-    const minMatch = timeRequired.match(/(\d+)(?:\s*[~-]\s*\d+)?\s*(?:분|mins?\b|minutes?\b|m\b)/i);
-    const days = dayMatch ? parseInt(dayMatch[1], 10) : 0;
-    const hours = hrMatch ? parseInt(hrMatch[1], 10) : 0;
-    const mins = minMatch ? parseInt(minMatch[1], 10) : 0;
+    const primarySegment = String(timeRequired).split('/')[0].trim();
+    const outerSegment = primarySegment.replace(/\([^)]*\)/g, ' ').trim();
+    const hasUnit = (txt        ) => /(\d+)\s*(?:일|days?|시간|hours?|hrs?|분|mins?|minutes?|[dhm])(?![a-zA-Z])/i.test(txt);
+    let targetSegment = hasUnit(outerSegment) ? outerSegment : primarySegment;
+    // "즉각 ... (냉각 3분 + 20~40분)" 같은 경우 총 소요가 괄호 안에만 있으므로 괄호 안 단위를 합산
+    const sumMatches = (str        , re        )         => {
+      let total = 0;
+      let m                        ;
+      while ((m = re.exec(str)) !== null) {
+        total += parseInt(m[1], 10);
+      }
+      return total;
+    };
+    const days = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:일|days?\b|d\b)/gi);
+    const hours = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:시간|hours?\b|hrs?\b|h\b)/gi);
+    const mins = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:분|mins?\b|minutes?\b|m\b)/gi);
     if (days === 0 && hours === 0 && mins === 0) return undefined;
+    const extraHours = Math.floor(mins / 60);
+    const remMins = mins % 60;
+    const finalHours = hours + extraHours;
     const dPart = days > 0 ? `${days}D` : '';
-    const tPart = hours > 0 || mins > 0 ? `T${hours > 0 ? `${hours}H` : ''}${mins > 0 ? `${mins}M` : ''}` : '';
+    const tPart = finalHours > 0 || remMins > 0 ? `T${finalHours > 0 ? `${finalHours}H` : ''}${remMins > 0 ? `${remMins}M` : ''}` : '';
     return `P${dPart}${tPart}`;
   }
 
@@ -168,18 +188,19 @@ Sitemap: ${siteUrl}/sitemap.xml
         '@type': 'HowToSupply',
         name: m.name,
       })),
-      step: protocol.steps.map((s, idx) => ({
-        '@type': 'HowToStep',
-        position: idx + 1,
-        name: `Step ${s.stepNumber}: ${s.title}`,
-        text: this.stripMarkdown(s.description),
-        url: `${pageUrl}#step-${s.stepNumber}`,
-      })),
+      step: protocol.steps.map((s, idx) => {
+        const hasStepPrefix = /^(?:step\s*\d+\s*[:.]|\d+\s*단계\s*[:.])/i.test(s.title);
+        return {
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: hasStepPrefix ? s.title : `Step ${s.stepNumber}: ${s.title}`,
+          text: this.stripMarkdown(s.description),
+          url: `${pageUrl}#step-${s.stepNumber}`,
+        };
+      }),
     };
 
-    return JSON.stringify(schema, null, 2)
-      .replace(/</g, '\\u003c')
-      .replace(/>/g, '\\u003e');
+    return escapeJsonForScript(schema);
   }
 
   /**
@@ -218,12 +239,14 @@ Sitemap: ${siteUrl}/sitemap.xml
         '@type': 'Organization',
         name: SITE_META.name,
         url: siteUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/icons/icon-512.png`,
+        },
       },
     };
 
-    return JSON.stringify(schema, null, 2)
-      .replace(/</g, '\\u003c')
-      .replace(/>/g, '\\u003e');
+    return escapeJsonForScript(schema);
   }
 
   /**
@@ -245,9 +268,7 @@ Sitemap: ${siteUrl}/sitemap.xml
         },
       })),
     };
-    return JSON.stringify(schema, null, 2)
-      .replace(/</g, '\\u003c')
-      .replace(/>/g, '\\u003e');
+    return escapeJsonForScript(schema);
   }
 
   /**
@@ -262,7 +283,7 @@ Sitemap: ${siteUrl}/sitemap.xml
       try {
         var saved = localStorage.getItem('ps_analytics_consent');
         var tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-        var isEea = /^Europe\\//i.test(tz);
+        var isEea = ${EEA_TIMEZONE_REGEX_LITERAL}.test(tz);
         if (saved === 'denied' || (isEea && saved !== 'granted')) consentVal = 'denied';
       } catch (e) {}
       gtag('consent', 'default', {

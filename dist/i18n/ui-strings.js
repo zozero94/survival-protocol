@@ -205,7 +205,7 @@ export const UI_STRINGS                                     = {
     stepsFlow: '단계 순서',
     fatalTitle: '주의 // 절대 하면 안 되는 실수',
     mustReadBeforeDrink: '시작 전 필독',
-    nonNegotiableRule: '',
+    nonNegotiableRule: '[필수 안전 수칙]',
     saveOffline: '오프라인 저장 (A4/PDF)',
     share: '공유',
     nextProtocol: '다음:',

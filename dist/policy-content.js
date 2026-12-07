@@ -273,8 +273,10 @@ export const PRIVACY_MAIN_CONTENT = `
       3. 브라우저 로컬 저장소 및 오프라인 캐시(PWA) 목록
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
-      본 사이트는 외부 네트워크 연결이 끊긴 재난·비행기 모드에서도 가이드를 열람할 수 있도록 브라우저의
-      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>만을 사용합니다.
+      본 사이트는 회원가입 정보를 수집하지 않으며, 오프라인 열람과 기본 기능 유지를 위해 브라우저의
+      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>,
+      <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code> 및
+      <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>를 사용합니다(제3자 광고·통계 쿠키는 위 2항의 동의 설정을 따릅니다).
       실제 저장되는 로컬 데이터 키는 아래와 같습니다.
     </p>
     <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
@@ -288,7 +290,7 @@ export const PRIVACY_MAIN_CONTENT = `
 
     <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
       <div class="text-xs font-mono text-neutral-300">
-        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 모든 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제하거나, 방문 통계(GA4) 동의를 전환할 수 있습니다.
+        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제(거부 동의 상태는 보존)하거나, 통계(GA4) 및 광고 동의를 전환할 수 있습니다.
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
@@ -297,7 +299,7 @@ export const PRIVACY_MAIN_CONTENT = `
         </button>
         <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-          <span>통계(GA4) 수신 설정 전환</span>
+          <span>통계(GA4) 및 광고 동의 전환 <span data-consent-state class="text-neutral-400"></span></span>
         </button>
         <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
           이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.
@@ -326,26 +328,32 @@ export const PRIVACY_MAIN_CONTENT = `
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
             <tr>
-              <td class="p-3">Google LLC (미국 등 글로벌 리전)</td>
-              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 번역 요청 원문(Google GTX, HTTPS 전송)</td>
-              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, 1차 댓글 번역 (서비스 종료 또는 삭제 요청 시까지)</td>
+              <td class="p-3">Google LLC (미국 등 글로벌 리전 · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">개인정보 문의/정책</a>)</td>
+              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 웹 폰트/번역 요청 원문(Google GTX, HTTPS 전송)</td>
+              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, Google Fonts 제공, 1차 댓글 번역 (동의 시/요청 시 처리, 서비스 종료 또는 삭제 요청 시까지)</td>
             </tr>
             <tr>
-              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN)</td>
+              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN · <a href="mailto:privacy@vercel.com" class="underline text-[#fde68a]">privacy@vercel.com</a>)</td>
               <td class="p-3">HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
               <td class="p-3">정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)</td>
             </tr>
             <tr>
-              <td class="p-3">MyMemory (이탈리아 등 EU)</td>
-              <td class="p-3">이용자가 번역 요청한 댓글 텍스트</td>
-              <td class="p-3">실시간 다국어 번역 반환 (비회원 즉시 응답)</td>
+              <td class="p-3">Tailwind Labs CDN (cdn.tailwindcss.com)</td>
+              <td class="p-3">정적 스타일 스크립트 요청 시 HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
+              <td class="p-3">화면 레이아웃 스타일 제공 (요청 즉시 응답, 오프라인 캐시 저장 후 재요청 최소화)</td>
+            </tr>
+            <tr>
+              <td class="p-3">MyMemory / Translated.net (이탈리아 등 EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">안내</a>)</td>
+              <td class="p-3">이용자가 "번역 보기"를 클릭한 댓글 텍스트</td>
+              <td class="p-3">실시간 다국어 2차 폴백 번역 반환 (비회원 즉시 응답)</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
+        <div>• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Vercel·Tailwind) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.</div>
         <div>• <strong>운영 및 개인정보 관리책임자:</strong> 생존 교범 운영팀 (<a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>)</div>
-        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 기타 권리 행사 및 삭제 요청은 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
+        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 동일한 브라우저·기기 환경(<code class="px-1 bg-[#121212] border border-[#333333]">ps_comment_device_token</code> 유지 시)에서 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 브라우저 데이터 초기화 이후나 타 기기에서의 삭제·권리 행사는 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
         <div>• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청</div>
       </div>
     </div>

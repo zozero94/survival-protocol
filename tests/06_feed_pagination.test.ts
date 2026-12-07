@@ -260,5 +260,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.equal(/data-card-summary="[^"]*"[^>]*>[^<]*\[[^\]]+\]\(\/protocol-[^)]+\)/.test(html), false, '피드 카드 요약에 마크다운 링크 원문이 그대로 노출되어선 안 됨');
     assert.ok(html.includes('data-card-summary="PR-14"'), 'PR-14 카드가 존재해야 함');
     assert.ok(html.includes('data-proto="crosslink"'), '카드 요약 내 크로스링크(data-proto="crosslink") 태그가 정상 렌더링되어야 함');
+    assert.equal(/\<a[^>]*data-action="filter-category"[^>]*aria-pressed=/.test(html), false, '카테고리 <a> 링크에 유효하지 않은 aria-pressed가 사용되지 않아야 함');
+    assert.ok(html.includes('<nav id="pagination-nav"'), '페이지네이션은 시맨틱 <nav> 랜드마크여야 함');
   });
 });

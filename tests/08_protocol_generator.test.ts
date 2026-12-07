@@ -130,4 +130,32 @@ describe('⚡ [Suite 8: 프로토콜 자동 생성 & 고증 엔진] 유효성 �
     const synced2 = SvgAuditService.enforcePlannedSvgLabels(moreSvg, planned);
     assert.deepStrictEqual(SvgAuditService.extractSvgTextLabels(synced2), planned);
   });
+
+  it('getProtocolById는 비숫자 입력 오매칭을 차단하고 Track B 업사이클링 검증 모드를 지원해야 한다', () => {
+    assert.strictEqual(ProtocolGeneratorService.getProtocolById('.'), null);
+    assert.strictEqual(ProtocolGeneratorService.getProtocolById('json'), null);
+    assert.strictEqual(ProtocolGeneratorService.getProtocolById('water'), null);
+
+    const urbanProto: Protocol = {
+      protocolId: 'PR-98',
+      category: 'SHELTER',
+      title: '폭격 시 창문 파편 막는 법',
+      threatLevel: 'CRITICAL',
+      threatLevelText: '[위험 등급: 매우 높음(CRITICAL)]',
+      summary: '테이프와 비닐, 페트병을 활용한 도심 방호법',
+      timeRequired: '30분',
+      successRate: '90%',
+      difficulty: '1등급',
+      outputPerHour: '안전 구역 1곳',
+      materials: [{ id: 'm-1', name: '페트병·비닐·테이프', desc: '주변 폐자재' }],
+      steps: [
+        { stepNumber: '01', title: '격자 부착', description: '테이프를 붙입니다', actionNote: '밀착', svgFileName: 'pr98-01.svg' },
+        { stepNumber: '02', title: '습윤 시트', description: '비닐을 덧댑니다', actionNote: '차단', svgFileName: 'pr98-02.svg' },
+        { stepNumber: '03', title: '내력벽 대피', description: '페트병 물을 챙깁니다', actionNote: '대피', svgFileName: 'pr98-03.svg' },
+      ],
+      fatalMistake: { title: '실수', description: '유리 앞 대기 금지', consequence: '파편 부상' },
+    };
+    assert.strictEqual(ProtocolGeneratorService.validateProtocol(urbanProto).valid, false);
+    assert.strictEqual(ProtocolGeneratorService.validateProtocol(urbanProto, { allowUrbanUpcycling: true }).valid, true);
+  });
 });

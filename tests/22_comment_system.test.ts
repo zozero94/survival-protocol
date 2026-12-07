@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../src/i18n/locales.ts';
 import { renderCommentSection } from '../src/components/protocol/CommentSection.ts';
@@ -147,4 +148,13 @@ test('Comment Suite 22-4: database.rules.json 댓글 보안 규칙(PIN 해시 �
   assert.ok(commentValidate.includes('https?:\\/\\/|www\\.'), '서버 규칙에서 외부 URL(http/https/www)을 원천 차단해야 합니다.');
   assert.ok(commentValidate.includes('c_[0-9]{10,15}_[a-z0-9]{4,10}'), '프로토타입 오염 방지를 위해 댓글 ID 정규식 검증이 포함되어야 합니다.');
   assert.ok(commentValidate.includes('parentId'), '1단계 대댓글 깊이 제한 검증이 포함되어야 합니다.');
+});
+
+test('Comment Suite 22-5: getCommentRuntimeScript 실행 및 오프라인·시크릿모드 토큰 메모이즈 회귀 검증', () => {
+  const script = getCommentRuntimeScript();
+  assert.doesNotThrow(() => new vm.Script(script, { filename: 'comment.state.js' }));
+  assert.match(script, /var memoizedDeviceToken = null;/, '시크릿 모드 대비 인메모리 디바이스 토큰 메모이즈가 있어야 함');
+  assert.match(script, /if \(state\.hasRemoteLoaded \|\| allItems\.length > 0\)/, 'Phase 1 빈 로컬 캐시가 피드 댓글 카운트를 0으로 덮어쓰지 않아야 함');
+  assert.match(script, /function flushPendingMutations\(\)/, 'pendingUpdates/pendingDeletes를 비동기 완료 후 제거하는 직렬 플러시 함수가 있어야 함');
+  assert.match(script, /runTransaction\(reportRef/, 'reportComment는 동시 신고 손실 방지를 위해 runTransaction을 사용해야 함');
 });

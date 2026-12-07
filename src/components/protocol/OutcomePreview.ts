@@ -31,8 +31,8 @@ export function renderOutcomePreview(
     );
     visualContent = `
       <div class="w-full flex flex-col items-center gap-3">
-        <img src="/images/${outcome.imageFileName}" width="1024" height="1024" alt="${escapeHtml(String(outcome.title || ''))}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
-        ${processedSvg ? `<div style="display:none;" class="w-full [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : ''}
+        <img src="/images/${outcome.imageFileName}" width="1024" height="572" decoding="async" alt="${escapeHtml(String(outcome.title || ''))}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';} if(this.nextElementSibling && this.nextElementSibling.nextElementSibling){this.nextElementSibling.nextElementSibling.style.display='none';}" />
+        ${processedSvg ? `<div style="display:none;" class="w-full items-center justify-center [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : '<div style="display:none;"></div>'}
         ${legendHtml}
       </div>
     `.trim();
@@ -55,7 +55,7 @@ export function renderOutcomePreview(
       <h2 id="ui-outcome-title" data-i18n="outcomeTitle" class="font-bold text-white tracking-wider uppercase shrink-0">
         최종 완성 형태
       </h2>
-      <span class="text-[#777] hidden sm:inline shrink-0">//</span>
+      <span class="text-[#a3a3a3] hidden sm:inline shrink-0" aria-hidden="true">//</span>
       <span id="proto-outcome-title" data-proto-outcome="title" class="text-neutral-300 font-sans font-bold text-xs sm:text-sm truncate max-w-[200px] sm:max-w-md">
         ${escapeHtml(outcome.title)}
       </span>

@@ -88,7 +88,7 @@ export function getLocaleRuntimeScript(): string {
 
         var useBlock = spec.fieldUse
           ? '<div class="mx-2.5 mb-2.5 p-2 bg-[#121212] border border-[#262626] text-[11px] text-[#aaa] font-mono flex items-center justify-between gap-2 flex-wrap">' +
-            '<span class="text-[#fde68a] font-bold shrink-0">' + specUseLabel + '</span>' +
+            '<span data-i18n="fieldSpecUseLabel" class="text-[#fde68a] font-bold shrink-0">' + specUseLabel + '</span>' +
             '<span data-proto="fieldSpec" class="text-white font-semibold font-sans text-[11px]">' + escapeClientHtml(spec.fieldUse) + '</span>' +
             '</div>'
           : '';
@@ -113,7 +113,7 @@ export function getLocaleRuntimeScript(): string {
           '</div>' +
           '</div>' +
           '<div class="p-2.5 space-y-1.5">' +
-          '<div class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">' + specGridLabel + '</div>' +
+          '<div data-i18n="fieldSpecGridTitle" class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">' + specGridLabel + '</div>' +
           traitsHtml +
           '</div>' +
           '</div>' +
@@ -122,7 +122,7 @@ export function getLocaleRuntimeScript(): string {
       }).join('\\n');
 
       return '<div class="flex items-center justify-between mb-2.5 font-mono text-[10px] text-neutral-400">' +
-        '<span class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">' + specHeaderLabel + '</span>' +
+        '<span data-i18n="fieldSpecHeader" class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">' + specHeaderLabel + '</span>' +
         '</div>' +
         '<div class="grid grid-cols-1 ' + gridCols + ' gap-3.5">' + cards + '</div>';
     }
@@ -273,7 +273,10 @@ export function getLocaleRuntimeScript(): string {
         if (faqLdEl && Array.isArray(proto.faqs) && proto.faqs.length > 0) {
           try {
             var stripClientMd = function(s) {
-              return String(s || '').replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1').replace(/\\*\\*(.*?)\\*\\*/g, '$1');
+              return String(s || '')
+                .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1')
+                .replace(/\\*\\*(.*?)\\*\\*/g, '$1')
+                .replace(/\\x60([^\\x60]+)\\x60/g, '$1');
             };
             var faqSchema = {
               '@context': 'https://schema.org',

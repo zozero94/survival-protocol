@@ -1,4 +1,6 @@
 import { FIREBASE_CONFIG } from '../site.config.js';
+import { EEA_TIMEZONE_REGEX_LITERAL } from '../services/seo.service.js';
+import { escapeJsonForScript } from '../utils/sanitize.util.js';
 
                                                               
 
@@ -14,7 +16,7 @@ import { FIREBASE_CONFIG } from '../site.config.js';
  * mode 분기('feed' | 'protocol' | 'all')를 통해 메인 피드와 상세 페이지 간 불필요한 데드코드를 제거한다.
  */
 export function getFirebaseRuntimeScript(mode                      = 'all')         {
-  const configJson = JSON.stringify(FIREBASE_CONFIG);
+  const configJson = escapeJsonForScript(FIREBASE_CONFIG);
   const includeFeed = mode === 'all' || mode === 'feed';
   const includeProtocol = mode === 'all' || mode === 'protocol';
 
@@ -123,6 +125,8 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
       var localState = {
         isLiked: false,
         pendingDelta: 0,
+        isSyncingPending: false,
+        queuedTargetState: null,
         renderLikeButtonState: null,
         syncRemote: null
       };
@@ -374,7 +378,7 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
             likesEl.textContent = formatNumber(serverLikes);
           }
           patchFeedMetricsCache(protocolId, { l: serverLikes });
-          if (serverLikes <= 0 && localState.isLiked && localState.pendingDelta <= 0) {
+          if (serverLikes <= 0 && localState.isLiked && localState.pendingDelta <= 0 && !localState.isSyncingPending && localState.queuedTargetState === null) {
             localState.isLiked = false;
             safeStorage.removeItem(likedStorageKey);
             if (typeof localState.renderLikeButtonState === 'function') {
@@ -385,7 +389,10 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
 
         var isSyncing = false;
         localState.syncRemote = function (targetState) {
-          if (isSyncing) return;
+          if (isSyncing) {
+            localState.queuedTargetState = targetState;
+            return;
+          }
           isSyncing = true;
           runTransaction(likesRef, function (curr) {
             if (targetState) {
@@ -399,28 +406,37 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
           }).then(function (res) {
             if (res && res.committed && res.snapshot && res.snapshot.exists()) {
               var nextLikes = sanitizeMetric(res.snapshot.val());
-              if (likesEl) likesEl.textContent = formatNumber(nextLikes);
+              if (likesEl && localState.queuedTargetState === null) likesEl.textContent = formatNumber(nextLikes);
               patchFeedMetricsCache(protocolId, { l: nextLikes });
             }
           }).catch(function () {
-            var reverted = !targetState;
-            localState.isLiked = reverted;
-            if (reverted) {
-              safeStorage.setItem(likedStorageKey, '1');
-            } else {
-              safeStorage.removeItem(likedStorageKey);
-            }
-            if (typeof localState.renderLikeButtonState === 'function') {
-              localState.renderLikeButtonState(reverted);
+            if (localState.queuedTargetState === null) {
+              var reverted = !targetState;
+              localState.isLiked = reverted;
+              if (reverted) {
+                safeStorage.setItem(likedStorageKey, '1');
+              } else {
+                safeStorage.removeItem(likedStorageKey);
+              }
+              if (typeof localState.renderLikeButtonState === 'function') {
+                localState.renderLikeButtonState(reverted);
+              }
             }
           }).finally(function () {
             isSyncing = false;
+            localState.isSyncingPending = false;
+            if (localState.queuedTargetState !== null && localState.queuedTargetState !== undefined) {
+              var nextQueued = localState.queuedTargetState;
+              localState.queuedTargetState = null;
+              localState.syncRemote(nextQueued);
+            }
           });
         };
 
         if (localState.pendingDelta !== 0) {
           var delta = localState.pendingDelta > 0 ? 1 : -1;
           localState.pendingDelta = 0;
+          localState.isSyncingPending = true;
           localState.syncRemote(delta > 0);
         }
       }
@@ -558,12 +574,16 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
       if (!isConfigValid) return;
 
       var remoteStarted = false;
+      var onlineReconnectBound = false;
       function startRemoteTelemetry() {
+        if (!onlineReconnectBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          onlineReconnectBound = true;
+          window.addEventListener('online', function () {
+            startRemoteTelemetry();
+          });
+        }
         if (remoteStarted) return;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          if (typeof window.addEventListener === 'function') {
-            window.addEventListener('online', startRemoteTelemetry, { once: true });
-          }
           return;
         }
         remoteStarted = true;
@@ -585,7 +605,7 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
           if (config.measurementId && !isDevOrPreviewHost() && !isAutomatedBot()) {
             var analyticsConsent = safeStorage.getItem('ps_analytics_consent');
             var tzName = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-            var isEeaRegion = /^Europe\\//i.test(tzName);
+            var isEeaRegion = ${EEA_TIMEZONE_REGEX_LITERAL}.test(tzName);
             var canLoadAnalytics = analyticsConsent !== 'denied' && (!isEeaRegion || analyticsConsent === 'granted');
             if (canLoadAnalytics) {
               import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
@@ -596,7 +616,8 @@ export function getFirebaseRuntimeScript(mode                      = 'all')     
             }
           }
         }).catch(function () {
-          // CDN 다운타임, 오프라인 또는 방화벽 차단 시 침묵 (PWA 로컬 경험 완벽 보존)
+          // CDN 다운타임, 오프라인 또는 네트워크 실패 시 재연결 허용
+          remoteStarted = false;
         });
       }
 

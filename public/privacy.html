@@ -37,7 +37,7 @@
       try {
         var saved = localStorage.getItem('ps_analytics_consent');
         var tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-        var isEea = /^Europe\//i.test(tz);
+        var isEea = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tz);
         if (saved === 'denied' || (isEea && saved !== 'granted')) consentVal = 'denied';
       } catch (e) {}
       gtag('consent', 'default', {
@@ -152,6 +152,7 @@
     @media print {
       .no-print { display: none !important; }
       body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
   </style>
@@ -232,10 +233,14 @@
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-400 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        aria-controls="search-results-list"
         aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
@@ -289,7 +294,7 @@
         data-search-category="FOOD"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_FOOD">[물·식량·보존]</span>
-        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -300,7 +305,7 @@
         data-search-category="SHELTER"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_SHELTER">[불·거처·보온]</span>
-        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -311,7 +316,7 @@
         data-search-category="TOOLS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_TOOLS">[도구·의복·공작]</span>
-        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -322,7 +327,7 @@
         data-search-category="MATERIALS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MATERIALS">[소재·천연화학]</span>
-        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -333,14 +338,14 @@
         data-search-category="MEDICINE"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MEDICINE">[의약·위생·방호]</span>
-        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-400"></span>
       </button>
     </div>
 
     <!-- 상태 및 인디케이터 바 -->
     <div class="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border-b border-neutral-800/80 text-[10px] text-neutral-400">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none shrink-0"></span>
         <span data-i18n="searchBadge" class="uppercase tracking-wider font-bold text-neutral-300 truncate">
           100% 오프라인 인메모리 검색
         </span>
@@ -352,7 +357,7 @@
     </div>
 
     <!-- 검색 결과 목록 스크롤 영역 -->
-    <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
+    <div id="search-modal-results" role="tabpanel" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
       <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
         <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">오프라인 생존 가이드 통합 검색</p>
@@ -370,7 +375,7 @@
       </div>
 
       <!-- 동적 검색 결과 카드 컨테이너 -->
-      <div id="search-results-list" class="flex flex-col gap-1.5"></div>
+      <div id="search-results-list" role="listbox" aria-label="검색 결과" class="flex flex-col gap-1.5"></div>
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
@@ -484,8 +489,10 @@
       3. 브라우저 로컬 저장소 및 오프라인 캐시(PWA) 목록
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">
-      본 사이트는 외부 네트워크 연결이 끊긴 재난·비행기 모드에서도 가이드를 열람할 수 있도록 브라우저의
-      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>만을 사용합니다.
+      본 사이트는 회원가입 정보를 수집하지 않으며, 오프라인 열람과 기본 기능 유지를 위해 브라우저의
+      <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>,
+      <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code> 및
+      <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>를 사용합니다(제3자 광고·통계 쿠키는 위 2항의 동의 설정을 따릅니다).
       실제 저장되는 로컬 데이터 키는 아래와 같습니다.
     </p>
     <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
@@ -499,7 +506,7 @@
 
     <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
       <div class="text-xs font-mono text-neutral-300">
-        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 모든 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제하거나, 방문 통계(GA4) 동의를 전환할 수 있습니다.
+        원하시는 경우 아래 버튼으로 이 기기의 브라우저에 저장된 로컬 스토리지·세션·오프라인 캐시를 즉시 삭제(거부 동의 상태는 보존)하거나, 통계(GA4) 및 광고 동의를 전환할 수 있습니다.
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
@@ -508,7 +515,7 @@
         </button>
         <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-          <span>통계(GA4) 수신 설정 전환</span>
+          <span>통계(GA4) 및 광고 동의 전환 <span data-consent-state class="text-neutral-400"></span></span>
         </button>
         <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
           이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.
@@ -537,26 +544,32 @@
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
             <tr>
-              <td class="p-3">Google LLC (미국 등 글로벌 리전)</td>
-              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 번역 요청 원문(Google GTX, HTTPS 전송)</td>
-              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, 1차 댓글 번역 (서비스 종료 또는 삭제 요청 시까지)</td>
+              <td class="p-3">Google LLC (미국 등 글로벌 리전 · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">개인정보 문의/정책</a>)</td>
+              <td class="p-3">방문·광고 쿠키, 익명 트래픽 지표, Firebase 실시간 카운터·댓글, 웹 폰트/번역 요청 원문(Google GTX, HTTPS 전송)</td>
+              <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, Google Fonts 제공, 1차 댓글 번역 (동의 시/요청 시 처리, 서비스 종료 또는 삭제 요청 시까지)</td>
             </tr>
             <tr>
-              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN)</td>
+              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN · <a href="mailto:privacy@vercel.com" class="underline text-[#fde68a]">privacy@vercel.com</a>)</td>
               <td class="p-3">HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
               <td class="p-3">정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)</td>
             </tr>
             <tr>
-              <td class="p-3">MyMemory (이탈리아 등 EU)</td>
-              <td class="p-3">이용자가 번역 요청한 댓글 텍스트</td>
-              <td class="p-3">실시간 다국어 번역 반환 (비회원 즉시 응답)</td>
+              <td class="p-3">Tailwind Labs CDN (cdn.tailwindcss.com)</td>
+              <td class="p-3">정적 스타일 스크립트 요청 시 HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
+              <td class="p-3">화면 레이아웃 스타일 제공 (요청 즉시 응답, 오프라인 캐시 저장 후 재요청 최소화)</td>
+            </tr>
+            <tr>
+              <td class="p-3">MyMemory / Translated.net (이탈리아 등 EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">안내</a>)</td>
+              <td class="p-3">이용자가 "번역 보기"를 클릭한 댓글 텍스트</td>
+              <td class="p-3">실시간 다국어 2차 폴백 번역 반환 (비회원 즉시 응답)</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
+        <div>• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Vercel·Tailwind) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.</div>
         <div>• <strong>운영 및 개인정보 관리책임자:</strong> 생존 교범 운영팀 (<a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>)</div>
-        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 기타 권리 행사 및 삭제 요청은 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
+        <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 동일한 브라우저·기기 환경(<code class="px-1 bg-[#121212] border border-[#333333]">ps_comment_device_token</code> 유지 시)에서 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 브라우저 데이터 초기화 이후나 타 기기에서의 삭제·권리 행사는 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
         <div>• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청</div>
       </div>
     </div>
@@ -862,7 +875,7 @@
     var categoryFilterBox = document.getElementById('search-category-filter');
     var activeCatBadge = document.getElementById('search-active-cat-badge');
 
-    var CATEGORY_KEYS = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
+    var CATEGORY_KEYS = ["ALL","FOOD","SHELTER","TOOLS","MATERIALS","MEDICINE"];
     var activeSearchCategory = 'ALL';
     var selectedIndex = -1;
     var currentResults = [];
@@ -873,6 +886,7 @@
     var fuseCache = {};
 
     function getOrCreateFuse(docs, isChosung, lang) {
+      if (!Array.isArray(docs) || docs.length === 0) return null;
       var cacheKey = (lang || 'ko') + '_' + (isChosung ? 'cho' : 'norm');
       if (fuseCache[cacheKey]) {
         return fuseCache[cacheKey];
@@ -1020,8 +1034,11 @@
       // 언어별 placeholder 및 카테고리 카운트 동기화
       var lang = document.documentElement.lang || 'ko';
       var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-      if (searchInput && ui.searchPlaceholder) {
-        searchInput.placeholder = ui.searchPlaceholder;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'true');
+        if (ui.searchPlaceholder) {
+          searchInput.placeholder = ui.searchPlaceholder;
+        }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
@@ -1039,6 +1056,12 @@
       searchModal.classList.add('hidden');
       document.body.style.overflow = '';
       selectedIndex = -1;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'false');
+        if (typeof searchInput.removeAttribute === 'function') {
+          searchInput.removeAttribute('aria-activedescendant');
+        }
+      }
       if (searchDebounceTimer) {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = null;
@@ -1051,6 +1074,9 @@
     function renderResults(results) {
       currentResults = results;
       selectedIndex = -1;
+      if (searchInput && typeof searchInput.removeAttribute === 'function') {
+        searchInput.removeAttribute('aria-activedescendant');
+      }
       if (!resultsList) return;
 
       resultsList.innerHTML = '';
@@ -1071,16 +1097,19 @@
 
       results.forEach(function (item, idx) {
         var card = document.createElement('a');
+        card.id = 'search-result-item-' + idx;
         card.href = item.url;
+        card.setAttribute('role', 'option');
+        card.setAttribute('aria-selected', 'false');
         card.setAttribute('data-search-idx', idx);
         card.className = 'group block p-3 bg-[#121212] hover:bg-[#1a1a1a] border border-neutral-800 hover:border-neutral-600 transition-colors focus:outline-none focus:bg-[#1a1a1a]';
 
         card.innerHTML =
-          '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
+          '<div class="flex items-center justify-between text-[10px] text-neutral-400 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
               escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
+            '<span class="text-[9px] text-neutral-400 group-hover:text-neutral-200 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -1258,10 +1287,15 @@
       var cards = resultsList.querySelectorAll('[data-search-idx]');
       cards.forEach(function (card, idx) {
         if (idx === selectedIndex) {
+          card.setAttribute('aria-selected', 'true');
           card.classList.add('bg-[#222222]', 'border-neutral-500');
           card.classList.remove('bg-[#121212]', 'border-neutral-800');
+          if (searchInput && card.id) {
+            searchInput.setAttribute('aria-activedescendant', card.id);
+          }
           card.scrollIntoView({ block: 'nearest' });
         } else {
+          card.setAttribute('aria-selected', 'false');
           card.classList.remove('bg-[#222222]', 'border-neutral-500');
           card.classList.add('bg-[#121212]', 'border-neutral-800');
         }
@@ -1364,6 +1398,12 @@
         if (e.isComposing || e.keyCode === 229) {
           return;
         }
+        // 탭·버튼·개별 결과 링크에 포커스가 있을 때는 브라우저 기본 Enter 활성화를 유지
+        var targetActive = document.activeElement;
+        var inModal = targetActive && (typeof searchModal.contains !== 'function' || searchModal.contains(targetActive));
+        if (targetActive && inModal && targetActive !== searchInput) {
+          return;
+        }
         if (searchDebounceTimer) {
           clearTimeout(searchDebounceTimer);
           searchDebounceTimer = null;
@@ -1420,11 +1460,39 @@
         document.body.style.overflow = '';
       });
     }
+    // defer 스크립트(fuse.basic.min.js / search-index.js) 로드 완료 시 모달이 이미 열려 있으면 즉시 재검색
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          executeSearch(searchInput ? searchInput.value : '');
+        }
+      });
+    }
   })();
     
+    function getEffectiveAnalyticsConsent() {
+      var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      var tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+      var isEea = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tz);
+      if (cur === 'denied' || (isEea && cur !== 'granted')) return 'denied';
+      return 'granted';
+    }
+    function syncConsentStatusLabel() {
+      var btn = document.getElementById('analyticsConsentBtn');
+      if (!btn) return;
+      var curState = getEffectiveAnalyticsConsent();
+      var stateTag = btn.querySelector('[data-consent-state]');
+      if (stateTag) {
+        stateTag.textContent = curState === 'denied' ? '(현재: 거부)' : '(현재: 허용)';
+      }
+    }
     function executeHardPurge() {
       try {
+        var preservedConsent = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
         localStorage.clear();
+        if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
+          localStorage.setItem('ps_analytics_consent', 'denied');
+        }
         sessionStorage.clear();
         if ('caches' in window) {
           caches.keys().then(function(names) {
@@ -1433,7 +1501,12 @@
         }
         var statusBox = document.getElementById('purgeStatus');
         var purgeBtn = document.getElementById('purgeBtn');
-        if (statusBox) statusBox.classList.remove('hidden');
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = preservedConsent === 'denied'
+            ? '로컬 스토리지·세션·오프라인 캐시가 삭제되었습니다. (광고·통계 거부 설정은 유지됩니다)'
+            : '이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.';
+        }
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
@@ -1445,8 +1518,8 @@
     }
     function toggleAnalyticsConsent() {
       try {
-        var cur = localStorage.getItem('ps_analytics_consent');
-        var next = cur === 'denied' ? 'granted' : 'denied';
+        var curEffective = getEffectiveAnalyticsConsent();
+        var next = curEffective === 'denied' ? 'granted' : 'denied';
         localStorage.setItem('ps_analytics_consent', next);
         if (typeof gtag === 'function') {
           gtag('consent', 'update', {
@@ -1456,6 +1529,7 @@
             ad_personalization: next
           });
         }
+        syncConsentStatusLabel();
         var statusBox = document.getElementById('purgeStatus');
         if (statusBox) {
           statusBox.classList.remove('hidden');
@@ -1465,6 +1539,7 @@
         }
       } catch (e) {}
     }
+    syncConsentStatusLabel();
   
   </script>
 </body>

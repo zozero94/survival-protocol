@@ -9,7 +9,8 @@ export function renderCrosslinkPopover(): string {
   return `
     <div
       id="tactical-crosslink-popover"
-      role="tooltip"
+      role="region"
+      aria-label="연관 생존 교범 미리보기"
       aria-hidden="true"
       class="no-print fixed z-[95] hidden opacity-0 pointer-events-none w-[320px] sm:w-[356px] bg-[#0a0a0a] border border-[#fde68a] shadow-[0_20px_50px_rgba(0,0,0,0.95)] transition-opacity duration-75 select-none"
       style="border-radius: 0px;"

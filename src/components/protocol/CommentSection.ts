@@ -60,9 +60,10 @@ export function renderCommentSection(defaultLocale: SupportedLocale = 'ko'): str
         id="comment-input"
         rows="3"
         maxlength="300"
+        aria-label="${escapeHtml(ui.commentPlaceholder)}"
         data-i18n-placeholder="commentPlaceholder"
         placeholder="${escapeHtml(ui.commentPlaceholder)}"
-        class="w-full bg-transparent text-[14px] text-zinc-100 placeholder-zinc-500 focus:outline-none resize-none leading-relaxed select-text"
+        class="w-full bg-transparent text-[14px] text-zinc-100 placeholder-zinc-400 focus:outline-none resize-none leading-relaxed select-text"
       ></textarea>
     </div>
 
@@ -99,14 +100,14 @@ export function renderCommentSection(defaultLocale: SupportedLocale = 'ko'): str
             maxlength="4"
             placeholder="••••"
             aria-label="${escapeHtml(ui.commentPinAria)}"
-            class="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none w-11 tracking-widest text-center select-text"
+            class="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-400 focus:outline-none w-11 tracking-widest text-center select-text"
           />
         </label>
       </div>
 
       <!-- 우측 글자수 카운터 & 화이트 필 등록 버튼 -->
       <div class="flex items-center gap-3 ml-auto">
-        <span id="comment-char-count" class="text-[11px] font-mono text-zinc-500 tabular-nums">0/300</span>
+        <span id="comment-char-count" class="text-[11px] font-mono text-zinc-400 tabular-nums">0/300</span>
         <button
           id="btn-submit-comment"
           type="button"
@@ -135,7 +136,7 @@ export function renderCommentSection(defaultLocale: SupportedLocale = 'ko'): str
   <!-- 스레드 리스트 컨테이너 -->
   <div id="comment-thread-list" class="space-y-6">
     <div id="comment-empty-state" class="py-10 text-center rounded-2xl bg-[#121215]/50 border border-white/[0.05]">
-      <p data-i18n="commentEmptyState" class="text-xs text-zinc-500">${escapeHtml(ui.commentEmptyState)}</p>
+      <p data-i18n="commentEmptyState" class="text-xs text-zinc-400">${escapeHtml(ui.commentEmptyState)}</p>
     </div>
   </div>
 </section>

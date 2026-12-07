@@ -1,5 +1,7 @@
 import type { SupportedLocale } from '../i18n/locales.ts';
 import type { SearchDocument } from '../services/search.service.ts';
+import { FEED_CATEGORY_KEYS } from '../types/protocol.types.ts';
+import { escapeJsonForScript } from '../utils/sanitize.util.ts';
 
 /**
  * [State / ViewModel Layer]
@@ -11,7 +13,7 @@ export function getSearchRuntimeScript(
   searchDocsByLocale?: Partial<Record<SupportedLocale, SearchDocument[]>>
 ): string {
   const inlineDocsInit = searchDocsByLocale
-    ? `window.__SEARCH_DOCS__ = window.__SEARCH_DOCS__ || ${JSON.stringify(searchDocsByLocale)};`
+    ? `window.__SEARCH_DOCS__ = window.__SEARCH_DOCS__ || ${escapeJsonForScript(searchDocsByLocale)};`
     : '';
 
   return `
@@ -131,7 +133,7 @@ export function getSearchRuntimeScript(
     var categoryFilterBox = document.getElementById('search-category-filter');
     var activeCatBadge = document.getElementById('search-active-cat-badge');
 
-    var CATEGORY_KEYS = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
+    var CATEGORY_KEYS = ${escapeJsonForScript(FEED_CATEGORY_KEYS)};
     var activeSearchCategory = 'ALL';
     var selectedIndex = -1;
     var currentResults = [];
@@ -142,6 +144,7 @@ export function getSearchRuntimeScript(
     var fuseCache = {};
 
     function getOrCreateFuse(docs, isChosung, lang) {
+      if (!Array.isArray(docs) || docs.length === 0) return null;
       var cacheKey = (lang || 'ko') + '_' + (isChosung ? 'cho' : 'norm');
       if (fuseCache[cacheKey]) {
         return fuseCache[cacheKey];
@@ -289,8 +292,11 @@ export function getSearchRuntimeScript(
       // 언어별 placeholder 및 카테고리 카운트 동기화
       var lang = document.documentElement.lang || 'ko';
       var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-      if (searchInput && ui.searchPlaceholder) {
-        searchInput.placeholder = ui.searchPlaceholder;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'true');
+        if (ui.searchPlaceholder) {
+          searchInput.placeholder = ui.searchPlaceholder;
+        }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
@@ -308,6 +314,12 @@ export function getSearchRuntimeScript(
       searchModal.classList.add('hidden');
       document.body.style.overflow = '';
       selectedIndex = -1;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'false');
+        if (typeof searchInput.removeAttribute === 'function') {
+          searchInput.removeAttribute('aria-activedescendant');
+        }
+      }
       if (searchDebounceTimer) {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = null;
@@ -320,6 +332,9 @@ export function getSearchRuntimeScript(
     function renderResults(results) {
       currentResults = results;
       selectedIndex = -1;
+      if (searchInput && typeof searchInput.removeAttribute === 'function') {
+        searchInput.removeAttribute('aria-activedescendant');
+      }
       if (!resultsList) return;
 
       resultsList.innerHTML = '';
@@ -340,16 +355,19 @@ export function getSearchRuntimeScript(
 
       results.forEach(function (item, idx) {
         var card = document.createElement('a');
+        card.id = 'search-result-item-' + idx;
         card.href = item.url;
+        card.setAttribute('role', 'option');
+        card.setAttribute('aria-selected', 'false');
         card.setAttribute('data-search-idx', idx);
         card.className = 'group block p-3 bg-[#121212] hover:bg-[#1a1a1a] border border-neutral-800 hover:border-neutral-600 transition-colors focus:outline-none focus:bg-[#1a1a1a]';
 
         card.innerHTML =
-          '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
+          '<div class="flex items-center justify-between text-[10px] text-neutral-400 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
               escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
+            '<span class="text-[9px] text-neutral-400 group-hover:text-neutral-200 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -527,10 +545,15 @@ export function getSearchRuntimeScript(
       var cards = resultsList.querySelectorAll('[data-search-idx]');
       cards.forEach(function (card, idx) {
         if (idx === selectedIndex) {
+          card.setAttribute('aria-selected', 'true');
           card.classList.add('bg-[#222222]', 'border-neutral-500');
           card.classList.remove('bg-[#121212]', 'border-neutral-800');
+          if (searchInput && card.id) {
+            searchInput.setAttribute('aria-activedescendant', card.id);
+          }
           card.scrollIntoView({ block: 'nearest' });
         } else {
+          card.setAttribute('aria-selected', 'false');
           card.classList.remove('bg-[#222222]', 'border-neutral-500');
           card.classList.add('bg-[#121212]', 'border-neutral-800');
         }
@@ -633,6 +656,12 @@ export function getSearchRuntimeScript(
         if (e.isComposing || e.keyCode === 229) {
           return;
         }
+        // 탭·버튼·개별 결과 링크에 포커스가 있을 때는 브라우저 기본 Enter 활성화를 유지
+        var targetActive = document.activeElement;
+        var inModal = targetActive && (typeof searchModal.contains !== 'function' || searchModal.contains(targetActive));
+        if (targetActive && inModal && targetActive !== searchInput) {
+          return;
+        }
         if (searchDebounceTimer) {
           clearTimeout(searchDebounceTimer);
           searchDebounceTimer = null;
@@ -687,6 +716,14 @@ export function getSearchRuntimeScript(
       });
       window.addEventListener('pagehide', function () {
         document.body.style.overflow = '';
+      });
+    }
+    // defer 스크립트(fuse.basic.min.js / search-index.js) 로드 완료 시 모달이 이미 열려 있으면 즉시 재검색
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          executeSearch(searchInput ? searchInput.value : '');
+        }
       });
     }
   })();

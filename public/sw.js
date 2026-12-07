@@ -1,5 +1,5 @@
 /* 자동 생성 파일 - 직접 수정하지 말 것 (src/services/pwa.service.ts) */
-const CACHE_VERSION = "survival-f1a8f551f538";
+const CACHE_VERSION = "survival-c43509e7177e";
 const CACHE_PREFIX = 'survival-';
 const PRECACHE_URLS = ["/","/svgs/pr01-outcome.svg","/svgs/pr02-outcome.svg","/svgs/pr03-outcome.svg","/svgs/pr04-outcome.svg","/svgs/pr05-outcome.svg","/svgs/pr06-outcome.svg","/svgs/pr09-outcome.svg","/svgs/pr10-outcome.svg","/svgs/pr11-outcome.svg","/svgs/pr12-outcome.svg","/svgs/pr13-outcome.svg","/svgs/pr14-outcome.svg","/svgs/pr15-outcome.svg","/svgs/pr16-outcome.svg","/svgs/pr17-outcome.svg","/svgs/pr18-outcome.svg","/svgs/pr19-outcome.svg","/svgs/pr20-outcome.svg","/svgs/pr21-outcome.svg","/svgs/pr22-outcome.svg","/svgs/pr23-outcome.svg","/svgs/pr24-outcome.svg","/svgs/pr25-outcome.svg","/svgs/pr26-outcome.svg","/svgs/pr27-outcome.svg","/svgs/pr28-outcome.svg","/svgs/pr29-outcome.svg","/svgs/pr30-outcome.svg","/svgs/pr31-outcome.svg","/svgs/pr32-outcome.svg","/svgs/pr33-outcome.svg","/svgs/pr34-outcome.svg","/svgs/pr35-outcome.svg","/svgs/pr36-outcome.svg","/svgs/pr37-outcome.svg","/svgs/pr38-outcome.svg","/svgs/pr39-outcome.svg","/svgs/pr40-outcome.svg","/assets/fuse.basic.min.js","/assets/search-index.js","/assets/ui-strings.js","/protocol-01","/protocol-02","/protocol-03","/protocol-04","/protocol-05","/protocol-06","/protocol-09","/protocol-10","/protocol-11","/protocol-12","/protocol-13","/protocol-14","/protocol-15","/protocol-16","/protocol-17","/protocol-18","/protocol-19","/protocol-20","/protocol-21","/protocol-22","/protocol-23","/protocol-24","/protocol-25","/protocol-26","/protocol-27","/protocol-28","/protocol-29","/protocol-30","/protocol-31","/protocol-32","/protocol-33","/protocol-34","/protocol-35","/protocol-36","/protocol-37","/protocol-38","/protocol-39","/protocol-40","/about","/privacy","/terms","/contact","/manifest.webmanifest","/icons/icon.svg","/assets/icon-192.png","/assets/icon-512.png"];
 const EXTERNAL_URLS = ["https://cdn.tailwindcss.com","https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"];
@@ -28,7 +28,7 @@ async function fetchWithTimeout(request, timeoutMs) {
 async function fetchAndStore(cache, key, request, timeoutMs) {
   const response = timeoutMs ? await fetchWithTimeout(request, timeoutMs) : await fetch(request);
   if (isCacheable(response)) {
-    await cache.put(key, response.clone());
+    await cache.put(key, cleanPrecacheResponse(response.clone()));
   }
   return response;
 }
@@ -62,16 +62,23 @@ async function matchNavigation(cache, url) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
+    const CORE_REQUIRED_PATHS = new Set(['/', '/assets/fuse.basic.min.js', '/assets/search-index.js', '/assets/ui-strings.js']);
     const BATCH_SIZE = 8;
     for (let i = 0; i < PRECACHE_URLS.length; i += BATCH_SIZE) {
       const batch = PRECACHE_URLS.slice(i, i + BATCH_SIZE);
       await Promise.all(batch.map(async (path) => {
-        const req = new Request(toAbsolute(path), { cache: 'reload' });
-        const res = await fetch(req);
-        if (!res || !res.ok) {
-          throw new Error('Precache failed for ' + path + ' (' + (res ? res.status : 'no response') + ')');
+        try {
+          const req = new Request(toAbsolute(path), { cache: 'reload' });
+          const res = await fetch(req);
+          if (!res || !res.ok) {
+            throw new Error('Precache failed for ' + path + ' (' + (res ? res.status : 'no response') + ')');
+          }
+          await cache.put(req.url, cleanPrecacheResponse(res));
+        } catch (err) {
+          if (CORE_REQUIRED_PATHS.has(path)) {
+            throw err;
+          }
         }
-        await cache.put(req.url, cleanPrecacheResponse(res));
       }));
     }
     // 외부 자원은 실패해도 설치를 막지 않는다 (네트워크 불안정 대비)

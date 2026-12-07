@@ -381,7 +381,7 @@ export class TelegramBotService {
 
       default:
         return {
-          text: `❓ 알 수 없는 명령어입니다: <code>${parsed.command}</code>\n사용 가능한 전술 명령어를 확인하려면 /help 를 입력하세요.`,
+          text: `❓ 알 수 없는 명령어입니다: <code>${TelegramBotService.escapeTelegramHtml(parsed.command)}</code>\n사용 가능한 전술 명령어를 확인하려면 /help 를 입력하세요.`,
           parse_mode: 'HTML',
           reply_markup: TelegramBotService.getMainKeyboard(),
         };
@@ -482,7 +482,7 @@ export class TelegramBotService {
 <i>💡 아래 빠른 버튼을 터치하거나 명령어를 직접 입력하십시오.</i>`;
   }
 
-  private static escapeTelegramHtml(str: string): string {
+  private static escapeTelegramHtml(str?: string): string {
     return String(str || '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -543,9 +543,10 @@ export class TelegramBotService {
 
     const details = ProtocolGeneratorService.getProtocolDetails(protocolId);
     if (!details) {
-      return `❌ 가이드 [${protocolId}]을 찾을 수 없습니다. /list 로 목록을 확인하세요.`;
+      return `❌ 가이드 [${TelegramBotService.escapeTelegramHtml(protocolId)}]을 찾을 수 없습니다. /list 로 목록을 확인하세요.`;
     }
 
+    const esc = TelegramBotService.escapeTelegramHtml;
     const { data, stepsStatus, locales } = details;
     const num = data.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
 
@@ -555,25 +556,25 @@ export class TelegramBotService {
         const qaTag = s.auditReport
           ? ` | QA ${s.auditReport.score}점 ${s.auditReport.passed ? 'PASS' : 'FAIL'}`
           : '';
-        return `  • <b>Step ${s.stepNumber}</b>: ${s.title}\n    └ 도면: <code>${s.svgFileName}</code> [${statusIcon}${qaTag}]`;
+        return `  • <b>Step ${esc(s.stepNumber)}</b>: ${esc(s.title)}\n    └ 도면: <code>${esc(s.svgFileName)}</code> [${statusIcon}${qaTag}]`;
       })
       .join('\n');
 
     const materialsText = data.materials
-      .map((m, idx) => `  ${idx + 1}. <b>${m.name}</b>: ${m.desc}`)
+      .map((m, idx) => `  ${idx + 1}. <b>${esc(m.name)}</b>: ${esc(m.desc)}`)
       .join('\n');
 
-    return `🛡️ <b>[생존 가이드 전술 제원표 // ${data.title}]</b>
+    return `🛡️ <b>[생존 가이드 전술 제원표 // ${esc(data.title)}]</b>
 
-<b>제목:</b> ${data.title}
-<b>분과:</b> <code>[${data.category}]</code> | <b>위협도:</b> ${data.threatLevel}
-<b>요약:</b> ${data.summary}
+<b>제목:</b> ${esc(data.title)}
+<b>분과:</b> <code>[${esc(data.category)}]</code> | <b>위협도:</b> ${esc(data.threatLevel)}
+<b>요약:</b> ${esc(data.summary)}
 
 <b>📐 4열 핵심 제원:</b>
-• 소요 시간: <code>${data.timeRequired}</code>
-• 생존율: <code>${data.successRate}</code>
-• 난이도: <code>${data.difficulty}</code>
-• 시간당 산출: <code>${data.outputPerHour || 'N/A'}</code>
+• 소요 시간: <code>${esc(data.timeRequired)}</code>
+• 생존율: <code>${esc(data.successRate)}</code>
+• 난이도: <code>${esc(data.difficulty)}</code>
+• 시간당 산출: <code>${esc(data.outputPerHour || 'N/A')}</code>
 
 <b>🎒 필수 생존 물자 (MATERIALS):</b>
 ${materialsText}
@@ -582,8 +583,8 @@ ${materialsText}
 ${stepsText}
 
 <b>⚠️ 치명적 경고 (FATAL ERROR):</b>
-• <b>${data.fatalMistake.title}</b>
-  └ ${data.fatalMistake.description}
+• <b>${esc(data.fatalMistake.title)}</b>
+  └ ${esc(data.fatalMistake.description)}
 
 <b>🌐 다국어 번역 상태 (7개국어):</b>
 • EN: ${locales.en ? '✓' : '❌'} | JA: ${locales.ja ? '✓' : '❌'} | ES: ${locales.es ? '✓' : '❌'}
@@ -592,8 +593,10 @@ ${stepsText}
 🔗 <b>라이브:</b> <a href="${SITE_META.siteUrl}/protocol-${num}">${SITE_META.siteUrl}/protocol-${num}</a>`;
   }
 
-  private getViewKeyboard(protocolId: string): TelegramInlineKeyboard {
-    const cleanId = protocolId.toUpperCase().replace(/\s+/g, '');
+  private getViewKeyboard(protocolId: string): TelegramInlineKeyboard | undefined {
+    const found = ProtocolGeneratorService.getProtocolById(protocolId);
+    if (!found) return undefined;
+    const cleanId = found.data.protocolId.toUpperCase().replace(/\s+/g, '');
     const num = cleanId.replace(/[^0-9]/g, '').padStart(2, '0');
     return {
       inline_keyboard: [

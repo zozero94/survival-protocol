@@ -27,7 +27,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
             : 'bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600'
         }">
         <span data-i18n="cat_${key}">${defaultLabel}</span>
-        <span data-search-cat-count="${key}" class="text-[10px] ${isActive ? 'text-neutral-700 font-bold' : 'text-neutral-500'}"></span>
+        <span data-search-cat-count="${key}" class="text-[10px] ${isActive ? 'text-neutral-700 font-bold' : 'text-neutral-400'}"></span>
       </button>
     `.trim();
   }).join('\n      ');
@@ -53,10 +53,14 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-400 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        aria-controls="search-results-list"
         aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
@@ -96,7 +100,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     <!-- 상태 및 인디케이터 바 -->
     <div class="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border-b border-neutral-800/80 text-[10px] text-neutral-400">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none shrink-0"></span>
         <span data-i18n="searchBadge" class="uppercase tracking-wider font-bold text-neutral-300 truncate">
           ${ui.searchBadge}
         </span>
@@ -108,7 +112,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
     </div>
 
     <!-- 검색 결과 목록 스크롤 영역 -->
-    <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
+    <div id="search-modal-results" role="tabpanel" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
       <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
         <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">${ui.searchModalSubtitle}</p>
@@ -126,7 +130,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
       </div>
 
       <!-- 동적 검색 결과 카드 컨테이너 -->
-      <div id="search-results-list" class="flex flex-col gap-1.5"></div>
+      <div id="search-results-list" role="listbox" aria-label="검색 결과" class="flex flex-col gap-1.5"></div>
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->

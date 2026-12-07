@@ -40,7 +40,7 @@
       try {
         var saved = localStorage.getItem('ps_analytics_consent');
         var tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-        var isEea = /^Europe\//i.test(tz);
+        var isEea = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tz);
         if (saved === 'denied' || (isEea && saved !== 'granted')) consentVal = 'denied';
       } catch (e) {}
       gtag('consent', 'default', {
@@ -56,118 +56,15 @@
 
   <!-- Schema.org JSON-LD HowTo Structured Data -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "폭우·침수 시 하수구 역류와 현관 침수 막는 법",
-  "description": "가정이나 건물 현관에 시판용 물막이판(차수판), 물을 먹이면 부풀어 오르는 팽창형 방수포, 또는 배수관 역류 차단 장치가 이미 설치되어 있다면 완제품 차수 장비를 최우선으로 닫고 작동시키는 것이 가장 안전하고 빠릅니다. 그러나 태풍·폭우나 전쟁·지진으로 상하수도 배관이 파열되고 차수판이나 모래주머니가 전혀 없는 도심 저지대·1층·반지하 주택에서는, 집 안 가장 낮은 화장실 바닥 배수구와 양변기, 현관 문틈으로 흙탕물과 하수 오물이 거꾸로 솟구쳐 올라 실내가 순식간에 물에 잠기고 세균 오염과 감전 위험에 빠집니다. 이때 집에 남아 있는 대형 비닐봉지에 수돗물을 절반만 채워 만든 납작한 '물주머니 벽돌'을 2줄 지그재그로 쌓고, 바닥 배수구는 고무장갑과 방수 봉투 위에 무거운 10kg 이상 물통을 올려 누르며, 양변기는 급수를 잠그고 물주머니 마개를 꽂아 비상 건식 변기로 전환하면 골든타임 15분 만에 30cm 높이 침수와 오물 역류를 완벽히 막을 수 있습니다.",
-  "image": "https://survival-protocol.com/images/id-floor-drain-rubber-glove-weight-seal.jpg",
-  "url": "https://survival-protocol.com/protocol-35",
-  "estimatedCost": {
-    "@type": "MonetaryAmount",
-    "currency": "USD",
-    "value": "0"
-  },
-  "totalTime": "PT15M",
-  "supply": [
-    {
-      "@type": "HowToSupply",
-      "name": "두꺼운 대형 비닐 쓰레기봉투(50~70L) 1묶음(16~20장) & 큰 방수 비닐 시트(또는 김장봉투) 2장"
-    },
-    {
-      "@type": "HowToSupply",
-      "name": "두꺼운 주방용 고무장갑 1~2켤레(또는 두꺼운 고무패드·헌 수건) & 무거운 10kg 이상 물통 2~3개"
-    },
-    {
-      "@type": "HowToSupply",
-      "name": "양변기 목을 막을 중간 크기 비닐봉투 2장 & 급수 밸브 차단 확인(또는 젖은 모래·화분 흙)"
-    }
-  ],
-  "step": [
-    {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Step 01: Step 1: 화장실·세탁실 바닥 배수구 위에 방수 봉투와 고무장갑을 3겹 덮고 10kg 이상 무거운 물통으로 눌러 막기",
-      "text": "1. 가장 낮은 바닥 배수구 최우선 차단: 바깥 하수관에 물이 차오르면 집 안에서 제일 낮은 화장실·베란다 바닥 배수구부터 더러운 오물이 솟구치므로 현관보다 배수구를 먼저 막습니다.\n2. 고무장갑·방수 봉투 3겹 평평하게 깔기: 배수구 금속 거름망 뚜껑은 절대 열지 않은 상태에서, 그 위를 배수구보다 손바닥 한 뼘 넓게 자른 두꺼운 방수 봉투 2장 위에 고무장갑을 활짝 펴서 3겹 고무 밀폐막으로 덮습니다.\n3. 10kg 이상 무거운 물통으로 정면 압박: 고무장갑 한가운데에 물을 가득 채운 10L 이상 들통이나 2L 물병 6개 묶음(12kg)을 올려 물 무게 압력으로 하수구 역류 힘을 눌러 막습니다.",
-      "url": "https://survival-protocol.com/protocol-35#step-01"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Step 02: Step 2: 양변기 급수 밸브를 잠그고 물을 절반만 채운 2겹 물주머니를 변기 구멍에 끼워 오수 분출 막기",
-      "text": "1. 벽면 물잠금 밸브 잠그기: 양변기 뒤쪽 벽에 있는 급수 밸브를 오른쪽으로 끝까지 돌려 잠가 실수로 물을 내려 오수가 넘치지 않게 막습니다.\n2. 2겹 방수 물주머니 마개 만들기: 중간 크기 봉투를 2겹으로 겹쳐 수돗물을 절반(50%)만 채운 뒤 공기를 빼고 목을 길게 비틀어 매듭을 묶습니다.\n3. 변기 배수 굴곡 목에 밀착 끼움: 말랑한 2겹 물주머니 마개를 변기 물웅덩이 아래 배수 구멍 입구까지 손(고무장갑 착용)으로 깊숙이 밀어 넣어 딱 맞게 끼운 다음 비상 건식 변기 모드로 전환합니다.",
-      "url": "https://survival-protocol.com/protocol-35#step-02"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Step 03: Step 3: 대형 봉투 2겹에 물을 절반(50~60%)만 채우고 공기를 빼 묶어 납작한 '물주머니 벽돌' 8~12개 만들기",
-      "text": "1. 봉투 2겹 겹치기: 50~70L 대형 쓰레기봉투 1장이 물 압력이나 거친 바닥에 찢어지는 것을 막기 위해 반드시 2장을 한 묶음으로 포개어 넣습니다.\n2. 물은 절반(50~60%)만 채우기: 욕조나 큰 대야 위에서 호스나 바가지로 물을 전체 부피의 절반(약 50~60%, 들어 올릴 때 한 손에 묵직한 10~15kg 정도)만 채웁니다.\n3. 공기 쭉 빼고 위쪽 매듭 묶기: 봉투 입구를 꾹 눌러 남은 공기를 모두 뺀 뒤 위쪽 여유 부분만 매듭지어 바닥에 놓았을 때 넓고 납작한 네모 벽돌 모양으로 퍼지게 8~12개를 만듭니다(단수 때는 흙·모래를 대신 채움).",
-      "url": "https://survival-protocol.com/protocol-35#step-03"
-    },
-    {
-      "@type": "HowToStep",
-      "position": 4,
-      "name": "Step 04: Step 4: 현관문 바닥부터 정강이 높이(30cm)까지 방수 시트를 깔고 물주머니를 2줄 지그재그로 쌓아 감싸기",
-      "text": "1. 문틀 바닥~양옆 정강이 높이(30cm) 방수 시트 깔기: 물이 들어오는 문틀 바로 앞 바닥에 큰 방수 시트(김장용 큰 봉투를 가위로 쫙 편 것)를 바닥에서 양옆 문틀 벽 성인 정강이 높이(30cm) 이상 올라오도록 넓게 깔고 모서리를 접어 줍니다.\n2. 지그재그(벽돌 쌓기) 2열·2단 밀착 적재: 방수 시트 위 바깥쪽 1줄에 물주머니 벽돌을 바짝 붙여 나란히 깔고, 그 바로 안쪽 2줄째는 1줄 이음새 틈을 덮도록 반 칸씩 엇갈리게(지그재그) 배치합니다. 필요하면 2단으로 포개어 높이를 25~30cm까지 올립니다.\n3. 시트 끝을 위로 접어 감싸고 방수 접착 띠 고정: 아래에 깔아둔 앞쪽 시트를 물주머니 둑 위로 말아 덮은 뒤 창문 방호용 방수 접착 띠로 시트 양옆 끝을 벽면에 붙이면 바깥 물이 차오를수록 시트가 벽을 밀어 물 샐 틈이 사라집니다.",
-      "url": "https://survival-protocol.com/protocol-35#step-04"
-    }
-  ]
-}
+{"@context":"https://schema.org","@type":"HowTo","name":"폭우·침수 시 하수구 역류와 현관 침수 막는 법","description":"가정이나 건물 현관에 시판용 물막이판(차수판), 물을 먹이면 부풀어 오르는 팽창형 방수포, 또는 배수관 역류 차단 장치가 이미 설치되어 있다면 완제품 차수 장비를 최우선으로 닫고 작동시키는 것이 가장 안전하고 빠릅니다. 그러나 태풍·폭우나 전쟁·지진으로 상하수도 배관이 파열되고 차수판이나 모래주머니가 전혀 없는 도심 저지대·1층·반지하 주택에서는, 집 안 가장 낮은 화장실 바닥 배수구와 양변기, 현관 문틈으로 흙탕물과 하수 오물이 거꾸로 솟구쳐 올라 실내가 순식간에 물에 잠기고 세균 오염과 감전 위험에 빠집니다. 이때 집에 남아 있는 대형 비닐봉지에 수돗물을 절반만 채워 만든 납작한 '물주머니 벽돌'을 2줄 지그재그로 쌓고, 바닥 배수구는 고무장갑과 방수 봉투 위에 무거운 10kg 이상 물통을 올려 누르며, 양변기는 급수를 잠그고 물주머니 마개를 꽂아 비상 건식 변기로 전환하면 골든타임 15분 만에 30cm 높이 침수와 오물 역류를 완벽히 막을 수 있습니다.","image":"https://survival-protocol.com/images/id-floor-drain-rubber-glove-weight-seal.jpg","url":"https://survival-protocol.com/protocol-35","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":"0"},"totalTime":"PT15M","supply":[{"@type":"HowToSupply","name":"두꺼운 대형 비닐 쓰레기봉투(50~70L) 1묶음(16~20장) & 큰 방수 비닐 시트(또는 김장봉투) 2장"},{"@type":"HowToSupply","name":"두꺼운 주방용 고무장갑 1~2켤레(또는 두꺼운 고무패드·헌 수건) & 무거운 10kg 이상 물통 2~3개"},{"@type":"HowToSupply","name":"양변기 목을 막을 중간 크기 비닐봉투 2장 & 급수 밸브 차단 확인(또는 젖은 모래·화분 흙)"}],"step":[{"@type":"HowToStep","position":1,"name":"Step 1: 화장실·세탁실 바닥 배수구 위에 방수 봉투와 고무장갑을 3겹 덮고 10kg 이상 무거운 물통으로 눌러 막기","text":"1. 가장 낮은 바닥 배수구 최우선 차단: 바깥 하수관에 물이 차오르면 집 안에서 제일 낮은 화장실·베란다 바닥 배수구부터 더러운 오물이 솟구치므로 현관보다 배수구를 먼저 막습니다.\n2. 고무장갑·방수 봉투 3겹 평평하게 깔기: 배수구 금속 거름망 뚜껑은 절대 열지 않은 상태에서, 그 위를 배수구보다 손바닥 한 뼘 넓게 자른 두꺼운 방수 봉투 2장 위에 고무장갑을 활짝 펴서 3겹 고무 밀폐막으로 덮습니다.\n3. 10kg 이상 무거운 물통으로 정면 압박: 고무장갑 한가운데에 물을 가득 채운 10L 이상 들통이나 2L 물병 6개 묶음(12kg)을 올려 물 무게 압력으로 하수구 역류 힘을 눌러 막습니다.","url":"https://survival-protocol.com/protocol-35#step-01"},{"@type":"HowToStep","position":2,"name":"Step 2: 양변기 급수 밸브를 잠그고 물을 절반만 채운 2겹 물주머니를 변기 구멍에 끼워 오수 분출 막기","text":"1. 벽면 물잠금 밸브 잠그기: 양변기 뒤쪽 벽에 있는 급수 밸브를 오른쪽으로 끝까지 돌려 잠가 실수로 물을 내려 오수가 넘치지 않게 막습니다.\n2. 2겹 방수 물주머니 마개 만들기: 중간 크기 봉투를 2겹으로 겹쳐 수돗물을 절반(50%)만 채운 뒤 공기를 빼고 목을 길게 비틀어 매듭을 묶습니다.\n3. 변기 배수 굴곡 목에 밀착 끼움: 말랑한 2겹 물주머니 마개를 변기 물웅덩이 아래 배수 구멍 입구까지 손(고무장갑 착용)으로 깊숙이 밀어 넣어 딱 맞게 끼운 다음 비상 건식 변기 모드로 전환합니다.","url":"https://survival-protocol.com/protocol-35#step-02"},{"@type":"HowToStep","position":3,"name":"Step 3: 대형 봉투 2겹에 물을 절반(50~60%)만 채우고 공기를 빼 묶어 납작한 '물주머니 벽돌' 8~12개 만들기","text":"1. 봉투 2겹 겹치기: 50~70L 대형 쓰레기봉투 1장이 물 압력이나 거친 바닥에 찢어지는 것을 막기 위해 반드시 2장을 한 묶음으로 포개어 넣습니다.\n2. 물은 절반(50~60%)만 채우기: 욕조나 큰 대야 위에서 호스나 바가지로 물을 전체 부피의 절반(약 50~60%, 들어 올릴 때 한 손에 묵직한 10~15kg 정도)만 채웁니다.\n3. 공기 쭉 빼고 위쪽 매듭 묶기: 봉투 입구를 꾹 눌러 남은 공기를 모두 뺀 뒤 위쪽 여유 부분만 매듭지어 바닥에 놓았을 때 넓고 납작한 네모 벽돌 모양으로 퍼지게 8~12개를 만듭니다(단수 때는 흙·모래를 대신 채움).","url":"https://survival-protocol.com/protocol-35#step-03"},{"@type":"HowToStep","position":4,"name":"Step 4: 현관문 바닥부터 정강이 높이(30cm)까지 방수 시트를 깔고 물주머니를 2줄 지그재그로 쌓아 감싸기","text":"1. 문틀 바닥~양옆 정강이 높이(30cm) 방수 시트 깔기: 물이 들어오는 문틀 바로 앞 바닥에 큰 방수 시트(김장용 큰 봉투를 가위로 쫙 편 것)를 바닥에서 양옆 문틀 벽 성인 정강이 높이(30cm) 이상 올라오도록 넓게 깔고 모서리를 접어 줍니다.\n2. 지그재그(벽돌 쌓기) 2열·2단 밀착 적재: 방수 시트 위 바깥쪽 1줄에 물주머니 벽돌을 바짝 붙여 나란히 깔고, 그 바로 안쪽 2줄째는 1줄 이음새 틈을 덮도록 반 칸씩 엇갈리게(지그재그) 배치합니다. 필요하면 2단으로 포개어 높이를 25~30cm까지 올립니다.\n3. 시트 끝을 위로 접어 감싸고 방수 접착 띠 고정: 아래에 깔아둔 앞쪽 시트를 물주머니 둑 위로 말아 덮은 뒤 창문 방호용 방수 접착 띠로 시트 양옆 끝을 벽면에 붙이면 바깥 물이 차오를수록 시트가 벽을 밀어 물 샐 틈이 사라집니다.","url":"https://survival-protocol.com/protocol-35#step-04"}]}
   </script>
   <!-- Schema.org JSON-LD TechArticle Structured Data -->
   <script type="application/ld+json" id="article-json-ld">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "폭우·침수 시 하수구 역류와 현관 침수 막는 법",
-  "description": "가정이나 건물 현관에 시판용 물막이판(차수판), 물을 먹이면 부풀어 오르는 팽창형 방수포, 또는 배수관 역류 차단 장치가 이미 설치되어 있다면 완제품 차수 장비를 최우선으로 닫고 작동시키는 것이 가장 안전하고 빠릅니다. 그러나 태풍·폭우나 전쟁·지진으로 상하수도 배관이 파열되고 차수판이나 모래주머니가 전혀 없는 도심 저지대·1층·반지하 주택에서는, 집 안 가장 낮은 화장실 바닥 배수구와 양변기, 현관 문틈으로 흙탕물과 하수 오물이 거꾸로 솟구쳐 올라 실내가 순식간에 물에 잠기고 세균 오염과 감전 위험에 빠집니다. 이때 집에 남아 있는 대형 비닐봉지에 수돗물을 절반만 채워 만든 납작한 '물주머니 벽돌'을 2줄 지그재그로 쌓고, 바닥 배수구는 고무장갑과 방수 봉투 위에 무거운 10kg 이상 물통을 올려 누르며, 양변기는 급수를 잠그고 물주머니 마개를 꽂아 비상 건식 변기로 전환하면 골든타임 15분 만에 30cm 높이 침수와 오물 역류를 완벽히 막을 수 있습니다.",
-  "image": "https://survival-protocol.com/images/id-floor-drain-rubber-glove-weight-seal.jpg",
-  "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
-  "inLanguage": "ko",
-  "isAccessibleForFree": true,
-  "publishingPrinciples": "https://survival-protocol.com/about",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://survival-protocol.com/protocol-35"
-  },
-  "author": {
-    "@type": "Organization",
-    "name": "재난에서 살아남기",
-    "url": "https://survival-protocol.com"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "재난에서 살아남기",
-    "url": "https://survival-protocol.com"
-  }
-}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"폭우·침수 시 하수구 역류와 현관 침수 막는 법","description":"가정이나 건물 현관에 시판용 물막이판(차수판), 물을 먹이면 부풀어 오르는 팽창형 방수포, 또는 배수관 역류 차단 장치가 이미 설치되어 있다면 완제품 차수 장비를 최우선으로 닫고 작동시키는 것이 가장 안전하고 빠릅니다. 그러나 태풍·폭우나 전쟁·지진으로 상하수도 배관이 파열되고 차수판이나 모래주머니가 전혀 없는 도심 저지대·1층·반지하 주택에서는, 집 안 가장 낮은 화장실 바닥 배수구와 양변기, 현관 문틈으로 흙탕물과 하수 오물이 거꾸로 솟구쳐 올라 실내가 순식간에 물에 잠기고 세균 오염과 감전 위험에 빠집니다. 이때 집에 남아 있는 대형 비닐봉지에 수돗물을 절반만 채워 만든 납작한 '물주머니 벽돌'을 2줄 지그재그로 쌓고, 바닥 배수구는 고무장갑과 방수 봉투 위에 무거운 10kg 이상 물통을 올려 누르며, 양변기는 급수를 잠그고 물주머니 마개를 꽂아 비상 건식 변기로 전환하면 골든타임 15분 만에 30cm 높이 침수와 오물 역류를 완벽히 막을 수 있습니다.","image":"https://survival-protocol.com/images/id-floor-drain-rubber-glove-weight-seal.jpg","datePublished":"2026-11-19","dateModified":"2026-11-19","inLanguage":"ko","isAccessibleForFree":true,"publishingPrinciples":"https://survival-protocol.com/about","mainEntityOfPage":{"@type":"WebPage","@id":"https://survival-protocol.com/protocol-35"},"author":{"@type":"Organization","name":"재난에서 살아남기","url":"https://survival-protocol.com"},"publisher":{"@type":"Organization","name":"재난에서 살아남기","url":"https://survival-protocol.com","logo":{"@type":"ImageObject","url":"https://survival-protocol.com/icons/icon-512.png"}}}
   </script>
   <!-- Schema.org JSON-LD FAQPage Structured Data -->
   <script type="application/ld+json" id="faq-json-ld">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "대형 쓰레기봉투 대신 마트 장바구니 비닐이나 1.5L~2L 페트병만 잔뜩 있을 때는 어떻게 둑을 쌓나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "[원인 진단] 작은 비닐이나 원통형 페트병은 단독으로 놓으면 사이 틈새가 크지만, 큰 이불 커버·방수 시트로 한 번에 감싸면 틈을 메울 수 있습니다.\n[조치 방법] 작은 비닐 물주머니나 물을 가득 채운 2L 페트병을 눕혀 2줄 지그재그로 깔고, 틈새와 바닥에는 헌 수건이나 걸레를 촘촘히 박아 넣은 뒤 위아래 전체를 김장 비닐·우비·방수 천 1장으로 넓게 덮고 물이 찬 큰 들통으로 꾹 눌러 고정하면 똑같이 20cm 이상 침수를 막아줍니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "밖에서 물이 30cm 이상 넘치거나 배수구 압력이 너무 세어 물주머니 둑 너머로 물이 새어 들어오면 어떻게 해야 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "[원인 진단] 수심이 성인 무릎(40cm+)을 넘어 물 부력(물주머니가 물에 뜨려는 힘)이 커지면 물주머니 둑이 밀릴 수 있습니다.\n[조치 방법] 물주머니는 물과 비중이 같아 바깥 물이 자기 높이 이상 차오르면 뜰 위험이 있습니다. 바깥 수위가 25cm를 넘기기 시작하면 물주머니 위에 흙·모래를 채운 봉투나 무거운 아령·돌덩이·물 채운 냄비를 꼭대기에 얹어 물에 뜨지 않도록 무게를 눌러주고, 수위가 허벅지 높이로 급상승하면 즉시 가구 위로 대피하거나 건물 상층부로 수직 대피하십시오."
-      }
-    }
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"대형 쓰레기봉투 대신 마트 장바구니 비닐이나 1.5L~2L 페트병만 잔뜩 있을 때는 어떻게 둑을 쌓나요?","acceptedAnswer":{"@type":"Answer","text":"[원인 진단] 작은 비닐이나 원통형 페트병은 단독으로 놓으면 사이 틈새가 크지만, 큰 이불 커버·방수 시트로 한 번에 감싸면 틈을 메울 수 있습니다.\n[조치 방법] 작은 비닐 물주머니나 물을 가득 채운 2L 페트병을 눕혀 2줄 지그재그로 깔고, 틈새와 바닥에는 헌 수건이나 걸레를 촘촘히 박아 넣은 뒤 위아래 전체를 김장 비닐·우비·방수 천 1장으로 넓게 덮고 물이 찬 큰 들통으로 꾹 눌러 고정하면 똑같이 20cm 이상 침수를 막아줍니다."}},{"@type":"Question","name":"밖에서 물이 30cm 이상 넘치거나 배수구 압력이 너무 세어 물주머니 둑 너머로 물이 새어 들어오면 어떻게 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"[원인 진단] 수심이 성인 무릎(40cm+)을 넘어 물 부력(물주머니가 물에 뜨려는 힘)이 커지면 물주머니 둑이 밀릴 수 있습니다.\n[조치 방법] 물주머니는 물과 비중이 같아 바깥 물이 자기 높이 이상 차오르면 뜰 위험이 있습니다. 바깥 수위가 25cm를 넘기기 시작하면 물주머니 위에 흙·모래를 채운 봉투나 무거운 아령·돌덩이·물 채운 냄비를 꼭대기에 얹어 물에 뜨지 않도록 무게를 눌러주고, 수위가 허벅지 높이로 급상승하면 즉시 가구 위로 대피하거나 건물 상층부로 수직 대피하십시오."}}]}
   </script>
 
   <!-- FOUC(Flash of Untranslated Content) 방지 쉴드 스타일 및 동기 판별 스크립트 -->
@@ -302,10 +199,14 @@
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-400 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        aria-controls="search-results-list"
         aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
@@ -359,7 +260,7 @@
         data-search-category="FOOD"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_FOOD">[물·식량·보존]</span>
-        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -370,7 +271,7 @@
         data-search-category="SHELTER"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_SHELTER">[불·거처·보온]</span>
-        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -381,7 +282,7 @@
         data-search-category="TOOLS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_TOOLS">[도구·의복·공작]</span>
-        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -392,7 +293,7 @@
         data-search-category="MATERIALS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MATERIALS">[소재·천연화학]</span>
-        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -403,14 +304,14 @@
         data-search-category="MEDICINE"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MEDICINE">[의약·위생·방호]</span>
-        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-400"></span>
       </button>
     </div>
 
     <!-- 상태 및 인디케이터 바 -->
     <div class="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border-b border-neutral-800/80 text-[10px] text-neutral-400">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none shrink-0"></span>
         <span data-i18n="searchBadge" class="uppercase tracking-wider font-bold text-neutral-300 truncate">
           100% 오프라인 인메모리 검색
         </span>
@@ -422,7 +323,7 @@
     </div>
 
     <!-- 검색 결과 목록 스크롤 영역 -->
-    <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
+    <div id="search-modal-results" role="tabpanel" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
       <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
         <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">오프라인 생존 가이드 통합 검색</p>
@@ -440,7 +341,7 @@
       </div>
 
       <!-- 동적 검색 결과 카드 컨테이너 -->
-      <div id="search-results-list" class="flex flex-col gap-1.5"></div>
+      <div id="search-results-list" role="listbox" aria-label="검색 결과" class="flex flex-col gap-1.5"></div>
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
@@ -457,7 +358,8 @@
 </div>
   <div
       id="tactical-crosslink-popover"
-      role="tooltip"
+      role="region"
+      aria-label="연관 생존 교범 미리보기"
       aria-hidden="true"
       class="no-print fixed z-[95] hidden opacity-0 pointer-events-none w-[320px] sm:w-[356px] bg-[#0a0a0a] border border-[#fde68a] shadow-[0_20px_50px_rgba(0,0,0,0.95)] transition-opacity duration-75 select-none"
       style="border-radius: 0px;"
@@ -598,7 +500,7 @@
       <h2 id="ui-outcome-title" data-i18n="outcomeTitle" class="font-bold text-white tracking-wider uppercase shrink-0">
         최종 완성 형태
       </h2>
-      <span class="text-[#777] hidden sm:inline shrink-0">//</span>
+      <span class="text-[#a3a3a3] hidden sm:inline shrink-0" aria-hidden="true">//</span>
       <span id="proto-outcome-title" data-proto-outcome="title" class="text-neutral-300 font-sans font-bold text-xs sm:text-sm truncate max-w-[200px] sm:max-w-md">
         3겹 고무·방수 막 배수구 중량 차단 &amp; ㄷ자 시트 감싸기 2열 지그재그 물주머니 30cm 방수 둑 통합 시스템
       </span>
@@ -1821,9 +1723,10 @@
         id="comment-input"
         rows="3"
         maxlength="300"
+        aria-label="현장 적용 팁, 대체 자재 후기, 또는 질문을 남겨주세요... (광고·외부 링크는 자동 차단됩니다)"
         data-i18n-placeholder="commentPlaceholder"
         placeholder="현장 적용 팁, 대체 자재 후기, 또는 질문을 남겨주세요... (광고·외부 링크는 자동 차단됩니다)"
-        class="w-full bg-transparent text-[14px] text-zinc-100 placeholder-zinc-500 focus:outline-none resize-none leading-relaxed select-text"
+        class="w-full bg-transparent text-[14px] text-zinc-100 placeholder-zinc-400 focus:outline-none resize-none leading-relaxed select-text"
       ></textarea>
     </div>
 
@@ -1860,14 +1763,14 @@
             maxlength="4"
             placeholder="••••"
             aria-label="수정·삭제용 4자리 비밀번호"
-            class="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none w-11 tracking-widest text-center select-text"
+            class="bg-transparent text-xs font-mono text-zinc-200 placeholder-zinc-400 focus:outline-none w-11 tracking-widest text-center select-text"
           />
         </label>
       </div>
 
       <!-- 우측 글자수 카운터 & 화이트 필 등록 버튼 -->
       <div class="flex items-center gap-3 ml-auto">
-        <span id="comment-char-count" class="text-[11px] font-mono text-zinc-500 tabular-nums">0/300</span>
+        <span id="comment-char-count" class="text-[11px] font-mono text-zinc-400 tabular-nums">0/300</span>
         <button
           id="btn-submit-comment"
           type="button"
@@ -1896,7 +1799,7 @@
   <!-- 스레드 리스트 컨테이너 -->
   <div id="comment-thread-list" class="space-y-6">
     <div id="comment-empty-state" class="py-10 text-center rounded-2xl bg-[#121215]/50 border border-white/[0.05]">
-      <p data-i18n="commentEmptyState" class="text-xs text-zinc-500">첫 번째 현장 피드백이나 대체 자재 팁을 남겨보세요.</p>
+      <p data-i18n="commentEmptyState" class="text-xs text-zinc-400">첫 번째 현장 피드백이나 대체 자재 팁을 남겨보세요.</p>
     </div>
   </div>
 </section>
@@ -2022,21 +1925,21 @@
   </div>
 </footer>
 
-  <aside class="no-print fixed bottom-0 left-0 right-0 z-50 bg-[#101010]/95 backdrop-blur border-t border-[#333] px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] transition-colors">
+  <aside class="no-print fixed bottom-0 left-0 right-0 z-50 bg-[#101010]/95 backdrop-blur border-t border-[#333] px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] transition-colors" aria-label="교범 하단 작업 바">
   <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 font-mono text-xs">
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <a data-action="navigate-index" class="min-h-[44px] px-2.5 sm:px-3 py-2 bg-[#1f1f1f] text-[#bbb] border border-[#3a3a3a] hover:text-white hover:border-[#666] transition-colors flex items-center gap-1 shrink-0 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#888]" href="/">
-        <span>←</span> <span id="ui-all-protocols" data-i18n="allProtocols">전체 목차</span>
+        <span aria-hidden="true">←</span> <span id="ui-all-protocols" data-i18n="allProtocols">전체 목차</span>
       </a>
       <button id="btn-like-protocol" type="button" data-action="toggle-like" aria-pressed="false" class="min-h-[44px] px-2.5 sm:px-3 py-2 bg-[#191919] text-[#999] border border-[#333] hover:text-white hover:border-[#666] transition-colors flex items-center gap-1.5 shrink-0 text-[11px] font-mono font-bold uppercase rounded-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fde68a]">
-        <svg id="icon-like" class="w-3.5 h-3.5 shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2"/></svg>
+        <svg id="icon-like" aria-hidden="true" class="w-3.5 h-3.5 shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2"/></svg>
         <span id="ui-like-text" data-i18n="confirmSurvival" class="hidden sm:inline">생존 확인</span>
         <span id="proto-likes-count" class="bg-[#111] px-1.5 py-0.5 text-[10px] border border-[#2a2a2a] text-white font-mono ml-0.5 tabular-nums min-w-[18px] text-center inline-block">0</span>
       </button>
     </div>
     <a id="ui-next-link" data-action="navigate-next" data-proto-action="next-protocol" class="min-h-[44px] py-2 px-3 bg-white text-black font-bold border border-white hover:bg-[#eee] transition-colors flex items-center justify-center sm:justify-start gap-1.5 text-[11px] flex-1 min-w-0 sm:flex-initial sm:max-w-xs md:max-w-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" href="/protocol-36">
         <span id="ui-next-text" data-proto="nextProtocolTitle" class="truncate">다음: 야생 고립 시 도토리 독성 빼고 가루·묵 만드는 법</span>
-        <span class="shrink-0 font-mono">→</span>
+        <span class="shrink-0 font-mono" aria-hidden="true">→</span>
        </a>
   </div>
 </aside>
@@ -2185,7 +2088,7 @@
 
         var useBlock = spec.fieldUse
           ? '<div class="mx-2.5 mb-2.5 p-2 bg-[#121212] border border-[#262626] text-[11px] text-[#aaa] font-mono flex items-center justify-between gap-2 flex-wrap">' +
-            '<span class="text-[#fde68a] font-bold shrink-0">' + specUseLabel + '</span>' +
+            '<span data-i18n="fieldSpecUseLabel" class="text-[#fde68a] font-bold shrink-0">' + specUseLabel + '</span>' +
             '<span data-proto="fieldSpec" class="text-white font-semibold font-sans text-[11px]">' + escapeClientHtml(spec.fieldUse) + '</span>' +
             '</div>'
           : '';
@@ -2210,7 +2113,7 @@
           '</div>' +
           '</div>' +
           '<div class="p-2.5 space-y-1.5">' +
-          '<div class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">' + specGridLabel + '</div>' +
+          '<div data-i18n="fieldSpecGridTitle" class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">' + specGridLabel + '</div>' +
           traitsHtml +
           '</div>' +
           '</div>' +
@@ -2219,7 +2122,7 @@
       }).join('\n');
 
       return '<div class="flex items-center justify-between mb-2.5 font-mono text-[10px] text-neutral-400">' +
-        '<span class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">' + specHeaderLabel + '</span>' +
+        '<span data-i18n="fieldSpecHeader" class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">' + specHeaderLabel + '</span>' +
         '</div>' +
         '<div class="grid grid-cols-1 ' + gridCols + ' gap-3.5">' + cards + '</div>';
     }
@@ -2370,7 +2273,10 @@
         if (faqLdEl && Array.isArray(proto.faqs) && proto.faqs.length > 0) {
           try {
             var stripClientMd = function(s) {
-              return String(s || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1').replace(/\*\*(.*?)\*\*/g, '$1');
+              return String(s || '')
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+                .replace(/\*\*(.*?)\*\*/g, '$1')
+                .replace(/\x60([^\x60]+)\x60/g, '$1');
             };
             var faqSchema = {
               '@context': 'https://schema.org',
@@ -2635,7 +2541,7 @@
     var categoryFilterBox = document.getElementById('search-category-filter');
     var activeCatBadge = document.getElementById('search-active-cat-badge');
 
-    var CATEGORY_KEYS = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
+    var CATEGORY_KEYS = ["ALL","FOOD","SHELTER","TOOLS","MATERIALS","MEDICINE"];
     var activeSearchCategory = 'ALL';
     var selectedIndex = -1;
     var currentResults = [];
@@ -2646,6 +2552,7 @@
     var fuseCache = {};
 
     function getOrCreateFuse(docs, isChosung, lang) {
+      if (!Array.isArray(docs) || docs.length === 0) return null;
       var cacheKey = (lang || 'ko') + '_' + (isChosung ? 'cho' : 'norm');
       if (fuseCache[cacheKey]) {
         return fuseCache[cacheKey];
@@ -2793,8 +2700,11 @@
       // 언어별 placeholder 및 카테고리 카운트 동기화
       var lang = document.documentElement.lang || 'ko';
       var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-      if (searchInput && ui.searchPlaceholder) {
-        searchInput.placeholder = ui.searchPlaceholder;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'true');
+        if (ui.searchPlaceholder) {
+          searchInput.placeholder = ui.searchPlaceholder;
+        }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
@@ -2812,6 +2722,12 @@
       searchModal.classList.add('hidden');
       document.body.style.overflow = '';
       selectedIndex = -1;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'false');
+        if (typeof searchInput.removeAttribute === 'function') {
+          searchInput.removeAttribute('aria-activedescendant');
+        }
+      }
       if (searchDebounceTimer) {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = null;
@@ -2824,6 +2740,9 @@
     function renderResults(results) {
       currentResults = results;
       selectedIndex = -1;
+      if (searchInput && typeof searchInput.removeAttribute === 'function') {
+        searchInput.removeAttribute('aria-activedescendant');
+      }
       if (!resultsList) return;
 
       resultsList.innerHTML = '';
@@ -2844,16 +2763,19 @@
 
       results.forEach(function (item, idx) {
         var card = document.createElement('a');
+        card.id = 'search-result-item-' + idx;
         card.href = item.url;
+        card.setAttribute('role', 'option');
+        card.setAttribute('aria-selected', 'false');
         card.setAttribute('data-search-idx', idx);
         card.className = 'group block p-3 bg-[#121212] hover:bg-[#1a1a1a] border border-neutral-800 hover:border-neutral-600 transition-colors focus:outline-none focus:bg-[#1a1a1a]';
 
         card.innerHTML =
-          '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
+          '<div class="flex items-center justify-between text-[10px] text-neutral-400 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
               escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
+            '<span class="text-[9px] text-neutral-400 group-hover:text-neutral-200 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -3031,10 +2953,15 @@
       var cards = resultsList.querySelectorAll('[data-search-idx]');
       cards.forEach(function (card, idx) {
         if (idx === selectedIndex) {
+          card.setAttribute('aria-selected', 'true');
           card.classList.add('bg-[#222222]', 'border-neutral-500');
           card.classList.remove('bg-[#121212]', 'border-neutral-800');
+          if (searchInput && card.id) {
+            searchInput.setAttribute('aria-activedescendant', card.id);
+          }
           card.scrollIntoView({ block: 'nearest' });
         } else {
+          card.setAttribute('aria-selected', 'false');
           card.classList.remove('bg-[#222222]', 'border-neutral-500');
           card.classList.add('bg-[#121212]', 'border-neutral-800');
         }
@@ -3137,6 +3064,12 @@
         if (e.isComposing || e.keyCode === 229) {
           return;
         }
+        // 탭·버튼·개별 결과 링크에 포커스가 있을 때는 브라우저 기본 Enter 활성화를 유지
+        var targetActive = document.activeElement;
+        var inModal = targetActive && (typeof searchModal.contains !== 'function' || searchModal.contains(targetActive));
+        if (targetActive && inModal && targetActive !== searchInput) {
+          return;
+        }
         if (searchDebounceTimer) {
           clearTimeout(searchDebounceTimer);
           searchDebounceTimer = null;
@@ -3193,6 +3126,14 @@
         document.body.style.overflow = '';
       });
     }
+    // defer 스크립트(fuse.basic.min.js / search-index.js) 로드 완료 시 모달이 이미 열려 있으면 즉시 재검색
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          executeSearch(searchInput ? searchInput.value : '');
+        }
+      });
+    }
   })();
     (function() {
       var hideTimer = null;
@@ -3224,12 +3165,6 @@
         if (htmlLang && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[htmlLang]) {
           return htmlLang;
         }
-        try {
-          var saved = localStorage.getItem('survival_lang');
-          if (saved && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[saved]) {
-            return saved;
-          }
-        } catch (e) {}
         return 'ko';
       }
 
@@ -3310,7 +3245,7 @@
         var labels = getCrosslinkLabels(lang);
 
         if (dom.cardLink) {
-          var baseHref = (doc.url && /^(\/|https?:\/\/)/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
+          var baseHref = (doc.url && /^(?:https?:\/\/|\/(?!\/))/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
           var targetHref = (lang && lang !== 'ko') ? (baseHref + '?lang=' + encodeURIComponent(lang)) : baseHref;
           dom.cardLink.setAttribute('href', targetHref);
         }
@@ -3556,6 +3491,8 @@
       var localState = {
         isLiked: false,
         pendingDelta: 0,
+        isSyncingPending: false,
+        queuedTargetState: null,
         renderLikeButtonState: null,
         syncRemote: null
       };
@@ -3663,12 +3600,16 @@
       if (!isConfigValid) return;
 
       var remoteStarted = false;
+      var onlineReconnectBound = false;
       function startRemoteTelemetry() {
+        if (!onlineReconnectBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          onlineReconnectBound = true;
+          window.addEventListener('online', function () {
+            startRemoteTelemetry();
+          });
+        }
         if (remoteStarted) return;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          if (typeof window.addEventListener === 'function') {
-            window.addEventListener('online', startRemoteTelemetry, { once: true });
-          }
           return;
         }
         remoteStarted = true;
@@ -3690,7 +3631,7 @@
           if (config.measurementId && !isDevOrPreviewHost() && !isAutomatedBot()) {
             var analyticsConsent = safeStorage.getItem('ps_analytics_consent');
             var tzName = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-            var isEeaRegion = /^Europe\//i.test(tzName);
+            var isEeaRegion = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tzName);
             var canLoadAnalytics = analyticsConsent !== 'denied' && (!isEeaRegion || analyticsConsent === 'granted');
             if (canLoadAnalytics) {
               import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
@@ -3701,7 +3642,8 @@
             }
           }
         }).catch(function () {
-          // CDN 다운타임, 오프라인 또는 방화벽 차단 시 침묵 (PWA 로컬 경험 완벽 보존)
+          // CDN 다운타임, 오프라인 또는 네트워크 실패 시 재연결 허용
+          remoteStarted = false;
         });
       }
 
@@ -3757,7 +3699,7 @@
             likesEl.textContent = formatNumber(serverLikes);
           }
           patchFeedMetricsCache(protocolId, { l: serverLikes });
-          if (serverLikes <= 0 && localState.isLiked && localState.pendingDelta <= 0) {
+          if (serverLikes <= 0 && localState.isLiked && localState.pendingDelta <= 0 && !localState.isSyncingPending && localState.queuedTargetState === null) {
             localState.isLiked = false;
             safeStorage.removeItem(likedStorageKey);
             if (typeof localState.renderLikeButtonState === 'function') {
@@ -3768,7 +3710,10 @@
 
         var isSyncing = false;
         localState.syncRemote = function (targetState) {
-          if (isSyncing) return;
+          if (isSyncing) {
+            localState.queuedTargetState = targetState;
+            return;
+          }
           isSyncing = true;
           runTransaction(likesRef, function (curr) {
             if (targetState) {
@@ -3782,28 +3727,37 @@
           }).then(function (res) {
             if (res && res.committed && res.snapshot && res.snapshot.exists()) {
               var nextLikes = sanitizeMetric(res.snapshot.val());
-              if (likesEl) likesEl.textContent = formatNumber(nextLikes);
+              if (likesEl && localState.queuedTargetState === null) likesEl.textContent = formatNumber(nextLikes);
               patchFeedMetricsCache(protocolId, { l: nextLikes });
             }
           }).catch(function () {
-            var reverted = !targetState;
-            localState.isLiked = reverted;
-            if (reverted) {
-              safeStorage.setItem(likedStorageKey, '1');
-            } else {
-              safeStorage.removeItem(likedStorageKey);
-            }
-            if (typeof localState.renderLikeButtonState === 'function') {
-              localState.renderLikeButtonState(reverted);
+            if (localState.queuedTargetState === null) {
+              var reverted = !targetState;
+              localState.isLiked = reverted;
+              if (reverted) {
+                safeStorage.setItem(likedStorageKey, '1');
+              } else {
+                safeStorage.removeItem(likedStorageKey);
+              }
+              if (typeof localState.renderLikeButtonState === 'function') {
+                localState.renderLikeButtonState(reverted);
+              }
             }
           }).finally(function () {
             isSyncing = false;
+            localState.isSyncingPending = false;
+            if (localState.queuedTargetState !== null && localState.queuedTargetState !== undefined) {
+              var nextQueued = localState.queuedTargetState;
+              localState.queuedTargetState = null;
+              localState.syncRemote(nextQueued);
+            }
           });
         };
 
         if (localState.pendingDelta !== 0) {
           var delta = localState.pendingDelta > 0 ? 1 : -1;
           localState.pendingDelta = 0;
+          localState.isSyncingPending = true;
           localState.syncRemote(delta > 0);
         }
       }
@@ -3942,9 +3896,14 @@
 
       // ─── 2. Device Secret Token (256-bit) & 2-Factor PIN Hash ───
       var DEVICE_TOKEN_KEY = 'ps_comment_device_token';
+      var memoizedDeviceToken = null;
       function getOrCreateDeviceToken() {
+        if (memoizedDeviceToken && /^[a-f0-9]{64}$/.test(memoizedDeviceToken)) return memoizedDeviceToken;
         var existing = safeStorage.getItem(DEVICE_TOKEN_KEY);
-        if (existing && /^[a-f0-9]{64}$/.test(existing)) return existing;
+        if (existing && /^[a-f0-9]{64}$/.test(existing)) {
+          memoizedDeviceToken = existing;
+          return existing;
+        }
         var token = '';
         if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
           var buf = new Uint8Array(32);
@@ -3956,6 +3915,7 @@
         } else {
           token = sha256Hex(String(Date.now()) + ':' + String(Math.random()) + ':' + navigator.userAgent);
         }
+        memoizedDeviceToken = token;
         safeStorage.setItem(DEVICE_TOKEN_KEY, token);
         return token;
       }
@@ -3998,6 +3958,8 @@
         pendingCreates: [], // [{ comment: obj, pinHash: string }]
         pendingUpdates: [], // [{ comment: obj, proofHash: string }]
         pendingDeletes: [], // [{ id: string, proofHash: string }]
+        isOnline: typeof navigator === 'undefined' || navigator.onLine !== false,
+        hasRemoteLoaded: false,
         remoteApi: null
       };
 
@@ -4024,6 +3986,7 @@
       }
 
       function setConnectionIndicator(isOnline) {
+        state.isOnline = Boolean(isOnline);
         var dot = document.getElementById('comment-status-dot');
         var badgeLabel = document.getElementById('comment-feed-badge-text');
         var ui = getUi();
@@ -4424,17 +4387,19 @@
           countEl.textContent = String(allItems.length);
         }
 
-        // 메인 피드 오프라인/BFCache 캐시(ps_feed_metrics_v1)의 댓글 수 즉시 동기화
-        try {
-          var rawMetrics = safeStorage.getItem('ps_feed_metrics_v1');
-          var parsedMetrics = rawMetrics ? JSON.parse(rawMetrics) : null;
-          var nextMetrics = (parsedMetrics && typeof parsedMetrics === 'object' && !Array.isArray(parsedMetrics)) ? parsedMetrics : {};
-          if (!nextMetrics[pid] || typeof nextMetrics[pid] !== 'object' || Array.isArray(nextMetrics[pid])) {
-            nextMetrics[pid] = {};
-          }
-          nextMetrics[pid].c = allItems.length;
-          safeStorage.setItem('ps_feed_metrics_v1', JSON.stringify(nextMetrics));
-        } catch (e) {}
+        // 메인 피드 오프라인/BFCache 캐시(ps_feed_metrics_v1)의 댓글 수 동기화 (초기 미로드 0 덮어쓰기 방지)
+        if (state.hasRemoteLoaded || allItems.length > 0) {
+          try {
+            var rawMetrics = safeStorage.getItem('ps_feed_metrics_v1');
+            var parsedMetrics = rawMetrics ? JSON.parse(rawMetrics) : null;
+            var nextMetrics = (parsedMetrics && typeof parsedMetrics === 'object' && !Array.isArray(parsedMetrics)) ? parsedMetrics : {};
+            if (!nextMetrics[pid] || typeof nextMetrics[pid] !== 'object' || Array.isArray(nextMetrics[pid])) {
+              nextMetrics[pid] = {};
+            }
+            nextMetrics[pid].c = allItems.length;
+            safeStorage.setItem('ps_feed_metrics_v1', JSON.stringify(nextMetrics));
+          } catch (e) {}
+        }
 
         if (allItems.length === 0) {
           listEl.innerHTML =
@@ -4493,6 +4458,10 @@
       window.__refreshCommentLocale__ = function () {
         var ui = getUi();
         state.translations = Object.create(null);
+        var mainInput = document.getElementById('comment-input');
+        if (mainInput && ui.commentPlaceholder) {
+          mainInput.setAttribute('aria-label', ui.commentPlaceholder);
+        }
         var nickInput = document.getElementById('comment-nickname');
         var pinInput = document.getElementById('comment-pin');
         if (nickInput) {
@@ -4508,6 +4477,7 @@
         if (pinInput) {
           pinInput.setAttribute('aria-label', ui.commentPinAria || '비밀번호 (4자리)');
         }
+        setConnectionIndicator(state.isOnline);
         renderFeed();
       };
 
@@ -4577,8 +4547,10 @@
         renderFeed();
         notifyToast(ui.commentToastPosted || '피드백이 등록되었습니다.');
 
-        if (state.remoteApi && typeof state.remoteApi.createComment === 'function') {
-          state.remoteApi.createComment(newComment, pinHash);
+        if ((typeof navigator === 'undefined' || navigator.onLine !== false) && state.remoteApi && typeof state.remoteApi.createComment === 'function') {
+          state.remoteApi.createComment(newComment, pinHash).then(function (ok) {
+            if (!ok) state.pendingCreates.push({ comment: newComment, pinHash: pinHash });
+          });
         } else {
           state.pendingCreates.push({ comment: newComment, pinHash: pinHash });
         }
@@ -4637,18 +4609,24 @@
         }
 
         if (target.mode === 'delete') {
+          var isNavigatorOnline = (typeof navigator === 'undefined' || navigator.onLine !== false);
           if (storedLocalHash && storedLocalHash === computedHash) {
             var wasUnsynced = Boolean(state.commentsMap[commentId] && state.commentsMap[commentId].unsynced);
             executeLocalDelete(commentId);
-            if (state.remoteApi && typeof state.remoteApi.deleteComment === 'function') {
-              state.remoteApi.deleteComment(commentId, computedHash);
+            if (isNavigatorOnline && state.remoteApi && typeof state.remoteApi.deleteComment === 'function') {
+              state.remoteApi.deleteComment(commentId, computedHash, function (ok) {
+                if (!ok && !wasUnsynced) {
+                  state.pendingDeletes.push({ id: commentId, proofHash: computedHash });
+                  savePendingMutationQueues();
+                }
+              });
             } else if (!wasUnsynced) {
               state.pendingDeletes.push({ id: commentId, proofHash: computedHash });
               savePendingMutationQueues();
             }
             return;
           }
-          if (state.remoteApi && typeof state.remoteApi.deleteComment === 'function') {
+          if (isNavigatorOnline && state.remoteApi && typeof state.remoteApi.deleteComment === 'function') {
             state.remoteApi.deleteComment(commentId, computedHash, function (ok) {
               if (!ok) {
                 showAlert(ui.commentErrWrongPin || '비밀번호(PIN)가 일치하지 않거나 작성한 기기가 다릅니다.');
@@ -4685,6 +4663,21 @@
         }
       }
 
+      function enqueuePendingUpdate(commentItem, proofHash) {
+        var replacedPending = false;
+        for (var puIdx = 0; puIdx < state.pendingUpdates.length; puIdx++) {
+          if (state.pendingUpdates[puIdx].comment && state.pendingUpdates[puIdx].comment.id === commentItem.id) {
+            state.pendingUpdates[puIdx] = { comment: Object.assign({}, commentItem), proofHash: proofHash };
+            replacedPending = true;
+            break;
+          }
+        }
+        if (!replacedPending) {
+          state.pendingUpdates.push({ comment: Object.assign({}, commentItem), proofHash: proofHash });
+        }
+        savePendingMutationQueues();
+      }
+
       function handleSaveEdit(commentId, newContentRaw) {
         hideAlert();
         var ui = getUi();
@@ -4707,7 +4700,8 @@
           return;
         }
 
-        var hasLocalOwnership = Boolean(safeStorage.getItem('ps_csec_' + commentId) === proofHash);
+        var hasLocalOwnership = Boolean(state.localSecrets[commentId] === proofHash || safeStorage.getItem('ps_csec_' + commentId) === proofHash);
+        var isNavigatorOnline = (typeof navigator === 'undefined' || navigator.onLine !== false);
         var prevContent = item.content;
         var prevUpdated = item.updatedAt;
         item.content = content;
@@ -4719,26 +4713,20 @@
 
         if (hasLocalOwnership) {
           notifyToast(ui.commentToastUpdated || '피드백이 수정되었습니다.');
-          if (state.remoteApi && typeof state.remoteApi.updateComment === 'function') {
-            state.remoteApi.updateComment(item, proofHash);
-          } else {
-            var replacedPending = false;
-            for (var puIdx = 0; puIdx < state.pendingUpdates.length; puIdx++) {
-              if (state.pendingUpdates[puIdx].comment && state.pendingUpdates[puIdx].comment.id === item.id) {
-                state.pendingUpdates[puIdx] = { comment: Object.assign({}, item), proofHash: proofHash };
-                replacedPending = true;
-                break;
+          if (isNavigatorOnline && state.remoteApi && typeof state.remoteApi.updateComment === 'function') {
+            var itemSnapshot = Object.assign({}, item);
+            state.remoteApi.updateComment(itemSnapshot, proofHash, function (ok) {
+              if (!ok) {
+                enqueuePendingUpdate(itemSnapshot, proofHash);
               }
-            }
-            if (!replacedPending) {
-              state.pendingUpdates.push({ comment: Object.assign({}, item), proofHash: proofHash });
-            }
-            savePendingMutationQueues();
+            });
+          } else {
+            enqueuePendingUpdate(item, proofHash);
           }
           return;
         }
 
-        if (state.remoteApi && typeof state.remoteApi.updateComment === 'function') {
+        if (isNavigatorOnline && state.remoteApi && typeof state.remoteApi.updateComment === 'function') {
           state.remoteApi.updateComment(item, proofHash, function (ok) {
             if (!ok) {
               item.content = prevContent;
@@ -4992,6 +4980,7 @@
         var ref = dbMod.ref;
         var onValue = dbMod.onValue;
         var update = dbMod.update;
+        var runTransaction = dbMod.runTransaction;
 
         function clearVerifiedHash(commentId) {
           var clr = {};
@@ -5013,28 +5002,31 @@
               reports: 0
             };
             updates['comment_secrets/' + pid + '/' + commentObj.id + '/pinHash'] = pinHash;
-            update(ref(db), updates)
+            return update(ref(db), updates)
               .then(function () {
                 if (state.commentsMap[commentObj.id]) {
                   delete state.commentsMap[commentObj.id].unsynced;
                   saveCachedComments();
                 }
+                return true;
               })
               .catch(function (err) {
                 console.warn('[SurvivalProtocol Comments] Remote comment write skipped/failed:', err);
+                return false;
               });
           },
           verifyPin: function (commentId, proofHash, cb) {
             var secretUpdate = {};
             secretUpdate['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = proofHash;
-            update(ref(db), secretUpdate)
+            return update(ref(db), secretUpdate)
               .then(function () {
                 return clearVerifiedHash(commentId);
               })
-              .then(function () { if (cb) cb(true); })
+              .then(function () { if (cb) cb(true); return true; })
               .catch(function () {
-                clearVerifiedHash(commentId).then(function () {
+                return clearVerifiedHash(commentId).then(function () {
                   if (cb) cb(false);
+                  return false;
                 });
               });
           },
@@ -5051,26 +5043,27 @@
               updatedAt: commentObj.updatedAt,
               reports: Number(commentObj.reports || 0)
             };
-            update(ref(db), atomicUpdate)
+            return update(ref(db), atomicUpdate)
               .then(function () {
                 return clearVerifiedHash(commentObj.id);
               })
-              .then(function () { if (cb) cb(true); })
+              .then(function () { if (cb) cb(true); return true; })
               .catch(function (err) {
                 // 잔존 verifiedHash 정리 후 단일 원자적 재시도 또는 로컬 전용 댓글 원격 생성 폴백
-                clearVerifiedHash(commentObj.id).then(function () {
-                  update(ref(db), atomicUpdate)
+                return clearVerifiedHash(commentObj.id).then(function () {
+                  return update(ref(db), atomicUpdate)
                     .then(function () { return clearVerifiedHash(commentObj.id); })
-                    .then(function () { if (cb) cb(true); })
+                    .then(function () { if (cb) cb(true); return true; })
                     .catch(function () {
                       var fallbackUpdates = {};
                       fallbackUpdates['comment_secrets/' + pid + '/' + commentObj.id + '/pinHash'] = proofHash;
                       fallbackUpdates['protocol_comments/' + pid + '/' + commentObj.id] = atomicUpdate['protocol_comments/' + pid + '/' + commentObj.id];
-                      update(ref(db), fallbackUpdates)
-                        .then(function () { if (cb) cb(true); })
+                      return update(ref(db), fallbackUpdates)
+                        .then(function () { if (cb) cb(true); return true; })
                         .catch(function () {
                           console.warn('[SurvivalProtocol Comments] Remote update failed:', err);
                           if (cb) cb(false);
+                          return false;
                         });
                     });
                 });
@@ -5080,90 +5073,151 @@
             var atomicDelete = {};
             atomicDelete['comment_secrets/' + pid + '/' + commentId + '/verifiedHash'] = proofHash;
             atomicDelete['protocol_comments/' + pid + '/' + commentId] = null;
-            update(ref(db), atomicDelete)
+            return update(ref(db), atomicDelete)
               .then(function () {
                 return clearVerifiedHash(commentId);
               })
-              .then(function () { if (cb) cb(true); })
+              .then(function () { if (cb) cb(true); return true; })
               .catch(function (err) {
-                clearVerifiedHash(commentId).then(function () {
-                  update(ref(db), atomicDelete)
+                return clearVerifiedHash(commentId).then(function () {
+                  return update(ref(db), atomicDelete)
                     .then(function () { return clearVerifiedHash(commentId); })
-                    .then(function () { if (cb) cb(true); })
+                    .then(function () { if (cb) cb(true); return true; })
                     .catch(function () {
                       console.warn('[SurvivalProtocol Comments] Remote delete failed:', err);
                       if (cb) cb(false);
+                      return false;
                     });
                 });
               });
           },
           reportComment: function (commentObj) {
+            if (!commentObj || !commentObj.id) return Promise.resolve(false);
+            var reportRef = ref(db, 'protocol_comments/' + pid + '/' + commentObj.id);
+            if (typeof runTransaction === 'function') {
+              return runTransaction(reportRef, function (curr) {
+                if (!curr || typeof curr !== 'object') return curr;
+                return Object.assign({}, curr, { reports: (Number(curr.reports) || 0) + 1 });
+              }).catch(function () { return false; });
+            }
             var updates = {};
             updates['protocol_comments/' + pid + '/' + commentObj.id + '/reports'] = Number(commentObj.reports || 1);
-            update(ref(db), updates).catch(function () {});
+            return update(ref(db), updates).catch(function () { return false; });
           }
         };
 
-        // 대기열에 있던 로컬 작성·수정·삭제 건 즉시 원격 DB로 플러시
-        if (state.pendingCreates.length > 0) {
-          for (var p = 0; p < state.pendingCreates.length; p++) {
-            var item = state.pendingCreates[p];
-            state.remoteApi.createComment(item.comment, item.pinHash);
-          }
-          state.pendingCreates = [];
-        }
-        if (state.pendingUpdates.length > 0) {
-          var updQueue = state.pendingUpdates.slice();
-          state.pendingUpdates = [];
-          savePendingMutationQueues();
-          for (var pu = 0; pu < updQueue.length; pu++) {
-            var updItem = updQueue[pu];
-            if (updItem && updItem.comment && updItem.proofHash && safeStorage.getItem('ps_cdel_' + updItem.comment.id) !== '1') {
-              state.remoteApi.updateComment(updItem.comment, updItem.proofHash);
-            }
-          }
-        }
-        if (state.pendingDeletes.length > 0) {
-          var delQueue = state.pendingDeletes.slice();
-          state.pendingDeletes = [];
-          savePendingMutationQueues();
-          for (var pd = 0; pd < delQueue.length; pd++) {
-            var delItem = delQueue[pd];
-            if (delItem && delItem.id && delItem.proofHash) {
-              state.remoteApi.deleteComment(delItem.id, delItem.proofHash);
-            }
-          }
-        }
+        function flushPendingMutations() {
+          if (!state.remoteApi) return Promise.resolve();
+          var chain = Promise.resolve();
 
-        var commentsRef = ref(db, 'protocol_comments/' + pid);
-        onValue(commentsRef, function (snap) {
-          setConnectionIndicator(true);
-          var remoteMap = (snap && snap.exists() && snap.val() && typeof snap.val() === 'object') ? snap.val() : {};
-          var nextMap = Object.create(null);
-          for (var rk in remoteMap) {
-            if (Object.prototype.hasOwnProperty.call(remoteMap, rk)) {
-              if (safeStorage.getItem('ps_cdel_' + rk) !== '1') {
-                nextMap[rk] = remoteMap[rk];
+          if (state.pendingCreates.length > 0) {
+            var createQueue = state.pendingCreates.slice();
+            createQueue.forEach(function (item) {
+              chain = chain.then(function () {
+                return state.remoteApi.createComment(item.comment, item.pinHash).then(function (ok) {
+                  if (ok) {
+                    state.pendingCreates = state.pendingCreates.filter(function (q) {
+                      return !(q && q.comment && q.comment.id === item.comment.id);
+                    });
+                  }
+                });
+              });
+            });
+          }
+
+          if (state.pendingUpdates.length > 0) {
+            var updQueue = state.pendingUpdates.slice();
+            updQueue.forEach(function (updItem) {
+              if (!updItem || !updItem.comment || !updItem.proofHash || safeStorage.getItem('ps_cdel_' + updItem.comment.id) === '1') {
+                state.pendingUpdates = state.pendingUpdates.filter(function (q) { return q !== updItem; });
+                return;
+              }
+              chain = chain.then(function () {
+                return state.remoteApi.updateComment(updItem.comment, updItem.proofHash).then(function (ok) {
+                  if (ok) {
+                    state.pendingUpdates = state.pendingUpdates.filter(function (q) {
+                      return !(q && q.comment && q.comment.id === updItem.comment.id && q.comment.updatedAt === updItem.comment.updatedAt);
+                    });
+                    savePendingMutationQueues();
+                  }
+                });
+              });
+            });
+          }
+
+          if (state.pendingDeletes.length > 0) {
+            var delQueue = state.pendingDeletes.slice();
+            delQueue.forEach(function (delItem) {
+              if (!delItem || !delItem.id || !delItem.proofHash) {
+                state.pendingDeletes = state.pendingDeletes.filter(function (q) { return q !== delItem; });
+                return;
+              }
+              chain = chain.then(function () {
+                return state.remoteApi.deleteComment(delItem.id, delItem.proofHash).then(function (ok) {
+                  if (ok) {
+                    state.pendingDeletes = state.pendingDeletes.filter(function (q) {
+                      return !(q && q.id === delItem.id);
+                    });
+                    savePendingMutationQueues();
+                  }
+                });
+              });
+            });
+          }
+
+          return chain.then(function () {
+            savePendingMutationQueues();
+          });
+        }
+        state.flushPending = flushPendingMutations;
+
+        // 대기열 직렬 플러시 완료 후 원격 DB 스냅샷 병합 (오프라인 수정/삭제 덮어쓰기 방지)
+        flushPendingMutations().catch(function () {}).finally(function () {
+          var commentsRef = ref(db, 'protocol_comments/' + pid);
+          onValue(commentsRef, function (snap) {
+            state.hasRemoteLoaded = true;
+            setConnectionIndicator(true);
+            var remoteMap = (snap && snap.exists() && snap.val() && typeof snap.val() === 'object') ? snap.val() : {};
+            var pendingDeleteIds = Object.create(null);
+            for (var pdIdx = 0; pdIdx < state.pendingDeletes.length; pdIdx++) {
+              if (state.pendingDeletes[pdIdx] && state.pendingDeletes[pdIdx].id) {
+                pendingDeleteIds[state.pendingDeletes[pdIdx].id] = true;
               }
             }
-          }
-          // 로컬에만 남아있던 미동기화(unsynced) 본인 작성 댓글만 원격 DB에 백업 동기화 및 유지
-          for (var lk in state.commentsMap) {
-            if (Object.prototype.hasOwnProperty.call(state.commentsMap, lk)) {
-              var localItem = state.commentsMap[lk];
-              var localSec = safeStorage.getItem('ps_csec_' + lk);
-              if (localItem && localItem.unsynced && localSec && !nextMap[lk] && safeStorage.getItem('ps_cdel_' + lk) !== '1') {
-                nextMap[lk] = localItem;
-                state.remoteApi.createComment(localItem, localSec);
+            var nextMap = Object.create(null);
+            for (var rk in remoteMap) {
+              if (Object.prototype.hasOwnProperty.call(remoteMap, rk)) {
+                if (safeStorage.getItem('ps_cdel_' + rk) !== '1' && !pendingDeleteIds[rk]) {
+                  nextMap[rk] = remoteMap[rk];
+                }
               }
             }
-          }
-          state.commentsMap = nextMap;
-          saveCachedComments();
-          renderFeed();
-        }, function () {
-          setConnectionIndicator(false);
-        }, { onlyOnce: true });
+            // 미동기화(pendingUpdates) 수정분이 남아있는 경우 로컬 최신 내용 우선 보존
+            for (var puIdx2 = 0; puIdx2 < state.pendingUpdates.length; puIdx2++) {
+              var pUpd = state.pendingUpdates[puIdx2];
+              if (pUpd && pUpd.comment && pUpd.comment.id && !pendingDeleteIds[pUpd.comment.id] && safeStorage.getItem('ps_cdel_' + pUpd.comment.id) !== '1') {
+                nextMap[pUpd.comment.id] = pUpd.comment;
+              }
+            }
+            // 로컬에만 남아있던 미동기화(unsynced) 본인 작성 댓글만 원격 DB에 백업 동기화 및 유지
+            for (var lk in state.commentsMap) {
+              if (Object.prototype.hasOwnProperty.call(state.commentsMap, lk)) {
+                var localItem = state.commentsMap[lk];
+                var localSec = safeStorage.getItem('ps_csec_' + lk);
+                if (localItem && localItem.unsynced && localSec && !nextMap[lk] && !pendingDeleteIds[lk] && safeStorage.getItem('ps_cdel_' + lk) !== '1') {
+                  nextMap[lk] = localItem;
+                  state.remoteApi.createComment(localItem, localSec);
+                }
+              }
+            }
+            state.commentsMap = nextMap;
+            saveCachedComments();
+            renderFeed();
+          }, function () {
+            remoteSyncStarted = false;
+            setConnectionIndicator(false);
+          }, { onlyOnce: true });
+        });
       }).catch(function () {
         // 오프라인 / 방화벽 차단 시 로컬 캐시 모드로 무결성 유지
         remoteSyncStarted = false;
@@ -5173,6 +5227,10 @@
 
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
         window.addEventListener('online', function () {
+          if (state.remoteApi && typeof state.flushPending === 'function') {
+            setConnectionIndicator(true);
+            state.flushPending().catch(function () {});
+          }
           connectRemoteComments();
         });
         window.addEventListener('offline', function () {

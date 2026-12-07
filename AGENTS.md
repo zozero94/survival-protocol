@@ -18,13 +18,13 @@ AI 에이전트가 탐색할 때 무차별 검색(`grep/find`) 대신 아래 경
 
 | 역할 / 성격 | 파일 경로 | 설명 |
 |:---|:---|:---|
-| **지식 그래프 트리** | [content/knowledge-tree.json](file:///home/antigravity/zozero94/survival-protocol/content/knowledge-tree.json) | 6대 도메인(WATER, FIRE, SHELTER, TOOLS, FOOD, MEDICINE) 및 프로토콜 ID 색인 |
-| **전체 기술 명세서** | [PROJECT_SPEC.md](file:///home/antigravity/zozero94/survival-protocol/PROJECT_SPEC.md) | 아키텍처, 4대 품질 심사 체계, 5대 카테고리 규격, 코딩 컨벤션 |
-| **차기 작업 큐** | [NEXT_TOPIC_PROMPT.md](file:///home/antigravity/zozero94/survival-protocol/NEXT_TOPIC_PROMPT.md) | 다음에 제작할 차기 프로토콜 기획서 및 프롬프트 |
-| **전체 배포 인덱스** | [README.md](file:///home/antigravity/zozero94/survival-protocol/README.md) | 38개 전 프로토콜 발행 현황표 및 카테고리 색인 |
-| **사이트 메타 & 환경** | [src/site.config.ts](file:///home/antigravity/zozero94/survival-protocol/src/site.config.ts) | 도메인, PWA 경로, AdSense, Firebase 설정 |
-| **타입 인터페이스** | [src/types/protocol.types.ts](file:///home/antigravity/zozero94/survival-protocol/src/types/protocol.types.ts) | `Protocol`, `ProtocolStep`, `MaterialItem` 등 강타입 SSOT |
-| **다국어 사전** | [src/i18n/ui-strings.ts](file:///home/antigravity/zozero94/survival-protocol/src/i18n/ui-strings.ts) | 7개국어 UI 텍스트 사전 (`UI_STRINGS`) |
+| **지식 그래프 트리** | [content/knowledge-tree.json](content/knowledge-tree.json) | 6대 도메인(WATER, FIRE, SHELTER, TOOLS, FOOD, MEDICINE) 및 프로토콜 ID 색인 |
+| **전체 기술 명세서** | [PROJECT_SPEC.md](PROJECT_SPEC.md) | 아키텍처, 5대 품질 심사 체계, 5대 카테고리 규격, 코딩 컨벤션 |
+| **차기 작업 큐** | [NEXT_TOPIC_PROMPT.md](NEXT_TOPIC_PROMPT.md) | 다음에 제작할 차기 프로토콜 기획서 및 프롬프트 |
+| **전체 배포 인덱스** | [README.md](README.md) | 38개 전 프로토콜 발행 현황표 및 카테고리 색인 |
+| **사이트 메타 & 환경** | [src/site.config.ts](src/site.config.ts) | 도메인, PWA 경로, AdSense, Firebase 설정 |
+| **타입 인터페이스** | [src/types/protocol.types.ts](src/types/protocol.types.ts) | `Protocol`, `ProtocolStep`, `MaterialItem` 등 강타입 SSOT |
+| **다국어 사전** | [src/i18n/ui-strings.ts](src/i18n/ui-strings.ts) | 7개국어 UI 텍스트 사전 (`UI_STRINGS`) |
 
 ---
 
@@ -65,7 +65,7 @@ git pull --ff-only origin main
 # 1. 의존성 설치
 npm install
 
-# 2. 전수 단위/통합 테스트 (15개 스위트 / 196+개 테스트)
+# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 216개 테스트)
 npm test
 
 # 3. 정적 웹진 컴파일 & PWA 오프라인 캐시 빌드 (public/ 생성)
@@ -113,7 +113,7 @@ npm run typecheck
 |:---|:---|
 | `svg-design-auditor` | SVG 벡터 도면 기계공학 축선 정합성, 유클리드 좌표 공차, 3D 재질 리얼리즘 검수 |
 | `protocol-cross-linker` | 타 프로토콜과의 문맥 연결점 발굴 및 인라인 하이퍼텍스트 링크 주입 |
-| `posting-quality-auditor` | 4대 심층 품질 심사 (안전성 Red-Team, 무도구 재현성, E-E-A-T SEO, 7개 언어 현지화) |
+| `posting-quality-auditor` | 5대 심층 품질 심사 (안전성 Red-Team, 무도구 재현성, E-E-A-T SEO, 7개 언어 현지화, 법무/AdSense 정책) |
 | `plain-korean-editor` | 난해어 자동 교정 및 초등학생 눈높이 테크니컬 라이팅 문체 감수 |
 | `qa-test-automation-engineer` | 테스트 스위트 커버리지 감사 및 런타임 회귀 테스트 설계 |
 | `release-sre-readiness-auditor` | PWA 오프라인 작동, 무장애 배포, SEO 메타태그 최종 점검 |

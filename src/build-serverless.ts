@@ -83,6 +83,7 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 
 export const EMBEDDED_CONTENT = ${JSON.stringify(embeddedFiles)};
+let cachedExtractedRoot = null;
 
 export function ensureContentAvailable() {
   const defaultProtocolsDir = path.join(projectRoot, 'content/protocols');
@@ -97,11 +98,20 @@ export function ensureContentAvailable() {
   }
 
   const fallbackRoot = path.join(os.tmpdir(), 'survival-bundled-root');
-  for (const [relPath, content] of Object.entries(EMBEDDED_CONTENT)) {
-    const targetPath = path.join(fallbackRoot, relPath);
-    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-    fs.writeFileSync(targetPath, content, 'utf-8');
+  const markerPath = path.join(fallbackRoot, '.extracted');
+  if (cachedExtractedRoot === fallbackRoot && fs.existsSync(markerPath)) {
+    process.env.SURVIVAL_ROOT_DIR = fallbackRoot;
+    return fallbackRoot;
   }
+  if (!fs.existsSync(markerPath)) {
+    for (const [relPath, content] of Object.entries(EMBEDDED_CONTENT)) {
+      const targetPath = path.join(fallbackRoot, relPath);
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      fs.writeFileSync(targetPath, content, 'utf-8');
+    }
+    fs.writeFileSync(markerPath, String(Object.keys(EMBEDDED_CONTENT).length), 'utf-8');
+  }
+  cachedExtractedRoot = fallbackRoot;
   process.env.SURVIVAL_ROOT_DIR = fallbackRoot;
   return fallbackRoot;
 }

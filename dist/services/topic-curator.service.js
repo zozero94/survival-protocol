@@ -47,7 +47,7 @@ const CURATED_FALLBACK_TOPICS                   = [
     domain: '열 & 발화 공학',
     branch: '마찰열 고속 회전 발화법',
     tier: 1,
-    koreanTitle: '프로토콜 #02: 나무로 불 지피는 방법 (원시 활비비 발화법)',
+    koreanTitle: '체온 저하 막는 나무 마찰 불 지피는 법',
     threatOrUrgency: 'CRITICAL',
     coreKnowledge: {
       problemContext: '저체온증으로 인한 3시간 이내 심정지 및 생존 정화수 가열을 위한 고온 열원 부재',
@@ -102,7 +102,7 @@ Sections:
     domain: '야전 의약 & 생체 위생',
     branch: '천연 살리실산 추출 및 송진 항균 연고',
     tier: 1,
-    koreanTitle: '프로토콜 #03: 소나무 송진으로 상처 치료하는 방법 (천연 지혈 연고)',
+    koreanTitle: '소나무 송진으로 상처 지혈 연고 만드는 법',
     threatOrUrgency: 'HIGH',
     coreKnowledge: {
       problemContext: '열상 및 자상 환부의 급성 세균 감염과 패혈증, 야전 지혈 멸균 처치제 부재',
@@ -269,7 +269,7 @@ ${coveredDomains.map((d) => `  * ${d}`).join('\n')}
   "domain": "대분류명",
   "branch": "세부 분과명",
   "tier": 1,
-  "koreanTitle": "프로토콜 #0X: ...",
+  "koreanTitle": "재난 상황 해결 행동 ~법 (15~28자, 번호·괄호 금지)",
   "threatOrUrgency": "CRITICAL",
   "coreKnowledge": {
     "problemContext": "...",

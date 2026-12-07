@@ -214,8 +214,8 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
         );
         visualContent = `
           <div class="w-full flex flex-col items-center gap-3">
-            <img src="/images/${step.imageFileName}" alt="STEP ${escapeHtml(step.stepNumber)}: ${escapeHtml(String(step.title || ''))}" class="max-w-[460px] w-full aspect-square border border-[#333] bg-[#0b0d10] shadow-md object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
-            ${processedSvg ? `<div style="display:none;" class="w-full flex items-center justify-center [&>svg]:max-w-[420px] [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : ''}
+            <img src="/images/${step.imageFileName}" width="800" height="800" alt="STEP ${escapeHtml(step.stepNumber)}: ${escapeHtml(String(step.title || ''))}" class="max-w-[460px] w-full aspect-square border border-[#333] bg-[#0b0d10] shadow-md object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';} if(this.nextElementSibling && this.nextElementSibling.nextElementSibling){this.nextElementSibling.nextElementSibling.style.display='none';}" />
+            ${processedSvg ? `<div style="display:none;" class="w-full items-center justify-center [&>svg]:max-w-[420px] [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : '<div style="display:none;"></div>'}
             ${legendHtml}
           </div>
         `.trim();

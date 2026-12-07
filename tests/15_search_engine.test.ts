@@ -394,6 +394,7 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     };
 
     categoryFilterBox.contains = (el: any) => Object.values(chipButtons).includes(el) || el === categoryFilterBox;
+    searchModal.contains = (el: any) => el === searchModal || el === searchInput || Object.values(chipButtons).includes(el);
     searchModal.querySelectorAll = () => [searchInput, ...Object.values(chipButtons)];
     const byId: Record<string, any> = {
       'search-modal': searchModal,
@@ -419,6 +420,7 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
       window: {
         __UI_STRINGS__: UI_STRINGS,
         location: { href: '' },
+        addEventListener: () => {},
       },
       document: {
         documentElement: { lang: 'ko' },
@@ -494,5 +496,116 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
       fn({ key: 'Tab', shiftKey: false, preventDefault: () => { focusTrapPrevented = true; } });
     }
     assert.equal(focusTrapPrevented, true, '모달 내 Tab 키가 포커스 트랩에 의해 순환 제어되어야 함');
+
+    // 4) 카테고리 탭/버튼에 포커스가 있을 때 Enter 키가 검색 결과 이동으로 가로채지 않아야 함
+    sandbox.window.location.href = '';
+    sandbox.document.activeElement = chipButtons.TOOLS;
+    let tabEnterPrevented = false;
+    for (const fn of listeners.keydown || []) {
+      fn({ key: 'Enter', isComposing: false, preventDefault: () => { tabEnterPrevented = true; } });
+    }
+    assert.equal(tabEnterPrevented, false, '카테고리 탭 포커스 상태에서 Enter 키 preventDefault 호출 금지');
+    assert.equal(sandbox.window.location.href, '', '카테고리 탭 포커스 상태에서 강제 페이지 이동 금지');
+
+    // 5) searchInput 포커스 상태에서는 Enter 키로 선택 결과 이동이 정상 작동해야 함
+    sandbox.document.activeElement = searchInput;
+    let inputEnterPrevented = false;
+    for (const fn of listeners.keydown || []) {
+      fn({ key: 'Enter', isComposing: false, preventDefault: () => { inputEnterPrevented = true; } });
+    }
+    assert.equal(inputEnterPrevented, true, '검색 입력창 포커스 상태에서 Enter 키가 결과 이동을 트리거해야 함');
+    assert.ok(sandbox.window.location.href.startsWith('/protocol-'), '검색 입력창 Enter 시 결과 URL로 이동해야 함');
+  });
+
+  test('defer search-index.js 지연 로드 시 빈 docs로 fuseCache가 오염되지 않고 DOMContentLoaded 후 정상 검색되어야 한다', () => {
+    const slimDocs = [
+      {
+        id: 'PR-01',
+        url: '/protocol-01',
+        category: 'FOOD',
+        categoryName: '[01 FOOD]',
+        title: '흙탕물 걸러 먹는 자연 정수기 만드는 법',
+        titleChosung: 'ㅎㅌㅁ ㄱㄹ ㅁㄴ ㅈㅇ ㅈㅅㄱ ㅁㄷㄴ ㅂ',
+        summary: '숯과 모래 여과',
+        summaryChosung: 'ㅅㄱ ㅁㄹ ㅇㄱ',
+        materials: '숯 모래 자갈',
+        materialsChosung: 'ㅅ ㅁㄹ ㅈㄱ',
+        steps: '',
+        deepDives: '',
+      },
+    ];
+    const fuseScript = SearchService.getBrowserFuseScript();
+    const runtimeScript = getSearchRuntimeScript();
+    const listeners: Record<string, Function[]> = {};
+    const makeEl = (id?: string) => ({
+      id: id || '',
+      value: '',
+      placeholder: '',
+      textContent: '',
+      innerHTML: '',
+      children: [] as any[],
+      style: {} as Record<string, string>,
+      classList: {
+        _set: new Set<string>(id === 'search-modal' ? [] : ['hidden']),
+        add(...cs: string[]) { cs.forEach((c) => this._set.add(c)); },
+        remove(...cs: string[]) { cs.forEach((c) => this._set.delete(c)); },
+        contains(c: string) { return this._set.has(c); },
+      },
+      attributes: {} as Record<string, string>,
+      setAttribute(k: string, v: string) { this.attributes[k] = String(v); },
+      getAttribute(k: string) { return this.attributes[k] || null; },
+      removeAttribute(k: string) { delete this.attributes[k]; },
+      addEventListener() {},
+      querySelectorAll() { return []; },
+      appendChild(n: any) { this.children.push(n); return n; },
+      focus() {},
+      select() {},
+      contains() { return false; },
+    });
+    const searchModal = makeEl('search-modal');
+    const searchInput = makeEl('search-modal-input');
+    const resultsList = makeEl('search-results-list');
+    resultsList.appendChild = (node: any) => {
+      if (node && Array.isArray(node.children)) resultsList.children.push(...node.children);
+      else resultsList.children.push(node);
+      return node;
+    };
+    const byId: Record<string, any> = {
+      'search-modal': searchModal,
+      'search-modal-input': searchInput,
+      'search-results-list': resultsList,
+    };
+    const sandbox: any = {
+      window: {
+        __UI_STRINGS__: UI_STRINGS,
+        location: { href: '' },
+        addEventListener: () => {},
+      },
+      document: {
+        documentElement: { lang: 'ko' },
+        body: { style: {} },
+        activeElement: null,
+        getElementById: (id: string) => byId[id] || null,
+        createElement: () => makeEl(),
+        createDocumentFragment: () => ({ children: [] as any[], appendChild(n: any) { this.children.push(n); return n; } }),
+        addEventListener: (ev: string, fn: Function) => { (listeners[ev] = listeners[ev] || []).push(fn); },
+      },
+      setTimeout: (fn: Function) => { fn(); return 1; },
+      clearTimeout: () => {},
+    };
+    sandbox.window.document = sandbox.document;
+    const ctx = vm.createContext(sandbox);
+    vm.runInContext(fuseScript, ctx);
+    vm.runInContext(runtimeScript, ctx);
+
+    // 1) search-index 로드 전 빈 상태에서 먼저 검색 시도 (이전에는 빈 Fuse([])를 fuseCache에 영구 저장했음)
+    searchInput.value = '정수기';
+    for (const fn of listeners.click || []) fn({ target: { closest: (s: string) => s === '[data-action="open-search"]' ? {} : null }, preventDefault: () => {} });
+    assert.equal(resultsList.children.length, 0);
+
+    // 2) 뒤늦게 search-index.js 로드 후 DOMContentLoaded 발생 -> 빈 캐시 오염 없이 1건 검색되어야 함
+    sandbox.window.__SEARCH_DOCS__ = { ko: slimDocs };
+    for (const fn of listeners.DOMContentLoaded || []) fn();
+    assert.equal(resultsList.children.length, 1, '지연 로드 완료 후 빈 Fuse 캐시에 막히지 않고 결과가 검색되어야 함');
   });
 });

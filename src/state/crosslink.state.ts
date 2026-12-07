@@ -37,12 +37,6 @@ export function getCrosslinkRuntimeScript(): string {
         if (htmlLang && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[htmlLang]) {
           return htmlLang;
         }
-        try {
-          var saved = localStorage.getItem('survival_lang');
-          if (saved && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[saved]) {
-            return saved;
-          }
-        } catch (e) {}
         return 'ko';
       }
 
@@ -123,7 +117,7 @@ export function getCrosslinkRuntimeScript(): string {
         var labels = getCrosslinkLabels(lang);
 
         if (dom.cardLink) {
-          var baseHref = (doc.url && /^(\\/|https?:\\/\\/)/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
+          var baseHref = (doc.url && /^(?:https?:\\/\\/|\\/(?!\\/))/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
           var targetHref = (lang && lang !== 'ko') ? (baseHref + '?lang=' + encodeURIComponent(lang)) : baseHref;
           dom.cardLink.setAttribute('href', targetHref);
         }

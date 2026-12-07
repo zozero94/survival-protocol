@@ -40,7 +40,7 @@
       try {
         var saved = localStorage.getItem('ps_analytics_consent');
         var tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-        var isEea = /^Europe\//i.test(tz);
+        var isEea = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tz);
         if (saved === 'denied' || (isEea && saved !== 'granted')) consentVal = 'denied';
       } catch (e) {}
       gtag('consent', 'default', {
@@ -64,7 +64,9 @@
     * { border-radius: 0px !important; -webkit-tap-highlight-color: transparent; }
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; color: black !important; }
+      body, main, section, article, aside, div { background: white !important; color: black !important; border-color: #d4d4d4 !important; }
+      h1, h2, h3, p, span, li, strong { color: #111111 !important; }
+      a { color: #000000 !important; }
     }
   </style>
   <script>
@@ -172,7 +174,7 @@
       data-action="filter-category"
       data-category="ALL"
       data-i18n="cat_ALL"
-      aria-pressed="true"
+      aria-current="true"
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-white text-black font-bold">
       [전체]
     </a>
@@ -181,7 +183,7 @@
       data-action="filter-category"
       data-category="FOOD"
       data-i18n="cat_FOOD"
-      aria-pressed="false"
+      
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800">
       [물·식량·보존]
     </a>
@@ -190,7 +192,7 @@
       data-action="filter-category"
       data-category="SHELTER"
       data-i18n="cat_SHELTER"
-      aria-pressed="false"
+      
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800">
       [불·거처·보온]
     </a>
@@ -199,7 +201,7 @@
       data-action="filter-category"
       data-category="TOOLS"
       data-i18n="cat_TOOLS"
-      aria-pressed="false"
+      
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800">
       [도구·의복·공작]
     </a>
@@ -208,7 +210,7 @@
       data-action="filter-category"
       data-category="MATERIALS"
       data-i18n="cat_MATERIALS"
-      aria-pressed="false"
+      
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800">
       [소재·천연화학]
     </a>
@@ -217,7 +219,7 @@
       data-action="filter-category"
       data-category="MEDICINE"
       data-i18n="cat_MEDICINE"
-      aria-pressed="false"
+      
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800">
       [의약·위생·방호]
     </a>
@@ -296,10 +298,14 @@
     
     <!-- 모달 상단 검색창 바 -->
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-neutral-800 bg-[#141414]">
-      <span aria-hidden="true" class="text-neutral-500 text-sm">🔍</span>
+      <span aria-hidden="true" class="text-neutral-400 text-sm">🔍</span>
       <input
         id="search-modal-input"
         type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-autocomplete="list"
+        aria-controls="search-results-list"
         aria-label="생존 교범 검색"
         autocomplete="off"
         autocorrect="off"
@@ -353,7 +359,7 @@
         data-search-category="FOOD"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_FOOD">[물·식량·보존]</span>
-        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="FOOD" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -364,7 +370,7 @@
         data-search-category="SHELTER"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_SHELTER">[불·거처·보온]</span>
-        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="SHELTER" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -375,7 +381,7 @@
         data-search-category="TOOLS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_TOOLS">[도구·의복·공작]</span>
-        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="TOOLS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -386,7 +392,7 @@
         data-search-category="MATERIALS"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MATERIALS">[소재·천연화학]</span>
-        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MATERIALS" class="text-[10px] text-neutral-400"></span>
       </button>
       <button
         type="button"
@@ -397,14 +403,14 @@
         data-search-category="MEDICINE"
         class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider shrink-0 border transition-colors cursor-pointer bg-[#171717] text-neutral-400 hover:text-white border-neutral-800 hover:border-neutral-600">
         <span data-i18n="cat_MEDICINE">[의약·위생·방호]</span>
-        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-500"></span>
+        <span data-search-cat-count="MEDICINE" class="text-[10px] text-neutral-400"></span>
       </button>
     </div>
 
     <!-- 상태 및 인디케이터 바 -->
     <div class="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-[#0a0a0a] border-b border-neutral-800/80 text-[10px] text-neutral-400">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none shrink-0"></span>
         <span data-i18n="searchBadge" class="uppercase tracking-wider font-bold text-neutral-300 truncate">
           100% 오프라인 인메모리 검색
         </span>
@@ -416,7 +422,7 @@
     </div>
 
     <!-- 검색 결과 목록 스크롤 영역 -->
-    <div id="search-modal-results" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
+    <div id="search-modal-results" role="tabpanel" class="flex-1 overflow-y-auto divide-y divide-neutral-900/80 p-2 space-y-1 scrollbar-thin">
       <!-- 초기 안내 상태 -->
       <div id="search-modal-prompt" class="p-8 text-center text-neutral-400 text-xs">
         <p data-i18n="searchModalSubtitle" class="font-bold text-neutral-300 mb-1">오프라인 생존 가이드 통합 검색</p>
@@ -434,7 +440,7 @@
       </div>
 
       <!-- 동적 검색 결과 카드 컨테이너 -->
-      <div id="search-results-list" class="flex flex-col gap-1.5"></div>
+      <div id="search-results-list" role="listbox" aria-label="검색 결과" class="flex flex-col gap-1.5"></div>
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
@@ -451,7 +457,8 @@
 </div>
   <div
       id="tactical-crosslink-popover"
-      role="tooltip"
+      role="region"
+      aria-label="연관 생존 교범 미리보기"
       aria-hidden="true"
       class="no-print fixed z-[95] hidden opacity-0 pointer-events-none w-[320px] sm:w-[356px] bg-[#0a0a0a] border border-[#fde68a] shadow-[0_20px_50px_rgba(0,0,0,0.95)] transition-opacity duration-75 select-none"
       style="border-radius: 0px;"
@@ -2689,7 +2696,7 @@
     </div>
 
     <!-- 5개 단위 페이징 바 -->
-    <section id="pagination-nav" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
+    <nav id="pagination-nav" aria-label="페이지 탐색" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
   <div class="flex items-center gap-1" id="pagination-buttons-bar">
     <!-- 이전 버튼 -->
     <button type="button"
@@ -2697,9 +2704,10 @@
       data-action="goto-page"
       data-pagination="prev"
       data-page-target="0"
+      aria-label="이전 페이지"
       disabled
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed">
-      [←]
+      <span aria-hidden="true">[←]</span>
     </button>
 
     <!-- 페이지 번호 링크 목록 -->
@@ -2777,16 +2785,17 @@
       data-action="goto-page"
       data-pagination="next"
       data-page-target="2"
+      aria-label="다음 페이지"
       
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800">
-      [→]
+      <span aria-hidden="true">[→]</span>
     </button>
   </div>
 
   <div id="pagination-summary-label" class="text-neutral-400 font-mono text-xs">
     <span data-i18n="paginationRecordPrefix">기록</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">1 - 5</span> <span data-i18n="paginationTotalPrefix">/ 총</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">38</span><span data-i18n="paginationTotalSuffix">건</span>
   </div>
-</section>
+</nav>
   </main>
 
   <!-- Stitch Tactical HUD Global Footer -->
@@ -2995,6 +3004,7 @@
       var sortToggleArrow = document.getElementById('sort-toggle-arrow');
       var sortOptionBtns = Array.from(document.querySelectorAll('[data-action="select-sort"]'));
 
+      var VALID_CATEGORIES = ["ALL","FOOD","SHELTER","TOOLS","MATERIALS","MEDICINE"];
       var VALID_SORTS = ["latest","oldest","views","likes","comments"];
       var METRIC_SORT_ATTRS = {"views":"data-views","likes":"data-likes","comments":"data-comments"};
       var SORT_FALLBACK_LABELS = {"latest":"최신순","oldest":"오래된순","views":"조회수순","likes":"좋아요순","comments":"댓글순"};
@@ -3294,12 +3304,22 @@
           paginationNav.style.display = filtered.length === 0 ? 'none' : '';
         }
 
+        function buildFeedPageHref(pageNum) {
+          var p = new URLSearchParams();
+          if (currentCategory && currentCategory !== 'ALL') p.set('cat', currentCategory);
+          if (currentSort && currentSort !== 'latest') p.set('sort', currentSort);
+          if (pageNum && pageNum > 1) p.set('page', String(pageNum));
+          if (currentLang && currentLang !== 'ko') p.set('lang', currentLang);
+          var qs = p.toString();
+          return qs ? ('/?' + qs) : '/';
+        }
+
         // 페이지 번호 링크 재생성 ([01], [02], ...)
         if (pagesContainer) {
           pagesContainer.innerHTML = '';
           for (var i = 1; i <= totalPages; i++) {
             var btn = document.createElement('a');
-            btn.setAttribute('href', i === 1 ? '/' : ('/?page=' + i));
+            btn.setAttribute('href', buildFeedPageHref(i));
             btn.setAttribute('data-action', 'goto-page');
             btn.setAttribute('data-page-target', i);
             if (i === currentPage) btn.setAttribute('aria-current', 'page');
@@ -3376,10 +3396,11 @@
 
             document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
               var isSel = btn.getAttribute('data-category') === currentCategory;
-              btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
               if (isSel) {
+                btn.setAttribute('aria-current', 'true');
                 btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
               } else {
+                btn.removeAttribute('aria-current');
                 btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
               }
             });
@@ -3450,7 +3471,20 @@
           if (selText) return;
           var href = card.getAttribute('data-protocol-href');
           if (href) {
-            var targetUrl = (currentLang && currentLang !== 'ko') ? (href + '?lang=' + currentLang) : href;
+            var targetUrl = href;
+            try {
+              var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
+              var parsedCardUrl = new URL(href, baseOrigin);
+              if (currentLang && currentLang !== 'ko') {
+                parsedCardUrl.searchParams.set('lang', currentLang);
+              } else {
+                parsedCardUrl.searchParams.delete('lang');
+              }
+              var cardQs = parsedCardUrl.searchParams.toString();
+              targetUrl = parsedCardUrl.pathname + (cardQs ? '?' + cardQs : '') + (parsedCardUrl.hash || '');
+            } catch (_e) {
+              targetUrl = (currentLang && currentLang !== 'ko') ? (href + '?lang=' + currentLang) : href;
+            }
             if (e.metaKey || e.ctrlKey) {
               window.open(targetUrl, '_blank', 'noopener');
             } else {
@@ -3527,15 +3561,15 @@
       try {
         var urlParams = new URLSearchParams(window.location.search);
         var catParam = urlParams.get('cat');
-        var validCategories = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
-        if (catParam && validCategories.indexOf(catParam) !== -1) {
+        if (catParam && VALID_CATEGORIES.indexOf(catParam) !== -1) {
           currentCategory = catParam;
           document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
             var isSel = btn.getAttribute('data-category') === currentCategory;
-            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
             if (isSel) {
+              btn.setAttribute('aria-current', 'true');
               btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
             } else {
+              btn.removeAttribute('aria-current');
               btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
             }
           });
@@ -3677,7 +3711,7 @@
     var categoryFilterBox = document.getElementById('search-category-filter');
     var activeCatBadge = document.getElementById('search-active-cat-badge');
 
-    var CATEGORY_KEYS = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
+    var CATEGORY_KEYS = ["ALL","FOOD","SHELTER","TOOLS","MATERIALS","MEDICINE"];
     var activeSearchCategory = 'ALL';
     var selectedIndex = -1;
     var currentResults = [];
@@ -3688,6 +3722,7 @@
     var fuseCache = {};
 
     function getOrCreateFuse(docs, isChosung, lang) {
+      if (!Array.isArray(docs) || docs.length === 0) return null;
       var cacheKey = (lang || 'ko') + '_' + (isChosung ? 'cho' : 'norm');
       if (fuseCache[cacheKey]) {
         return fuseCache[cacheKey];
@@ -3835,8 +3870,11 @@
       // 언어별 placeholder 및 카테고리 카운트 동기화
       var lang = document.documentElement.lang || 'ko';
       var ui = (window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-      if (searchInput && ui.searchPlaceholder) {
-        searchInput.placeholder = ui.searchPlaceholder;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'true');
+        if (ui.searchPlaceholder) {
+          searchInput.placeholder = ui.searchPlaceholder;
+        }
       }
 
       executeSearch(searchInput ? searchInput.value : '');
@@ -3854,6 +3892,12 @@
       searchModal.classList.add('hidden');
       document.body.style.overflow = '';
       selectedIndex = -1;
+      if (searchInput) {
+        searchInput.setAttribute('aria-expanded', 'false');
+        if (typeof searchInput.removeAttribute === 'function') {
+          searchInput.removeAttribute('aria-activedescendant');
+        }
+      }
       if (searchDebounceTimer) {
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = null;
@@ -3866,6 +3910,9 @@
     function renderResults(results) {
       currentResults = results;
       selectedIndex = -1;
+      if (searchInput && typeof searchInput.removeAttribute === 'function') {
+        searchInput.removeAttribute('aria-activedescendant');
+      }
       if (!resultsList) return;
 
       resultsList.innerHTML = '';
@@ -3886,16 +3933,19 @@
 
       results.forEach(function (item, idx) {
         var card = document.createElement('a');
+        card.id = 'search-result-item-' + idx;
         card.href = item.url;
+        card.setAttribute('role', 'option');
+        card.setAttribute('aria-selected', 'false');
         card.setAttribute('data-search-idx', idx);
         card.className = 'group block p-3 bg-[#121212] hover:bg-[#1a1a1a] border border-neutral-800 hover:border-neutral-600 transition-colors focus:outline-none focus:bg-[#1a1a1a]';
 
         card.innerHTML =
-          '<div class="flex items-center justify-between text-[10px] text-neutral-500 font-mono mb-1">' +
+          '<div class="flex items-center justify-between text-[10px] text-neutral-400 font-mono mb-1">' +
             '<span class="font-bold uppercase tracking-wider text-neutral-400 group-hover:text-amber-400 transition-colors">' +
               escapeHtmlClient(item.categoryName) +
             '</span>' +
-            '<span class="text-[9px] text-neutral-500 group-hover:text-neutral-300 font-mono">↵</span>' +
+            '<span class="text-[9px] text-neutral-400 group-hover:text-neutral-200 font-mono">↵</span>' +
           '</div>' +
           '<div class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-neutral-100">' +
             item.titleHighlighted +
@@ -4073,10 +4123,15 @@
       var cards = resultsList.querySelectorAll('[data-search-idx]');
       cards.forEach(function (card, idx) {
         if (idx === selectedIndex) {
+          card.setAttribute('aria-selected', 'true');
           card.classList.add('bg-[#222222]', 'border-neutral-500');
           card.classList.remove('bg-[#121212]', 'border-neutral-800');
+          if (searchInput && card.id) {
+            searchInput.setAttribute('aria-activedescendant', card.id);
+          }
           card.scrollIntoView({ block: 'nearest' });
         } else {
+          card.setAttribute('aria-selected', 'false');
           card.classList.remove('bg-[#222222]', 'border-neutral-500');
           card.classList.add('bg-[#121212]', 'border-neutral-800');
         }
@@ -4179,6 +4234,12 @@
         if (e.isComposing || e.keyCode === 229) {
           return;
         }
+        // 탭·버튼·개별 결과 링크에 포커스가 있을 때는 브라우저 기본 Enter 활성화를 유지
+        var targetActive = document.activeElement;
+        var inModal = targetActive && (typeof searchModal.contains !== 'function' || searchModal.contains(targetActive));
+        if (targetActive && inModal && targetActive !== searchInput) {
+          return;
+        }
         if (searchDebounceTimer) {
           clearTimeout(searchDebounceTimer);
           searchDebounceTimer = null;
@@ -4235,6 +4296,14 @@
         document.body.style.overflow = '';
       });
     }
+    // defer 스크립트(fuse.basic.min.js / search-index.js) 로드 완료 시 모달이 이미 열려 있으면 즉시 재검색
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('DOMContentLoaded', function () {
+        if (searchModal && !searchModal.classList.contains('hidden')) {
+          executeSearch(searchInput ? searchInput.value : '');
+        }
+      });
+    }
   })();
     (function() {
       var hideTimer = null;
@@ -4266,12 +4335,6 @@
         if (htmlLang && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[htmlLang]) {
           return htmlLang;
         }
-        try {
-          var saved = localStorage.getItem('survival_lang');
-          if (saved && window.__SEARCH_DOCS__ && window.__SEARCH_DOCS__[saved]) {
-            return saved;
-          }
-        } catch (e) {}
         return 'ko';
       }
 
@@ -4352,7 +4415,7 @@
         var labels = getCrosslinkLabels(lang);
 
         if (dom.cardLink) {
-          var baseHref = (doc.url && /^(\/|https?:\/\/)/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
+          var baseHref = (doc.url && /^(?:https?:\/\/|\/(?!\/))/i.test(doc.url)) ? doc.url.split('?')[0] : ('/protocol-' + num);
           var targetHref = (lang && lang !== 'ko') ? (baseHref + '?lang=' + encodeURIComponent(lang)) : baseHref;
           dom.cardLink.setAttribute('href', targetHref);
         }
@@ -4703,12 +4766,16 @@
       if (!isConfigValid) return;
 
       var remoteStarted = false;
+      var onlineReconnectBound = false;
       function startRemoteTelemetry() {
+        if (!onlineReconnectBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          onlineReconnectBound = true;
+          window.addEventListener('online', function () {
+            startRemoteTelemetry();
+          });
+        }
         if (remoteStarted) return;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          if (typeof window.addEventListener === 'function') {
-            window.addEventListener('online', startRemoteTelemetry, { once: true });
-          }
           return;
         }
         remoteStarted = true;
@@ -4730,7 +4797,7 @@
           if (config.measurementId && !isDevOrPreviewHost() && !isAutomatedBot()) {
             var analyticsConsent = safeStorage.getItem('ps_analytics_consent');
             var tzName = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
-            var isEeaRegion = /^Europe\//i.test(tzName);
+            var isEeaRegion = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tzName);
             var canLoadAnalytics = analyticsConsent !== 'denied' && (!isEeaRegion || analyticsConsent === 'granted');
             if (canLoadAnalytics) {
               import('https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js')
@@ -4741,7 +4808,8 @@
             }
           }
         }).catch(function () {
-          // CDN 다운타임, 오프라인 또는 방화벽 차단 시 침묵 (PWA 로컬 경험 완벽 보존)
+          // CDN 다운타임, 오프라인 또는 네트워크 실패 시 재연결 허용
+          remoteStarted = false;
         });
       }
 

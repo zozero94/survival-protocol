@@ -1,6 +1,7 @@
 import { CLIENT_LOCALE_DETECTOR_BODY } from '../i18n/locales.js';
 import { UI_STRINGS } from '../i18n/ui-strings.js';
-import { FEED_SORT_OPTIONS } from '../types/protocol.types.js';
+import { FEED_CATEGORY_KEYS, FEED_SORT_OPTIONS } from '../types/protocol.types.js';
+import { escapeJsonForScript } from '../utils/sanitize.util.js';
 
 /**
  * [State / ViewModel Layer]
@@ -8,13 +9,14 @@ import { FEED_SORT_OPTIONS } from '../types/protocol.types.js';
  * 7개국어 0.01초 무새로고침 핫스왑을 제어하는 클라이언트 런타임 스크립트
  */
 export function getFeedRuntimeScript()         {
-  const validSortsJson = JSON.stringify(FEED_SORT_OPTIONS.map((opt) => opt.id));
-  const metricSortAttrsJson = JSON.stringify(
+  const validCategoriesJson = escapeJsonForScript(FEED_CATEGORY_KEYS);
+  const validSortsJson = escapeJsonForScript(FEED_SORT_OPTIONS.map((opt) => opt.id));
+  const metricSortAttrsJson = escapeJsonForScript(
     Object.fromEntries(
       FEED_SORT_OPTIONS.filter((opt) => opt.isMetric).map((opt) => [opt.id, `data-${opt.id}`])
     )
   );
-  const sortFallbackLabelsJson = JSON.stringify(
+  const sortFallbackLabelsJson = escapeJsonForScript(
     Object.fromEntries(FEED_SORT_OPTIONS.map((opt) => [opt.id, UI_STRINGS.ko[opt.i18nKey]]))
   );
 
@@ -43,6 +45,7 @@ export function getFeedRuntimeScript()         {
       var sortToggleArrow = document.getElementById('sort-toggle-arrow');
       var sortOptionBtns = Array.from(document.querySelectorAll('[data-action="select-sort"]'));
 
+      var VALID_CATEGORIES = ${validCategoriesJson};
       var VALID_SORTS = ${validSortsJson};
       var METRIC_SORT_ATTRS = ${metricSortAttrsJson};
       var SORT_FALLBACK_LABELS = ${sortFallbackLabelsJson};
@@ -338,12 +341,22 @@ export function getFeedRuntimeScript()         {
           paginationNav.style.display = filtered.length === 0 ? 'none' : '';
         }
 
+        function buildFeedPageHref(pageNum) {
+          var p = new URLSearchParams();
+          if (currentCategory && currentCategory !== 'ALL') p.set('cat', currentCategory);
+          if (currentSort && currentSort !== 'latest') p.set('sort', currentSort);
+          if (pageNum && pageNum > 1) p.set('page', String(pageNum));
+          if (currentLang && currentLang !== 'ko') p.set('lang', currentLang);
+          var qs = p.toString();
+          return qs ? ('/?' + qs) : '/';
+        }
+
         // 페이지 번호 링크 재생성 ([01], [02], ...)
         if (pagesContainer) {
           pagesContainer.innerHTML = '';
           for (var i = 1; i <= totalPages; i++) {
             var btn = document.createElement('a');
-            btn.setAttribute('href', i === 1 ? '/' : ('/?page=' + i));
+            btn.setAttribute('href', buildFeedPageHref(i));
             btn.setAttribute('data-action', 'goto-page');
             btn.setAttribute('data-page-target', i);
             if (i === currentPage) btn.setAttribute('aria-current', 'page');
@@ -420,10 +433,11 @@ export function getFeedRuntimeScript()         {
 
             document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
               var isSel = btn.getAttribute('data-category') === currentCategory;
-              btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
               if (isSel) {
+                btn.setAttribute('aria-current', 'true');
                 btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
               } else {
+                btn.removeAttribute('aria-current');
                 btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
               }
             });
@@ -494,7 +508,20 @@ export function getFeedRuntimeScript()         {
           if (selText) return;
           var href = card.getAttribute('data-protocol-href');
           if (href) {
-            var targetUrl = (currentLang && currentLang !== 'ko') ? (href + '?lang=' + currentLang) : href;
+            var targetUrl = href;
+            try {
+              var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
+              var parsedCardUrl = new URL(href, baseOrigin);
+              if (currentLang && currentLang !== 'ko') {
+                parsedCardUrl.searchParams.set('lang', currentLang);
+              } else {
+                parsedCardUrl.searchParams.delete('lang');
+              }
+              var cardQs = parsedCardUrl.searchParams.toString();
+              targetUrl = parsedCardUrl.pathname + (cardQs ? '?' + cardQs : '') + (parsedCardUrl.hash || '');
+            } catch (_e) {
+              targetUrl = (currentLang && currentLang !== 'ko') ? (href + '?lang=' + currentLang) : href;
+            }
             if (e.metaKey || e.ctrlKey) {
               window.open(targetUrl, '_blank', 'noopener');
             } else {
@@ -571,15 +598,15 @@ export function getFeedRuntimeScript()         {
       try {
         var urlParams = new URLSearchParams(window.location.search);
         var catParam = urlParams.get('cat');
-        var validCategories = ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE'];
-        if (catParam && validCategories.indexOf(catParam) !== -1) {
+        if (catParam && VALID_CATEGORIES.indexOf(catParam) !== -1) {
           currentCategory = catParam;
           document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
             var isSel = btn.getAttribute('data-category') === currentCategory;
-            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
             if (isSel) {
+              btn.setAttribute('aria-current', 'true');
               btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
             } else {
+              btn.removeAttribute('aria-current');
               btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
             }
           });

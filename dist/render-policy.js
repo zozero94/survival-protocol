@@ -1,5 +1,5 @@
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.js';
-import { SeoService } from './services/seo.service.js';
+import { SeoService, EEA_TIMEZONE_REGEX_LITERAL } from './services/seo.service.js';
 import { UI_STRINGS } from './i18n/ui-strings.js';
 import { escapeHtml } from './utils/sanitize.util.js';
 import { renderSearchModal, renderSearchTriggerButton, renderFooter,                       } from './components/index.js';
@@ -172,6 +172,7 @@ export function renderPolicyShell(options                   )         {
     @media print {
       .no-print { display: none !important; }
       body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
   </style>
@@ -260,9 +261,29 @@ export function renderAboutPage()         {
  */
 export function renderPrivacyPage()         {
   const purgeScript = `
+    function getEffectiveAnalyticsConsent() {
+      var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      var tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+      var isEea = ${EEA_TIMEZONE_REGEX_LITERAL}.test(tz);
+      if (cur === 'denied' || (isEea && cur !== 'granted')) return 'denied';
+      return 'granted';
+    }
+    function syncConsentStatusLabel() {
+      var btn = document.getElementById('analyticsConsentBtn');
+      if (!btn) return;
+      var curState = getEffectiveAnalyticsConsent();
+      var stateTag = btn.querySelector('[data-consent-state]');
+      if (stateTag) {
+        stateTag.textContent = curState === 'denied' ? '(현재: 거부)' : '(현재: 허용)';
+      }
+    }
     function executeHardPurge() {
       try {
+        var preservedConsent = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
         localStorage.clear();
+        if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
+          localStorage.setItem('ps_analytics_consent', 'denied');
+        }
         sessionStorage.clear();
         if ('caches' in window) {
           caches.keys().then(function(names) {
@@ -271,7 +292,12 @@ export function renderPrivacyPage()         {
         }
         var statusBox = document.getElementById('purgeStatus');
         var purgeBtn = document.getElementById('purgeBtn');
-        if (statusBox) statusBox.classList.remove('hidden');
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = preservedConsent === 'denied'
+            ? '로컬 스토리지·세션·오프라인 캐시가 삭제되었습니다. (광고·통계 거부 설정은 유지됩니다)'
+            : '이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.';
+        }
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
@@ -283,8 +309,8 @@ export function renderPrivacyPage()         {
     }
     function toggleAnalyticsConsent() {
       try {
-        var cur = localStorage.getItem('ps_analytics_consent');
-        var next = cur === 'denied' ? 'granted' : 'denied';
+        var curEffective = getEffectiveAnalyticsConsent();
+        var next = curEffective === 'denied' ? 'granted' : 'denied';
         localStorage.setItem('ps_analytics_consent', next);
         if (typeof gtag === 'function') {
           gtag('consent', 'update', {
@@ -294,6 +320,7 @@ export function renderPrivacyPage()         {
             ad_personalization: next
           });
         }
+        syncConsentStatusLabel();
         var statusBox = document.getElementById('purgeStatus');
         if (statusBox) {
           statusBox.classList.remove('hidden');
@@ -303,6 +330,7 @@ export function renderPrivacyPage()         {
         }
       } catch (e) {}
     }
+    syncConsentStatusLabel();
   `;
 
   return renderPolicyShell({

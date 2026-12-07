@@ -31,7 +31,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
   const endIdx = Math.min(currentPage * 5, totalItems);
 
   return `
-<section id="pagination-nav" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
+<nav id="pagination-nav" aria-label="페이지 탐색" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
   <div class="flex items-center gap-1" id="pagination-buttons-bar">
     <!-- 이전 버튼 -->
     <button type="button"
@@ -39,13 +39,14 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-action="goto-page"
       data-pagination="prev"
       data-page-target="${currentPage - 1}"
+      aria-label="이전 페이지"
       ${prevDisabled ? 'disabled' : ''}
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         prevDisabled
           ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
           : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
       }">
-      [←]
+      <span aria-hidden="true">[←]</span>
     </button>
 
     <!-- 페이지 번호 링크 목록 -->
@@ -59,19 +60,20 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-action="goto-page"
       data-pagination="next"
       data-page-target="${currentPage + 1}"
+      aria-label="다음 페이지"
       ${nextDisabled ? 'disabled' : ''}
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         nextDisabled
           ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
           : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
       }">
-      [→]
+      <span aria-hidden="true">[→]</span>
     </button>
   </div>
 
   <div id="pagination-summary-label" class="text-neutral-400 font-mono text-xs">
     <span data-i18n="paginationRecordPrefix">기록</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">${startIdx} - ${endIdx}</span> <span data-i18n="paginationTotalPrefix">/ 총</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">${totalItems}</span><span data-i18n="paginationTotalSuffix">건</span>
   </div>
-</section>
+</nav>
   `.trim();
 }

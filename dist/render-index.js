@@ -122,7 +122,9 @@ export function renderIndexPage(
     * { border-radius: 0px !important; -webkit-tap-highlight-color: transparent; }
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; color: black !important; }
+      body, main, section, article, aside, div { background: white !important; color: black !important; border-color: #d4d4d4 !important; }
+      h1, h2, h3, p, span, li, strong { color: #111111 !important; }
+      a { color: #000000 !important; }
     }
   </style>
   <script>
@@ -166,7 +168,7 @@ export function renderIndexPage(
   <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(UI_STRINGS.ko.skipToContent)}</a>
   <!-- 비상 오프라인 모드 감지 배너 -->
   <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
-    ⚡ [인터넷 연결 끊김] 저장된 오프라인 화면으로 보는 중입니다
+    ${escapeHtml(UI_STRINGS.ko.offlineBanner)}
   </div>
 
   ${feedHeaderHtml}

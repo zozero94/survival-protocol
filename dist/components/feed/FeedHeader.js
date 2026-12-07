@@ -40,7 +40,7 @@ export function renderFeedHeader(totalCount        )         {
       data-action="filter-category"
       data-category="${key}"
       data-i18n="cat_${key}"
-      aria-pressed="${idx === 0 ? 'true' : 'false'}"
+      ${idx === 0 ? 'aria-current="true"' : ''}
       class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
         idx === 0
           ? 'bg-white text-black font-bold'

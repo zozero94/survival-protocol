@@ -13,18 +13,18 @@
   - 독해 시간("소요 30초 독해") 문구 완전 배제 및 모노스페이스 브루탈리즘 제원 스트립 정밀 배치
   - 듀얼 모드 (야간 전술 다크모드 ↔ 재생지 인쇄 라이트모드)
   - 글로벌 통합 푸터 (`Footer.ts`): Stitch Tactical HUD Dark Brutalist 4-컬럼 그리드 규격, 모바일 하단 액션바 오프셋(`pb-20 md:pb-4`), AdSense 4대 규정 링크, 5대 핵심 생존 분과 색인(`FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` — SSOT 강타입 상수 배열 `PROTOCOL_CATEGORIES` 기반) 및 CC0 라이선스 스트립 탑재
-- **Google AdSense 승인 및 E-E-A-T 신뢰성 4대 규정 페이지**:
-  - `about.html`: 운영 목적, 공인 재난/생존 교범 참고 문헌(행정안전부 국민재난안전포털·미 육군 FM 21-76/FM 3-05.70·WHO·적십자), 분기별(연 4회) 정기 검수 및 제보 72시간 이내 검토·반영, 비제휴 공익 안내, PWA 오프라인 보존 및 CC0 1.0 공개 원칙
-  - `privacy.html`: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키(`_gads`/`_gpi`) 및 맞춤형 광고 해제(`adssettings.google.com`, `policies.google.com/technologies/ads`, `aboutads.info/choices`), GA4/Firebase 익명 지표, 로컬 스토리지 키(`ps_feed_metrics_v1`, `ps_view_*`, `ps_liked_*`)·국외 이전 안내 및 즉시 삭제(`executeHardPurge()`)
-  - `terms.html`: 공익 교육 목적 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·식물·산림/소방법 준수 의무, AS-IS 무보증 및 분기별 정기 검수
-  - `contact.html`: 공식 이메일(`mailto:contact@survival-protocol.com`), GitHub Issues 피드백 채널, 72시간 이내 검토 기준 및 실제 응급 상황 119/112 안내
+- **Google AdSense 승인 및 E-E-A-T 신뢰성 4대 규정 페이지 (클린 URL)**:
+  - `/about`: 운영 목적, 공인 재난/생존 교범 참고 문헌(행정안전부 국민재난안전포털·미 육군 FM 21-76/FM 3-05.70·WHO·적십자), 분기별(연 4회) 정기 검수 및 제보 72시간 이내 검토·반영, 비제휴 공익 안내, PWA 오프라인 보존 및 CC0 1.0 공개 원칙
+  - `/privacy`: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키(`_gads`/`_gpi`) 및 맞춤형 광고 해제(`adssettings.google.com`, `policies.google.com/technologies/ads`, `aboutads.info/choices`), Consent Mode v2 거부 보존/전환, GA4/Firebase 익명 지표, 로컬·세션 스토리지 키·국외 이전 안내 및 즉시 삭제(`executeHardPurge()`)
+  - `/terms`: 공익 교육 목적 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·식물·산림/소방법 준수 의무, AS-IS 무보증 및 분기별 정기 검수
+  - `/contact`: 공식 이메일(`mailto:contact@survival-protocol.com`), GitHub Issues 피드백 채널, 72시간 이내 검토 기준 및 실제 응급 상황 119/112 안내
 - **클라이언트 인메모리 초고속 검색 & 초성 탐색 엔진**:
   - `Fuse.js` 및 순수 유니코드 연산 초성 분해 엔진(`hangul.util.ts`) 탑재로 0ms 초고속 반응 속도 구현
   - 한글 자음 초성(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기) 및 완성형 키워드 하이브리드 퍼지 매칭
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (15개 스위트 / 206개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 216개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -123,7 +123,7 @@ primitive-survival/
 │   │   ├── sanitize.util.ts     # HTML XSS 이스케이프 및 문자열 정제 유틸
 │   │   ├── svg-renderer.ts      # 고해상도 SVG-to-PNG 렌더링 유틸
 │   │   └── protocol-timestamp.ts # Git 커밋 및 실질 콘텐츠 SHA-256 해시 기반 타임스탬프 동기화 유틸
-│   ├── policy-content.ts        # Stitch 1:1 규격 4대 정책 페이지 원시 본문 마크업
+│   ├── policy-content.ts        # 다크 브루탈리즘 4대 정책 페이지 원시 본문 마크업
 │   ├── render-policy.ts         # Google AdSense 4대 규정 페이지(About, Privacy, Terms, Contact) 정적 컴파일러
 │   ├── render.ts                # 상세 교범 정규 웹 페이지 컴파일러
 │   ├── render-index.ts          # 5개 페이징 메인 피드 인덱스 컴파일러
@@ -132,7 +132,7 @@ primitive-survival/
 ├── api/                         # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
 │   └── telegram.js              # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
 ├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js)
-├── tests/                       # [Quality Audit] 15개 테스트 스위트 (전수 PASS)
+├── tests/                       # [Quality Audit] 21개 테스트 파일 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts 등
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -151,21 +151,21 @@ primitive-survival/
    - 1문장 1행동 번호형 액션 체크리스트(`01`, `02`) 및 핵심 수치 하이라이팅(`#fde68a`, `#ffffff`) 규격화.
    - **문맥 하이퍼텍스트 상호 링킹 (`protocol-cross-linker` / `CrossLinkerService`)**: 본문, 준비물, 요약문(`summary`) 및 야전 FAQ(`FaqSection.ts`, `locale.state.ts`) 설명 도중 연관된 다른 프로토콜(예: 송진 채취 시 `[돌칼이나 돌도끼](/protocol-04)`, 경화제 `[참나무 숯가루](/protocol-09)`, 돌도끼 결속 시 `[야생 칡덩굴 밧줄](/protocol-05)`, 부목 완충재 `[부드러운 천연 가죽](/protocol-17)`)을 찾아 인라인 하이퍼텍스트 배지(`↗`)로 즉시 이동 가능하게 연결.
    - **콘텐츠 깊이·벡터 밀도·실사 도감 보강 감수 (`content-enrichment-auditor` / `ContentEnrichmentService`)**: 내용의 의미성과 쉬운 인과 설명 여부 검수, 스텝별 벡터 도면 밀도 가감(`NEEDS_EXTRA_VECTOR` 추가 요청 vs `OVERDONE_PRUNE_CANDIDATE` 과잉 감축), 그리고 헷갈리는 수종/자재에 대한 실사 도감(`FieldIdentificationSpec`) 보강 판정.
-   - **4대 심층 포스팅 리뷰 통과 (`posting-quality-auditor`)**: ① 야전 안전 Red-Team 심사, ② 무도구 신체·오감 재현성 검증, ③ 구글 검색엔진 E-E-A-T & HowTo 구조화 데이터 정합성, ④ 6대 언어 생태계 현지화 검수 (`tests/16_posting_review_engine.test.ts`).
+   - **5대 심층 포스팅 리뷰 통과 (`posting-quality-auditor`)**: ① 야전 안전 Red-Team 심사, ② 무도구 신체·오감 재현성 검증, ③ 구글 검색엔진 E-E-A-T & HowTo 구조화 데이터 정합성, ④ 6대 언어 생태계 현지화 검수, ⑤ 법무 및 AdSense 정책 감사 (`tests/16_posting_review_engine.test.ts`).
 4. **타임스탬프 및 콘텐츠 해시 정밀 동기화 (`protocol-timestamp.ts`)**:
    - 실질 콘텐츠 SHA-256 해시 지문 기반으로 SVG/이미지/텍스트 변경 시에만 `updatedAt`이 갱신되는 멱등성 보장 (`npm run sync:timestamps`).
 5. **클라이언트 인메모리 검색 엔진 무결성 (`search.service.ts`, `search.state.ts`)**:
    - 50회 연속 검색 시 평균 5ms 이내의 서브 밀리초 고속 탐색 및 0건 누락 보장.
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
-6. **PWA 오프라인 생존성**:
-   - 1회 방문 시 전 페이지 HTML, 7개국어 JSON, SVG 벡터 도면, 실물 이미지, 검색 인덱스(`search-index.js`) 및 Fuse 스크립트 100% 영구 캐시 (`survival-{hash}`).
+6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 9`)**:
+   - 정적 HTML(43종 클린 URL), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG를 사전 캐시하고, `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 Cache-First로 영구 캐시합니다(`survival-{hash}`).
 7. **무과금 하이브리드 경제성**:
-   - AGY 스튜디오(Argon) + Stitch MCP + Google AI Studio 무료 티어로 월 추가 API 과금 0원 유지.
+   - AGY 스튜디오 + Google AI Studio 무료 티어로 월 추가 API 과금 0원 유지.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`image-generator` + `read_file` 시각 QA + `cwebp`) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 196+ 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`image-generator` + `read_file` 시각 QA + `cwebp`) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 216개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:

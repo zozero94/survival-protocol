@@ -241,6 +241,56 @@ describe('🤖 [Suite 7: 텔레그램 원격 제어 고도화] 커맨드 파싱,
 
     assert.ok(mockClient.sentMessages.some((m) => m.text.includes('시스템 및 배포 상태')));
   });
+
+  it('api/telegram.js 웹훅 핸들러는 32자 UTF-8 멀티바이트 시크릿 헤더에서 RangeError 200 우회 없이 401을 반환해야 한다', async () => {
+    const prevToken = process.env.TELEGRAM_BOT_TOKEN;
+    const prevBypass = process.env.ALLOW_UNSIGNED_WEBHOOK;
+    process.env.TELEGRAM_BOT_TOKEN = '123456:TEST_TOKEN_FOR_WEBHOOK';
+    delete process.env.ALLOW_UNSIGNED_WEBHOOK;
+
+    try {
+      const { default: handler } = await import('../api/telegram.js');
+      const createMockRes = () => {
+        const res: any = { statusCode: 0, body: null };
+        res.status = (code: number) => {
+          res.statusCode = code;
+          return res;
+        };
+        res.json = (payload: any) => {
+          res.body = payload;
+          return res;
+        };
+        return res;
+      };
+
+      const res = createMockRes();
+      await handler(
+        {
+          method: 'POST',
+          headers: { 'x-telegram-bot-api-secret-token': '가'.repeat(32) },
+          query: {},
+          body: { update_id: 99999 },
+        },
+        res
+      );
+      assert.strictEqual(res.statusCode, 401, '멀티바이트 32자 헤더도 401로 거부되어야 함');
+    } finally {
+      if (prevToken === undefined) delete process.env.TELEGRAM_BOT_TOKEN;
+      else process.env.TELEGRAM_BOT_TOKEN = prevToken;
+      if (prevBypass !== undefined) process.env.ALLOW_UNSIGNED_WEBHOOK = prevBypass;
+    }
+  });
+
+  it('TelegramBotService는 존재하지 않는 /view 대상 및 HTML 특수문자 명령어에서 이스케이프를 보장해야 한다', async () => {
+    const mockClient = new MockTelegramApiClient();
+    const bot = new TelegramBotService({ client: mockClient, allowedChatId: '1234' });
+    const res = await bot.handleMessage('1234', '/unknown<script>');
+    assert.strictEqual(res.text.includes('<script>'), false);
+    assert.ok(res.text.includes('&lt;script&gt;'));
+
+    const missingView = await bot.handleMessage('1234', '/view invalid');
+    assert.strictEqual(missingView.reply_markup, undefined, '존재하지 않는 가이드에는 인라인 키보드를 붙이지 않아야 함');
+  });
 });
 
 

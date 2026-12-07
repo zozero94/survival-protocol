@@ -68,13 +68,20 @@ function getRootDir()         {
 
 const TARGET_LOCALE_CODES = ['en', 'ja', 'es', 'de', 'pt', 'zh-TW']         ;
 
-// 현대 공산품 금지 키워드 목록 (고증 방어)
+// 현대 공산품 금지 키워드 목록 (Track A 순수 자연물 고증 방어)
 const FORBIDDEN_MODERN_TERMS = [
   '라이터', '성냥', '부탄가스', '버너', '비닐', '플라스틱',
   '알루미늄 호일', '건전지', '철사', '나일론', '고무줄', '테이프',
   '페트병', '스테인리스', '철제 냄비', '방수포', '타프',
   'lighter', 'match', 'plastic', 'battery', 'aluminum'
 ];
+
+// Track B 도심 재난·폐자재 업사이클링에서도 완제품 직결 치팅으로 제한하는 키워드
+const FORBIDDEN_FINISHED_CHEATS = [
+  '일회용 라이터', '가스라이터', '부탄가스', '가스버너', 'gas stove', 'lighter', 'battery'
+];
+
+const URBAN_UPCYCLING_HINT_RE = /(?:페트병|비닐|알루미늄|호일|플라스틱|테이프|방수포|신문지|골판지|철사|고무줄|캔|도심|전시|공습|단수|정전|배관|창문|아파트|건물)/i;
 
 /**
  * [Service Layer]
@@ -153,16 +160,18 @@ export class ProtocolGeneratorService {
   }
 
   /**
-   * 특정 프로토콜 ID로 파일 및 데이터 조회
+   * 특정 프로토콜 ID로 파일 및 데이터 조회 (엄격 ID 패턴 매칭으로 비숫자 입력 오삭제 방지)
    */
          static getProtocolById(protocolId        , contentDir         = path.join(getRootDir(), 'content/protocols'))                                              {
-    const cleanId = protocolId.toUpperCase().replace(/\s+/g, '');
-    const num = cleanId.replace(/[^0-9]/g, '').padStart(2, '0');
+    const cleanId = String(protocolId || '').toUpperCase().replace(/\s+/g, '');
+    const idMatch = cleanId.match(/^(?:PR-)?(\d{1,4})$/i);
+    if (!idMatch) return null;
+    const num = idMatch[1].padStart(2, '0');
     if (!fs.existsSync(contentDir)) return null;
 
     const files = fs.readdirSync(contentDir).filter((f) => f.endsWith('.json'));
     for (const f of files) {
-      if (f.startsWith(`${num}-`) || f.toLowerCase().includes(cleanId.toLowerCase())) {
+      if (f.startsWith(`${num}-`)) {
         const fullPath = path.join(contentDir, f);
         const data           = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
         return { data, filePath: fullPath };
@@ -172,9 +181,12 @@ export class ProtocolGeneratorService {
   }
 
   /**
-   * 프로토콜 데이터의 원시 생존 고증 및 스키마 검증
+   * 프로토콜 데이터의 생존 고증 및 스키마 검증
    */
-         static validateProtocol(proto                   )                                       {
+         static validateProtocol(
+    proto                   ,
+    options                                    = {}
+  )                                       {
     const errors           = [];
 
     if (!proto.protocolId) errors.push('protocolId 누락');
@@ -199,11 +211,12 @@ export class ProtocolGeneratorService {
       errors.push('fatalMistake 항목이 완전해야 합니다.');
     }
 
-    // 현대 공산품 유입 여부 전수 검사
+    // 현대 공산품 유입 여부 전수 검사 (Track B 도심 업사이클링일 때는 완제품 치팅만 차단)
     const fullText = JSON.stringify(proto).toLowerCase();
-    for (const term of FORBIDDEN_MODERN_TERMS) {
+    const blockedTerms = options.allowUrbanUpcycling ? FORBIDDEN_FINISHED_CHEATS : FORBIDDEN_MODERN_TERMS;
+    for (const term of blockedTerms) {
       if (fullText.includes(term.toLowerCase())) {
-        errors.push(`[고증 위반] 현대 공산품 키워드 '${term}'가 감지되었습니다. 100% 원시 자연물만 허용됩니다.`);
+        errors.push(`[고증 위반] 현대 공산품 키워드 '${term}'가 감지되었습니다.`);
       }
     }
 
@@ -324,7 +337,9 @@ ${category ? `[카테고리 강제]: ${category}` : ''}
     }
     this.ensurePlannedSvgLabels(parsed);
 
-    const validation = this.validateProtocol(parsed);
+    const validation = this.validateProtocol(parsed, {
+      allowUrbanUpcycling: URBAN_UPCYCLING_HINT_RE.test(topic),
+    });
     if (!validation.valid) {
       throw new Error(`생성된 프로토콜이 유효성 검사를 통과하지 못했습니다:\n${validation.errors.join('\n')}`);
     }
@@ -642,7 +657,13 @@ ${instructions}
 
     const updatedProto           = JSON.parse(raw);
     this.ensurePlannedSvgLabels(updatedProto);
-    const validation = this.validateProtocol(updatedProto);
+    const currentRawText = JSON.stringify(currentProto);
+    const isUrbanProtocol = FORBIDDEN_MODERN_TERMS.some((term) => currentRawText.toLowerCase().includes(term.toLowerCase()))
+      || URBAN_UPCYCLING_HINT_RE.test(currentRawText)
+      || URBAN_UPCYCLING_HINT_RE.test(instructions);
+    const validation = this.validateProtocol(updatedProto, {
+      allowUrbanUpcycling: isUrbanProtocol,
+    });
     if (!validation.valid) {
       throw new Error(`수정된 프로토콜이 유효성 검사를 통과하지 못했습니다:\n${validation.errors.join('\n')}`);
     }

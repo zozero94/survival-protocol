@@ -2,9 +2,30 @@ import crypto from 'node:crypto';
 import { TelegramBotService, WebhookContextService, ProtocolGeneratorService } from '../dist/services/index.js';
 import { ensureContentAvailable } from '../dist/content-bundle.js';
 
-// Telegram 웹훅 중복 재전송(Retry)으로 인한 이중 실행 방지 캐시
+// Telegram 웹훅 중복 재전송(Retry) 및 병렬 변이 작업 중복 방지 캐시
 const processedUpdateIds = new Set();
 const MAX_TRACKED_UPDATES = 200;
+const activeMutations = new Set();
+
+function verifySecretHeader(incomingSecret, expectedSecret) {
+  if (typeof incomingSecret !== 'string' || !expectedSecret) return false;
+  const incomingBuf = Buffer.from(incomingSecret, 'utf8');
+  const expectedBuf = Buffer.from(expectedSecret, 'utf8');
+  return incomingBuf.length === expectedBuf.length && crypto.timingSafeEqual(incomingBuf, expectedBuf);
+}
+
+function getMutationLockKey(update) {
+  const cbData = update?.callback_query?.data || '';
+  if (cbData.startsWith('cb:gen:') || cbData.startsWith('cb:arch:') || cbData === 'cb:build') {
+    return cbData;
+  }
+  const text = (update?.message?.text || '').trim();
+  const cmd = text.split(/\s+/)[0].toLowerCase().split('@')[0];
+  if (cmd === '/generate' || cmd === '/new' || cmd === '/archive' || cmd === '/edit' || cmd === '/build' || cmd === '/deploy') {
+    return text.toLowerCase();
+  }
+  return null;
+}
 
 /**
  * [Vercel Cloud Serverless Function]
@@ -13,10 +34,9 @@ const MAX_TRACKED_UPDATES = 200;
  */
 export default async function handler(req, res) {
   try {
-    ensureContentAvailable();
-
     // 1. 헬스체크 (GET)
     if (req.method === 'GET') {
+      ensureContentAvailable();
       const protocols = ProtocolGeneratorService.listProtocols();
       return res.status(200).json({
         ok: true,
@@ -31,7 +51,19 @@ export default async function handler(req, res) {
       return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
     }
 
-    // 2. 런타임 컨텍스트 해석 (환경변수 우선 + 암호화된 Webhook URL ctx 파라미터 병합)
+    // 2. Telegram 공식 Secret Token 우선 Fail-Closed 검증 (환경변수 존재 시 scryptSync 복호화/파일 추출 이전 차단)
+    const incomingSecret = req.headers?.['x-telegram-bot-api-secret-token'];
+    const envBotToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const hasUnsignedBypass = process.env.ALLOW_UNSIGNED_WEBHOOK === 'true';
+
+    if (envBotToken && !hasUnsignedBypass) {
+      const expectedEnvSecret = WebhookContextService.generateSecretToken(envBotToken);
+      if (!verifySecretHeader(incomingSecret, expectedEnvSecret)) {
+        return res.status(401).json({ ok: false, error: 'Unauthorized: Missing or invalid secret token' });
+      }
+    }
+
+    // 3. 런타임 컨텍스트 해석 (환경변수 우선 + 암호화된 Webhook URL ctx 파라미터 병합)
     let ctxParam = req.query?.ctx;
     if (!ctxParam && req.url) {
       try {
@@ -40,9 +72,20 @@ export default async function handler(req, res) {
       } catch {}
     }
 
+    // 프로덕션 서버리스 환경에서 TELEGRAM_BOT_TOKEN과 WEBHOOK_CIPHER_PASSPHRASE가 모두 미설정된 상태에서의 ?ctx= 위조 차단
+    if (
+      ctxParam &&
+      process.env.VERCEL &&
+      !envBotToken &&
+      !(process.env.WEBHOOK_CIPHER_PASSPHRASE || '').trim() &&
+      !hasUnsignedBypass
+    ) {
+      return res.status(401).json({ ok: false, error: 'Unauthorized: Cipher passphrase not configured' });
+    }
+
     const decrypted = ctxParam ? WebhookContextService.decryptContext(String(ctxParam)) : null;
 
-    const botToken = (process.env.TELEGRAM_BOT_TOKEN || decrypted?.botToken || '').trim();
+    const botToken = (envBotToken || decrypted?.botToken || '').trim();
     const chatId = (process.env.TELEGRAM_CHAT_ID || decrypted?.chatId || '').trim();
     const geminiApiKey = (process.env.GEMINI_API_KEY || decrypted?.geminiApiKey || '').trim();
     const githubToken = (process.env.GITHUB_TOKEN || decrypted?.githubToken || '').trim();
@@ -51,18 +94,15 @@ export default async function handler(req, res) {
       return res.status(401).json({ ok: false, error: 'Unauthorized: Missing bot token context' });
     }
 
-    // 3. Telegram 공식 Secret Token 헤더 Fail-Closed 검증
-    if (process.env.ALLOW_UNSIGNED_WEBHOOK !== 'true') {
-      const incomingSecret = req.headers?.['x-telegram-bot-api-secret-token'];
+    if (!envBotToken && !hasUnsignedBypass) {
       const expectedSecret = WebhookContextService.generateSecretToken(botToken);
-      const isValid =
-        typeof incomingSecret === 'string' &&
-        incomingSecret.length === expectedSecret.length &&
-        crypto.timingSafeEqual(Buffer.from(incomingSecret), Buffer.from(expectedSecret));
-      if (!isValid) {
+      if (!verifySecretHeader(incomingSecret, expectedSecret)) {
         return res.status(401).json({ ok: false, error: 'Unauthorized: Missing or invalid secret token' });
       }
     }
+
+    // 인증 통과 후 콘텐츠 스냅샷 로드
+    ensureContentAvailable();
 
     // 4. Update 페이로드 파싱
     let update = req.body;
@@ -100,17 +140,31 @@ export default async function handler(req, res) {
       githubToken,
     });
 
+    const lockKey = getMutationLockKey(update);
+    if (lockKey && activeMutations.has(lockKey)) {
+      return res.status(200).json({ ok: true, deduplicatedInFlight: true });
+    }
+
+    const runUpdateTask = async () => {
+      if (lockKey) activeMutations.add(lockKey);
+      try {
+        await bot.handleUpdate(update);
+      } finally {
+        if (lockKey) activeMutations.delete(lockKey);
+      }
+    };
+
     const vercelRequestContext = globalThis[Symbol.for('@vercel/request-context')]?.get?.();
     if (vercelRequestContext && typeof vercelRequestContext.waitUntil === 'function') {
       vercelRequestContext.waitUntil(
-        bot.handleUpdate(update).catch((err) => {
+        runUpdateTask().catch((err) => {
           console.error('❌ [Telegram Background Worker Error]:', err);
         })
       );
       return res.status(200).json({ ok: true, background: true });
     }
 
-    await bot.handleUpdate(update);
+    await runUpdateTask();
 
     return res.status(200).json({ ok: true });
   } catch (err) {
