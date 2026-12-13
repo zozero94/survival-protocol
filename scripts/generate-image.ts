@@ -469,7 +469,7 @@ export async function writeAndOptimizeImage(
     if (resize > 0) {
       args.push('-resize', String(resize), '0');
     }
-    args.push('--', tmpInputPath, '-o', tmpOutPath);
+    args.push('-o', tmpOutPath, '--', tmpInputPath);
     try {
       await execFileAsync('cwebp', args, {
         timeout: CWEBP_TIMEOUT_MS,
