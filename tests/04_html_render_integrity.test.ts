@@ -214,6 +214,14 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-13', 'protocol-13.html', '13-wood-ash-lye-soap', 'pr13', 4, 7);
   });
 
+  test('Option A+ 넘버링 도면(PR-14 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-14', 'protocol-14.html', '14-bone-needle-sinew-sewing', 'pr14', 4, 7);
+  });
+
+  test('Option A+ 넘버링 도면(PR-15 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-15', 'protocol-15.html', '15-activated-charcoal-smoke-mask', 'pr15', 4, 7);
+  });
+
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {
     const htmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
     for (const fileName of htmlFiles) {
