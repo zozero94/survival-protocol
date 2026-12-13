@@ -588,4 +588,347 @@ describe('🤖 [Suite 21: 제미나이 및 이미지 모델 동적 자동 리졸
       globalThis.fetch = originalFetch;
     }
   });
+
+  it('21-22: fetchAvailableModels는 ?pageSize=1000과 nextPageToken 페이지네이션, redirect:error를 지원해야 한다', async () => {
+    const originalFetch = globalThis.fetch;
+    const requestedUrls: string[] = [];
+    let capturedRedirect: string | undefined;
+
+    globalThis.fetch = (async (url: any, init: any) => {
+      const urlStr = String(url);
+      requestedUrls.push(urlStr);
+      capturedRedirect = init?.redirect;
+
+      if (!urlStr.includes('pageToken=page2')) {
+        return {
+          ok: true,
+          json: async () => ({
+            models: [
+              { name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] },
+            ],
+            nextPageToken: 'page2',
+          }),
+        } as any;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          models: [
+            { name: 'models/gemini-nano-banana-3', supportedGenerationMethods: ['generateContent'] },
+            { name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] }, // 중복 제거
+          ],
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      const models = await GeminiModelResolverService.fetchAvailableModels('  paged-key  ');
+      assert.strictEqual(requestedUrls.length, 2);
+      assert.ok(requestedUrls[0].includes('pageSize=1000'));
+      assert.ok(requestedUrls[1].includes('pageToken=page2'));
+      assert.strictEqual(capturedRedirect, 'error');
+      assert.deepStrictEqual(models, ['gemini-2.5-flash', 'gemini-nano-banana-3']);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('21-23: resolveModel은 apiKey별 캐시를 격리하고 clearCache()와 진행 중 요청 경합을 안전하게 처리해야 한다', async () => {
+    const originalFetch = globalThis.fetch;
+    let resolveSlowFetch: ((val: any) => void) | null = null;
+    let keyACalls = 0;
+
+    globalThis.fetch = (async (_url: any, init: any) => {
+      const key = init?.headers?.['x-goog-api-key'];
+      if (key === 'key-A') {
+        keyACalls++;
+        if (keyACalls === 1) {
+          return await new Promise((resolve) => {
+            resolveSlowFetch = resolve;
+          });
+        }
+      }
+      if (key === 'key-bad') {
+        return { ok: false, status: 500, text: async () => 'fail' } as any;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          models: [{ name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] }],
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      // 1. 서로 다른 키 격리: key-bad 실패가 key-B 캐시에 전파되지 않음
+      const badRes = await GeminiModelResolverService.resolveModel('key-bad', 'flash');
+      assert.strictEqual(badRes, GeminiModelResolverService.BASELINE_MODELS.flash);
+
+      const goodRes = await GeminiModelResolverService.resolveModel('key-B', 'flash');
+      assert.strictEqual(goodRes, 'gemini-3.8-flash');
+
+      // 2. clearCache()가 진행 중 요청(P1) 도중 호출되어도 새 캐시를 오염시키지 않아야 함
+      const p1 = GeminiModelResolverService.resolveModel('key-A', 'flash');
+      await new Promise((r) => setTimeout(r, 5));
+      GeminiModelResolverService.clearCache();
+
+      // P2는 새 epoch에서 성공
+      const p2 = await GeminiModelResolverService.resolveModel('key-A', 'flash');
+      assert.strictEqual(p2, 'gemini-3.8-flash');
+
+      // 이제 오래된 P1이 옛 데이터로 응답해도 새 캐시를 덮어쓰면 안 됨
+      resolveSlowFetch!({
+        ok: true,
+        json: async () => ({
+          models: [{ name: 'models/gemini-1.5-flash', supportedGenerationMethods: ['generateContent'] }],
+        }),
+      });
+      await p1;
+
+      const afterP1 = await GeminiModelResolverService.resolveModel('key-A', 'flash');
+      assert.strictEqual(afterP1, 'gemini-3.8-flash');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('21-24: selectBestImageModel은 튜플 비교로 minor>=100 오버플로를 막고 nano-banana-pro-preview·flash-lite·imagen 변형을 정확히 순위화해야 한다', () => {
+    // 1. minor >= 100 오버플로 방지 (3.100 < 4.0)
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['gemini-3.100-pro-image', 'gemini-4.0-pro-image']),
+      'gemini-4.0-pro-image'
+    );
+
+    // 2. -002 > -001, GA > -preview
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['gemini-3-pro-image-001', 'gemini-3-pro-image-002']),
+      'gemini-3-pro-image-002'
+    );
+
+    // 3. nano-banana-pro-preview 매칭 및 gemini-3-pro-image 우위
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['imagen-3.0-generate-002', 'nano-banana-pro-preview']),
+      'nano-banana-pro-preview'
+    );
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['nano-banana-pro-preview', 'gemini-3-pro-image']),
+      'gemini-3-pro-image'
+    );
+
+    // 4. flash vs flash-lite & preview 구분
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel([
+        'gemini-3.1-flash-lite-image-preview',
+        'gemini-3.1-flash-lite-image',
+        'gemini-3.1-flash-image-preview',
+        'gemini-3.1-flash-image',
+      ]),
+      'gemini-3.1-flash-image'
+    );
+
+    // 5. imagen capability 배제 및 ultra > generate > fast
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel([
+        'imagen-3.0-capability-001',
+        'imagen-3.0-fast-generate-001',
+        'imagen-3.0-generate-002',
+        'imagen-3.0-ultra-generate-001',
+      ]),
+      'imagen-3.0-ultra-generate-001'
+    );
+  });
+
+  it('21-25: ImageGeneratorService는 [Aspect Ratio:] 텍스트를 주입하지 않고 확장 안전 차단/비재시도/네트워크 재시도/키 마스킹을 수행해야 한다', async () => {
+    const originalFetch = globalThis.fetch;
+
+    // 1. 프롬프트 내 [Aspect Ratio:] 미포함 + 빈 referenceImages [] 허용 + redirect:'error' + model:'auto'
+    let capturedPromptText = '';
+    let capturedPartsLen = 0;
+    let capturedRedirect = '';
+    let requestedModelUrl = '';
+    const okBytes = Buffer.from('ok-auto-img');
+
+    globalThis.fetch = (async (url: any, init: any) => {
+      const u = String(url);
+      if (u.includes('/models?')) {
+        return {
+          ok: true,
+          json: async () => ({
+            models: [
+              { name: 'models/gemini-nano-banana-3', supportedGenerationMethods: ['generateContent'] },
+            ],
+          }),
+        } as any;
+      }
+      requestedModelUrl = u;
+      capturedRedirect = init?.redirect;
+      const body = JSON.parse(init.body);
+      capturedPartsLen = body.contents[0].parts.length;
+      capturedPromptText = body.contents[0].parts[0].text;
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [{ text: `data:image/png;base64,${okBytes.toString('base64').slice(0, 4)}\n${okBytes.toString('base64').slice(4)}` }],
+              },
+            },
+          ],
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      const res = await ImageGeneratorService.generateImage('  secret-key-auto  ', 'Survival funnel diagram', {
+        model: 'auto',
+        aspectRatio: '16:9',
+        referenceImages: [],
+      });
+      assert.strictEqual(res.modelUsed, 'gemini-nano-banana-3');
+      assert.strictEqual(res.mimeType, 'image/png');
+      assert.deepStrictEqual(res.buffer, okBytes);
+      assert.ok(requestedModelUrl.includes('gemini-nano-banana-3:generateContent'));
+      assert.strictEqual(capturedRedirect, 'error');
+      assert.strictEqual(capturedPartsLen, 1);
+      assert.ok(!capturedPromptText.includes('[Aspect Ratio:'));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    // 2. 공백 referenceImages 거부 및 Imagen의 referenceImages/imageSize 거부
+    await assert.rejects(
+      () =>
+        ImageGeneratorService.generateImage('test-key', 'Prompt', {
+          model: 'gemini-nano-banana-3',
+          referenceImages: [{ base64Data: '  \n ', mimeType: 'image/png' }],
+        }),
+      { message: /빈 referenceImages/ }
+    );
+    await assert.rejects(
+      () =>
+        ImageGeneratorService.generateImage('test-key', 'Prompt', {
+          model: 'imagen-3.0-generate-002',
+          referenceImages: [{ base64Data: 'AQID', mimeType: 'image/png' }],
+        }),
+      { message: /referenceImages 옵션을 지원하지 않습니다/ }
+    );
+
+    // 3. 확장 안전 차단(IMAGE_SAFETY / candidate.finishReason / Imagen raiFilteredReason)
+    for (const payload of [
+      { promptFeedback: { blockReason: 'PROHIBITED_CONTENT' } },
+      { candidates: [{ finishReason: 'IMAGE_SAFETY', content: { parts: [] } }] },
+    ]) {
+      globalThis.fetch = (async () => ({ ok: true, json: async () => payload } as any)) as any;
+      try {
+        await assert.rejects(
+          () => ImageGeneratorService.generateImage('k', 'p', { model: 'gemini-nano-banana-3' }),
+          { message: /Image Generator Safety Block/ }
+        );
+      } finally {
+        globalThis.fetch = originalFetch;
+      }
+    }
+
+    // 4. 400 / 429 quota_exceeded 즉시 실패(1회 호출) + API 키 마스킹
+    let nonRetryCalls = 0;
+    globalThis.fetch = (async () => {
+      nonRetryCalls++;
+      return {
+        ok: false,
+        status: 429,
+        text: async () => 'quota_exceeded for AIzaSyDummySecretValue123456789',
+      } as any;
+    }) as any;
+    try {
+      await assert.rejects(
+        () =>
+          ImageGeneratorService.generateImage('k', 'p', {
+            model: 'gemini-nano-banana-3',
+            maxRetries: 3,
+            retryBaseDelayMs: 1,
+          }),
+        (err: Error) => {
+          assert.ok(!err.message.includes('AIzaSyDummySecretValue'));
+          assert.ok(err.message.includes('[REDACTED_API_KEY]'));
+          return true;
+        }
+      );
+      assert.strictEqual(nonRetryCalls, 1);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    // 5. TimeoutError 기본 비재시도(1회) vs retryOnTimeout:true(재시도) & ECONNRESET 재시도
+    let timeoutCalls = 0;
+    globalThis.fetch = (async () => {
+      timeoutCalls++;
+      const err = new Error('timed out');
+      err.name = 'TimeoutError';
+      throw err;
+    }) as any;
+    try {
+      await assert.rejects(() =>
+        ImageGeneratorService.generateImage('k', 'p', {
+          model: 'gemini-nano-banana-3',
+          maxRetries: 3,
+          retryBaseDelayMs: 1,
+        })
+      );
+      assert.strictEqual(timeoutCalls, 1);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    let netCalls = 0;
+    globalThis.fetch = (async () => {
+      netCalls++;
+      if (netCalls === 1) {
+        const netErr: any = new TypeError('fetch failed');
+        netErr.cause = { code: 'ECONNRESET' };
+        throw netErr;
+      }
+      if (netCalls === 2) {
+        return {
+          ok: false,
+          status: 502,
+          headers: new Headers({ 'retry-after': '0' }),
+          text: async () => 'Bad Gateway',
+        } as any;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: okBytes.toString('base64') } }] } }],
+        }),
+      } as any;
+    }) as any;
+    try {
+      const recovered = await ImageGeneratorService.generateImage('k', 'p', {
+        model: 'gemini-nano-banana-3',
+        maxRetries: 3,
+        retryBaseDelayMs: 1,
+      });
+      assert.strictEqual(netCalls, 3);
+      assert.deepStrictEqual(recovered.buffer, okBytes);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    // 6. 0바이트 디코딩 거부
+    globalThis.fetch = (async () => ({
+      ok: true,
+      json: async () => ({
+        candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: '====' } }] } }],
+      }),
+    } as any)) as any;
+    try {
+      await assert.rejects(
+        () => ImageGeneratorService.generateImage('k', 'p', { model: 'gemini-nano-banana-3' }),
+        { message: /빈 inlineData 이미지 버퍼/ }
+      );
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });
