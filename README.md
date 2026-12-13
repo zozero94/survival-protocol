@@ -62,7 +62,7 @@
 | **MEDICINE** | [폭염·야외 고립 시 열사병 체온 빠르게 낮추는 법](public/protocol-39.html) | `pr39-outcome.svg` | 4단계 (FIG 01~04 + 그늘속흙1뼘침상·3대동맥젖은천·3~5분재적심바람·의식확인소량ORS 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **TOOLS** | [구급차 불통 시 응급 들것 만들어 부상자 옮기는 법](public/protocol-40.html) | `pr40-outcome.svg` | 4단계 (FIG 01~04 + 소매뒤집기긴막대·지퍼바닥2벌관통·중앙10초하중시험·머리수건4인이송 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 
-> **[주제 정책 공지: 매듭(Knot) 및 복잡 조립 덫 주제 영구 제외]**: 2D/3D 정적 도면만으로 직관적 공간·기계 조립 조작을 전달하기 어렵고 야전·시각 혼선을 초래하는 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 파이프라인에서 영구 제외되었습니다 (`PR-07`은 `_archived_shells/` 격리, `PR-08`은 JSON·래스터 삭제 후 `vercel.json` 301 리디렉션 처리 · 레거시 SVG 벡터 자산은 보존).
+> **[주제 정책 공지: 매듭(Knot) 및 복잡 조립 덫 주제 영구 제외]**: 2D/3D 정적 도면만으로 직관적 공간·기계 조립 조작을 전달하기 어렵고 야전·시각 혼선을 초래하는 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 파이프라인에서 영구 제외되었습니다 (`PR-07`은 `_archived_shells/` 격리, `PR-08`은 JSON·래스터 삭제 후 `worker/index.ts` 및 `public/_redirects` 301 리디렉션 처리 · 레거시 SVG 벡터 자산은 보존).
 
 ---
 
@@ -98,7 +98,8 @@ primitive-survival/
 │   │   ├── search.service.ts # Fuse.js 퍼지 검색, 슬림 인덱스 구축, 택티컬 하이라이팅 및 스니펫
 │   │   ├── posting-review.service.ts # 5대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화, 법무/AdSense 정책)
 │   │   ├── content-enrichment.service.ts # 문맥 하이퍼텍스트 크로스링커 & 콘텐츠/벡터/실사 보강 감수 엔진
-│   │   ├── gemini-model-resolver.service.ts # Gemini 텍스트·이미지·TTS 최신 모델 동적 자동 리졸버
+│   │   ├── gemini-model-resolver.service.ts # Gemini 텍스트·이미지(Nano Banana 3)·TTS 동적 자동 리졸버
+│   │   ├── image-generator.service.ts # Gemini/Imagen 이미지 생성 서비스 (레퍼런스·imageSize·재시도·안전 차단 검증)
 │   │   ├── pwa.service.ts # 결정론적 Service Worker 캐시 생성
 │   │   ├── svg-audit.service.ts # 5중 루프 가드 & 도면 기하학 충돌 감사기
 │   │   ├── svg-design-auditor.service.ts # 기계공학 유클리드 좌표 공차 & 멀티모달 비전 감수기
@@ -122,11 +123,12 @@ primitive-survival/
 │   ├── render-index.ts    # 5개 페이징 메인 피드 인덱스 컴파일러
 │   └── pipeline.ts        # 엔드투엔드 정적 사이트 컴파일 파이프라인
 ├── database.rules.json    # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN 검증 & 1회용 토큰 소각, 스팸 차단)
-├── scripts/               # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts
-├── api/                   # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
-│   └── telegram.js        # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
-├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 (전수 PASS)
+├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
+├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
+├── worker/                # [Edge Layer] Cloudflare Worker 진입점
+│   └── index.ts           # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
+├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 22개 테스트 파일 / 231개 테스트 (전수 PASS)
 ```
 
 ---
@@ -141,7 +143,7 @@ npm install
 ### 2. 환경 변수 설정
 ```bash
 cp .env.example .env
-# .env 파일에 TELEGRAM_BOT_TOKEN 및 GEMINI_API_KEY 설정 (선택 사항)
+# .env 파일에 GEMINI_API_KEY 설정 (npm run gen:image · 다국어 번역 · SVG 디자인 감사 시 사용)
 ```
 
 ### 3. 정적 빌드 및 컴파일
@@ -155,7 +157,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~15 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 7) 텔레그램 봇 인가 제어 & 웹훅, 8) 자동 생성 파이프라인, 9) SEO & AdSense 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성)*
+*(22개 테스트 파일 / 231개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~15 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 7) 텔레그램 봇 인가 제어, 8) 자동 생성 파이프라인, 9) SEO & AdSense · Cloudflare Worker 엣지 헤더 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash
@@ -163,11 +165,18 @@ npm run sync:timestamps
 ```
 *(Git 커밋 이력, 실질 콘텐츠 해시(SHA-256), 파일시스템 변경을 종합하여 마스터 JSON 및 6개국어 번역 파일에 `updatedAt` 및 `contentHash`를 물리적으로 동기화 영속화)*
 
+### 6. Option A+ 도면 및 실사 이미지 생성 CLI (Nano Banana 3)
+```bash
+npm run gen:image -- --help
+npm run gen:image -- --aspect 1:1 --quality 84 --resize 800 --ref content/images/pr01-step-02-diagram.webp --prompt-file prompt.txt --out content/images/prXX-step-01-diagram.webp
+```
+*(최신 `gemini-nano-banana-3` 우선 리졸브, `.webp` 확장자 시 `cwebp` 자동 압축, 배치 매니페스트 `--batch` 및 10건 초과 과금 가드 `--yes` 지원)*
+
 ---
 
 ## 🤖 전담 자동화 스킬 (Antigravity Skills)
 
-- **`publish-protocol`**: 신규 생존 가이드 기획부터 초등학생 눈높이 3~6단계 본문 작성, **방안 A+ 넘버링 WebP 도면(`image-generator` + `read_file` 시각 QA + `cwebp`) 및 3D 실물 에셋**, 7개국어 원형 HTML 범례(`data-svg-legend-*`) & 6대 글로벌 언어 현지화, 5대 품질 심사, 정적 빌드, 그리고 **마지막 `sync` 스킬 자동 호출**까지 원스톱으로 완결하는 통합 발행 스킬.
+- **`publish-protocol`**: 신규 생존 가이드 기획부터 초등학생 눈높이 3~6단계 본문 작성, **방안 A+ 넘버링 WebP 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 에셋**, 7개국어 원형 HTML 범례(`data-svg-legend-*`) & 6대 글로벌 언어 현지화, 5대 품질 심사, 정적 빌드, 그리고 **마지막 `sync` 스킬 자동 호출**까지 원스톱으로 완결하는 통합 발행 스킬.
 - **`survival-multilingual-translator`**: `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동 및 도면 범례 `diagramLegend` 1:1 인덱스·쇼츠 대본 현지화 스킬.
 - **`sync`**: 코드베이스 변경 사항과 프로젝트 문서(`PROJECT_SPEC.md`, `README.md`, `AGENTS.md`, `NEXT_TOPIC_PROMPT.md`) 간의 불일치를 전수 검사하고 최신 상태로 동기화하는 감사 스킬.
 

@@ -7,7 +7,7 @@
 ## 🧭 1. 프로젝트 개요 & 미션
 - **사이트명**: 재난에서 살아남기 (`survival-protocol.com`)
 - **미션**: 대규모 재난(정전·단수·전쟁)부터 문명이 멈춘 포스트 아포칼립스 상황까지, 주변의 버려진 생활 폐자재와 자연물을 활용해 생명을 유지하기 위한 실전 생존 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙.
-- **핵심 기술 스택**: TypeScript (ESM, `--experimental-strip-types`), PWA (100% 완전 오프라인 캐시), Fuse.js (인메모리 초성 검색), Tailwind CSS (Brutalist Dark HUD).
+- **핵심 기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (100% 완전 오프라인 캐시), Fuse.js (인메모리 초성 검색), Tailwind CSS (Brutalist Dark HUD).
 - **글로벌 7대 다국어**: `ko` (한국어 SSOT), `en`, `ja`, `es`, `de`, `pt`, `zh-TW` (0.01초 무새로고침 핫스왑).
 
 ---
@@ -25,6 +25,8 @@ AI 에이전트가 탐색할 때 무차별 검색(`grep/find`) 대신 아래 경
 | **사이트 메타 & 환경** | [src/site.config.ts](src/site.config.ts) | 도메인, PWA 경로, AdSense, Firebase 설정 |
 | **타입 인터페이스** | [src/types/protocol.types.ts](src/types/protocol.types.ts) | `Protocol`, `ProtocolStep`, `MaterialItem` 등 강타입 SSOT |
 | **다국어 사전** | [src/i18n/ui-strings.ts](src/i18n/ui-strings.ts) | 7개국어 UI 텍스트 사전 (`UI_STRINGS`) |
+| **Cloudflare 엣지/라우팅** | [wrangler.jsonc](wrangler.jsonc), [worker/index.ts](worker/index.ts) | Workers Static Assets 배포 설정, `?lang=` `X-Robots-Tag: noindex, follow`, `www`/아카이브 301 리디렉션 |
+| **이미지 생성 CLI** | [scripts/generate-image.ts](scripts/generate-image.ts) | `.env` `GEMINI_API_KEY` 기반 `gemini-nano-banana-3` 단일/배치 생성 및 `cwebp` 자동 압축 (`npm run gen:image`) |
 
 ---
 
@@ -65,7 +67,7 @@ git pull --ff-only origin main
 # 1. 의존성 설치
 npm install
 
-# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 218개 테스트)
+# 2. 전수 단위/통합 테스트 (22개 테스트 파일 / 231개 테스트)
 npm test
 
 # 3. 정적 웹진 컴파일 & PWA 오프라인 캐시 빌드 (public/ 생성)
@@ -77,8 +79,11 @@ npm run sync:timestamps
 # 5. SVG 기하학 공차 및 다국어 텍스트 정적 감사 (레거시 SVG 변경 시)
 npm run audit:svg-design
 
-# 6. TypeScript 컴파일 무결성 검사
+# 6. TypeScript 컴파일 무결성 검사 (src/, scripts/, worker/)
 npm run typecheck
+
+# 7. Option A+ 도면/실사 이미지 생성 CLI (Nano Banana 3 + cwebp)
+npm run gen:image -- --help
 ```
 
 ---
@@ -88,7 +93,7 @@ npm run typecheck
 1. **작업 시작 전 원격 최신 동기화 (Pre-Task Remote Sync)**:
    - 새로운 작업이나 기능 개발, 프로토콜 발행 등 작업 착수 전, 반드시 원격 저장소(`origin/main`)에 pull할 내용이 있는지 확인하고(`git pull --ff-only origin main`), 최신 상태로 업데이트한 뒤 작업을 진행하십시오.
 2. **내부 링크 클린 URL 준수 (No `.html` in Markdown Links)**:
-   - 본문 크로스링크는 반드시 `[텍스트](/protocol-XX)` 형식이어야 합니다. `.html` 확장자를 붙이지 마십시오 (Vercel 308 리디렉션 방지).
+   - 본문 크로스링크는 반드시 `[텍스트](/protocol-XX)` 형식이어야 합니다. `.html` 확장자를 붙이지 마십시오 (Cloudflare `drop-trailing-slash` 리디렉션 방지).
 3. **매듭(Knot) 및 복잡 조립 덫 주제 영구 제외**:
    - 정적 도면만으로 시공간·기계 조립 조작 전달이 불가능한 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 다루지 않습니다 (`PR-07`은 아카이브 격리, `PR-08`은 삭제 및 301 리디렉션 처리).
 4. **5대 SSOT 카테고리 강타입 준수**:
@@ -101,7 +106,7 @@ npm run typecheck
    - 시판 완제품 장비가 있을 때의 활용법을 먼저 안내하고, 없을 때의 DIY 대체법을 제시하십시오.
 7. **방안 A+ 넘버링 도면 & 7개국어 HTML 범례 표준 (`diagramLegend` · `data-svg-legend-*`) & Single-Shot QA 통제**:
    - 신규 도면 및 전환 도면(`.webp`) 내부에는 텍스트/단어를 0자로 유지하고 청록 이중 링 숫자 핀(`1..N`)만 배치하며, 설명은 `steps[].diagramLegend` / `outcome.diagramLegend` 전용 필드(7개 언어 1:1 매칭)에 저장해 `StepCard.ts` / `OutcomePreview.ts`의 `renderDiagramLegendHtml()`과 `locale.state.ts`가 `diagramLegend || svgLabels`로 렌더링/핫스왑하도록 하십시오. (기존 레거시 `svgFileName`/`svgLabels`는 `tests/10_svg_audit_loop.test.ts` 및 SVG 폴백 호환을 위해 보존)
-   - `image-generator` 서브에이전트 호출 시 반드시 **`generate_image`를 정확히 1회만 호출하고 즉시 경로를 반환(자체 재시도 루프 금지)**하도록 지시하고, 메인 에이전트가 프로토콜 단위 Wave 결과를 `read_file`로 일괄 시각 검수한 뒤 치명적 결함이 있는 컷만 `send_message`로 선별 보정하십시오.
+   - 도면 및 실사 생성의 1순위 기본 엔진은 `.env` `GEMINI_API_KEY` 기반 `npm run gen:image` (`gemini-nano-banana-3` + `cwebp` 자동 압축 + `--ref` 화풍 통일)를 사용하며, 단발 1~2장 시안 등 보조 폴백으로 `image-generator` 서브에이전트 호출 시에는 **`generate_image`를 정확히 1회만 호출하고 즉시 경로를 반환(자체 재시도 루프 금지)**하도록 지시하고 메인 에이전트가 `read_file`로 일괄 시각 검수한 뒤 결함 컷만 선별 보정하십시오.
 
 ---
 

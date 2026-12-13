@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 218개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (22개 테스트 파일 / 231개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -46,9 +46,9 @@
 ```mermaid
 flowchart TD
     subgraph Tier1["1. 두뇌 & 기획 (AGY Argon + Image Generator Option A+ + Plain Korean Editor)"]
-        A[Antigravity 메인 에이전트<br/>Argon 심층 추론 고증 기획] --> IMG[Image Generator + cwebp<br/>Option A+ 넘버링 .webp 도면 & 3D 실물 에셋]
+        A[Antigravity 메인 에이전트<br/>Argon 심층 추론 고증 기획] --> IMG[npm run gen:image · Nano Banana 3 + cwebp<br/>Option A+ 넘버링 .webp 도면 & 3D 실물 에셋]
         A --> EDT[plain-korean-editor & posting-quality-auditor<br/>테크니컬 라이팅 + 5대 포스팅 품질 심사]
-        A -. 레거시 폴백 .-> B[Stitch MCP / SVG 도면<br/>하위 호환 fallback]
+        A -. 보조/폴백 .-> B[Antigravity image-generator / Stitch SVG<br/>단발 시안 · 레거시 폴백]
         IMG --> QA[read_file 전수 시각 QA<br/>Zero-Words · 번호 핀 1:1 · 고증 검수]
         QA & B & EDT --> D[Content Layer 저장<br/>JSON + WebP/Images + SVGs + 지식 트리]
         D --> E[Stitch MCP edit_screens<br/>UI 변경 시 화면 1:1 양방향 동기화]
@@ -65,11 +65,10 @@ flowchart TD
         H & SIDX --> K[public/sw.js 오프라인 캐시 & sitemap/ads.txt]
     end
 
-    subgraph Tier3["3. 원격 관제 & 배포 (Telegram Bot & Vercel)"]
-        L[스마트폰 텔레그램 @survival_zero_bot] --> M[api/telegram.js<br/>Serverless Webhook + AES-256-GCM]
-        M --> N[TelegramBotService<br/>원격 명령 조회/추천/간이발행]
-        J & K --> O[Git Commit & Push<br/>DeployService]
-        O --> P[Vercel Edge CDN<br/>survival-protocol.com 100% 라이브]
+    subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
+        J & K --> O[Git Commit & Push<br/>origin/main]
+        O --> WB[Cloudflare Workers Builds<br/>npm run build & npx wrangler deploy]
+        WB --> P[Cloudflare Edge + worker/index.ts<br/>survival-protocol.com · ?lang= noindex · www/07·08 301]
     end
 ```
 
@@ -105,7 +104,8 @@ primitive-survival/
 │   │   ├── search.service.ts    # 슬림 인덱스 빌드, Fuse 퍼지 검색, 택티컬 하이라이팅
 │   │   ├── posting-review.service.ts # 5대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화, 법무/정책)
 │   │   ├── content-enrichment.service.ts # 문맥 하이퍼텍스트 크로스링커 & 콘텐츠/벡터/실사 보강 감수 엔진
-│   │   ├── gemini-model-resolver.service.ts # Gemini 최신 텍스트·이미지·TTS 모델 동적 리졸버 (Single-Flight + 12h 캐시)
+│   │   ├── gemini-model-resolver.service.ts # Gemini 최신 텍스트·이미지(Nano Banana 3)·TTS 동적 리졸버 (pageSize=1000/nextPageToken, 키별 12h 캐시)
+│   │   ├── image-generator.service.ts # Gemini/Imagen 이미지 생성 서비스 (레퍼런스 첨부, imageSize, Retry-After/데드라인 재시도, 안전 차단 검증)
 │   │   ├── pwa.service.ts       # 결정론적 Service Worker 캐시 해시 생성
 │   │   ├── svg-audit.service.ts # 5중 루프 가드 & 바운딩박스/텍스트 충돌 감사기
 │   │   ├── svg-design-auditor.service.ts # 기계공학 유클리드 좌표 공차 & 멀티모달 비전 감수기
@@ -128,18 +128,19 @@ primitive-survival/
 │   ├── render.ts                # 상세 교범 정규 웹 페이지 컴파일러
 │   ├── render-index.ts          # 5개 페이징 메인 피드 인덱스 컴파일러
 │   └── pipeline.ts              # 전체 빌드 파이프라인
-├── database.rules.json          # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN·검증 토큰 소각, 스팸 차단)
-├── api/                         # [Serverless Layer] Vercel 서버리스 웹훅 엔드포인트
-│   └── telegram.js              # 텔레그램 웹훅 핸들러 (AES-256-GCM 보안 컨텍스트)
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 (전수 PASS)
-├── scripts/                     # [CLI Scripts] sync-timestamps.ts, audit-svg-design.ts, serve.ts 등
+├── database.rules.json          # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN 검증·검증 토큰 소각, 스팸 차단)
+├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
+├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
+│   └── index.ts                 # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
+├── tests/                       # [Quality Audit] 22개 테스트 파일 / 231개 테스트 (전수 PASS)
+├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
 
 ## 4. 품질 및 검수 규격
 1. **Option A+ 도면 시각 QA 및 레거시 정적 에셋 검수 (`read_file` · `SvgAuditService` · `06_feed_pagination.test.ts`)**:
-   - **Option A+ 시각 QA (신규/전환 표준)**: 생성된 모든 `.jpg`/`.webp` 도면에 대해 `read_file` 직접 시각 검수 필수 (이미지 내 텍스트·단위 0자, 청록 원형 숫자 핀 `1..N` ↔ 하단 `svgLabels` 1:1 매칭, Track A/B 고증 위반 0건, `cwebp` 800px/1024px 압축).
+   - **Option A+ 시각 QA (신규/전환 표준)**: `npm run gen:image` (`gemini-nano-banana-3` + 자동 `cwebp` 800px/1024px 압축, 보조 폴백 `image-generator`)로 생성된 모든 `.jpg`/`.webp` 도면에 대해 `read_file` 직접 시각 검수 필수 (이미지 내 텍스트·단위 0자, 청록 원형 숫자 핀 `1..N` ↔ 하단 `diagramLegend` / `svgLabels` 1:1 매칭, Track A/B 고증 위반 0건).
    - **7개국어 HTML 범례 핫스왑 바인딩**: `StepCard.ts` · `OutcomePreview.ts` (`renderDiagramLegendHtml`)와 `locale.state.ts` 간 `data-svg-legend-*` 1:1 일치 및 `tests/06_feed_pagination.test.ts` 미바인딩 한글 0건 검증.
    - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(219종, 활성 감사 190종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
 2. **수석 기계공학 벡터 축 및 비전 감수 (SvgDesignAuditorService & `svg-design-auditor`)**:
@@ -160,12 +161,12 @@ primitive-survival/
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
 6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 9`)**:
    - 정적 HTML(43종 클린 URL), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG를 사전 캐시하고, `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 Cache-First로 영구 캐시합니다(`survival-{hash}`).
-7. **무과금 하이브리드 경제성**:
-   - AGY 스튜디오 + Google AI Studio 무료 티어로 월 추가 API 과금 0원 유지.
+7. **고효율 하이브리드 경제성**:
+   - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`image-generator` + `read_file` 시각 QA + `cwebp`) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 218개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 231개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:
