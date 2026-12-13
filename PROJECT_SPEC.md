@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 218개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 223개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -78,7 +78,7 @@ primitive-survival/
 ├── content/                     # [Content Layer] 순수 데이터
 │   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
-│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~15-*-diagram.webp 65종 등 PR-01~06·09~15 13/38 전환) & 3D 실물/식생 식별 에셋(총 177종, og-default.jpg 포함)
+│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~20-*-diagram.webp 90종 등 PR-01~06·09~20 18/38 전환) & 3D 실물/식생 식별 에셋(총 202종, og-default.jpg 포함)
 │   ├── assets/                  # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (219개 SVG 도면, 활성 감사 190종: 스텝 152 + 결과 38, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
@@ -132,7 +132,7 @@ primitive-survival/
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
 ├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 / 218개 테스트 (전수 PASS)
+├── tests/                       # [Quality Audit] 21개 테스트 파일 / 223개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -165,7 +165,7 @@ primitive-survival/
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 218개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 223개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:

@@ -79,7 +79,15 @@
             "fieldUse": "出血部位に直接当てて10分間しっかり押さえ、血管を塞ぎつつ泥の侵入を防ぐ一次保護パッド"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "沸かして冷ました水と灰汁石鹸で傷口周辺の泥を洗い流す",
+        "煮沸した麻布8重パッドを出血部に当て10分間しっかり押さえる",
+        "最初の布が濡れたら剥がさず上に新しい布パッドを重ねる",
+        "[ステップ1] 清潔な水での洗浄と10分間の直接圧迫で出血を止める"
+      ]
     },
     {
       "stepNumber": "02",
@@ -123,7 +131,15 @@
             "fieldUse": "手足の両脇に並べて当て、上下関節の回転を防ぎつつ皮膚の擦れを防止する添え木フレーム"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "上の関節（肘）から下の関節（手首）まで覆う長い枝2本",
+        "枝の内側に水ゴケ（2cm）と柔らかい革の緩衝パッドを巻く",
+        "手のひらに卵大の水ゴケ玉を握らせて指のこわばりを防ぐ",
+        "[ステップ2] 上下関節を覆う長さとふかふかの内側パッドを確保"
+      ]
     },
     {
       "stepNumber": "03",
@@ -167,7 +183,15 @@
             "fieldUse": "骨折断面への圧迫損傷を防ぎつつ、左右の添え木を揺れない一体構造に固定する結束法"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "手足の両脇に水ゴケパッド付きの枝添え木2本を並べて当てる",
+        "骨折部の真上は空け、上2ヶ所・下2ヶ所（計4ヶ所）に分けて縛る",
+        "帯の下に指1本が入る隙間を残し、外側の木の上で結び目を作る",
+        "[ステップ3] 傷口への直接圧迫を避け上下4ヶ所で分散固定する"
+      ]
     },
     {
       "stepNumber": "04",
@@ -211,7 +235,15 @@
             "fieldUse": "添え木をした腕を揺れないよう胸に密着支持し、30分周期で血液循環を点検する最終安定工程"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "爪先を押して離した時、2秒以内にピンク色の血色が戻るか確認",
+        "幅広の革製三角巾を首にかけ、手を心臓の高さに少し上げる",
+        "指先が冷たい・紫色の時は直ちに4ヶ所の結び目を少し緩める",
+        "[ステップ4] 30分ごとに爪2秒血色を確認し心臓の高さで保持"
+      ]
     }
   ],
   "fatalMistake": {
@@ -236,6 +268,16 @@
       "STAGE 4: 革三角巾で心臓の高さ保持＆爪2秒血色確認",
       "SAFETY RULE: 帯の下に指1本の隙間維持＆無理な骨戻し禁止",
       "[最終完成] 止血パッド＋上下関節パッド添え木＋2秒血色確認＝二次損傷0%"
+    ],
+    "imageFileName": "pr18-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "STAGE 1: 煮沸麻布8重パッド10分間直接圧迫止血",
+      "STAGE 2: 上下関節を覆う枝＋内側水ゴケ・革パッド",
+      "STAGE 3: 傷の真上を避け上2ヶ所・下2ヶ所（計4点）結束",
+      "STAGE 4: 革三角巾で心臓の高さ保持＆爪2秒血色確認",
+      "SAFETY RULE: 帯の下に指1本の隙間維持＆無理な骨戻し禁止",
+      "[最終完成] 止血パッド＋上下関節パッド添え木＋2秒血色確認＝二次損傷0%"
     ]
   },
   "faqs": [
@@ -251,6 +293,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "05b5c6ffbeef07d6"
+  "updatedAt": "2026-12-13T08:01:35.710Z",
+  "contentHash": "b2bec4a500c6a098"
 }

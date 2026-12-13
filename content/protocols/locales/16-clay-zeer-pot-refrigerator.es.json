@@ -79,7 +79,15 @@
             "fieldUse": "Empleada como doble vasija concéntrica: carcasa exterior evaporativa y cámara interior seca"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "Seleccionar vasijas porosas sin esmalte (38cm y 26cm)",
+        "Sellar drenaje base con piedra plana y resina de pino",
+        "Desinfectar interior con agua hervida y jabón de lejía",
+        "[Clave Paso 1] Asegurar microporos para evaporación"
+      ]
     },
     {
       "stepNumber": "02",
@@ -88,6 +96,14 @@
       "actionNote": "> Mantener Espacio Concéntrico Uniforme: Si la vasija interna toca la pared externa, el calor exterior pasará directo a la comida. Céntrala dejando un espacio uniforme de dos dedos (~3-4cm) en todo el contorno.",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
+        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "Tender 4-5cm (dos nudillos) de arena lavada en la base",
+        "Asentar la vasija pequeña nivelada en el centro exacto",
+        "Dejar espacio uniforme de dos dedos (3-4cm) alrededor",
+        "[Clave Paso 2] Nivelar bordes superiores de las vasijas"
+      ],
+      "imageFileName": "pr16-step-02-diagram.webp",
+      "diagramLegend": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
         "Tender 4-5cm (dos nudillos) de arena lavada en la base",
         "Asentar la vasija pequeña nivelada en el centro exacto",
@@ -102,6 +118,14 @@
       "actionNote": "> Evitar Inundar la Cámara Interna: Verter agua muy rápido salpica agua turbia dentro de la vasija pequeña. Tapa primero la boca interna con una tabla o paño mientras viertes agua despacio en el anillo de arena.",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "Rellenar hueco de 3-4cm con arena de río compactada",
+        "Verter agua fría de arroyo hasta saturar el 100%",
+        "El agua rezuma por los microporos e inicia el frío",
+        "[Clave Paso 3] Pared externa oscura y fría al tacto"
+      ],
+      "imageFileName": "pr16-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
         "Rellenar hueco de 3-4cm con arena de río compactada",
         "Verter agua fría de arroyo hasta saturar el 100%",
@@ -151,7 +175,15 @@
             "fieldUse": "Cubre toda la boca del Zeer Pot con los bordes hundidos en la arena húmeda para auto-riego capilar"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "Guardar carne envuelta en hojas en cámara interna seca",
+        "Cubrir con arpillera húmeda contra moscas y calor",
+        "Elevar sobre troncos en sombra con brisa inferior",
+        "[Clave Paso 4] Recargar agua 2 veces/día (12-15°C)"
+      ]
     }
   ],
   "fatalMistake": {
@@ -178,6 +210,16 @@
       "Cubierta de Arpillera Húmeda (Convección Fría)",
       "Soporte de Troncos en Sombra (Aireación 360°)",
       "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
+    ],
+    "imageFileName": "pr16-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "Vasija Exterior Porosa Sin Esmalte (Pared Evaporativa)",
+      "Arena de Cuarcita Saturada de Agua (Matriz Fría 3-4cm)",
+      "Cámara Interna Seca Estéril (Mantiene 8-12°C Menos)",
+      "Cubierta de Arpillera Húmeda (Convección Fría)",
+      "Soporte de Troncos en Sombra (Aireación 360°)",
+      "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
     ]
   },
   "faqs": [
@@ -193,6 +235,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "9003a8abab762d42"
+  "updatedAt": "2026-12-13T08:00:30.836Z",
+  "contentHash": "21c31d5dfc8bc4f1"
 }

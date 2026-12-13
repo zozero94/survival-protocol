@@ -79,7 +79,15 @@
             "fieldUse": "Einsatz als Doppelgefäß: äußere Verdunstungsschale und innere trockene Kühlkammer"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "Unglasierte poröse Tonkrüge (38cm & 26cm) wählen",
+        "Bodenlöcher mit Flachstein & Kiefernharz abdichten",
+        "Innentopf mit Kochwasser & Laugenseife desinfizieren",
+        "[Schritt 1 Kern] Atmungsaktive Mikroporen sichern"
+      ]
     },
     {
       "stepNumber": "02",
@@ -88,6 +96,14 @@
       "actionNote": "> Gleichmäßigen Ringspalt Halten: Berührt der Innentopf die Außenwand, strömt Außenwärme direkt hinein. Richten Sie ihn mittig aus, sodass rundum ein zwei Finger breiter Spalt (~3-4cm) bleibt.",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
+        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "4-5cm (zwei Knöchel) gewaschenen Sand am Boden legen",
+        "Kleinen Tonkrug waagerecht in der Mitte platzieren",
+        "Rundum zwei Finger (3-4cm) gleichen Abstand sichern",
+        "[Schritt 2 Kern] Obere Topfränder bündig ausrichten"
+      ],
+      "imageFileName": "pr16-step-02-diagram.webp",
+      "diagramLegend": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
         "4-5cm (zwei Knöchel) gewaschenen Sand am Boden legen",
         "Kleinen Tonkrug waagerecht in der Mitte platzieren",
@@ -102,6 +118,14 @@
       "actionNote": "> Flutung der Innenkammer Vermeiden: Zu schnelles Eingießen spritzt Schmutzwasser in den Innentopf. Decken Sie die innere Öffnung beim Wassereingießen zuerst mit einem Holzbrett oder Tuch ab.",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "3-4cm Ringspalt dicht mit Flusssand auffüllen",
+        "Kaltes Bachwasser bis zur 100%-Sättigung eingießen",
+        "Feuchte dringt durch Mikroporen & startet Kühlung",
+        "[Schritt 3 Kern] Außenwand wird dunkel und spürbar kalt"
+      ],
+      "imageFileName": "pr16-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
         "3-4cm Ringspalt dicht mit Flusssand auffüllen",
         "Kaltes Bachwasser bis zur 100%-Sättigung eingießen",
@@ -151,7 +175,15 @@
             "fieldUse": "Überspannt die gesamte Krugöffnung mit in den nassen Sand gesteckten Rändern zur Selbstbefeuchtung"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "In Blätter gewickeltes Fleisch trocken innen lagern",
+        "Nasses Sackleinen oben gegen Fliegen & Hitze auflegen",
+        "Auf Holzscheiten im schattigen Windkanal aufstellen",
+        "[Schritt 4 Kern] 2x täglich Wasser für 12-15°C Kühlung"
+      ]
     }
   ],
   "fatalMistake": {
@@ -178,6 +210,16 @@
       "Nasse Sackleinen-Abdeckung (Kalte Fallkonvektion)",
       "Schatten-Holzgestell (360° Luftzirkulation)",
       "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
+    ],
+    "imageFileName": "pr16-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "Poröser Unglasierter Außenkrug (Verdunstungswand)",
+      "Wassergesättigter Quarzsand (3-4cm Kühlmatrix)",
+      "Trockene Sterile Innenkammer (8-12°C Kühler)",
+      "Nasse Sackleinen-Abdeckung (Kalte Fallkonvektion)",
+      "Schatten-Holzgestell (360° Luftzirkulation)",
+      "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
     ]
   },
   "faqs": [
@@ -193,6 +235,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "9003a8abab762d42"
+  "updatedAt": "2026-12-13T08:00:30.836Z",
+  "contentHash": "21c31d5dfc8bc4f1"
 }

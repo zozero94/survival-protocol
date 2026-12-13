@@ -79,7 +79,15 @@
             "fieldUse": "출혈 부위에 직접 대고 10분간 꾹 눌러 핏줄을 막고 외부 흙먼지 침투를 차단하는 일차 보호 패드"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "끓여 식힌 정수 물과 잿물 비누로 상처 주변 흙먼지 씻어내기",
+        "삶은 삼베 천 8겹 패드를 피 나는 곳에 대고 10분간 꾹 누르기",
+        "첫 패드가 젖으면 떼지 말고 위에 새 천 패드를 겹쳐 묶기",
+        "[1단계 핵심] 깨끗한 물 세척 후 10분 직접 압박으로 출혈 차단"
+      ]
     },
     {
       "stepNumber": "02",
@@ -123,7 +131,15 @@
             "fieldUse": "팔다리의 양옆에 나란히 대어 위아래 관절의 흔들림을 차단하고 피부 짓무름을 막는 뼈대"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "위쪽 관절(팔꿈치)부터 아래쪽 관절(손목)까지 덮는 긴 가지 2개",
+        "나뭇가지 안쪽에 물이끼(2cm)와 부드러운 가죽 완충 패드 감싸기",
+        "손바닥 안에 달걀 크기 이끼 뭉치를 쥐여주어 손가락 굳음 방지",
+        "[2단계 핵심] 위아래 관절을 모두 덮는 길이와 푹신한 안쪽 패드"
+      ]
     },
     {
       "stepNumber": "03",
@@ -167,7 +183,15 @@
             "fieldUse": "부러진 뼈 단면의 압박 손상을 막으면서 양쪽 부목을 흔들림 없는 하나의 통 구조로 결속"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "팔다리 양옆에 이끼 패드를 덧댄 나뭇가지 부목 2개 나란히 대기",
+        "부러진 곳 위는 비워두고 위쪽 2곳·아래쪽 2곳(총 4곳) 나누어 묶기",
+        "묶은 끈 밑에 손가락 하나가 들어갈 여유를 두고 나무 위에 매듭짓기",
+        "[3단계 핵심] 상처 위 직접 압박 금지 및 위아래 4곳 분산 결속"
+      ]
     },
     {
       "stepNumber": "04",
@@ -211,7 +235,15 @@
             "fieldUse": "부목을 마친 팔을 흔들리지 않게 가슴에 밀착 지지하고 30분 주기로 혈액 순환을 점검하는 최종 안정 단계"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "손톱 끝을 눌렀다 뗐을 때 2초 안에 분홍빛 혈색이 돌아오는지 확인",
+        "넓은 가죽 삼각 걸이를 목에 걸어 손을 심장 높이로 살짝 올리기",
+        "손끝이 차갑거나 보라색이면 즉시 4곳 매듭을 살짝 풀어 괴사 방지",
+        "[4단계 핵심] 30분마다 손톱 2초 혈색 확인 및 심장 높이 거치"
+      ]
     }
   ],
   "fatalMistake": {
@@ -236,6 +268,16 @@
       "STAGE 4: 가죽 삼각 걸이 심장 높이 거치 & 손톱 2초 혈색 확인",
       "SAFETY RULE: 끈 아래 손가락 1개 틈 유지 & 억지 뼈 맞춤 금지",
       "[최종 완성] 지혈 패드 + 위아래 관절 양측 패드 부목 + 2초 혈색 점검 = 2차 손상 0%"
+    ],
+    "imageFileName": "pr18-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "STAGE 1: 삶은 삼베 8겹 패드 10분 직접 압박 지혈",
+      "STAGE 2: 위아래 관절 덮는 가지 + 안쪽 이끼·가죽 패드",
+      "STAGE 3: 상처 위 피해서 위 2곳·아래 2곳(총 4곳) 분산 결속",
+      "STAGE 4: 가죽 삼각 걸이 심장 높이 거치 & 손톱 2초 혈색 확인",
+      "SAFETY RULE: 끈 아래 손가락 1개 틈 유지 & 억지 뼈 맞춤 금지",
+      "[최종 완성] 지혈 패드 + 위아래 관절 양측 패드 부목 + 2초 혈색 점검 = 2차 손상 0%"
     ]
   },
   "faqs": [
@@ -251,6 +293,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "05b5c6ffbeef07d6"
+  "updatedAt": "2026-12-13T08:01:35.710Z",
+  "contentHash": "b2bec4a500c6a098"
 }

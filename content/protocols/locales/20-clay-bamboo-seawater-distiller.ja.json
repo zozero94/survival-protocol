@@ -74,7 +74,15 @@
             "fieldUse": "沸騰する海水から昇る純粋な水蒸気を一滴も逃さず冷却区間へ送る誘導管"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
+        "焼いた木の棒で1mの竹の内側の節をすべて突き破る",
+        "土器の蓋の中央穴に竹管の端を4cmの深さで差し込む",
+        "接合部の隙間に松脂と厚さ1.5cmの粘土を塗って完全密閉",
+        "[ステップ1核心] 節の完全貫通と蒸気漏れ0%の粘土・松脂密閉"
+      ]
     },
     {
       "stepNumber": "02",
@@ -118,7 +126,15 @@
             "fieldUse": "塩水泡の混入を防ぎ、純粋な水蒸気だけを下方の冷却区間へ導く本体構造"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // 2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
+        "塩の泡が溢れないよう土器の2/3の高さまで海水を入れる",
+        "蓋の縁を粘土で密閉し、底に沸騰安定用の小石を3〜4個入れる",
+        "Y字の木の枝支柱で竹管を30度斜め下に傾けて設置する",
+        "[ステップ2核心] 上部一咫の蒸気空間確保と30度の重力落下傾斜"
+      ]
     },
     {
       "stepNumber": "03",
@@ -162,7 +178,15 @@
             "fieldUse": "熱い水蒸気を逃さず管の内部で即座に冷たい真水の水滴へと凝結させる冷却装置"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
+        "竹管の中央60cm区間に冷水を含ませたミズゴケと麻布を厚く巻く",
+        "ミズゴケの上に冷たい海水をこまめに注いで管内の蒸気を急速冷却",
+        "先端手前にクズ紐の水切り輪を結び外側の塩水を地面へ落とす",
+        "[ステップ3核心] 濡れミズゴケの気化冷却で蒸気を100%真水に凝結"
+      ]
     },
     {
       "stepNumber": "04",
@@ -206,7 +230,15 @@
             "fieldUse": "海水しかない孤立地で脱水を防ぐ純水と食料保存・電解質補給用の天然塩を同時供給"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
+        "竹の粉や臭いが混ざった最初の半カップ（50ml）は飲まずに捨てる",
+        "舌先で塩気ゼロを確認しながら100%透明な真水を器に集める",
+        "蒸留後に土器の底に残った白い天然海塩の結晶を削り取って保管",
+        "[ステップ4核心] 初流50ml排除による純水確保と天然塩の同時収穫"
+      ]
     }
   ],
   "fatalMistake": {
@@ -231,6 +263,16 @@
       "STAGE 4: 初流50ml排除＆透明な真水・底の天然塩確保",
       "SAFETY RULE: 管先端の水没禁止（逆流防止）＆化学廃水禁止",
       "[最終完成] 海水加熱蒸気＋ミズゴケ冷却＝100%純粋飲料水＆天然塩"
+    ],
+    "imageFileName": "pr20-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-20 OUTCOME // CLAY POT & WET MOSS BAMBOO CONDENSER DESALINATION STILL",
+      "STAGE 1: 1m竹の節貫通＆蓋の松脂・粘土完全密閉",
+      "STAGE 2: 土器海水2/3充填＆30度下向き傾斜設置",
+      "STAGE 3: 濡れミズゴケ・麻布冷却帯＆クズ紐水切り輪",
+      "STAGE 4: 初流50ml排除＆透明な真水・底の天然塩確保",
+      "SAFETY RULE: 管先端の水没禁止（逆流防止）＆化学廃水禁止",
+      "[最終完成] 海水加熱蒸気＋ミズゴケ冷却＝100%純粋飲料水＆天然塩"
     ]
   },
   "faqs": [
@@ -246,6 +288,6 @@
     }
   ],
   "createdAt": "2026-11-02T01:10:00.000Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "0df04a5b241032ea"
+  "updatedAt": "2026-12-13T08:02:25.133Z",
+  "contentHash": "53105840d1a159e2"
 }

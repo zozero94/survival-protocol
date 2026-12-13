@@ -222,6 +222,26 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-15', 'protocol-15.html', '15-activated-charcoal-smoke-mask', 'pr15', 4, 7);
   });
 
+  test('Option A+ 넘버링 도면(PR-16 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-16', 'protocol-16.html', '16-clay-zeer-pot-refrigerator', 'pr16', 4, 7);
+  });
+
+  test('Option A+ 넘버링 도면(PR-17 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-17', 'protocol-17.html', '17-oak-bark-tannin-leather', 'pr17', 4, 7);
+  });
+
+  test('Option A+ 넘버링 도면(PR-18 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-18', 'protocol-18.html', '18-field-splint-bandage', 'pr18', 4, 7);
+  });
+
+  test('Option A+ 넘버링 도면(PR-19 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-19', 'protocol-19.html', '19-smoked-meat-drying-rack', 'pr19', 4, 7);
+  });
+
+  test('Option A+ 넘버링 도면(PR-20 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-20', 'protocol-20.html', '20-clay-bamboo-seawater-distiller', 'pr20', 4, 7);
+  });
+
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {
     const htmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
     for (const fileName of htmlFiles) {

@@ -79,7 +79,15 @@
             "fieldUse": "Primäres Druckpolster, das 10 Minuten fest auf die Wunde gepresst wird, um Blutungen zu stoppen"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "Schmutz mit abgekochtem Wasser & Ascheseife abspülen",
+        "8-lagiges ausgekochtes Leinenpolster 10 Min. fest aufdrücken",
+        "Wenn durchtränkt, nicht abziehen; neues Polster auflegen",
+        "[SCHRITT 1] Mit Kochwasser spülen & 10 Min. Druckverband"
+      ]
     },
     {
       "stepNumber": "02",
@@ -123,7 +131,15 @@
             "fieldUse": "Werden beidseitig angelegt, um Gelenkdrehungen zu blockieren und Knochenvorsprünge zu schützen"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "2 lange Äste vom oberen (Ellbogen) bis unteren Gelenk (Handgelenk)",
+        "Innenseite mit 2 cm Torfmoos & weichem Lederpolster umwickeln",
+        "Eigroße Moosrolle in die Handfläche gegen Fingerversteifung",
+        "[SCHRITT 2] Beide Gelenke überbrücken & Innenseite weich polstern"
+      ]
     },
     {
       "stepNumber": "03",
@@ -167,7 +183,15 @@
             "fieldUse": "Verbindet beide Polsteräste zu einem wackelfreien Rahmen ohne Druck auf die Bruchstelle"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "2 moosgepolsterte Astschienen beidseitig parallel anlegen",
+        "Bruchmitte freilassen; 2 Punkte oben & 2 unten binden (4 gesamt)",
+        "1 Fingerbreit Platz unter dem Band lassen & am Holz knoten",
+        "[SCHRITT 3] Bruchzone freilassen & Druck auf 4 Bänder verteilen"
+      ]
     },
     {
       "stepNumber": "04",
@@ -211,7 +235,15 @@
             "fieldUse": "Stützt den geschienten Arm ruhig am Oberkörper und erlaubt die 30-minütige Kreislaufkontrolle"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "Nagel drücken & loslassen: rosige Farbe muss in 2 Sek. kehren",
+        "Breite Lederschlinge umhängen und Hand auf Herzhöhe lagern",
+        "Bei kalten oder bläulichen Fingern sofort alle 4 Knoten lockern",
+        "[SCHRITT 4] Alle 30 Min. 2-Sek.-Nageltest & Lagerung auf Herzhöhe"
+      ]
     }
   ],
   "fatalMistake": {
@@ -236,6 +268,16 @@
       "STAGE 4: Lederschlinge auf Herzhöhe & 2-Sek.-Nageltest",
       "SAFETY RULE: 1 Finger Spielraum & kein Einrenken",
       "[ENDERGEBNIS] Druckpolster + Zwei-Gelenk-Schiene + 2-Sek.-Nageltest = 0% Folgeschäden"
+    ],
+    "imageFileName": "pr18-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "STAGE 1: 8-Lagen-Leinenpolster 10 Min. Direktdruck",
+      "STAGE 2: Zwei-Gelenk-Äste + Moos- & Lederpolster",
+      "STAGE 3: Bruch frei; 2 Punkte oben & 2 unten binden",
+      "STAGE 4: Lederschlinge auf Herzhöhe & 2-Sek.-Nageltest",
+      "SAFETY RULE: 1 Finger Spielraum & kein Einrenken",
+      "[ENDERGEBNIS] Druckpolster + Zwei-Gelenk-Schiene + 2-Sek.-Nageltest = 0% Folgeschäden"
     ]
   },
   "faqs": [
@@ -251,6 +293,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "05b5c6ffbeef07d6"
+  "updatedAt": "2026-12-13T08:01:35.710Z",
+  "contentHash": "b2bec4a500c6a098"
 }

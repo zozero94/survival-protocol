@@ -74,7 +74,15 @@
             "fieldUse": "Leitet 100% des aufsteigenden Dampfes verlustfrei in die Kühlzone"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
+        "Innere Knoten des 1m-Bambus mit glühendem Stab durchstoßen",
+        "Bambusrohr 4cm tief in das mittige Deckelloch einsetzen",
+        "Fuge mit Kiefernharz und 1,5cm Lehmkragen luftdicht versiegeln",
+        "[SCHRITT 1 KERN] Freier Rohrkanal & 0% Dampfverlust-Dichtung"
+      ]
     },
     {
       "stepNumber": "02",
@@ -118,7 +126,15 @@
             "fieldUse": "Verhindert Salzwassereintrag und führt reinen Dampf schräg abwärts in die Kühlung"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // 2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
+        "Tontopf nur zu 2/3 mit Meerwasser füllen gegen Überschäumen",
+        "Deckelrand mit Lehm dichten und 3-4 Kieselsteine einlegen",
+        "Bambusrohr auf Y-Aststütze im 30-Grad-Winkel abwärts neigen",
+        "[SCHRITT 2 KERN] Obere Dampfkammer & 30-Grad-Gefälle"
+      ]
     },
     {
       "stepNumber": "03",
@@ -162,7 +178,15 @@
             "fieldUse": "Kühlt den inneren Dampf sofort zu einem stetigen Fluss aus reinem Trinkwasser"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
+        "Mittlere 60cm des Rohrs dick mit nassem Moos und Leinen umwickeln",
+        "Kaltes Meerwasser über das Moos gießen zur raschen Dampfkühlung",
+        "Schnur-Tropfring vor dem Ende binden um Salzwasser abzuleiten",
+        "[SCHRITT 3 KERN] Verdunstungskühlung kondensiert 100% Süßwasser"
+      ]
     },
     {
       "stepNumber": "04",
@@ -206,7 +230,15 @@
             "fieldUse": "Versorgt Überlebende an der Küste gleichzeitig mit reinem Trinkwasser und Salz"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
+        "Erste halbe Tasse (50ml) mit Bambusstaub und Gerüchen verwerfen",
+        "Auf null Salzgeschmack prüfen und 100% reines Wasser sammeln",
+        "Weiße Meersalzkristalle nach dem Trocknen vom Topfboden schaben",
+        "[SCHRITT 4 KERN] Vorlauf verwerfen + reines Wasser & Meersalz ernten"
+      ]
     }
   ],
   "fatalMistake": {
@@ -231,6 +263,16 @@
       "STAGE 4: Erste 50ml verwerfen & reines Wasser + Salz ernten",
       "SAFETY RULE: Rohrspitze über Wasser halten & kein Chemiewasser",
       "[ENDERGEBNIS] Meerwasserdampf + Mooskühlung = 100% Trinkwasser & Salz"
+    ],
+    "imageFileName": "pr20-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-20 OUTCOME // CLAY POT & WET MOSS BAMBOO CONDENSER DESALINATION STILL",
+      "STAGE 1: 1m-Bambus ohne Knoten & Lehm-Harz-Deckeldichtung",
+      "STAGE 2: 2/3 Meerwasser-Füllstand & 30-Grad-Abwärtsgefälle",
+      "STAGE 3: Nasser Moos-Leinen-Kühlmantel & Schnur-Tropfring",
+      "STAGE 4: Erste 50ml verwerfen & reines Wasser + Salz ernten",
+      "SAFETY RULE: Rohrspitze über Wasser halten & kein Chemiewasser",
+      "[ENDERGEBNIS] Meerwasserdampf + Mooskühlung = 100% Trinkwasser & Salz"
     ]
   },
   "faqs": [
@@ -246,6 +288,6 @@
     }
   ],
   "createdAt": "2026-11-02T01:10:00.000Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "0df04a5b241032ea"
+  "updatedAt": "2026-12-13T08:02:25.133Z",
+  "contentHash": "53105840d1a159e2"
 }

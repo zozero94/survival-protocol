@@ -79,7 +79,15 @@
             "fieldUse": "Compressa primária pressionada por 10 minutos sobre a ferida para estancar o sangue e barrar sujeira"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "Lavar terra ao redor com água fervida morna e sabão de cinzas",
+        "Pressionar compressa fervida de 8 camadas por 10 min seguidos",
+        "Se encharcar, não tire; coloque outro pano limpo por cima",
+        "[PASSO 1] Lavar com água fervida e pressionar 10 min para estancar"
+      ]
     },
     {
       "stepNumber": "02",
@@ -123,7 +131,15 @@
             "fieldUse": "Posicionados nos dois lados do membro para bloquear o giro articular e proteger a pele"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "2 galhos longos da articulação superior (cotovelo) à inferior (pulso)",
+        "Forrar lado interno com musgo (2 cm) e couro macio acolchoado",
+        "Colocar rolo de musgo na palma para manter dedos curvados",
+        "[PASSO 2] Cobrir ambas as articulações e acolchoar o interior"
+      ]
     },
     {
       "stepNumber": "03",
@@ -167,7 +183,15 @@
             "fieldUse": "Une os dois galhos acolchoados em uma gaiola firme sem comprimir o foco da fratura"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "Apoiar 2 galhos acolchoados com musgo nos dois lados do braço",
+        "Deixar a ferida livre; amarrar 2 pontos acima e 2 abaixo (4 total)",
+        "Deixar folga de 1 dedo sob a tira e dar o nó sobre a madeira",
+        "[PASSO 3] Não apertar sobre a fratura; dividir em 4 amarras"
+      ]
     },
     {
       "stepNumber": "04",
@@ -211,7 +235,15 @@
             "fieldUse": "Estabiliza o braço junto ao peito reduzindo o inchaço enquanto permite checar a circulação a cada 30 minutos"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "Apertar unha e soltar: ver cor rosada voltar em até 2 seg",
+        "Pendurar tipóia larga de couro mantendo a mão ao coração",
+        "Se os dedos ficarem frios ou roxos, afrouxar os 4 nós",
+        "[PASSO 4] Checar unha em 2 s a cada 30 min e elevar ao coração"
+      ]
     }
   ],
   "fatalMistake": {
@@ -236,6 +268,16 @@
       "STAGE 4: Tipóia ao Coração e Unha Rosada em 2 Seg",
       "SAFETY RULE: Folga de 1 Dedo Sob Tiras e Não Forçar Osso",
       "[FINAL] Compressa + Tala Acolchoada 2 Articulações + Unha 2 Seg = 0% Dano Secundário"
+    ],
+    "imageFileName": "pr18-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "STAGE 1: Compressa Fervida 8 Camadas Pressão 10 Min",
+      "STAGE 2: Galhos 2 Articulações + Almofada Musgo e Couro",
+      "STAGE 3: Evitar Ferida; Amarrar 2 Acima e 2 Abaixo (4 Total)",
+      "STAGE 4: Tipóia ao Coração e Unha Rosada em 2 Seg",
+      "SAFETY RULE: Folga de 1 Dedo Sob Tiras e Não Forçar Osso",
+      "[FINAL] Compressa + Tala Acolchoada 2 Articulações + Unha 2 Seg = 0% Dano Secundário"
     ]
   },
   "faqs": [
@@ -251,6 +293,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "05b5c6ffbeef07d6"
+  "updatedAt": "2026-12-13T08:01:35.710Z",
+  "contentHash": "b2bec4a500c6a098"
 }

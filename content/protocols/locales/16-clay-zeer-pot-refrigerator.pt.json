@@ -79,7 +79,15 @@
             "fieldUse": "Usado como vaso duplo concêntrico: casca externa evaporativa e câmara interna seca"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "Selecionar potes porosos sem esmalte (38cm e 26cm)",
+        "Vedar furo base com pedra plana e resina de pinho",
+        "Desinfetar interior com água fervida e sabão de cinza",
+        "[Chave Passo 1] Garantir microporos para evaporação"
+      ]
     },
     {
       "stepNumber": "02",
@@ -88,6 +96,14 @@
       "actionNote": "> Manter Espaço Concêntrico Uniforme: Se o pote interno encostar na parede externa, o calor de fora passará direto para a comida. Centralize-o mantendo uma fresta uniforme de dois dedos (~3-4cm) ao redor.",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
+        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "Espalhar 4-5cm (dois nós) de areia lavada na base",
+        "Assentar o pote pequeno nivelado no centro exato",
+        "Manter espaço uniforme de dois dedos (3-4cm) ao redor",
+        "[Chave Passo 2] Nivelar bordas superiores dos potes"
+      ],
+      "imageFileName": "pr16-step-02-diagram.webp",
+      "diagramLegend": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
         "Espalhar 4-5cm (dois nós) de areia lavada na base",
         "Assentar o pote pequeno nivelado no centro exato",
@@ -102,6 +118,14 @@
       "actionNote": "> Evitar Inundar a Câmara Interna: Despejar água rápido demais espirra água barrenta dentro do pote pequeno. Cubra primeiro a boca interna com uma tábua ou pano enquanto despeja água devagar no anel de areia.",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "Preencher fresta de 3-4cm com areia compactada",
+        "Despejar água fria de riacho até saturar 100%",
+        "A água transpira pelos microporos e inicia o frio",
+        "[Chave Passo 3] Parede externa escura e fria ao toque"
+      ],
+      "imageFileName": "pr16-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
         "Preencher fresta de 3-4cm com areia compactada",
         "Despejar água fria de riacho até saturar 100%",
@@ -151,7 +175,15 @@
             "fieldUse": "Cobre toda a boca do Zeer Pot com as pontas mergulhadas na areia úmida para auto-irrigação capilar"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "Guardar carne envolta em folhas na câmara interna seca",
+        "Cobrir com aniagem úmida contra moscas e calor",
+        "Elevar sobre toras na sombra com circulação de ar",
+        "[Chave Passo 4] Repor água 2x ao dia (frio 12-15°C)"
+      ]
     }
   ],
   "fatalMistake": {
@@ -178,6 +210,16 @@
       "Cobertura de Aniagem Úmida (Convecção Fria)",
       "Suporte de Toras na Sombra (Circulação 360°)",
       "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
+    ],
+    "imageFileName": "pr16-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "Pote Externo Poroso Sem Esmalte (Parede Evaporativa)",
+      "Areia de Quartzito Saturada (Matriz Fria de 3-4cm)",
+      "Câmara Interna Seca Estéril (Mantém 8-12°C a Menos)",
+      "Cobertura de Aniagem Úmida (Convecção Fria)",
+      "Suporte de Toras na Sombra (Circulação 360°)",
+      "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
     ]
   },
   "faqs": [
@@ -193,6 +235,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "9003a8abab762d42"
+  "updatedAt": "2026-12-13T08:00:30.836Z",
+  "contentHash": "21c31d5dfc8bc4f1"
 }

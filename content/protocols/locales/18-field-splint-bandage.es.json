@@ -79,7 +79,15 @@
             "fieldUse": "Almohadilla primaria presionada durante 10 minutos sobre la herida para detener hemorragias y bloquear suciedad"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "Lavar tierra alrededor con agua hervida tibia y jabón de ceniza",
+        "Presionar almohadilla hervida de 8 capas por 10 min continuos",
+        "Si se empapa, no quitar; superponer otra tela limpia encima",
+        "[PASO 1] Lavar con agua hervida y presionar 10 min para frenar sangre"
+      ]
     },
     {
       "stepNumber": "02",
@@ -123,7 +131,15 @@
             "fieldUse": "Se colocan a ambos lados de la extremidad para impedir el giro articular y proteger la piel"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "2 ramas largas desde articulación superior (codo) a inferior (muñeca)",
+        "Forrar cara interna con musgo (2 cm) y cuero suave acolchado",
+        "Colocar rollo de musgo en la palma para curvar los dedos",
+        "[PASO 2] Cubrir ambas articulaciones y acolchar el interior"
+      ]
     },
     {
       "stepNumber": "03",
@@ -167,7 +183,15 @@
             "fieldUse": "Une ambas ramas acolchadas en una estructura firme sin comprimir el foco de la fractura"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "Colocar 2 ramas acolchadas con musgo a ambos lados del brazo",
+        "Dejar libre la herida; atar 2 puntos arriba y 2 abajo (4 total)",
+        "Dejar holgura de 1 dedo bajo la tira y anudar sobre la madera",
+        "[PASO 3] No apretar sobre la fractura; repartir en 4 amarres"
+      ]
     },
     {
       "stepNumber": "04",
@@ -211,7 +235,15 @@
             "fieldUse": "Inmoviliza el brazo contra el pecho reduciendo el edema mientras permite vigilar la circulación cada 30 minutos"
           }
         ]
-      }
+      },
+      "imageFileName": "pr18-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "Presionar uña y soltar: ver retorno rosado en menos de 2 seg",
+        "Colgar cabestrillo ancho de cuero manteniendo mano al corazón",
+        "Si los dedos están fríos o morados, aflojar los 4 nudos",
+        "[PASO 4] Revisar uña en 2 s cada 30 min y elevar al corazón"
+      ]
     }
   ],
   "fatalMistake": {
@@ -236,6 +268,16 @@
       "STAGE 4: Cabestrillo al Corazón y Uña Rosada en 2 Seg",
       "SAFETY RULE: Holgura de 1 Dedo Bajo Tiras y No Forzar Hueso",
       "[FINAL] Almohadilla + Férula Acolchada 2 Articulaciones + Uña 2 Seg = 0% Daño Secundario"
+    ],
+    "imageFileName": "pr18-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "STAGE 1: Almohadilla Hervida 8 Capas Presión 10 Min",
+      "STAGE 2: Ramas de 2 Articulaciones + Cojín Musgo y Cuero",
+      "STAGE 3: Evitar Herida; Atar 2 Arriba y 2 Abajo (4 Total)",
+      "STAGE 4: Cabestrillo al Corazón y Uña Rosada en 2 Seg",
+      "SAFETY RULE: Holgura de 1 Dedo Bajo Tiras y No Forzar Hueso",
+      "[FINAL] Almohadilla + Férula Acolchada 2 Articulaciones + Uña 2 Seg = 0% Daño Secundario"
     ]
   },
   "faqs": [
@@ -251,6 +293,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "05b5c6ffbeef07d6"
+  "updatedAt": "2026-12-13T08:01:35.710Z",
+  "contentHash": "b2bec4a500c6a098"
 }

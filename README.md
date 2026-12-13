@@ -19,7 +19,7 @@
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 13/38)
+## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 18/38)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -36,11 +36,11 @@
 | **MEDICINE** | [감염 막는 천연 살균 잿물 비누 만드는 법](public/protocol-13.html) | `pr13-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 식생 실사 2종) | 7개국어 완비 | ✅ 라이브 |
 | **TOOLS** | [야생에서 찢어진 옷과 신발 꿰매는 법](public/protocol-14.html) | `pr14-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 생체자재 실사 2종) | 7개국어 완비 | ✅ 라이브 |
 | **MEDICINE** | [화재·유독가스 막는 간이 방독 마스크 만드는 법](public/protocol-15.html) | `pr15-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 활성탄·모래 실사 2종) | 7개국어 완비 | ✅ 라이브 |
-| **FOOD** | [전기 없이 음식 보관하는 천연 냉장고 만드는 법](public/protocol-16.html) | `pr16-outcome.svg` | 4단계 (FIG 01~04 + 무유약 토기·삼베 실사 2종) | 7개국어 완비 | ✅ 라이브 |
-| **MATERIALS** | [썩는 날가죽을 질긴 방수 가죽으로 만드는 법](public/protocol-17.html) | `pr17-outcome.svg` | 4단계 (FIG 01~04 + 날가죽·잿물·참나무·훈연 가죽 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **MEDICINE** | [팔다리 골절·출혈 시 응급 부목 고정하는 법](public/protocol-18.html) | `pr18-outcome.svg` | 4단계 (FIG 01~04 + 삶은 삼베·이끼 부목·4점 결속·손톱 혈색 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **FOOD** | [냉장고 없이 고기·생선 오래 말려 보관하는 법](public/protocol-19.html) | `pr19-outcome.svg` | 4단계 (FIG 01~04 + 살코기·삼발이·무화염연기·완성육포 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **FOOD** | [바닷물 끓여 마실 민물로 바꾸는 법](public/protocol-20.html) | `pr20-outcome.svg` | 4단계 (FIG 01~04 + 대나무마디관통·토기경사거치·물이끼냉각·증류수천연소금 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **FOOD** | [전기 없이 음식 보관하는 천연 냉장고 만드는 법](public/protocol-16.html) | `pr16-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 무유약 토기·삼베 실사 2종) | 7개국어 완비 | ✅ 라이브 |
+| **MATERIALS** | [썩는 날가죽을 질긴 방수 가죽으로 만드는 법](public/protocol-17.html) | `pr17-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 날가죽·잿물·참나무·훈연 가죽 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MEDICINE** | [팔다리 골절·출혈 시 응급 부목 고정하는 법](public/protocol-18.html) | `pr18-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 삶은 삼베·이끼 부목·4점 결속·손톱 혈색 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **FOOD** | [냉장고 없이 고기·생선 오래 말려 보관하는 법](public/protocol-19.html) | `pr19-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 살코기·삼발이·무화염연기·완성육포 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **FOOD** | [바닷물 끓여 마실 민물로 바꾸는 법](public/protocol-20.html) | `pr20-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 대나무마디관통·토기경사거치·물이끼냉각·증류수천연소금 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **SHELTER** | [가스·전기 끊겼을 때 실내 간이 난로 만드는 법](public/protocol-21.html) | `pr21-outcome.svg` | 4단계 (FIG 01~04 + 세척참치캔·트위스트심지·식용유침투·호일반사난로 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **SHELTER** | [정전·난방 중단 시 실내 보온 텐트 만드는 법](public/protocol-22.html) | `pr22-outcome.svg` | 4단계 (FIG 01~04 + 3겹골판지매트·은박상자후드·신문지볼침낭·완성방한캡슐 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **FOOD** | [단수·정전 시 오염된 물 걸러 살균하는 법](public/protocol-23.html) | `pr23-outcome.svg` | 4단계 (FIG 01~04 + 도자기저수조침전·면수건사이펀·투명PET산소폭기·은박SODIS반사판 실사 4종) | 7개국어 완비 | ✅ 라이브 |
@@ -72,7 +72,7 @@ primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
 │   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~15-*-diagram.webp 65종 등 PR-01~06·09~15 전환, 13/38) & 3D 실물/식생 식별 에셋(총 177종, og-default.jpg 포함)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~20-*-diagram.webp 90종 등 PR-01~06·09~20 전환, 18/38) & 3D 실물/식생 식별 에셋(총 202종, og-default.jpg 포함)
 │   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 219종: 활성 190종[스텝 152 + 결과 38], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
@@ -127,7 +127,7 @@ primitive-survival/
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts           # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
 ├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 218개 테스트 (전수 PASS)
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 223개 테스트 (전수 PASS)
 ```
 
 ---
@@ -156,7 +156,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 / 218개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~15 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 8) 자동 생성 파이프라인, 9) SEO & AdSense · Cloudflare Worker 엣지 헤더 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
+*(21개 테스트 파일 / 223개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~20 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 8) 자동 생성 파이프라인, 9) SEO & AdSense · Cloudflare Worker 엣지 헤더 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash

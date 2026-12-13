@@ -79,7 +79,15 @@
             "fieldUse": "외부 증발용 큰 토기와 내부 식량 보관용 작은 토기 이중 용기로 투입"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "무유약 다공성 큰 토기(38cm) & 작은 토기(26cm) 선별",
+        "바닥 배수 구멍 납작돌 & 소나무 송진 완전 밀봉",
+        "작은 토기 내벽 끓인 물·잿물 비누 무균 소독",
+        "[1단계 핵심] 수분 증발용 미세 숨구멍(기공) 확보"
+      ]
     },
     {
       "stepNumber": "02",
@@ -88,6 +96,14 @@
       "actionNote": "> 동심원 간격 유지: 작은 토기가 한쪽으로 쏠려 큰 토기 벽면에 직접 닿으면 그 부위로 외부 열기가 그대로 전도됩니다. 사방 틈새 간격이 손가락 두 개 너비(약 3~4cm)로 일정하게 유지되도록 정중앙에 맞추세요.",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
+        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "큰 토기 바닥 세척 강 모래 4~5cm(손가락 두 마디) 포설",
+        "작은 토기 정중앙 동심원 수평 안착",
+        "사방 벽면 사이 손가락 두 개(3~4cm) 균일 간격 확보",
+        "[2단계 핵심] 내·외부 토기 상단 테두리 수평 정렬"
+      ],
+      "imageFileName": "pr16-step-02-diagram.webp",
+      "diagramLegend": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
         "큰 토기 바닥 세척 강 모래 4~5cm(손가락 두 마디) 포설",
         "작은 토기 정중앙 동심원 수평 안착",
@@ -102,6 +118,14 @@
       "actionNote": "> 내부 저장실 침수 주의: 모래 틈새에 물을 너무 급하게 부으면 흙탕물이 안쪽 작은 토기로 튀어 들어가 음식을 오염시킵니다. 작은 토기 입구를 나무판이나 천으로 먼저 덮어둔 상태에서 가장자리 모래에만 천천히 물을 부으세요.",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "두 토기 사이 3~4cm 틈새에 강 모래 밀실 충진",
+        "차가운 계곡물 주입으로 모래층 100% 수분 포화",
+        "외벽 미세 기공을 통한 수분 삼투 및 기화 냉각 개시",
+        "[3단계 핵심] 외벽이 진한 고동색으로 젖으며 냉기 형성"
+      ],
+      "imageFileName": "pr16-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
         "두 토기 사이 3~4cm 틈새에 강 모래 밀실 충진",
         "차가운 계곡물 주입으로 모래층 100% 수분 포화",
@@ -151,7 +175,15 @@
             "fieldUse": "제어 팟 상단 입구 전체를 덮고 양끝을 젖은 모래층에 담가 자동 모세관 급수 유도"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "내부 건조 저장실에 잎사귀 포장 육류·식량 수납",
+        "물에 적신 삼베 천 상단 덮개로 파리 및 열기 차단",
+        "그늘진 통풍 구역 받침목 거치 (바닥 공기 순환)",
+        "[4단계 핵심] 일 2회 모래 급수로 12~15°C 냉장 유지"
+      ]
     }
   ],
   "fatalMistake": {
@@ -178,6 +210,16 @@
       "물에 적신 천연 삼베 차광·방충 덮개 (냉기 하강 대류 유도)",
       "통풍 그늘 받침목 거치대 (바닥 지열 차단 & 360° 기류 순환)",
       "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
+    ],
+    "imageFileName": "pr16-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "외부 다공성 무유약 토기 (미세 기공 수분 증발 방열벽)",
+      "수분 포화 규암질 강 모래 완충층 (두께 3~4cm 냉각 매트릭스)",
+      "내부 건조 무균 토기 저장실 (외부 대비 8~12°C 저온 유지)",
+      "물에 적신 천연 삼베 차광·방충 덮개 (냉기 하강 대류 유도)",
+      "통풍 그늘 받침목 거치대 (바닥 지열 차단 & 360° 기류 순환)",
+      "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
     ]
   },
   "faqs": [
@@ -193,6 +235,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "9003a8abab762d42"
+  "updatedAt": "2026-12-13T08:00:30.836Z",
+  "contentHash": "21c31d5dfc8bc4f1"
 }

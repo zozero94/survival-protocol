@@ -74,7 +74,15 @@
             "fieldUse": "Conduce el 100% del vapor puro hacia la sección de enfriamiento sin pérdidas"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
+        "Perforar los nudos internos del bambú de 1m con vara candente",
+        "Insertar el tubo 4cm dentro del agujero central de la tapa",
+        "Sellar junta con resina de pino y collar de barro de 1.5cm",
+        "[CLAVE PASO 1] Paso libre de nudos y 0% fuga de vapor"
+      ]
     },
     {
       "stepNumber": "02",
@@ -118,7 +126,15 @@
             "fieldUse": "Evita la contaminación con salmuera y guía el vapor puro hacia el enfriador"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // 2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
+        "Llenar la olla solo a 2/3 con agua de mar para evitar espuma",
+        "Sellar borde con barro y poner 3-4 guijarros en el fondo",
+        "Inclinar tubo de bambú 30 grados hacia abajo sobre rama en Y",
+        "[CLAVE PASO 2] Un palmo libre de vapor y pendiente de 30 grados"
+      ]
     },
     {
       "stepNumber": "03",
@@ -162,7 +178,15 @@
             "fieldUse": "Transforma el vapor caliente interior en un goteo continuo de agua dulce"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
+        "Envolver 60cm centrales del bambú con musgo húmedo y arpillera",
+        "Verter agua de mar fría sobre el musgo para enfriar el vapor",
+        "Atar anillo cortagotas antes de la punta para desviar salmuera",
+        "[CLAVE PASO 3] Enfriamiento por musgo condensa 100% agua dulce"
+      ]
     },
     {
       "stepNumber": "04",
@@ -206,7 +230,15 @@
             "fieldUse": "Proporciona agua potable pura y sal natural de conservación a partir del mar"
           }
         ]
-      }
+      },
+      "imageFileName": "pr20-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
+        "Desechar la primera media taza (50ml) con polvo y olores",
+        "Confirmar cero sabor salado y recoger agua dulce 100% pura",
+        "Raspar y guardar los cristales blancos de sal marina del fondo",
+        "[CLAVE PASO 4] Descarte inicial + agua pura y cosecha de sal"
+      ]
     }
   ],
   "fatalMistake": {
@@ -231,6 +263,16 @@
       "STAGE 4: Descartar 50ml y Recoger Agua Pura + Sal Marina",
       "SAFETY RULE: Punta Sobre el Agua (Sin Reflujo) y Sin Agua Química",
       "[RESULTADO FINAL] Vapor de Mar + Musgo Frío = 100% Agua Pura y Sal"
+    ],
+    "imageFileName": "pr20-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-20 OUTCOME // CLAY POT & WET MOSS BAMBOO CONDENSER DESALINATION STILL",
+      "STAGE 1: Bambú de 1m Sin Nudos y Sello de Barro-Resina",
+      "STAGE 2: Llenado a 2/3 de Agua de Mar y Pendiente de 30 Grados",
+      "STAGE 3: Camisa Fría de Musgo-Arpillera y Anillo Cortagotas",
+      "STAGE 4: Descartar 50ml y Recoger Agua Pura + Sal Marina",
+      "SAFETY RULE: Punta Sobre el Agua (Sin Reflujo) y Sin Agua Química",
+      "[RESULTADO FINAL] Vapor de Mar + Musgo Frío = 100% Agua Pura y Sal"
     ]
   },
   "faqs": [
@@ -246,6 +288,6 @@
     }
   ],
   "createdAt": "2026-11-02T01:10:00.000Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "0df04a5b241032ea"
+  "updatedAt": "2026-12-13T08:02:25.133Z",
+  "contentHash": "53105840d1a159e2"
 }

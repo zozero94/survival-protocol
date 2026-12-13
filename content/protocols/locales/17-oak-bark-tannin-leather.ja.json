@@ -102,7 +102,15 @@
             "fieldUse": "刃物で革を傷つけることなく毛と黒い薄皮だけを綺麗に剥がす工程"
           }
         ]
-      }
+      },
+      "imageFileName": "pr17-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // FLESHING BEAM & WOOD ASH LYE DEHAIRING",
+        "傾けた丸太の上で丸い石を使い内側の脂を押し出す",
+        "白い木灰を溶かした灰汁に2〜3日浸して毛穴をふやかす",
+        "鈍い木ベラで毛を押し抜き流れる小川ですすぐ",
+        "[ステップ1核心] 革を傷つけずに脂・毛・灰汁を綺麗に除去"
+      ]
     },
     {
       "stepNumber": "02",
@@ -146,7 +154,15 @@
             "fieldUse": "砕いた内樹皮をしっかり煮出して冷たく冷ました後、生皮を5〜7日間浸して腐らない革へ変換"
           }
         ]
-      }
+      },
+      "imageFileName": "pr17-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // OAK BARK CRUSHING & COLD ASTRINGENT LIQUOR",
+        "ナラの赤い内樹皮を握り石で親指の爪サイズに砕く",
+        "土器で1時間しっかり煮出して濃い紅茶色の渋い液を作る",
+        "冷たく冷ました後、初日用の1:1薄茶色液をセット",
+        "[ステップ2核心] 革が煮えないよう100%冷たく冷まして使用"
+      ]
     },
     {
       "stepNumber": "03",
@@ -155,6 +171,14 @@
       "actionNote": "> 初日から濃すぎるナラ液に直接入れるのは禁止：最初から濃く煮出した液に生皮を入れると、革の表面だけが一瞬で硬く詰まって塞がり、肝心の革の真ん中まで渋い防腐液が染み込まなくなります。必ず最初の2日は薄い液から始めて徐々に濃い液へ増やしてください。",
       "svgFileName": "pr17-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // PROGRESSIVE OAK BARK SOAK & CORE CHECK",
+        "泥を塗った穴の中で1日2〜3回木の枝を使って裏返す",
+        "革の端の断面確認（真ん中の白い筋がなく芯まで茶色）",
+        "半乾きの革の内側に温かい動物油を擦り込んで塗る",
+        "[ステップ3核心] 薄い液から濃い液へ芯まで完全に染め上げる"
+      ],
+      "imageFileName": "pr17-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // PROGRESSIVE OAK BARK SOAK & CORE CHECK",
         "泥を塗った穴の中で1日2〜3回木の枝を使って裏返す",
         "革の端の断面確認（真ん中の白い筋がなく芯まで茶色）",
@@ -204,7 +228,15 @@
             "fieldUse": "骨針と腱糸で縫い合わせ、真冬の防寒外套、防水靴、水袋の製作にすぐ使用"
           }
         ]
-      }
+      },
+      "imageFileName": "pr17-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // POST RUBBING SOFTENING & SMOKE COATING",
+        "丸い木杭の角で四方に引っ張って擦り柔らかくほぐす",
+        "炎のない朽ちたナラ煙ピットの上で円錐形に煙を当てる",
+        "黄金茶色の防水煙コーティング完了および骨針での裁縫連携",
+        "[ステップ4核心] 雨に濡れて乾いても毛布のように柔らかい革の完成"
+      ]
     }
   ],
   "fatalMistake": {
@@ -231,6 +263,16 @@
       "4段階：丸い木杭に擦りつけて柔らかくほぐし木の煙でコーティング",
       "完成革：雨に濡れても腐らない防寒外套・革靴用の天然レザー",
       "FIELD VERIFIED // PERMANENT WATERPROOF & SUPPLE BUCKSKIN"
+    ],
+    "imageFileName": "pr17-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-17 OUTCOME // OAK BARK & SMOKED WATERPROOF LEATHER",
+      "1段階：丸い石で内側の脂を押し出し白い灰汁で毛を抜く",
+      "2段階：ナラの赤い内樹皮を砕き冷たく冷ました渋い液を煮出す",
+      "3段階：革の断面中央まで100%茶色に染めて温かい動物油を塗る",
+      "4段階：丸い木杭に擦りつけて柔らかくほぐし木の煙でコーティング",
+      "完成革：雨に濡れても腐らない防寒外套・革靴用の天然レザー",
+      "FIELD VERIFIED // PERMANENT WATERPROOF & SUPPLE BUCKSKIN"
     ]
   },
   "faqs": [
@@ -246,6 +288,6 @@
     }
   ],
   "createdAt": "2026-10-26T13:00:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "d8a155e1d419f2ef"
+  "updatedAt": "2026-12-13T08:03:44.407Z",
+  "contentHash": "5972c218b9554274"
 }

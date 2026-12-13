@@ -79,7 +79,15 @@
             "fieldUse": "外部蒸発用の大土器と内部食料保管用の小土器の二重容器として投入"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "無釉薬の多孔質大土器(38cm)＆小土器(26cm)を選別",
+        "底の排水穴を平石と松脂で完全密封",
+        "小土器の内壁を煮沸水と灰汁石鹸で無菌消毒",
+        "[ステップ1核心] 水分蒸発用の微細気孔を確保"
+      ]
     },
     {
       "stepNumber": "02",
@@ -88,6 +96,14 @@
       "actionNote": "> 同心円の間隔維持：小土器が片側に寄って大土器の壁面に直接触れると、その部分から外の熱気がそのまま伝導してしまいます。四方の隙間が指2本分の幅（約3〜4cm）で均一に保たれるよう真ん中に合わせてください。",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
+        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "大土器の底に洗浄川砂を4〜5cm（関節2つ分）敷設",
+        "小土器を中央に同心円状・水平に据え付け",
+        "四方の壁面間に指2本分(3〜4cm)の均一な隙間を確保",
+        "[ステップ2核心] 内外土器の上部縁を水平に揃える"
+      ],
+      "imageFileName": "pr16-step-02-diagram.webp",
+      "diagramLegend": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
         "大土器の底に洗浄川砂を4〜5cm（関節2つ分）敷設",
         "小土器を中央に同心円状・水平に据え付け",
@@ -102,6 +118,14 @@
       "actionNote": "> 内部保管室への浸水注意：砂の隙間に水を急いで注ぎすぎると、泥水が内側の小土器へ跳ね入って食材を汚染します。先に小土器の口を木の板や布で覆った状態で、外周の砂にだけゆっくり水を注いでください。",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
+        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "2つの土器の3〜4cm隙間に川砂を密充填",
+        "冷たい渓流水を注ぎ砂層を100%水分飽和させる",
+        "外壁の微細気孔を通じた水分浸透と気化冷却開始",
+        "[ステップ3核心] 外壁が濃い茶色に濡れ冷気を形成"
+      ],
+      "imageFileName": "pr16-step-03-diagram.webp",
+      "diagramLegend": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
         "2つの土器の3〜4cm隙間に川砂を密充填",
         "冷たい渓流水を注ぎ砂層を100%水分飽和させる",
@@ -151,7 +175,15 @@
             "fieldUse": "ゼールポット上部開口部全体を覆い、両端を湿った砂層に浸して毛細管自動給水を誘導"
           }
         ]
-      }
+      },
+      "imageFileName": "pr16-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "内部の乾燥保管室に葉で包んだ肉・食料を収納",
+        "濡らした麻布カバーでハエおよび熱気を遮断",
+        "日陰の通気エリアで支え木に設置（底面空気循環）",
+        "[ステップ4核心] 1日2回の注水で12〜15°C冷蔵維持"
+      ]
     }
   ],
   "fatalMistake": {
@@ -178,6 +210,16 @@
       "水に浸した天然麻布の遮光・防虫カバー（冷気下降対流）",
       "通気日陰の支え木スタンド（地熱遮断＆360°気流循環）",
       "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
+    ],
+    "imageFileName": "pr16-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "外側の多孔質無釉薬土器（微細気孔水分蒸発放熱壁）",
+      "水分飽和した珪岩質川砂緩衝層（厚さ3〜4cm冷却層）",
+      "内部の乾燥無菌土器保管室（外気比8〜12°C低温維持）",
+      "水に浸した天然麻布の遮光・防虫カバー（冷気下降対流）",
+      "通気日陰の支え木スタンド（地熱遮断＆360°気流循環）",
+      "FIELD VERIFIED // ZERO-POWER COLD STORAGE (7-DAY PRESERVATION)"
     ]
   },
   "faqs": [
@@ -193,6 +235,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-11-23T11:43:24+09:00",
-  "contentHash": "9003a8abab762d42"
+  "updatedAt": "2026-12-13T08:00:30.836Z",
+  "contentHash": "21c31d5dfc8bc4f1"
 }
