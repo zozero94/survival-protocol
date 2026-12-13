@@ -47,7 +47,7 @@ export class ImageGeneratorService {
       throw new Error(`ImageGeneratorService: 허용되지 않는 모델 식별자입니다: ${model}`);
     }
 
-    const effectiveTimeout = options.timeoutMs ?? 60000;
+    const effectiveTimeout = options.timeoutMs ?? 180000;
     const isImagenModel = model.toLowerCase().startsWith('imagen-');
 
     // 상표권 침해 방지 및 생존 교육 맥락 시스템 지침
@@ -111,8 +111,10 @@ export class ImageGeneratorService {
           parts: [{ text: safePrompt }],
         },
       ],
+      // Gemini 이미지 모델은 responseMimeType(텍스트/JSON 전용) 대신 responseModalities + imageConfig 규격 사용
       generationConfig: {
-        responseMimeType: options.outputFormat || 'image/jpeg',
+        responseModalities: ['IMAGE'],
+        ...(options.aspectRatio ? { imageConfig: { aspectRatio: options.aspectRatio } } : {}),
       },
     };
 
