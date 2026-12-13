@@ -7,6 +7,23 @@
   <meta name="description" content="재난 대비 공익 교육 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·산림 현행 법령 준수 의무, CC0 1.0 라이선스 및 분기별 검수 원칙.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://survival-protocol.com/terms">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        if (!params.has('lang')) return;
+        var head = document.head || document.getElementsByTagName('head')[0];
+        if (!head) return;
+        var meta = document.querySelector('meta[name="robots"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          head.appendChild(meta);
+        }
+        meta.setAttribute('content', 'noindex, follow');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">

@@ -7,6 +7,23 @@
   <meta name="description" content="생존 가이드 오류 정정(Errata), 안전 주의사항 보강 제안, 공식 이메일 및 GitHub Issues 문의 채널, 72시간 이내 검토 기준 및 119/112 응급 신고 안내.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://survival-protocol.com/contact">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        if (!params.has('lang')) return;
+        var head = document.head || document.getElementsByTagName('head')[0];
+        if (!head) return;
+        var meta = document.querySelector('meta[name="robots"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          head.appendChild(meta);
+        }
+        meta.setAttribute('content', 'noindex, follow');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">

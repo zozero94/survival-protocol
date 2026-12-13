@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { SeoService } from '../src/services/seo.service.ts';
 import { ProtocolGeneratorService } from '../src/services/protocol-generator.service.ts';
 import { PROTOCOL_FAQS } from '../src/content/protocol-faqs.ts';
@@ -34,15 +35,83 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.strictEqual(sitemap.includes('?lang='), false, '비자기참조 ?lang= hreflang 링크가 포함되지 않아야 함');
   });
 
-  it('robots.txt는 Google AdSense 크롤러(Mediapartners-Google) 및 모든 봇을 허용하고 디스크 산출물과 완전히 일치해야 한다', () => {
+  it('robots.txt는 Google AdSense 크롤러(Mediapartners-Google) 및 ?lang= 재크롤링은 허용하고 ?sort=/?cat= 파라미터만 차단해야 한다', () => {
     const robots = SeoService.generateRobotsTxt('https://survival-protocol.com');
     assert.ok(robots.includes('User-agent: Mediapartners-Google'));
     assert.ok(robots.includes('User-agent: *'));
     assert.ok(robots.includes('Allow: /'));
+    assert.ok(robots.includes('Disallow: /*?sort='));
+    assert.ok(robots.includes('Disallow: /*&sort='));
+    assert.ok(robots.includes('Disallow: /*?cat='));
+    assert.ok(robots.includes('Disallow: /*&cat='));
+    assert.strictEqual(/Disallow:.*lang/i.test(robots), false, 'noindex 해독 후 색인 해제를 위해 ?lang=은 robots.txt에서 차단하지 않아야 함');
     assert.ok(robots.includes('Sitemap: https://survival-protocol.com/sitemap.xml'));
 
     const diskRobots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf-8');
     assert.strictEqual(diskRobots.trim(), robots.trim(), '디스크 public/robots.txt가 SeoService 출력과 1:1 일치해야 함');
+  });
+
+  it('?lang= 쿼리 URL 접속 시 vercel.json X-Robots-Tag 헤더와 <head> meta robots noindex, follow가 이중 적용되어야 한다', () => {
+    const vercelConfig = JSON.parse(fs.readFileSync(path.resolve('vercel.json'), 'utf-8'));
+    const langHeaderRule = (vercelConfig.headers || []).find(
+      (h: any) =>
+        Array.isArray(h.has) &&
+        h.has.some((cond: any) => cond.type === 'query' && cond.key === 'lang')
+    );
+    assert.ok(langHeaderRule, 'vercel.json에 ?lang= 쿼리 조건 헤더 규칙이 존재해야 함');
+    assert.ok(
+      (langHeaderRule.headers || []).some(
+        (hdr: any) => hdr.key === 'X-Robots-Tag' && hdr.value === 'noindex, follow'
+      ),
+      'vercel.json ?lang= 응답 헤더에 X-Robots-Tag: noindex, follow가 설정되어야 함'
+    );
+
+    const targets = ['index.html', 'protocol-01.html', 'protocol-36.html', 'about.html'];
+    for (const file of targets) {
+      const html = fs.readFileSync(path.resolve('public', file), 'utf-8');
+      const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)">/);
+      assert.ok(canonMatch && !canonMatch[1].includes('?lang='), `${file} canonical은 ?lang= 없는 기본 URL이어야 함`);
+
+      const scriptMatch = html.match(/<script>\s*\(function\(\)\{\s*try \{\s*var params = new URLSearchParams\(window\.location\.search[\s\S]*?<\/script>/);
+      assert.ok(scriptMatch, `${file} <head>에 query noindex 인라인 스크립트가 포함되어야 함`);
+      const code = scriptMatch[0].replace(/^<script>|<\/script>$/g, '');
+
+      const runNoindexVm = (search: string) => {
+        const appended: Array<{ attrs: Record<string, string>; setAttribute: (k: string, v: string) => void }> = [];
+        const doc: any = {
+          head: { appendChild: (el: any) => { appended.push(el); return el; } },
+          getElementsByTagName: () => [doc.head],
+          querySelector: () => null,
+          createElement: () => {
+            const node: any = {
+              attrs: {} as Record<string, string>,
+              setAttribute(k: string, v: string) {
+                this.attrs[k] = v;
+              },
+            };
+            return node;
+          },
+        };
+        vm.runInNewContext(code, {
+          window: { location: { search } },
+          document: doc,
+          URLSearchParams,
+        });
+        return appended;
+      };
+
+      const injectedEs = runNoindexVm('?lang=es');
+      assert.strictEqual(injectedEs.length, 1, `${file} ?lang=es 접속 시 meta robots가 삽입되어야 함`);
+      assert.strictEqual(injectedEs[0].attrs.name, 'robots');
+      assert.strictEqual(injectedEs[0].attrs.content, 'noindex, follow');
+
+      const injectedKo = runNoindexVm('?lang=ko');
+      assert.strictEqual(injectedKo.length, 1, `${file} ?lang=ko 접속 시에도 meta robots noindex, follow가 삽입되어야 함`);
+      assert.strictEqual(injectedKo[0].attrs.content, 'noindex, follow');
+
+      const injectedClean = runNoindexVm('');
+      assert.strictEqual(injectedClean.length, 0, `${file} 기본 URL 접속 시 meta robots noindex가 삽입되지 않아야 함`);
+    }
   });
 
   it('전 43개 빌드된 HTML은 문서별 고유 메타태그·래스터 og:image(실파일+매직바이트)·TechArticle/HowTo JSON-LD를 완벽히 포함해야 한다', () => {

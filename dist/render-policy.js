@@ -47,6 +47,7 @@ export function renderPolicyShell(options                   )         {
   <meta name="description" content="${escapeHtml(options.description)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">

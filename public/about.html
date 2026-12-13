@@ -7,6 +7,23 @@
   <meta name="description" content="재난·정전·단수·통신 두절 상황에 대비하는 과학 기반 공익 생존 가이드. 공인 재난·응급 문헌 기반 작성 원칙, 분기별 정기 검수 및 72시간 정정 반영, CC0 1.0 공공 도메인 배포 안내.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://survival-protocol.com/about">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        if (!params.has('lang')) return;
+        var head = document.head || document.getElementsByTagName('head')[0];
+        if (!head) return;
+        var meta = document.querySelector('meta[name="robots"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          head.appendChild(meta);
+        }
+        meta.setAttribute('content', 'noindex, follow');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">

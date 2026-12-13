@@ -27,6 +27,30 @@ export class SeoService {
   }
 
   /**
+   * URL에 ?lang= 쿼리 파라미터가 포함된 경우 검색엔진 중복 색인 차단을 위해
+   * <meta name="robots" content="noindex, follow">를 <head>에 동기 삽입하는 스크립트
+   */
+         static renderQueryNoindexScript()         {
+    return `<script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        if (!params.has('lang')) return;
+        var head = document.head || document.getElementsByTagName('head')[0];
+        if (!head) return;
+        var meta = document.querySelector('meta[name="robots"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          head.appendChild(meta);
+        }
+        meta.setAttribute('content', 'noindex, follow');
+      } catch (e) {}
+    })();
+  </script>`;
+  }
+
+  /**
    * Google / Naver / Bing 표준 XML 사이트맵 생성 (정규 클린 URL 43종, 중복/비자기참조 ?lang= 제외)
    */
          static generateSitemap(protocols            , siteUrl         = SITE_META.siteUrl)         {
@@ -78,6 +102,8 @@ ${entries.join('\n')}
 
   /**
    * 검색 로봇 제어 표준 robots.txt 생성
+   * - AdSense Mediapartners-Google 전 경로 허용
+   * - ?sort= / ?cat= 필터링 파라미터 크롤링 차단 (?lang=은 noindex 해독 후 색인 해제를 위해 허용 유지)
    */
          static generateRobotsTxt(siteUrl         = SITE_META.siteUrl)         {
     return `# [SURVIVAL PROTOCOL // ROBOTS.TXT]
@@ -90,6 +116,10 @@ Allow: /ads.txt
 Allow: /sw.js
 Allow: /manifest.webmanifest
 Allow: /icons/
+Disallow: /*?sort=
+Disallow: /*&sort=
+Disallow: /*?cat=
+Disallow: /*&cat=
 
 # Sitemaps
 Sitemap: ${siteUrl}/sitemap.xml

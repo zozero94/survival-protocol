@@ -8,6 +8,10 @@ Allow: /ads.txt
 Allow: /sw.js
 Allow: /manifest.webmanifest
 Allow: /icons/
+Disallow: /*?sort=
+Disallow: /*&sort=
+Disallow: /*?cat=
+Disallow: /*&cat=
 
 # Sitemaps
 Sitemap: https://survival-protocol.com/sitemap.xml

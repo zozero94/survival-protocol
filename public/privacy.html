@@ -7,6 +7,23 @@
   <meta name="description" content="개인 식별 정보 최소 수집 원칙, Google AdSense DART 쿠키 및 맞춤형 광고 해제 안내, GA4 익명 통계, Firebase 실시간 지표, 국외 이전 및 PWA 로컬 저장소 규정.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://survival-protocol.com/privacy">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        if (!params.has('lang')) return;
+        var head = document.head || document.getElementsByTagName('head')[0];
+        if (!head) return;
+        var meta = document.querySelector('meta[name="robots"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          head.appendChild(meta);
+        }
+        meta.setAttribute('content', 'noindex, follow');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
