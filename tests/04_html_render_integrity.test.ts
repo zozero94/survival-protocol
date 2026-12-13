@@ -283,7 +283,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       assert.strictEqual(files.length, 39, `public/${slug} 내 HTML은 index + 38개 프로토콜 = 39개여야 함`);
       totalHtmlCount += files.length;
 
-      for (const f of ['index.html', 'protocol-01.html', 'protocol-21.html', 'protocol-26.html']) {
+      for (const f of files) {
         const html = fs.readFileSync(path.join(dir, f), 'utf-8');
         assert.ok(html.includes(`<html class="dark" lang="${htmlLang}">`), `${slug}/${f} <html lang="${htmlLang}"> 필수`);
         assert.equal(/>\s*undefined\s*</.test(html), false, `${slug}/${f} undefined 렌더링 금지`);

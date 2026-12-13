@@ -2,7 +2,6 @@ import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
 import {
   CLIENT_LOCALE_DETECTOR_BODY,
-  SUPPORTED_LOCALES,
   getLocalizedPath,
 } from './i18n/locales.ts';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
@@ -17,7 +16,7 @@ import {
   renderCrosslinkPopover,
   renderFooter,
 } from './components/index.ts';
-import { SearchService, type SearchDocument } from './services/search.service.ts';
+import type { SearchDocument } from './services/search.service.ts';
 import {
   getThemeRuntimeScript,
   getPwaRuntimeScript,
@@ -45,7 +44,7 @@ const INDEX_OG_LOCALE: Record<SupportedLocale, string> = {
 export function renderIndexPage(
   protocols: Protocol[],
   localesByProtocolId: Record<string, Partial<Record<SupportedLocale, Protocol>>> = {},
-  searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {},
+  _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {},
   locale: SupportedLocale = 'ko'
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
@@ -55,12 +54,6 @@ export function renderIndexPage(
   const cardsHtml = localizedProtocols.map((p) => renderProtocolCard(p, locale)).join('\n');
   const totalPages = Math.ceil(localizedProtocols.length / 5) || 1;
   const paginationHtml = renderPagination(1, totalPages, localizedProtocols.length, locale);
-
-  // 검색 전용 인메모리 슬림 인덱스 준비 (전체 프로토콜 기준)
-  const resolvedSearchDocs = { ...searchDocsByLocale };
-  if (!resolvedSearchDocs[locale] || resolvedSearchDocs[locale]!.length === 0) {
-    resolvedSearchDocs[locale] = SearchService.buildSlimIndex(localizedProtocols, locale);
-  }
 
   // 해당 언어 피드 카드 경량 데이터 맵 구성 (Subdirectory SSG 경량 임베딩)
   const feedProtocolsMap: Record<
@@ -148,6 +141,7 @@ export function renderIndexPage(
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     ::-webkit-scrollbar { display: none; }
+    summary::-webkit-details-marker { display: none; }
     * { border-radius: 0px !important; -webkit-tap-highlight-color: transparent; }
     @media print {
       .no-print { display: none !important; }

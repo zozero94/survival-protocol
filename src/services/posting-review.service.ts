@@ -8,7 +8,7 @@ import {
 } from '../types/protocol.types.ts';
 import { SeoService } from './seo.service.ts';
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
-import { SUPPORTED_LOCALES, type SupportedLocale } from '../i18n/locales.ts';
+import { SUPPORTED_LOCALES, NON_KO_LOCALE_SLUGS, type SupportedLocale } from '../i18n/locales.ts';
 
 export interface ReviewPillarResult {
   pillar:
@@ -477,11 +477,22 @@ export class PostingReviewService {
       publicHtmlDir ||
       (typeof process !== 'undefined' ? path.resolve(process.cwd(), 'public') : undefined);
     if (targetDir && fs.existsSync(targetDir)) {
-      const htmlFiles = fs.readdirSync(targetDir).filter((f) => f.endsWith('.html'));
+      const htmlPaths: string[] = fs
+        .readdirSync(targetDir)
+        .filter((f) => f.endsWith('.html'))
+        .map((f) => path.join(targetDir, f));
+      for (const slug of NON_KO_LOCALE_SLUGS) {
+        const subDir = path.join(targetDir, slug);
+        if (fs.existsSync(subDir)) {
+          for (const f of fs.readdirSync(subDir)) {
+            if (f.endsWith('.html')) htmlPaths.push(path.join(subDir, f));
+          }
+        }
+      }
       const usedKeys = new Set<string>();
 
-      for (const fileName of htmlFiles) {
-        const content = fs.readFileSync(path.join(targetDir, fileName), 'utf-8');
+      for (const fullHtmlPath of htmlPaths) {
+        const content = fs.readFileSync(fullHtmlPath, 'utf-8');
         const matches = content.matchAll(/data-i18n(?:-placeholder)?="([^"]+)"/g);
         for (const m of matches) {
           usedKeys.add(m[1]);
@@ -501,12 +512,12 @@ export class PostingReviewService {
       // 4. 빌드된 HTML 텍스트 노드 내 미변환 마크다운 링크([텍스트](/protocol-XX)) 잔존 전수 검사 (/g 없이 .test() 상태 누수 방지)
       const unparsedLinkRegex = /\[([^\]]+)\]\((?:\/protocol-\d{2}(?:\.html)?|https?:\/\/[^)]+)\)/;
       const filesWithUnparsedLinks: string[] = [];
-      for (const fileName of htmlFiles) {
-        const content = fs.readFileSync(path.join(targetDir, fileName), 'utf-8');
+      for (const fullHtmlPath of htmlPaths) {
+        const content = fs.readFileSync(fullHtmlPath, 'utf-8');
         // <script> 태그 안의 JSON 데이터셋(protoData)은 제외하고 실제 DOM 렌더링 영역만 검사
         const bodyContent = content.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
         if (unparsedLinkRegex.test(bodyContent)) {
-          filesWithUnparsedLinks.push(fileName);
+          filesWithUnparsedLinks.push(path.relative(targetDir, fullHtmlPath));
         }
       }
       if (filesWithUnparsedLinks.length > 0) {

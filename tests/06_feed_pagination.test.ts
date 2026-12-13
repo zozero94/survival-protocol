@@ -265,4 +265,84 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.equal(/\<a[^>]*data-action="filter-category"[^>]*aria-pressed=/.test(html), false, '카테고리 <a> 링크에 유효하지 않은 aria-pressed가 사용되지 않아야 함');
     assert.ok(html.includes('<nav id="pagination-nav"'), '페이지네이션은 시맨틱 <nav> 랜드마크여야 함');
   });
+
+  test('비한국어 피드(/en?sort=oldest) 초기 실행 시 정렬 버튼 라벨이 한국어로 덮어씌워지지 않고 오프라인 폴백 경로에서도 /en 페이징을 유지해야 한다', () => {
+    const script = getFeedRuntimeScript();
+    const cards = Array.from({ length: 7 }, (_v, idx) =>
+      createMockCard({
+        pid: `PR-0${idx + 1}`,
+        category: 'FOOD',
+        createdAt: `2026-10-0${idx + 1}T00:00:00.000Z`,
+        views: '10',
+        likes: '5',
+        comments: '1',
+      })
+    );
+    const createdLinks: Array<{ href: string }> = [];
+    let recordedUrl = '';
+    const sortLabel = { textContent: UI_STRINGS.en.sort_oldest, setAttribute() {} };
+    const sortBtn = { attributes: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attributes[k] = v; }, focus() {} };
+    const pagesContainer = {
+      innerHTML: '',
+      appendChild(el: any) {
+        if (el && el.attributes && el.attributes.href) createdLinks.push({ href: el.attributes.href });
+      },
+    };
+    const mockWindow: Record<string, any> = {
+      __FEED_LOCALE__: 'en',
+      __UI_STRINGS__: UI_STRINGS,
+      location: { search: '?sort=oldest', pathname: '/en/protocol-01', hash: '' },
+      history: { replaceState(_s: any, _t: string, url: string) { recordedUrl = url; } },
+      navigator: { language: 'en-US', languages: ['en-US'] },
+      addEventListener() {},
+    };
+    const clickHandlers: Array<(ev: any) => void> = [];
+    const mockDocument = {
+      documentElement: { lang: 'en', setAttribute() {}, removeAttribute() {} },
+      activeElement: null,
+      addEventListener(name: string, fn: (ev: any) => void) {
+        if (name === 'click') clickHandlers.push(fn);
+      },
+      createElement() {
+        const node: any = { attributes: {}, setAttribute(k: string, v: string) { this.attributes[k] = v; }, className: '', textContent: '' };
+        return node;
+      },
+      getElementById(id: string) {
+        if (id === 'protocol-feed-container') return { appendChild() {} };
+        if (id === 'pagination-pages-container') return pagesContainer;
+        if (id === 'sort-toggle-btn') return sortBtn;
+        if (id === 'sort-toggle-label') return sortLabel;
+        return null;
+      },
+      querySelectorAll(sel: string) {
+        if (sel === '[data-protocol-card]') return cards;
+        return [];
+      },
+    };
+    vm.runInNewContext(script, {
+      window: mockWindow,
+      document: mockDocument,
+      navigator: mockWindow.navigator,
+      URL,
+      URLSearchParams,
+      setTimeout: () => 0,
+      clearTimeout: () => {},
+      console,
+    });
+
+    assert.strictEqual(sortLabel.textContent, UI_STRINGS.en.sort_oldest, '영문 피드 정렬 라벨은 한국어로 덮어씌워지면 안 됨');
+    assert.ok(createdLinks.some((l) => l.href.startsWith('/en?')), '오프라인 폴백 상태에서도 페이징 링크는 /en? 기준이어야 함');
+    assert.ok(createdLinks.every((l) => !l.href.includes('/protocol-01')), '오프라인 폴백 상태에서도 페이징 링크에 /protocol-01이 섞이면 안 됨');
+
+    // 페이지 2 클릭 시 syncFeedUrl()이 정규 /en 경로를 유지하는지 검증
+    const page2Btn = {
+      disabled: false,
+      getAttribute(k: string) { return k === 'data-page-target' ? '2' : null; },
+      closest(sel: string) { return sel === '[data-action="goto-page"]' ? page2Btn : null; },
+    };
+    for (const h of clickHandlers) {
+      h({ target: page2Btn, metaKey: false, ctrlKey: false, preventDefault() {} });
+    }
+    assert.strictEqual(recordedUrl, '/en?sort=oldest&page=2', 'syncFeedUrl은 정규 /en 인덱스 경로를 유지해야 함');
+  });
 });

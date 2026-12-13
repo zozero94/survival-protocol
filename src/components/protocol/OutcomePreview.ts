@@ -17,14 +17,24 @@ export function renderOutcomePreview(
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const rawSvg = (outcome.svgFileName && svgsMap[outcome.svgFileName]) || outcome.svgCode || '';
-  const outcomeLabels = Array.isArray(outcome.svgLabels) ? outcome.svgLabels : [];
+  const outcomeLabels =
+    Array.isArray(outcome.svgLabels) && outcome.svgLabels.length > 0
+      ? outcome.svgLabels
+      : Array.isArray(outcome.diagramLegend)
+        ? outcome.diagramLegend
+        : [];
   let labelCounter = 0;
   const processedSvg = rawSvg.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/gi, (_full, attrs: string, inner: string) => {
     const lIdx = labelCounter++;
     const cleanAttrs = attrs
       .replace(/\s*data-svg\s*=\s*["'][^"']*["']/gi, '')
       .replace(/\s*data-svg-outcome-label\s*=\s*["'][^"']*["']/gi, '');
-    const localizedLabel = outcomeLabels[lIdx] !== undefined ? escapeHtml(String(outcomeLabels[lIdx])) : inner;
+    let localizedLabel = inner;
+    if (outcomeLabels[lIdx] !== undefined) {
+      localizedLabel = escapeHtml(String(outcomeLabels[lIdx]));
+    } else if (locale !== 'ko' && /[가-힣]/.test(inner)) {
+      localizedLabel = '';
+    }
     return `<text data-svg="outcome" data-svg-outcome-label="${lIdx}"${cleanAttrs}>${localizedLabel}</text>`;
   });
 
@@ -37,7 +47,7 @@ export function renderOutcomePreview(
     );
     visualContent = `
       <div class="w-full flex flex-col items-center gap-3">
-        <img src="/images/${outcome.imageFileName}" width="1024" height="572" decoding="async" alt="${escapeHtml(String(outcome.title || ''))}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';} if(this.nextElementSibling && this.nextElementSibling.nextElementSibling){this.nextElementSibling.nextElementSibling.style.display='none';}" />
+        <img src="/images/${outcome.imageFileName}" width="1024" height="572" fetchpriority="high" decoding="async" alt="${escapeHtml(String(outcome.title || ''))}" class="max-w-2xl w-full h-auto border border-[#333] bg-[#0b0d10] shadow-lg object-contain select-none" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';} if(this.nextElementSibling && this.nextElementSibling.nextElementSibling){this.nextElementSibling.nextElementSibling.style.display='none';}" />
         ${processedSvg ? `<div style="display:none;" class="w-full items-center justify-center [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : '<div style="display:none;"></div>'}
         ${legendHtml}
       </div>

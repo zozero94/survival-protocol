@@ -38,5 +38,5 @@ export function isSafeAssetFileName(name?: string): boolean {
  */
 export function isSafeHref(url: string): boolean {
   if (!url || typeof url !== 'string') return false;
-  return /^(?:https?:\/\/|\/(?!\/)|#)/i.test(url.trim());
+  return /^(?:https?:\/\/|\/(?![\/\\])|#)/i.test(url.trim());
 }

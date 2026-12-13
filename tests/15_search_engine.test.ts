@@ -81,6 +81,12 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     const rawBytes = Buffer.byteLength(JSON.stringify(masterProtocols));
     const slimBytes = Buffer.byteLength(JSON.stringify(slimDocs));
     assert.ok(slimBytes < rawBytes * 0.75, `슬림 인덱스(${slimBytes}B)는 원본(${rawBytes}B) 대비 25% 이상 절감되어야 함`);
+
+    // 비한국어 로케일 URL도 ?lang= 대신 하위 경로(/en/protocol-XX, /zh-tw/protocol-XX)를 사용해야 함
+    const enDocs = SearchService.buildSlimIndex(masterProtocols, 'en');
+    const zhDocs = SearchService.buildSlimIndex(masterProtocols, 'zh-TW');
+    assert.ok(enDocs.every((d) => /^\/en\/protocol-\d+$/.test(d.url)), '영문 검색 URL은 /en/protocol-XX 형식이어야 함');
+    assert.ok(zhDocs.every((d) => /^\/zh-tw\/protocol-\d+$/.test(d.url)), '번체 검색 URL은 /zh-tw/protocol-XX 형식이어야 함');
   });
 
   // =========================================================================

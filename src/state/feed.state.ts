@@ -5,8 +5,8 @@ import { escapeJsonForScript } from '../utils/sanitize.util.ts';
 
 /**
  * [State / ViewModel Layer]
- * 인덱스 피드 페이지의 5개 단위 페이징, 7대 카테고리 필터링, 5종 전술 정렬 및
- * 7개국어 0.01초 무새로고침 핫스왑을 제어하는 클라이언트 런타임 스크립트
+ * 인덱스 피드 페이지의 5개 단위 페이징, 5대 분과 카테고리 필터링, 5종 전술 정렬 및
+ * Subdirectory SSG 기반 경로·UI 상태를 제어하는 클라이언트 런타임 스크립트
  */
 export function getFeedRuntimeScript(): string {
   const validCategoriesJson = escapeJsonForScript(FEED_CATEGORY_KEYS);
@@ -29,6 +29,14 @@ export function getFeedRuntimeScript(): string {
       var currentLang = 'ko';
       var isSortMenuOpen = false;
       var lastRenderedOrderKey = '';
+      var FEED_INDEX_PATH_MAP = { ko: '/', en: '/en', ja: '/ja', es: '/es', de: '/de', pt: '/pt', 'zh-TW': '/zh-tw' };
+
+      function getCanonicalFeedBasePath(loc) {
+        if (loc && Object.prototype.hasOwnProperty.call(FEED_INDEX_PATH_MAP, loc)) {
+          return FEED_INDEX_PATH_MAP[loc];
+        }
+        return '/';
+      }
 
       var allCards = Array.from(document.querySelectorAll('[data-protocol-card]'));
       var feedContainer = document.getElementById('protocol-feed-container');
@@ -186,7 +194,7 @@ export function getFeedRuntimeScript(): string {
             params.delete('page');
           }
           var qs = params.toString();
-          var nextUrl = (window.location.pathname || '/') + (qs ? '?' + qs : '') + (window.location.hash || '');
+          var nextUrl = getCanonicalFeedBasePath(currentLang) + (qs ? '?' + qs : '') + (window.location.hash || '');
           window.history.replaceState(null, '', nextUrl);
         } catch (e) {}
       }
@@ -210,7 +218,7 @@ export function getFeedRuntimeScript(): string {
         if (!text) return '';
         var safe = escapeFeedHtml(text);
         var withLinks = safe.replace(/\\\[([^\\\]]+)\\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-          var safeUrl = (/^(?:https?:\\/\\/|\\/(?!\\/)|#)/i.test(url)) ? url : '#';
+          var safeUrl = (/^(?:https?:\\/\\/|\\/(?![\\/\\\\])|#)/i.test(url)) ? url : '#';
           return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
         });
         return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
@@ -325,10 +333,7 @@ export function getFeedRuntimeScript(): string {
         }
 
         function getFeedBasePath() {
-          var rawPath = (window.location && window.location.pathname) || '/';
-          var clean = rawPath.replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
-          if (clean.length > 1) clean = clean.replace(/\\/+$/, '');
-          return clean;
+          return getCanonicalFeedBasePath(currentLang);
         }
 
         function buildFeedPageHref(pageNum) {
@@ -584,12 +589,12 @@ export function getFeedRuntimeScript(): string {
           currentPage = pageParam;
         }
       } catch (e) {}
-      applySortUI(currentSort);
-      updateFeed();
       var initLang = detectInitialFeedLocale();
       currentLang = initLang || 'ko';
       var curDocLang = (document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko';
-      if (initLang && window.__FEED_PROTOCOLS__ && window.__FEED_PROTOCOLS__[initLang] && initLang !== curDocLang) {
+      applySortUI(currentSort);
+      updateFeed();
+      if (initLang && window.__FEED_PROTOCOLS__ && Object.prototype.hasOwnProperty.call(window.__FEED_PROTOCOLS__, initLang) && initLang !== curDocLang) {
         switchFeedLocale(initLang);
       } else {
         document.documentElement.removeAttribute('data-fouc');
@@ -597,6 +602,45 @@ export function getFeedRuntimeScript(): string {
       setTimeout(function () {
         document.documentElement.removeAttribute('data-fouc');
       }, 150);
+
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function (d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function () {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
     })();
   `.trim();
 }

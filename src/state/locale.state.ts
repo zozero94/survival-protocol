@@ -15,10 +15,10 @@ export function getLocaleRuntimeScript(): string {
     var LOCALE_SLUGS_CLIENT = { ko: '', en: 'en', ja: 'ja', es: 'es', de: 'de', pt: 'pt', 'zh-TW': 'zh-tw' };
 
     function buildLocalizedPathClient(targetLocale) {
+      if (!targetLocale || !Object.prototype.hasOwnProperty.call(LOCALE_SLUGS_CLIENT, targetLocale)) return '/';
       var slug = LOCALE_SLUGS_CLIENT[targetLocale];
-      if (slug === undefined) return '/';
       var rawPath = (window.__PROTOCOL_BASE_PATH__) || (window.location && window.location.pathname) || '/';
-      var cleanPath = String(rawPath).replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
+      var cleanPath = String(rawPath).replace(/\\/index\\.html$/i, '').replace(/\\.html$/i, '') || '/';
       if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\\/+$/, '');
       cleanPath = cleanPath.replace(/^\\/(en|ja|es|de|pt|zh-tw)(?=\\/|$)/i, '') || '/';
       if (/^\\/(about|privacy|terms|contact)$/i.test(cleanPath)) return cleanPath;
@@ -28,7 +28,7 @@ export function getLocaleRuntimeScript(): string {
 
     function detectInitialLocale() {
       ${CLIENT_LOCALE_DETECTOR_BODY}
-      return (lang && window.__PROTOCOLS__ && window.__PROTOCOLS__[lang]) ? lang : ((document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko');
+      return (lang && window.__PROTOCOLS__ && Object.prototype.hasOwnProperty.call(window.__PROTOCOLS__, lang)) ? lang : ((document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko');
     }
 
     function escapeClientHtml(str) {
@@ -45,7 +45,7 @@ export function getLocaleRuntimeScript(): string {
       if (!text) return '';
       var safe = escapeClientHtml(text);
       var withLinks = safe.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-        var safeUrl = (/^(?:https?:\\/\\/|\\/(?!\\/)|#)/i.test(url)) ? url : '#';
+        var safeUrl = (/^(?:https?:\\/\\/|\\/(?![\\/\\\\])|#)/i.test(url)) ? url : '#';
         return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
       });
       return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
@@ -146,10 +146,20 @@ export function getLocaleRuntimeScript(): string {
      */
     function switchLocale(targetLocale) {
       try {
-        var proto = window.__PROTOCOLS__ && window.__PROTOCOLS__[targetLocale];
-        var ui = window.__UI_STRINGS__ && window.__UI_STRINGS__[targetLocale];
+        var hasProto = Boolean(
+          targetLocale &&
+          window.__PROTOCOLS__ &&
+          Object.prototype.hasOwnProperty.call(window.__PROTOCOLS__, targetLocale)
+        );
+        var proto = hasProto ? window.__PROTOCOLS__[targetLocale] : null;
+        var hasUi = Boolean(
+          targetLocale &&
+          window.__UI_STRINGS__ &&
+          Object.prototype.hasOwnProperty.call(window.__UI_STRINGS__, targetLocale)
+        );
+        var ui = hasUi ? window.__UI_STRINGS__[targetLocale] : null;
         if (!proto) {
-          if (LOCALE_SLUGS_CLIENT[targetLocale] !== undefined && window.location) {
+          if (targetLocale && Object.prototype.hasOwnProperty.call(LOCALE_SLUGS_CLIENT, targetLocale) && window.location) {
             window.location.href = buildLocalizedPathClient(targetLocale);
             return;
           }
@@ -381,5 +391,46 @@ export function getLocaleRuntimeScript(): string {
         document.documentElement.removeAttribute('data-fouc');
       }
     }
+
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
   `.trim();
 }

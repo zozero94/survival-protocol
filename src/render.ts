@@ -2,7 +2,6 @@ import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
 import {
   CLIENT_LOCALE_DETECTOR_BODY,
-  LOCALE_HREFLANG,
   getLocalizedPath,
 } from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
@@ -21,11 +20,11 @@ import {
   renderCrosslinkPopover,
   renderFooter,
 } from './components/index.ts';
-import { SITE_META, PWA_PATHS, SEO_CONFIG, ADSENSE_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
+import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService } from './services/seo.service.ts';
 import { escapeHtml, escapeJsonForScript, isSafeAssetFileName } from './utils/sanitize.util.ts';
 import { PROTOCOL_FAQS } from './content/protocol-faqs.ts';
-import { SearchService, type SearchDocument } from './services/search.service.ts';
+import type { SearchDocument } from './services/search.service.ts';
 import {
   getThemeRuntimeScript,
   getChecklistRuntimeScript,
@@ -38,9 +37,8 @@ import {
 } from './state/index.ts';
 
 /**
- * [Canonical Page Template Renderer with Header-based i18n Hot-Swapping]
- * 모든 다국어 데이터셋을 결합하여, 브라우저 헤더 자동 감지 및 0.01초 무새로고침 핫스왑을 지원하는
- * 단일 정규 웹 페이지(Single Canonical Page) 컴파일러
+ * [Subdirectory SSG Protocol Page Renderer]
+ * 7개국어 하위 경로별 독립 정적 HTML 상세 교범 컴파일러 (Single Locale Embedding)
  */
 export function renderCanonicalProtocolPage(
   protocolsMap: Partial<Record<SupportedLocale, Protocol>>,
@@ -48,22 +46,16 @@ export function renderCanonicalProtocolPage(
   defaultLocale: SupportedLocale = 'ko',
   nextProtocolTitle?: string,
   nextProtocolHref: string = '/',
-  searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {}
+  _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {}
 ): string {
   const rawMaster = protocolsMap[defaultLocale] || Object.values(protocolsMap)[0];
   if (!rawMaster) {
     throw new Error('프로토콜 데이터셋이 비어 있습니다.');
   }
-  const clonedMap: typeof protocolsMap = {};
-  for (const [k, p] of Object.entries(protocolsMap)) {
-    if (p) {
-      clonedMap[k as SupportedLocale] = {
-        ...p,
-        steps: Array.isArray(p.steps) ? p.steps.map((s) => ({ ...s })) : p.steps,
-      };
-    }
-  }
-  const master = clonedMap[defaultLocale] || Object.values(clonedMap)[0]!;
+  const master: Protocol = {
+    ...rawMaster,
+    steps: Array.isArray(rawMaster.steps) ? rawMaster.steps.map((s) => ({ ...s })) : rawMaster.steps,
+  };
 
   // 마스터 프로토콜의 FAQ 기본값(PROTOCOL_FAQS)을 master.faqs에 확정 연결
   const defaultFaqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
@@ -71,10 +63,9 @@ export function renderCanonicalProtocolPage(
     master.faqs = defaultFaqs;
   }
 
-  // 마스터(또는 svgLabels가 비어있는 로케일)의 step.svgLabels를 원본 SVG <text>에서 자동 추출·보강
-  for (const proto of Object.values(clonedMap)) {
-    if (!proto || !Array.isArray(proto.steps)) continue;
-    for (const step of proto.steps) {
+  // svgLabels가 비어있는 스텝은 원본 SVG <text>에서 자동 추출·보강
+  if (Array.isArray(master.steps)) {
+    for (const step of master.steps) {
       if (!Array.isArray(step.svgLabels) || step.svgLabels.length === 0) {
         const rawSvg = (step.svgFileName ? svgsMap[step.svgFileName] : '') || step.svgCode || '';
         if (rawSvg) {
@@ -96,13 +87,6 @@ export function renderCanonicalProtocolPage(
         }
       }
     }
-  }
-
-  // 검색 전용 인메모리 슬림 인덱스 준비 (100% 오프라인 지원)
-  const resolvedSearchDocs = { ...searchDocsByLocale };
-  if (!resolvedSearchDocs[defaultLocale] || resolvedSearchDocs[defaultLocale]!.length === 0) {
-    const list = Object.values(clonedMap).filter(Boolean) as Protocol[];
-    resolvedSearchDocs[defaultLocale] = SearchService.buildSlimIndex(list, defaultLocale);
   }
 
   const locale: SupportedLocale = defaultLocale;
@@ -327,7 +311,7 @@ ${faqJsonLd}
   <script src="/assets/ui-strings.js"></script>
   <script>
     // 1. 해당 언어 데이터셋 인메모리 임베딩 (Subdirectory SSG 경량 SSOT)
-    window.__PROTOCOLS__ = ${escapeJsonForScript({ [locale]: clonedMap[locale] || master })};
+    window.__PROTOCOLS__ = ${escapeJsonForScript({ [locale]: master })};
     window.__PROTOCOL_ID__ = ${escapeJsonForScript(master.protocolId)};
     window.__PROTOCOL_LOCALE__ = ${escapeJsonForScript(locale)};
     window.__PROTOCOL_BASE_PATH__ = ${escapeJsonForScript(basePath)};
@@ -348,10 +332,7 @@ ${faqJsonLd}
       if (!target) return;
       var action = target.getAttribute('data-action');
 
-      if (action === 'switch-locale') {
-        var lang = target.getAttribute('data-locale-btn');
-        switchLocale(lang);
-      } else if (action === 'toggle-theme') {
+      if (action === 'toggle-theme') {
         toggleTheme();
       } else if (action === 'save-offline') {
         saveOfflineManual();

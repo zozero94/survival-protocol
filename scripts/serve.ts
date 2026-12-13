@@ -37,6 +37,14 @@ const server = http.createServer((req, res) => {
 
   let filePath = path.join(publicDir, reqPath);
 
+  // If path maps to a directory (e.g. /en, /ja), resolve its index.html
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    const dirIndex = path.join(filePath, 'index.html');
+    if (fs.existsSync(dirIndex)) {
+      filePath = dirIndex;
+    }
+  }
+
   // If path doesn't have extension, try adding .html
   if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
     filePath += '.html';

@@ -68,6 +68,8 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.ok(wranglerConfig.assets.run_worker_first.includes('/en/*'), 'run_worker_first에 /en/*가 포함되어야 함');
     assert.ok(wranglerConfig.assets.run_worker_first.includes('/zh-tw/*'), 'run_worker_first에 /zh-tw/*가 포함되어야 함');
     assert.ok(wranglerConfig.assets.run_worker_first.includes('/'), 'run_worker_first에 /가 포함되어야 함');
+    assert.equal(wranglerConfig.assets.run_worker_first.includes('/sw.js'), false, 'run_worker_first에서 /sw.js를 제외해 무료 정적 서빙해야 함');
+    assert.equal(wranglerConfig.assets.run_worker_first.includes('/manifest.webmanifest'), false, 'run_worker_first에서 /manifest.webmanifest를 제외해 무료 정적 서빙해야 함');
 
     const headersFile = fs.readFileSync(path.resolve('public/_headers'), 'utf-8');
     assert.ok(headersFile.includes('X-Content-Type-Options: nosniff'), 'public/_headers에 보안 헤더가 포함되어야 함');
@@ -84,18 +86,48 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     const esRedir = await worker.fetch(new Request('https://survival-protocol.com/protocol-36?lang=es'), { ASSETS: mockAssets });
     assert.strictEqual(esRedir.status, 301);
     assert.strictEqual(esRedir.headers.get('Location'), '/es/protocol-36');
+    assert.strictEqual(esRedir.headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.strictEqual(esRedir.headers.get('X-Frame-Options'), 'SAMEORIGIN');
 
     const zhRedir = await worker.fetch(new Request('https://survival-protocol.com/?lang=zh-TW'), { ASSETS: mockAssets });
     assert.strictEqual(zhRedir.status, 301);
     assert.strictEqual(zhRedir.headers.get('Location'), '/zh-tw');
 
+    const zhHantRedir = await worker.fetch(new Request('https://survival-protocol.com/?lang=zh-Hant'), { ASSETS: mockAssets });
+    assert.strictEqual(zhHantRedir.status, 301);
+    assert.strictEqual(zhHantRedir.headers.get('Location'), '/zh-tw');
+
     const koRedir = await worker.fetch(new Request('https://survival-protocol.com/protocol-36?lang=ko'), { ASSETS: mockAssets });
     assert.strictEqual(koRedir.status, 301);
     assert.strictEqual(koRedir.headers.get('Location'), '/protocol-36');
 
+    const rootKoRedir = await worker.fetch(new Request('https://survival-protocol.com/?lang=ko'), { ASSETS: mockAssets });
+    assert.strictEqual(rootKoRedir.status, 301);
+    assert.strictEqual(rootKoRedir.headers.get('Location'), '/');
+
+    // 프로토타입 체인 오염(?lang=constructor / ?lang=__proto__) 방어 검증
+    for (const protoKey of ['constructor', '__proto__', 'invalid']) {
+      const badLangRedir = await worker.fetch(new Request(`https://survival-protocol.com/?lang=${protoKey}`), { ASSETS: mockAssets });
+      assert.strictEqual(badLangRedir.status, 301);
+      assert.strictEqual(badLangRedir.headers.get('Location'), '/', `?lang=${protoKey}는 루트 /로만 리디렉션되어야 함`);
+    }
+
+    // 언어 접두사가 붙은 정책 페이지(/en/about, /ja/privacy)도 301 통합
+    const enAboutRedir = await worker.fetch(new Request('https://survival-protocol.com/en/about'), { ASSETS: mockAssets });
+    assert.strictEqual(enAboutRedir.status, 301);
+    assert.strictEqual(enAboutRedir.headers.get('Location'), '/about');
+
     const polRedir = await worker.fetch(new Request('https://survival-protocol.com/about?lang=en'), { ASSETS: mockAssets });
     assert.strictEqual(polRedir.status, 301);
     assert.strictEqual(polRedir.headers.get('Location'), '/about');
+
+    const swLangRedir = await worker.fetch(new Request('https://survival-protocol.com/sw.js?lang=en'), { ASSETS: mockAssets });
+    assert.strictEqual(swLangRedir.status, 301);
+    assert.strictEqual(swLangRedir.headers.get('Location'), '/sw.js');
+
+    const doubleSlashRedir = await worker.fetch(new Request('https://survival-protocol.com//en/protocol-01?lang=en'), { ASSETS: mockAssets });
+    assert.strictEqual(doubleSlashRedir.status, 301);
+    assert.strictEqual(doubleSlashRedir.headers.get('Location'), '/en/protocol-01');
 
     const catRedir = await worker.fetch(new Request('https://survival-protocol.com/?cat=FOOD&lang=ja'), { ASSETS: mockAssets });
     assert.strictEqual(catRedir.status, 301);
@@ -132,6 +164,11 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
     const manifestRes = await worker.fetch(new Request('https://survival-protocol.com/manifest.webmanifest'), { ASSETS: mockAssets });
     assert.strictEqual(manifestRes.headers.get('Content-Type'), 'application/manifest+json; charset=utf-8');
+
+    const notOkManifestRes = await worker.fetch(new Request('https://survival-protocol.com/manifest.webmanifest'), {
+      ASSETS: { fetch: async () => new Response('Method Not Allowed', { status: 405 }) },
+    });
+    assert.notStrictEqual(notOkManifestRes.headers.get('Content-Type'), 'application/manifest+json; charset=utf-8', '비-2xx 응답에는 manifest Content-Type을 덮어쓰지 않아야 함');
 
     const targets = ['index.html', 'protocol-01.html', 'en/protocol-36.html', 'zh-tw/index.html', 'about.html'];
     for (const file of targets) {
@@ -289,11 +326,25 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
         const jsonLdBlocks = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((b) => JSON.parse(b[1]));
         const howTo = jsonLdBlocks.find((d) => d['@type'] === 'HowTo');
         const tech = jsonLdBlocks.find((d) => d['@type'] === 'TechArticle');
+        const faq = jsonLdBlocks.find((d) => d['@type'] === 'FAQPage');
         assert.strictEqual(howTo?.url, expectedUrl, `${slug}/protocol-${num} HowTo.url 불일치`);
         assert.strictEqual(tech?.inLanguage, hreflang, `${slug}/protocol-${num} TechArticle.inLanguage 불일치`);
         assert.strictEqual(tech?.mainEntityOfPage?.['@id'], expectedUrl, `${slug}/protocol-${num} TechArticle.@id 불일치`);
+        assert.strictEqual(
+          tech?.publisher?.logo?.url,
+          'https://survival-protocol.com/assets/icon-512.png',
+          `${slug}/protocol-${num} TechArticle publisher.logo.url 불일치`
+        );
+        if (faq) {
+          assert.strictEqual(faq.inLanguage, hreflang, `${slug}/protocol-${num} FAQPage.inLanguage 불일치`);
+        }
       }
     }
+    assert.ok(fs.existsSync(path.resolve('public/assets/icon-512.png')), 'public/assets/icon-512.png 실존 필수');
+    const ja1 = fs.readFileSync(path.resolve('public/ja/protocol-01.html'), 'utf-8');
+    const zh1 = fs.readFileSync(path.resolve('public/zh-tw/protocol-01.html'), 'utf-8');
+    assert.ok(/"totalTime"\s*:\s*"P/.test(ja1), 'ja/protocol-01 HowTo totalTime 누락 금지');
+    assert.ok(/"totalTime"\s*:\s*"P/.test(zh1), 'zh-tw/protocol-01 HowTo totalTime 누락 금지');
   });
 
   it('ads.txt는 구글 공식 AdSense 규격 형식을 만족해야 한다', () => {
@@ -389,8 +440,10 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
         `[${p.protocolId}] 접이식 FAQ 섹션 아코디언이 누락되었습니다.`
       );
 
-      // 2. 가독성을 위해 기본 상태에서 접혀있어야 함 (<details> without open)
-      const detailsMatches = html.match(/<details\b[^>]*>/g) || [];
+      // 2. 가독성을 위해 기본 상태에서 접혀있어야 함 (<details> without open, #faq-section 스코프 한정)
+      const faqSectionStart = html.indexOf('aria-labelledby="faq-section-heading"');
+      const faqSlice = faqSectionStart >= 0 ? html.slice(faqSectionStart, faqSectionStart + 12000) : '';
+      const detailsMatches = faqSlice.match(/<details\b[^>]*>/g) || [];
       assert.ok(detailsMatches.length >= 2, `[${p.protocolId}] 최소 2개 이상의 FAQ 아코디언이 있어야 합니다.`);
       for (const d of detailsMatches) {
         assert.ok(

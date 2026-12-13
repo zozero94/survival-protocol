@@ -5,7 +5,7 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 10;
+export const SW_TEMPLATE_REVISION = 11;
 
 export interface PrecacheEntry {
   url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01')
@@ -44,7 +44,7 @@ export class PwaService {
   /**
    * 캐시 전략
    * - 페이지 이동(navigate): 온라인 시 최신 서버 응답 우선(Network-First) + 오프라인 시 로컬 캐시 즉시 폴백.
-   *   ?lang= 등 쿼리는 클라이언트 상태이므로 캐시 키에서 제거한다.
+   *   ?lang= 요청은 Worker 301 리디렉션(`opaqueredirect`)을 통과시키고 캐시에 저장하지 않는다.
    * - 같은 출처 정적 자원: cache-first (버전 해시로 무효화되므로 안전).
    * - 허용된 외부 CDN/폰트(ALLOWED_EXTERNAL_HOSTS): stale-while-revalidate, opaque 응답 허용.
    * - 그 외 외부 API/텔레메트리(Firebase RTDB, SDK, GA4, AdSense 등): 서비스 워커 가로채기 즉시 바이패스.
@@ -179,10 +179,10 @@ self.addEventListener('fetch', (event) => {
       try {
         if (!url.searchParams.has('lang')) {
           const fresh = await fetchAndStore(cache, key, request, 4000);
-          if (fresh && fresh.ok) return fresh;
+          if (fresh && (fresh.ok || fresh.type === 'opaqueredirect')) return fresh;
         } else {
           const freshRedirect = await fetchWithTimeout(request, 4000);
-          if (freshRedirect && freshRedirect.ok) return freshRedirect;
+          if (freshRedirect && (freshRedirect.ok || freshRedirect.type === 'opaqueredirect')) return freshRedirect;
         }
       } catch (error) {}
       const cached = await matchNavigation(cache, url);

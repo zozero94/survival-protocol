@@ -5,6 +5,7 @@ import {
 import type { SupportedLocale } from '../../i18n/locales.ts';
 import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
+import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderSearchTriggerButton } from '../layout/SearchModal.ts';
 import { renderLanguageDropdownHtml } from '../layout/LanguageSwitcher.ts';
 
@@ -12,7 +13,7 @@ function renderSortOptionButtons(locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   return FEED_SORT_OPTIONS.map((opt, idx) => {
     const isDefault = idx === 0;
-    const defaultLabel = ui[opt.i18nKey];
+    const defaultLabel = escapeHtml(ui[opt.i18nKey] || '');
     const stateClass = isDefault
       ? 'bg-[#2a2a2a] text-white font-bold border-[#303030]'
       : 'text-neutral-400 hover:bg-[#1f1f1f] hover:text-white border-[#252525]';
@@ -37,9 +38,9 @@ function renderSortOptionButtons(locale: SupportedLocale = 'ko'): string {
  */
 export function renderFeedHeader(totalCount: number, locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-  const homePath = getLocalizedPath('/', locale);
+  const homePath = escapeHtml(getLocalizedPath('/', locale));
   const categoryTabs = FEED_CATEGORY_KEYS.map((key, idx) => {
-    const defaultLabel = (ui as unknown as Record<string, string>)[`cat_${key}`] || `[${key}]`;
+    const defaultLabel = escapeHtml((ui as unknown as Record<string, string>)[`cat_${key}`] || `[${key}]`);
     return `
     <a href="${key === 'ALL' ? homePath : `${homePath}?cat=${key}`}"
       data-action="filter-category"
@@ -62,19 +63,19 @@ export function renderFeedHeader(totalCount: number, locale: SupportedLocale = '
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5 min-w-0">
       <div class="flex items-center gap-2">
-        <span data-i18n="feedHeaderTitle" class="font-mono text-xs sm:text-sm font-black tracking-widest text-white uppercase truncate">${ui.feedHeaderTitle}</span>
+        <span data-i18n="feedHeaderTitle" class="font-mono text-xs sm:text-sm font-black tracking-widest text-white uppercase truncate">${escapeHtml(ui.feedHeaderTitle)}</span>
       </div>
       <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-400 truncate">
         <span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-        <span data-i18n="feedCacheActive" class="truncate">${ui.feedCacheActive}</span>
+        <span data-i18n="feedCacheActive" class="truncate">${escapeHtml(ui.feedCacheActive)}</span>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       ${renderLanguageDropdownHtml('/', locale)}
       ${renderSearchTriggerButton(locale)}
       <div class="font-mono text-[11px] text-neutral-400 border border-neutral-800 px-2.5 py-1 hidden md:flex items-center gap-1.5 whitespace-nowrap">
-        <span data-i18n="catalogCountPrefix">${ui.catalogCountPrefix}</span>
-        <span><span class="text-white font-bold">${totalCount}</span><span data-i18n="catalogCountSuffix">${ui.catalogCountSuffix}</span></span>
+        <span data-i18n="catalogCountPrefix">${escapeHtml(ui.catalogCountPrefix)}</span>
+        <span><span class="text-white font-bold">${totalCount}</span><span data-i18n="catalogCountSuffix">${escapeHtml(ui.catalogCountSuffix)}</span></span>
       </div>
     </div>
   </div>
@@ -84,13 +85,13 @@ export function renderFeedHeader(totalCount: number, locale: SupportedLocale = '
 <section class="max-w-5xl mx-auto w-full px-4 sm:px-8 pt-8 pb-4">
   <div class="border-b-2 border-white/20 pb-6">
     <div data-i18n="feedHeroEyebrow" class="font-mono text-[11px] text-neutral-400 tracking-wider mb-2">
-      ${ui.feedHeroEyebrow}
+      ${escapeHtml(ui.feedHeroEyebrow)}
     </div>
     <h1 data-i18n="feedHeroHeadline" class="text-2xl sm:text-3xl md:text-4xl font-black font-mono tracking-tight text-white uppercase leading-snug">
-      ${ui.feedHeroHeadline}
+      ${escapeHtml(ui.feedHeroHeadline)}
     </h1>
     <p data-i18n="feedHeroSubtext" class="text-neutral-400 text-xs sm:text-sm mt-3 max-w-2xl leading-relaxed">
-      ${ui.feedHeroSubtext}
+      ${escapeHtml(ui.feedHeroSubtext)}
     </p>
   </div>
 </section>
@@ -110,8 +111,8 @@ export function renderFeedHeader(totalCount: number, locale: SupportedLocale = '
         aria-expanded="false"
         aria-controls="sort-dropdown-menu"
         class="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 font-mono text-xs uppercase tracking-wider bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-700 hover:border-neutral-500 cursor-pointer transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
-        <span data-i18n="sortPrefix" class="text-neutral-400 text-[10px]">${ui.sortPrefix}</span>
-        <span id="sort-toggle-label" data-i18n="sort_latest">${ui.sort_latest}</span>
+        <span data-i18n="sortPrefix" class="text-neutral-400 text-[10px]">${escapeHtml(ui.sortPrefix)}</span>
+        <span id="sort-toggle-label" data-i18n="sort_latest">${escapeHtml(ui.sort_latest)}</span>
         <span id="sort-toggle-arrow" aria-hidden="true" class="text-[10px] text-neutral-400">▼</span>
       </button>
       <div id="sort-dropdown-menu" role="listbox" aria-labelledby="sort-toggle-btn" class="hidden absolute right-0 top-full mt-1 min-w-[13.5rem] w-max max-w-[calc(100vw-2rem)] bg-[#121212] border border-[#404040] shadow-2xl z-30 flex flex-col font-mono text-xs">${renderSortOptionButtons(locale)}

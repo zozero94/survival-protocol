@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 230개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 231개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -87,7 +87,7 @@ primitive-survival/
 │   ├── site.config.ts           # 사이트 메타데이터, AdSense, PWA, Firebase 경로 설정
 │   ├── i18n/                    # [i18n Layer] 7대 언어 사전 및 무상태 판별 엔진
 │   ├── components/              # [Presentational Layer] 순수 UI 컴포넌트
-│   │   ├── layout/              # Header, StickyActionBar, SearchModal, CrosslinkPopover, Footer
+│   │   ├── layout/              # Header, LanguageSwitcher, StickyActionBar, SearchModal, CrosslinkPopover, Footer
 │   │   ├── feed/                # FeedHeader, ProtocolCard, Pagination
 │   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, CommentSection
 │   ├── state/                   # [State Layer] SSOT 런타임 스크립트 직렬화 (0.01초 핫스왑)
@@ -132,7 +132,7 @@ primitive-survival/
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
 ├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 277종: 7개국어 273 + 정책 4, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 / 230개 테스트 (전수 PASS)
+├── tests/                       # [Quality Audit] 21개 테스트 파일 / 231개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -158,14 +158,14 @@ primitive-survival/
    - 50회 연속 검색 시 평균 5ms 이내의 서브 밀리초 고속 탐색 및 0건 누락 보장.
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
-6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 10`)**:
-   - 한국어 기본 정적 HTML 43종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG 등 **94개 핵심 경로**를 사전 캐시하고, 방문한 외국어 상세 페이지와 `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백과 301 리다이렉트 캐시 오염 차단을 수행합니다(`survival-{hash}`).
+6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 11`)**:
+   - 한국어 기본 정적 HTML 43종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG 등 **94개 핵심 경로**를 사전 캐시하고, 방문한 외국어 상세 페이지와 `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백 및 `opaqueredirect`(301/308) 통과·캐시 오염 차단을 수행합니다(`survival-{hash}`).
 7. **고효율 하이브리드 경제성**:
    - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 230개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 231개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:

@@ -41,7 +41,7 @@ export function renderLanguageDropdownHtml(
       const isCurrent = loc === currentLocale;
       return `<a href="${href}" hreflang="${hreflang}" data-locale-link="${loc}" ${
         isCurrent ? 'aria-current="page"' : ''
-      } class="flex items-center justify-between gap-3 px-3 py-2 min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-[#252525] last:border-b-0 font-mono text-[11px] transition-colors ${
+      } class="flex items-center justify-between gap-3 px-3 py-2 min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-[#252525] last:border-b-0 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a] ${
         isCurrent
           ? 'bg-[#2a2a2a] text-white font-bold'
           : 'text-neutral-300 hover:bg-[#1f1f1f] hover:text-white'
@@ -52,8 +52,8 @@ export function renderLanguageDropdownHtml(
     .join('\n      ');
 
   return `
-<details class="no-print relative group">
-  <summary aria-label="Language" class="list-none cursor-pointer min-h-[44px] sm:min-h-0 px-2.5 py-1 border border-neutral-800 bg-neutral-900 hover:border-neutral-600 text-neutral-300 hover:text-white font-mono text-[11px] uppercase flex items-center gap-1 select-none">
+<details data-lang-switcher="true" class="no-print relative group">
+  <summary aria-label="${escapeHtml(`Language: ${activeCode}`)}" class="list-none cursor-pointer min-h-[44px] sm:min-h-0 px-2.5 py-1 border border-neutral-800 bg-neutral-900 hover:border-neutral-600 text-neutral-300 hover:text-white font-mono text-[11px] uppercase flex items-center gap-1 select-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
     <span>${escapeHtml(activeCode)}</span>
     <span aria-hidden="true" class="text-[9px] text-neutral-400">▾</span>
   </summary>
@@ -78,7 +78,7 @@ export function renderLanguageRailHtml(
       const isCurrent = loc === currentLocale;
       return `<a href="${href}" hreflang="${hreflang}" data-locale-link="${loc}" ${
         isCurrent ? 'aria-current="page"' : ''
-      } class="px-1.5 py-1 sm:py-0.5 text-[10px] font-mono transition-colors ${
+      } class="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-2 py-1 sm:px-1.5 sm:py-0.5 text-[10px] font-mono transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a] ${
         isCurrent
           ? 'bg-white text-black font-bold'
           : 'text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-600'

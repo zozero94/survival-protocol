@@ -71,7 +71,7 @@ test('PWA Suite: buildManifest는 유효한 Web App Manifest JSON을 생성해�
   assert.ok(manifest.icons.some((i: any) => i.type === 'image/png' && i.sizes === '512x512'), '512x512 PNG 아이콘이 등록되어야 합니다.');
 });
 
-test('PWA Suite: 빌드된 public/sw.js 문법 무결성 및 PRECACHE_URLS 디스크 실존 검증', () => {
+test('PWA Suite: 빌드된 public/sw.js 문법 무결성, PRECACHE_URLS 디스크 실존 및 opaqueredirect 리디렉션 통과/오프라인 폴백 실행 검증', async () => {
   const publicDir = path.resolve(import.meta.dirname, '../public');
   const swPath = path.join(publicDir, 'sw.js');
   const swCode = fs.readFileSync(swPath, 'utf-8');
@@ -80,6 +80,9 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성 및 PRECACHE_URLS 디�
   assert.ok(match, 'PRECACHE_URLS 배열이 sw.js에 존재해야 함');
   const urls: string[] = JSON.parse(match[1]);
   assert.ok(urls.length >= 80, `PRECACHE_URLS가 충분히 등록되어야 함 (${urls.length})`);
+  for (const locRoot of ['/en', '/ja', '/es', '/de', '/pt', '/zh-tw']) {
+    assert.ok(urls.includes(locRoot), `PRECACHE_URLS에 외국어 루트 ${locRoot}가 등록되어야 함`);
+  }
   for (const u of urls) {
     const clean = u === '/' ? '/index.html' : u;
     const directPath = path.join(publicDir, clean);
@@ -91,6 +94,58 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성 및 PRECACHE_URLS 디�
       fs.existsSync(dirIndexPath);
     assert.ok(existsAsFile, `PRECACHE 대상 실존 확인 실패: ${u}`);
   }
+
+  // node:vm 기반 opaqueredirect & 오프라인 언어별 폴백 실실행 검증
+  const listeners: Record<string, (ev: any) => void> = {};
+  const cacheStore = new Map<string, any>();
+  cacheStore.set('https://survival-protocol.com/en', { ok: true, status: 200, type: 'basic', body: 'EN_ROOT' });
+  cacheStore.set('https://survival-protocol.com/', { ok: true, status: 200, type: 'basic', body: 'KO_ROOT' });
+  let mockFetchMode: 'opaqueredirect' | 'offline' = 'opaqueredirect';
+  const mockCache = {
+    async match(k: string) { return cacheStore.get(k) || undefined; },
+    async put(k: string, v: any) { cacheStore.set(k, v); },
+  };
+  const swCtx: Record<string, any> = {
+    location: { origin: 'https://survival-protocol.com', href: 'https://survival-protocol.com/sw.js' },
+    caches: { async open() { return mockCache; }, async keys() { return []; }, async delete() { return true; } },
+    addEventListener(name: string, fn: (ev: any) => void) { listeners[name] = fn; },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} },
+    fetch: async () => {
+      if (mockFetchMode === 'offline') throw new Error('offline');
+      return { ok: false, status: 0, type: 'opaqueredirect', clone() { return this; } };
+    },
+    AbortController,
+    URL,
+    Response,
+    Request,
+    Set,
+    setTimeout,
+    clearTimeout,
+  };
+  swCtx.self = swCtx;
+  vm.runInNewContext(swCode, swCtx);
+  assert.ok(typeof listeners.fetch === 'function', 'sw.js fetch 리스너가 등록되어야 함');
+
+  const dispatchNavigate = async (reqUrl: string) => {
+    let respondedPromise: Promise<any> | null = null;
+    listeners.fetch({
+      request: { method: 'GET', mode: 'navigate', url: reqUrl },
+      respondWith(p: Promise<any>) { respondedPromise = p; },
+    });
+    assert.ok(respondedPromise, 'respondWith가 호출되어야 함');
+    return respondedPromise;
+  };
+
+  mockFetchMode = 'opaqueredirect';
+  const langRedirRes = await dispatchNavigate('https://survival-protocol.com/?lang=en');
+  assert.strictEqual(langRedirRes.type, 'opaqueredirect', '?lang=en 301 opaqueredirect를 삼키지 않고 그대로 반환해야 함');
+  const upperRedirRes = await dispatchNavigate('https://survival-protocol.com/zh-TW/protocol-01');
+  assert.strictEqual(upperRedirRes.type, 'opaqueredirect', '/zh-TW/protocol-01 301 opaqueredirect를 그대로 반환해야 함');
+
+  mockFetchMode = 'offline';
+  const enFallback = await dispatchNavigate('https://survival-protocol.com/en/protocol-01');
+  assert.strictEqual(enFallback.body, 'EN_ROOT', '오프라인 미방문 /en/protocol-01 접근 시 /en 루트로 폴백되어야 함');
 });
 
 test('PWA Suite: buildIconSvg는 표준 SVG 문법을 만족해야 한다', () => {

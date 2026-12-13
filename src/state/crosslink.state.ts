@@ -117,7 +117,7 @@ export function getCrosslinkRuntimeScript(): string {
         var labels = getCrosslinkLabels(lang);
 
         if (dom.cardLink) {
-          var targetHref = (doc.url && /^(?:https?:\\/\\/|\\/(?!\\/))/.test(doc.url)) ? doc.url : ('/protocol-' + num);
+          var targetHref = (doc.url && /^(?:https?:\\/\\/|\\/(?![\\/\\\\]))/.test(doc.url)) ? doc.url : ('/protocol-' + num);
           dom.cardLink.setAttribute('href', targetHref);
         }
         if (dom.catEl) dom.catEl.textContent = doc.categoryName || ('[' + doc.category + ']');

@@ -506,7 +506,7 @@ ${nextPlan.stitchMasterPrompt}
     }
   }
 
-  console.log('🎉 [Success] 헤더 감지 기반 다국어 핫스왑 표준 파이프라인 정상 빌드 완료!');
+  console.log('🎉 [Success] 7개국어 Subdirectory SSG 표준 파이프라인 정상 빌드 완료!');
 }
 
 // 직접 CLI로 실행되었을 때만 파이프라인 구동

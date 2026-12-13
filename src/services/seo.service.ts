@@ -146,7 +146,7 @@ ${entries.join('\n')}
   /**
    * 검색 로봇 제어 표준 robots.txt 생성
    * - AdSense Mediapartners-Google 전 경로 허용
-   * - ?sort= / ?cat= 필터링 파라미터 크롤링 차단 (?lang=은 noindex 해독 후 색인 해제를 위해 허용 유지)
+   * - ?sort= / ?cat= 필터링 파라미터 크롤링 차단 (?lang=은 Worker 301 리디렉션 및 폴백 noindex 전달을 위해 허용 유지)
    */
   public static generateRobotsTxt(siteUrl: string = SITE_META.siteUrl): string {
     return `# [SURVIVAL PROTOCOL // ROBOTS.TXT]
@@ -208,7 +208,8 @@ Sitemap: ${siteUrl}/sitemap.xml
     if (!timeRequired) return undefined;
     const primarySegment = String(timeRequired).split('/')[0].trim();
     const outerSegment = primarySegment.replace(/\([^)]*\)/g, ' ').trim();
-    const hasUnit = (txt: string) => /(\d+)\s*(?:일|days?|시간|hours?|hrs?|분|mins?|minutes?|[dhm])(?![a-zA-Z])/i.test(txt);
+    const hasUnit = (txt: string) =>
+      /(\d+)\s*(?:일|日|天|days?|Tage?n?|d[ií]as?|시간|時間|小時|hours?|hrs?|Stunden?|horas?|분|分|分鐘|mins?|minutes?|Minuten?|minutos?|[dhm])(?![a-zA-Z])/i.test(txt);
     let targetSegment = hasUnit(outerSegment) ? outerSegment : primarySegment;
     // "즉각 ... (냉각 3분 + 20~40분)" 같은 경우 총 소요가 괄호 안에만 있으므로 괄호 안 단위를 합산
     const sumMatches = (str: string, re: RegExp): number => {
@@ -219,9 +220,9 @@ Sitemap: ${siteUrl}/sitemap.xml
       }
       return total;
     };
-    const days = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:일|days?\b|d\b)/gi);
-    const hours = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:시간|hours?\b|hrs?\b|h\b)/gi);
-    const mins = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:분|mins?\b|minutes?\b|m\b)/gi);
+    const days = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:일|日|天|days?\b|Tage?n?\b|d[ií]as?\b|d\b)(?![a-zA-Z])/gi);
+    const hours = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:시간|時間|小時|hours?\b|hrs?\b|Stunden?\b|horas?\b|h\b)(?![a-zA-Z])/gi);
+    const mins = sumMatches(targetSegment, /(\d+)(?:\s*[~-]\s*\d+)?\s*(?:분|分|分鐘|mins?\b|minutes?\b|Minuten?\b|minutos?\b|m\b)(?![a-zA-Z])/gi);
     if (days === 0 && hours === 0 && mins === 0) return undefined;
     const extraHours = Math.floor(mins / 60);
     const remMins = mins % 60;
@@ -264,7 +265,8 @@ Sitemap: ${siteUrl}/sitemap.xml
         name: m.name,
       })),
       step: protocol.steps.map((s, idx) => {
-        const hasStepPrefix = /^(?:step\s*\d+\s*[:.]|\d+\s*단계\s*[:.])/i.test(s.title);
+        const hasStepPrefix =
+          /^(?:step\s*\d+\s*[:.]|\d+\s*단계\s*[:.]|schritt\s*\d+\s*[:.]|paso\s*\d+\s*[:.]|passo\s*\d+\s*[:.]|ステップ\s*\d*\s*[:.：]|步驟\s*\d*\s*[:.：]|第\s*\d+\s*步\s*[:.：])/i.test(s.title);
         return {
           '@type': 'HowToStep',
           position: idx + 1,
@@ -321,7 +323,7 @@ Sitemap: ${siteUrl}/sitemap.xml
         url: siteUrl,
         logo: {
           '@type': 'ImageObject',
-          url: `${siteUrl}/icons/icon-512.png`,
+          url: `${siteUrl}/assets/icon-512.png`,
         },
       },
     };
@@ -338,11 +340,14 @@ Sitemap: ${siteUrl}/sitemap.xml
   ): string | null {
     if (!faqs || faqs.length === 0) return null;
     const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-    const causeTag = (ui.faqCauseLabel || '[원인 진단]').replace(/:\s*$/, '');
-    const resTag = (ui.faqResolutionLabel || '[조치 방법]').replace(/:\s*$/, '');
+    const rawCauseTag = (ui.faqCauseLabel || '[원인 진단]').replace(/:\s*$/, '').trim();
+    const rawResTag = (ui.faqResolutionLabel || '[조치 방법]').replace(/:\s*$/, '').trim();
+    const causeTag = /[\]:：]$/.test(rawCauseTag) ? rawCauseTag : `${rawCauseTag}:`;
+    const resTag = /[\]:：]$/.test(rawResTag) ? rawResTag : `${rawResTag}:`;
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
+      inLanguage: LOCALE_HREFLANG[locale],
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: this.stripMarkdown(f.question),

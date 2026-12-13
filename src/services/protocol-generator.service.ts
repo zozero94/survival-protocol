@@ -12,6 +12,7 @@ import { computeProtocolContentHash } from '../utils/protocol-timestamp.ts';
 import { isSafeAssetFileName } from '../utils/sanitize.util.ts';
 import { PlainKoreanEditorService } from './plain-korean-editor.service.ts';
 import { isProtocolCategory, type Protocol, type ProtocolCategory } from '../types/index.ts';
+import { NON_KO_LOCALE_SLUGS } from '../i18n/locales.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -958,13 +959,20 @@ ${instructions}
         }
       }
 
-      // 2-1. 기존 빌드된 public/protocol-NN.html 좀비 파일 제거
+      // 2-1. 기존 빌드된 public/protocol-NN.html 및 6개 외국어 하위 경로 좀비 파일 제거
       const compiledHtmlFile = `protocol-${protoNum}.html`;
       const compiledHtmlPath = path.join(workDir, 'public', compiledHtmlFile);
       if (fs.existsSync(compiledHtmlPath)) {
         fs.unlinkSync(compiledHtmlPath);
       }
       deletedPaths.push(`public/${compiledHtmlFile}`);
+      for (const slug of NON_KO_LOCALE_SLUGS) {
+        const locHtmlPath = path.join(workDir, 'public', slug, compiledHtmlFile);
+        if (fs.existsSync(locHtmlPath)) {
+          fs.unlinkSync(locHtmlPath);
+        }
+        deletedPaths.push(`public/${slug}/${compiledHtmlFile}`);
+      }
 
       // 3. 사이트 재컴파일 & 배포
       await buildSite({ rootDir: workDir, silent: true });
