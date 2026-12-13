@@ -1,4 +1,5 @@
 import type { Material } from '../../types/protocol.types.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { highlightTechnicalTerms } from './StepCard.ts';
@@ -8,8 +9,8 @@ import { highlightTechnicalTerms } from './StepCard.ts';
  * 필수 확보 물자 체크리스트 컴포넌트 (Stitch Modular Materials Checklist)
  * 선언적 data-i18n 및 data-proto-item 속성 100% 탑재
  */
-export function renderChecklist(materials: Material[]): string {
-  const ui = UI_STRINGS.ko;
+export function renderChecklist(materials: Material[], locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const itemsHtml = materials
     .map(
       (m, idx) => `
@@ -19,7 +20,7 @@ export function renderChecklist(materials: Material[]): string {
         <div class="flex justify-between items-center">
           <span id="mat-name-${idx}" data-proto-item="materials" data-proto-prop="name" data-index="${idx}" class="font-bold text-white text-xs sm:text-sm">${escapeHtml(m.name)}</span>
         </div>
-        <div id="mat-desc-${idx}" data-proto-item="materials" data-proto-prop="desc" data-index="${idx}" class="text-[11px] font-sans text-[#aaa] mt-0.5 leading-relaxed">${highlightTechnicalTerms(m.desc)}</div>
+        <div id="mat-desc-${idx}" data-proto-item="materials" data-proto-prop="desc" data-index="${idx}" class="text-[11px] font-sans text-[#aaa] mt-0.5 leading-relaxed">${highlightTechnicalTerms(m.desc, locale)}</div>
       </div>
     </label>
   `

@@ -1,4 +1,6 @@
 import type { ProtocolStep, FieldIdentificationSpec } from '../../types/protocol.types.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { localizeInternalHref } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml, isSafeAssetFileName, isSafeHref } from '../../utils/sanitize.util.ts';
 
@@ -6,12 +8,12 @@ import { escapeHtml, isSafeAssetFileName, isSafeHref } from '../../utils/sanitiz
  * 인라인 볼드(**...**), 중요 수치, 및 프로토콜 간 하이퍼텍스트 링크([텍스트](/protocol-XX))를
  * XSS 안전하게 하이라이트/크로스링크 HTML로 변환합니다.
  */
-export function highlightTechnicalTerms(text: string): string {
+export function highlightTechnicalTerms(text: string, locale: SupportedLocale = 'ko'): string {
   if (!text) return '';
   const safe = escapeHtml(text);
   // 1. [링크 텍스트](/protocol-XX) 인라인 하이퍼텍스트 크로스링크 변환
   const withLinks = safe.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, url) => {
-    const safeUrl = isSafeHref(url) ? url : '#';
+    const safeUrl = isSafeHref(url) ? localizeInternalHref(url, locale) : '#';
     return `<a data-proto="crosslink" href="${safeUrl}" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">${label} ↗</a>`;
   });
 
@@ -31,7 +33,11 @@ export function highlightTechnicalTerms(text: string): string {
  * 번호형 리스트(1. 2. 3...)인 경우 Stitch 다크 브루탈리즘 마이크로 액션 체크리스트 카드로,
  * 일반 서술형인 경우 하이라이트 문단으로 변환합니다.
  */
-export function formatStepDescription(description: string, stepIdx: number): string {
+export function formatStepDescription(
+  description: string,
+  stepIdx: number,
+  locale: SupportedLocale = 'ko'
+): string {
   const lines = description
     .split(/\r?\n/)
     .map(l => l.trim())
@@ -42,7 +48,7 @@ export function formatStepDescription(description: string, stepIdx: number): str
   if (!isNumbered) {
     return `
       <p id="step-desc-${stepIdx}" data-proto-item="steps" data-proto-prop="description" data-index="${stepIdx}" class="text-sm sm:text-base text-[#d1d1d1] leading-[1.75] font-body">
-        ${highlightTechnicalTerms(description)}
+        ${highlightTechnicalTerms(description, locale)}
       </p>
     `.trim();
   }
@@ -72,7 +78,7 @@ export function formatStepDescription(description: string, stepIdx: number): str
         </span>
         <div class="flex-1 text-xs sm:text-sm leading-relaxed space-y-0.5">
           ${actionTitle ? `<div data-proto-item="steps" data-proto-prop="actionTitle" class="text-white font-bold tracking-tight font-sans">${escapeHtml(actionTitle)}</div>` : ''}
-          <div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">${highlightTechnicalTerms(actionDetail)}</div>
+          <div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">${highlightTechnicalTerms(actionDetail, locale)}</div>
         </div>
       </div>
     `.trim();
@@ -88,8 +94,11 @@ export function formatStepDescription(description: string, stepIdx: number): str
 /**
  * 야전 수종/자원 육안 식별 스펙 모듈 렌더링
  */
-export function renderFieldSpecsHtml(fieldSpecs: FieldIdentificationSpec[]): string {
-  const ui = UI_STRINGS.ko;
+export function renderFieldSpecsHtml(
+  fieldSpecs: FieldIdentificationSpec[],
+  locale: SupportedLocale = 'ko'
+): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const gridCols = fieldSpecs.length > 1 ? 'md:grid-cols-2' : '';
   const cards = fieldSpecs
     .map((spec, sIdx) => {
@@ -102,7 +111,7 @@ export function renderFieldSpecsHtml(fieldSpecs: FieldIdentificationSpec[]): str
                 ${escapeHtml(t.label)}
               </div>
               <div data-proto="fieldSpec" class="text-[11px] sm:text-xs text-[#dedede] leading-snug font-sans">
-                ${highlightTechnicalTerms(t.value)}
+                ${highlightTechnicalTerms(t.value, locale)}
               </div>
             </div>
           `.trim()
@@ -192,17 +201,24 @@ export function renderDiagramLegendHtml(
     .join('')}</div>`;
 }
 
-export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, string> = {}): string {
+export function renderStepCards(
+  steps: ProtocolStep[],
+  svgsMap: Record<string, string> = {},
+  locale: SupportedLocale = 'ko'
+): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const cardsHtml = steps
     .map((step, idx) => {
       const rawSvg = (step.svgFileName && svgsMap[step.svgFileName]) || step.svgCode || '';
+      const stepLabels = Array.isArray(step.svgLabels) ? step.svgLabels : [];
       let labelCounter = 0;
-      const processedSvg = rawSvg.replace(/<text\b([^>]*)>/gi, (_full, attrs: string) => {
+      const processedSvg = rawSvg.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/gi, (_full, attrs: string, inner: string) => {
         const lIdx = labelCounter++;
         const cleanAttrs = attrs
           .replace(/\s*data-svg-step\s*=\s*["'][^"']*["']/gi, '')
           .replace(/\s*data-svg-label\s*=\s*["'][^"']*["']/gi, '');
-        return `<text data-svg-step="${idx}" data-svg-label="${lIdx}"${cleanAttrs}>`;
+        const localizedLabel = stepLabels[lIdx] !== undefined ? escapeHtml(String(stepLabels[lIdx])) : inner;
+        return `<text data-svg-step="${idx}" data-svg-label="${lIdx}"${cleanAttrs}>${localizedLabel}</text>`;
       });
 
       let visualContent = '';
@@ -230,12 +246,11 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
         const fieldSpecsBlock = hasFieldSpecs
           ? `
           <div id="step-fieldspecs-${idx}" data-proto-item="steps" data-proto-prop="fieldSpecs" data-index="${idx}" class="mt-3.5 pt-3 border-t border-[#262626]">
-            ${renderFieldSpecsHtml(step.deepDive.fieldSpecs!)}
+            ${renderFieldSpecsHtml(step.deepDive.fieldSpecs!, locale)}
           </div>
           `.trim()
           : '';
 
-        const ui = UI_STRINGS.ko;
         deepDiveHtml = `
         <section class="border border-[#383838] bg-[#0a0a0a] p-3.5 sm:p-4 font-mono text-xs mt-3 relative">
           <div class="flex items-center justify-between border-b border-[#262626] pb-2 mb-2.5">
@@ -251,7 +266,7 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
           </div>
           <div class="space-y-1 font-sans">
             <div data-proto-item="steps" data-proto-prop="deepDiveTitle" data-index="${idx}" class="text-white font-bold text-xs sm:text-sm mb-1">${escapeHtml(step.deepDive.title)}</div>
-            <p data-proto-item="steps" data-proto-prop="deepDiveText" data-index="${idx}" class="text-[#a3a3a3] text-xs leading-relaxed font-sans">${highlightTechnicalTerms(step.deepDive.text)}</p>
+            <p data-proto-item="steps" data-proto-prop="deepDiveText" data-index="${idx}" class="text-[#a3a3a3] text-xs leading-relaxed font-sans">${highlightTechnicalTerms(step.deepDive.text, locale)}</p>
           </div>
           ${fieldSpecsBlock}
         </section>
@@ -264,7 +279,7 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
       <div class="bg-[#111111] border-b border-[#2d2d2d] p-4 text-white">
         <div class="flex items-center justify-between font-mono text-[10px] text-[#a3a3a3] mb-2">
           <span class="border border-[#444] px-1.5 py-0.5 text-white bg-black">
-            <span data-i18n="figurePrefix">${escapeHtml(UI_STRINGS.ko.figurePrefix)}</span>. ${escapeHtml(step.stepNumber)} // ${step.imageFileName ? 'TECHNICAL DIAGRAM' : `<span data-i18n="diagramLabel">${escapeHtml(UI_STRINGS.ko.diagramLabel)}</span>`}
+            <span data-i18n="figurePrefix">${escapeHtml(ui.figurePrefix)}</span>. ${escapeHtml(step.stepNumber)} // ${step.imageFileName ? 'TECHNICAL DIAGRAM' : `<span data-i18n="diagramLabel">${escapeHtml(ui.diagramLabel)}</span>`}
           </span>
         </div>
         <div class="w-full flex items-center justify-center py-3 min-h-[190px] [&>svg]:max-w-[420px] [&>svg]:w-full [&>svg]:h-auto">
@@ -281,13 +296,13 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
           </h3>
         </div>
         
-        ${formatStepDescription(step.description, idx)}
+        ${formatStepDescription(step.description, idx, locale)}
 
         <!-- Monospace Field Note Callout -->
         <div class="border border-[#383838] bg-[#141414] p-3 sm:p-3.5 font-mono text-xs sm:text-sm text-[#bbb] flex gap-2.5 items-start mt-2">
-          <span class="text-white font-bold select-none shrink-0">[<span data-i18n="stepNoteLabel">${escapeHtml(UI_STRINGS.ko.stepNoteLabel)}</span>]</span>
+          <span class="text-white font-bold select-none shrink-0">[<span data-i18n="stepNoteLabel">${escapeHtml(ui.stepNoteLabel)}</span>]</span>
           <div id="step-note-${idx}" data-proto-item="steps" data-proto-prop="actionNote" data-index="${idx}" class="flex-1 leading-relaxed">
-            ${highlightTechnicalTerms(step.actionNote)}
+            ${highlightTechnicalTerms(step.actionNote, locale)}
           </div>
         </div>
 
@@ -301,8 +316,8 @@ export function renderStepCards(steps: ProtocolStep[], svgsMap: Record<string, s
   return `
 <section class="mb-6 space-y-4">
   <div class="flex items-center justify-between border-b border-[#333] pb-2 font-mono text-xs">
-    <h2 id="ui-procedure-title" data-i18n="procedureTitle" class="text-white font-bold tracking-wider">// 순서대로 따라 하기</h2>
-    <span class="text-[11px] text-[#a3a3a3]">1 ~ ${steps.length} <span data-i18n="stepsFlow">단계 순서</span></span>
+    <h2 id="ui-procedure-title" data-i18n="procedureTitle" class="text-white font-bold tracking-wider">${escapeHtml(ui.procedureTitle)}</h2>
+    <span class="text-[11px] text-[#a3a3a3]">1 ~ ${steps.length} <span data-i18n="stepsFlow">${escapeHtml(ui.stepsFlow)}</span></span>
   </div>
   <div>
     ${cardsHtml}

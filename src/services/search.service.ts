@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FEED_CATEGORY_KEYS, type FeedCategoryKey, type Protocol, type ProtocolCategory } from '../types/protocol.types.ts';
 import type { SupportedLocale } from '../i18n/locales.ts';
+import { getLocalizedPath } from '../i18n/locales.ts';
 import { extractChosung, isPureChosung, cleanSearchText } from '../utils/hangul.util.ts';
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
 
@@ -86,7 +87,7 @@ export class SearchService {
   ): SearchDocument[] {
     return protocols.map((p) => {
       const num = p.protocolId.replace(/\D/g, '').padStart(2, '0');
-      const url = locale === 'ko' ? `/protocol-${num}` : `/protocol-${num}?lang=${locale}`;
+      const url = getLocalizedPath(`/protocol-${num}`, locale);
 
       const cleanTitle = cleanSearchText(p.title);
       const cleanSummary = cleanSearchText(p.summary);

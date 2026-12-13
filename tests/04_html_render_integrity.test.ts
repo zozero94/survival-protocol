@@ -72,7 +72,10 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
   test('최종 완성 결과물(Outcome Preview) 도면이 필수 준비물 체크리스트 직전에 배치되어야 한다', () => {
     const html = fs.readFileSync(compiledHtmlPath, 'utf-8');
     assert.ok(html.includes('ui-outcome-title'), '결과물 미리보기 컴포넌트가 렌더링되어야 함');
-    assert.ok(html.includes('data-svg="outcome"') && html.includes('FIG. OUTCOME //'), '초고화질 결과물 SVG가 인라인 탑재되어야 함');
+    assert.ok(
+      html.includes('data-svg="outcome"') && (html.includes('PR-01 OUTCOME //') || html.includes('FIG. OUTCOME //')),
+      '초고화질 결과물 SVG가 인라인 탑재되어야 함'
+    );
     const outcomeIdx = html.indexOf('ui-outcome-title');
     const checklistIdx = html.indexOf('ui-checklist-title');
     assert.ok(outcomeIdx > 0 && checklistIdx > 0 && outcomeIdx < checklistIdx, '결과물 이미지가 필수 준비물 체크리스트 위에 위치해야 함');
@@ -260,6 +263,44 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
 
   test('Option A+ 넘버링 도면(PR-25 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
     assertOptionAProtocolIntegrity('PR-25', 'protocol-25.html', '25-waterless-emergency-dry-toilet', 'pr25', 4, 6);
+  });
+
+  test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 234개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
+    const localeDirs: Array<{ slug: string; htmlLang: string; sampleTitle: string }> = [
+      { slug: 'en', htmlLang: 'en', sampleTitle: 'Natural Water Filter' },
+      { slug: 'ja', htmlLang: 'ja', sampleTitle: '自然浄水器' },
+      { slug: 'es', htmlLang: 'es', sampleTitle: 'Purificador' },
+      { slug: 'de', htmlLang: 'de', sampleTitle: 'Wasserfilter' },
+      { slug: 'pt', htmlLang: 'pt', sampleTitle: 'Filtro' },
+      { slug: 'zh-tw', htmlLang: 'zh-TW', sampleTitle: '天然濾水' },
+    ];
+    let totalHtmlCount = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html')).length;
+
+    for (const { slug, htmlLang } of localeDirs) {
+      const dir = path.join(publicDir, slug);
+      assert.ok(fs.existsSync(dir), `public/${slug} 디렉터리가 생성되어야 함`);
+      const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
+      assert.strictEqual(files.length, 39, `public/${slug} 내 HTML은 index + 38개 프로토콜 = 39개여야 함`);
+      totalHtmlCount += files.length;
+
+      for (const f of ['index.html', 'protocol-01.html', 'protocol-21.html', 'protocol-26.html']) {
+        const html = fs.readFileSync(path.join(dir, f), 'utf-8');
+        assert.ok(html.includes(`<html class="dark" lang="${htmlLang}">`), `${slug}/${f} <html lang="${htmlLang}"> 필수`);
+        assert.equal(/>\s*undefined\s*</.test(html), false, `${slug}/${f} undefined 렌더링 금지`);
+        assert.equal(html.includes('[object Object]'), false, `${slug}/${f} [object Object] 렌더링 금지`);
+        const stripped = html
+          .replace(/<script[\s\S]*?<\/script>/gi, '')
+          .replace(/<style[\s\S]*?<\/style>/gi, '')
+          .replace(/<!--[\s\S]*?-->/g, '');
+        assert.equal(/[가-힣]/.test(stripped), false, `${slug}/${f} 비한국어 페이지 본문/헤드 마크업에 미번역 한글 잔존 금지`);
+      }
+
+      const p14Html = fs.readFileSync(path.join(dir, 'protocol-14.html'), 'utf-8');
+      assert.ok(p14Html.includes(`href="/${slug}/protocol-`), `${slug}/protocol-14.html 인라인 크로스링크는 /${slug}/protocol-XX 경로를 사용해야 함`);
+      assert.ok(p14Html.includes(`data-locale-link="${htmlLang}"`), `${slug}/protocol-14.html 언어 스위처 링크 탑재 확인`);
+    }
+
+    assert.strictEqual(totalHtmlCount, 277, '전체 Subdirectory SSG 정적 HTML 총량은 277개(7+266+4)여야 함');
   });
 
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {

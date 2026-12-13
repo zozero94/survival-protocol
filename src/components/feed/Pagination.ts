@@ -1,9 +1,21 @@
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
+import { UI_STRINGS } from '../../i18n/ui-strings.ts';
+import { escapeHtml } from '../../utils/sanitize.util.ts';
+
 /**
  * [Presentational Component]
  * 5개 단위 페이징(Pagination) 네비게이션 컴포넌트 (Stitch 디자인 1:1 완벽 이식 + 7개국어 data-i18n 바인딩)
  * [←] [01] [02] [→] 버튼 매트릭스 + "기록 1 - 5 / 총 N건" 메타데이터 레이블
  */
-export function renderPagination(currentPage: number, totalPages: number, totalItems: number = 7): string {
+export function renderPagination(
+  currentPage: number,
+  totalPages: number,
+  totalItems: number = 7,
+  locale: SupportedLocale = 'ko'
+): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+  const homePath = escapeHtml(getLocalizedPath('/', locale));
   const prevDisabled = currentPage <= 1;
   const nextDisabled = currentPage >= totalPages;
 
@@ -13,7 +25,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
     const isCurrent = i === currentPage;
     const padNum = String(i).padStart(2, '0');
     pageButtons.push(`
-      <a href="${i === 1 ? '/' : `/?page=${i}`}"
+      <a href="${i === 1 ? homePath : `${homePath}?page=${i}`}"
         data-action="goto-page"
         data-page-target="${i}"
         ${isCurrent ? 'aria-current="page"' : ''}
@@ -31,7 +43,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
   const endIdx = Math.min(currentPage * 5, totalItems);
 
   return `
-<nav id="pagination-nav" aria-label="페이지 탐색" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
+<nav id="pagination-nav" aria-label="${locale === 'ko' ? '페이지 탐색' : 'Pagination'}" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
   <div class="flex items-center gap-1" id="pagination-buttons-bar">
     <!-- 이전 버튼 -->
     <button type="button"
@@ -39,7 +51,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-action="goto-page"
       data-pagination="prev"
       data-page-target="${currentPage - 1}"
-      aria-label="이전 페이지"
+      aria-label="${locale === 'ko' ? '이전 페이지' : 'Previous page'}"
       ${prevDisabled ? 'disabled' : ''}
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         prevDisabled
@@ -60,7 +72,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
       data-action="goto-page"
       data-pagination="next"
       data-page-target="${currentPage + 1}"
-      aria-label="다음 페이지"
+      aria-label="${locale === 'ko' ? '다음 페이지' : 'Next page'}"
       ${nextDisabled ? 'disabled' : ''}
       class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
         nextDisabled
@@ -72,7 +84,7 @@ export function renderPagination(currentPage: number, totalPages: number, totalI
   </div>
 
   <div id="pagination-summary-label" class="text-neutral-400 font-mono text-xs">
-    <span data-i18n="paginationRecordPrefix">기록</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">${startIdx} - ${endIdx}</span> <span data-i18n="paginationTotalPrefix">/ 총</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">${totalItems}</span><span data-i18n="paginationTotalSuffix">건</span>
+    <span data-i18n="paginationRecordPrefix">${escapeHtml(ui.paginationRecordPrefix)}</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">${startIdx} - ${endIdx}</span> <span data-i18n="paginationTotalPrefix">${escapeHtml(ui.paginationTotalPrefix)}</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">${totalItems}</span><span data-i18n="paginationTotalSuffix">${escapeHtml(ui.paginationTotalSuffix)}</span>
   </div>
 </nav>
   `.trim();

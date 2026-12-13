@@ -61,7 +61,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
         aria-expanded="false"
         aria-autocomplete="list"
         aria-controls="search-results-list"
-        aria-label="생존 교범 검색"
+        aria-label="${locale === 'ko' ? '생존 교범 검색' : 'Search Protocols'}"
         autocomplete="off"
         autocorrect="off"
         spellcheck="false"
@@ -73,7 +73,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
         <button
           type="button"
           id="search-clear-btn"
-          aria-label="검색어 지우기"
+          aria-label="${locale === 'ko' ? '검색어 지우기' : 'Clear search'}"
           class="hidden min-h-[44px] sm:min-h-0 px-2 py-0.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
           title="Clear">
           ✕
@@ -130,7 +130,7 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
       </div>
 
       <!-- 동적 검색 결과 카드 컨테이너 -->
-      <div id="search-results-list" role="listbox" aria-label="검색 결과" class="flex flex-col gap-1.5"></div>
+      <div id="search-results-list" role="listbox" aria-label="${locale === 'ko' ? '검색 결과' : 'Search Results'}" class="flex flex-col gap-1.5"></div>
     </div>
 
     <!-- 하단 퀵 내비게이션 안내 바 -->
@@ -151,16 +151,17 @@ export function renderSearchModal(locale: SupportedLocale = 'ko'): string {
 /**
  * 상단 헤더에 배치할 검색 트리거 버튼 마크업 생성
  */
-export function renderSearchTriggerButton(): string {
+export function renderSearchTriggerButton(locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   return `
 <button
   type="button"
   data-action="open-search"
-  aria-label="생존 교범 검색"
+  aria-label="${locale === 'ko' ? '생존 교범 검색' : 'Search Protocols'}"
   class="flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-xs font-mono text-neutral-300 hover:text-white bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-600 transition-colors shrink-0 cursor-pointer"
   title="Search (Cmd+K / /)">
   <span aria-hidden="true" class="text-neutral-400 text-[11px]">🔍</span>
-  <span data-i18n="searchBtn" class="hidden sm:inline">[검색]</span>
+  <span data-i18n="searchBtn" class="hidden sm:inline">${ui.searchBtn}</span>
   <kbd class="hidden md:inline-block px-1 py-0.2 text-[9px] text-neutral-400 bg-neutral-950 border border-neutral-800">
     ⌘K
   </kbd>

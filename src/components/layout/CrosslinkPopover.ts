@@ -1,3 +1,7 @@
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { UI_STRINGS } from '../../i18n/ui-strings.ts';
+import { escapeHtml } from '../../utils/sanitize.util.ts';
+
 /**
  * [Presentational Layer]
  * Stitch 다크 브루탈리즘 택티컬 호버 프리뷰 팝오버 (Tactical Cross-Link Preview Card)
@@ -5,12 +9,13 @@
  *   대상 프로토콜의 16:9 대표 썸네일 도면/실사, 카테고리, 소요 시간, 제목, 2줄 핵심 요약, 주요 준비물을
  *   즉시 플로팅 HUD 카드로 표시합니다.
  */
-export function renderCrosslinkPopover(): string {
+export function renderCrosslinkPopover(locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   return `
     <div
       id="tactical-crosslink-popover"
       role="region"
-      aria-label="연관 생존 교범 미리보기"
+      aria-label="${locale === 'ko' ? '연관 생존 교범 미리보기' : 'Related Protocol Preview'}"
       aria-hidden="true"
       class="no-print fixed z-[95] hidden opacity-0 pointer-events-none w-[320px] sm:w-[356px] bg-[#0a0a0a] border border-[#fde68a] shadow-[0_20px_50px_rgba(0,0,0,0.95)] transition-opacity duration-75 select-none"
       style="border-radius: 0px;"
@@ -71,7 +76,7 @@ export function renderCrosslinkPopover(): string {
             id="popover-cta"
             data-i18n="crosslinkCta"
             class="text-[#fde68a] font-bold flex-shrink-0 tracking-wider uppercase group-hover:underline"
-          >교범 보기 ↗</span>
+          >${escapeHtml(ui.crosslinkCta)}</span>
         </div>
       </a>
     </div>

@@ -1,6 +1,10 @@
 import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
-import { CLIENT_LOCALE_DETECTOR_BODY } from './i18n/locales.ts';
+import {
+  CLIENT_LOCALE_DETECTOR_BODY,
+  LOCALE_HREFLANG,
+  getLocalizedPath,
+} from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
 import {
   renderHeader,
@@ -101,19 +105,25 @@ export function renderCanonicalProtocolPage(
     resolvedSearchDocs[defaultLocale] = SearchService.buildSlimIndex(list, defaultLocale);
   }
 
-  const headerHtml = renderHeader(master.category, master.title, defaultLocale);
-  const searchModalHtml = renderSearchModal(defaultLocale);
-  const crosslinkPopoverHtml = renderCrosslinkPopover();
-  const heroHtml = renderHeroSection(master);
-  const outcomeHtml = master.outcome ? renderOutcomePreview(master.outcome, svgsMap) : '';
-  const checklistHtml = renderChecklist(master.materials);
-  const stepCardsHtml = renderStepCards(master.steps, svgsMap);
-  const fatalHtml = renderFatalWarning(master.fatalMistake);
+  const locale: SupportedLocale = defaultLocale;
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+  const protoNum = master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
+  const basePath = `/protocol-${protoNum}`;
+  const localizedPath = getLocalizedPath(basePath, locale);
+
+  const headerHtml = renderHeader(master.category, master.title, locale, basePath);
+  const searchModalHtml = renderSearchModal(locale);
+  const crosslinkPopoverHtml = renderCrosslinkPopover(locale);
+  const heroHtml = renderHeroSection(master, locale);
+  const outcomeHtml = master.outcome ? renderOutcomePreview(master.outcome, svgsMap, locale) : '';
+  const checklistHtml = renderChecklist(master.materials, locale);
+  const stepCardsHtml = renderStepCards(master.steps, svgsMap, locale);
+  const fatalHtml = renderFatalWarning(master.fatalMistake, locale);
   const faqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
-  const faqHtml = renderFaqSection(faqs);
-  const referenceSafetyHtml = renderReferenceSafetySection(master.category, defaultLocale);
-  const commentSectionHtml = renderCommentSection(defaultLocale);
-  const faqJsonLd = SeoService.generateFaqJsonLd(faqs);
+  const faqHtml = renderFaqSection(faqs, locale);
+  const referenceSafetyHtml = renderReferenceSafetySection(master.category, locale);
+  const commentSectionHtml = renderCommentSection(locale);
+  const faqJsonLd = SeoService.generateFaqJsonLd(faqs, locale);
 
   const firstFieldSpecImg = master.steps
     .flatMap((s) => s.deepDive?.fieldSpecs || [])
@@ -125,13 +135,36 @@ export function renderCanonicalProtocolPage(
   const ogImagePath = resolvedImageFile ? `/images/${resolvedImageFile}` : SEO_CONFIG.defaultOgImage;
   const isDefaultOg = ogImagePath === SEO_CONFIG.defaultOgImage;
   const fullOgImageUrl = `${SITE_META.siteUrl}${ogImagePath}`;
-  const articleJsonLd = SeoService.generateArticleJsonLd(master, SITE_META.siteUrl, fullOgImageUrl);
-  const actionHtml = renderStickyActionBar(nextProtocolTitle || master.nextProtocolTitle, nextProtocolHref);
+  const articleJsonLd = SeoService.generateArticleJsonLd(master, SITE_META.siteUrl, fullOgImageUrl, locale);
+  const resolvedNextHref = nextProtocolHref === '/' ? getLocalizedPath('/', locale) : nextProtocolHref;
+  const actionHtml = renderStickyActionBar(nextProtocolTitle || master.nextProtocolTitle, resolvedNextHref, locale);
 
-  const cleanProtoUrl = `${SITE_META.siteUrl}/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}`;
+  const cleanProtoUrl = `${SITE_META.siteUrl}${localizedPath}`;
   const plainDesc = SeoService.stripMarkdown(master.summary);
   const metaDesc = SeoService.truncateMetaDescription(plainDesc, 155);
-  const safeTitleTag = `${SITE_META.shortName} // ${master.title}`;
+  const brandShortClean =
+    locale === 'ko'
+      ? SITE_META.shortName
+      : (ui.brandShort || SITE_META.shortName).replace(/^\[|\]$/g, '').trim();
+  const brandLongClean =
+    locale === 'ko'
+      ? SITE_META.name
+      : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
+  const safeTitleTag = `${brandShortClean} // ${master.title}`;
+  const metaKeywords =
+    locale === 'ko'
+      ? `${master.title}, 재난에서 살아남기, 비상대처, 비상사태, ${master.category}, survival protocol`
+      : `${master.title}, ${ui.brandArchive}, ${master.category}, survival protocol`;
+  const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
+    ko: 'ko_KR',
+    en: 'en_US',
+    ja: 'ja_JP',
+    es: 'es_ES',
+    de: 'de_DE',
+    pt: 'pt_BR',
+    'zh-TW': 'zh_TW',
+  };
+  const ogLocale = OG_LOCALE_MAP[locale] || 'ko_KR';
 
   const themeScript = getThemeRuntimeScript();
   const checklistScript = getChecklistRuntimeScript();
@@ -143,23 +176,24 @@ export function renderCanonicalProtocolPage(
   const commentScript = getCommentRuntimeScript();
 
   return `<!DOCTYPE html>
-<html class="dark" lang="${escapeHtml(defaultLocale)}">
+<html class="dark" lang="${escapeHtml(locale)}">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
   <title data-proto="title">${escapeHtml(safeTitleTag)}</title>
   <meta name="description" content="${escapeHtml(metaDesc)}">
-  <meta name="keywords" content="${escapeHtml(master.title)}, 재난에서 살아남기, 비상대처, 비상사태, ${escapeHtml(master.category)}, survival protocol">
+  <meta name="keywords" content="${escapeHtml(metaKeywords)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(cleanProtoUrl)}">
-  ${SeoService.renderHreflangTags(`/protocol-${master.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}`)}
+  ${SeoService.renderHreflangTags(basePath)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
-  <meta property="og:site_name" content="${escapeHtml(SITE_META.name)}">
+  <meta property="og:locale" content="${escapeHtml(ogLocale)}">
+  <meta property="og:site_name" content="${escapeHtml(brandLongClean)}">
   <meta property="og:title" content="${escapeHtml(safeTitleTag)}">
   <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:type" content="article">
@@ -180,7 +214,7 @@ ${isDefaultOg ? `  <meta property="og:image:width" content="1200">\n  <meta prop
 
   <!-- Schema.org JSON-LD HowTo Structured Data -->
   <script type="application/ld+json">
-${SeoService.generateJsonLd(master, SITE_META.siteUrl, fullOgImageUrl)}
+${SeoService.generateJsonLd(master, SITE_META.siteUrl, fullOgImageUrl, locale)}
   </script>
   <!-- Schema.org JSON-LD TechArticle Structured Data -->
   <script type="application/ld+json" id="article-json-ld">
@@ -284,7 +318,7 @@ ${faqJsonLd}
     ${commentSectionHtml}
   </main>
 
-  ${renderFooter('protocol', defaultLocale)}
+  ${renderFooter('protocol', locale, basePath)}
 
   ${actionHtml}
 
@@ -292,9 +326,11 @@ ${faqJsonLd}
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    // 1. 다국어 데이터셋 인메모리 임베딩 (Single Source of Truth)
-    window.__PROTOCOLS__ = ${escapeJsonForScript(clonedMap)};
+    // 1. 해당 언어 데이터셋 인메모리 임베딩 (Subdirectory SSG 경량 SSOT)
+    window.__PROTOCOLS__ = ${escapeJsonForScript({ [locale]: clonedMap[locale] || master })};
     window.__PROTOCOL_ID__ = ${escapeJsonForScript(master.protocolId)};
+    window.__PROTOCOL_LOCALE__ = ${escapeJsonForScript(locale)};
+    window.__PROTOCOL_BASE_PATH__ = ${escapeJsonForScript(basePath)};
 
     // 2. State Layer 직렬화 런타임 스크립트 실행
     ${themeScript}

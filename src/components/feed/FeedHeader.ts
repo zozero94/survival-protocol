@@ -2,13 +2,17 @@ import {
   FEED_CATEGORY_KEYS,
   FEED_SORT_OPTIONS,
 } from '../../types/protocol.types.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { renderSearchTriggerButton } from '../layout/SearchModal.ts';
+import { renderLanguageDropdownHtml } from '../layout/LanguageSwitcher.ts';
 
-function renderSortOptionButtons(): string {
+function renderSortOptionButtons(locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   return FEED_SORT_OPTIONS.map((opt, idx) => {
     const isDefault = idx === 0;
-    const defaultLabel = UI_STRINGS.ko[opt.i18nKey];
+    const defaultLabel = ui[opt.i18nKey];
     const stateClass = isDefault
       ? 'bg-[#2a2a2a] text-white font-bold border-[#303030]'
       : 'text-neutral-400 hover:bg-[#1f1f1f] hover:text-white border-[#252525]';
@@ -31,12 +35,13 @@ function renderSortOptionButtons(): string {
  * 메인 피드 인덱스 대문 헤더 (Stitch 디자인 1:1 완벽 이식 + 7개국어 선언적 data-i18n 바인딩)
  * SSOT 기반 5대 핵심 카테고리 필터 칩 + 오프라인 펄스 인디케이터 + 킬러 대문 선언문
  */
-export function renderFeedHeader(totalCount: number): string {
-  const ui = UI_STRINGS.ko;
+export function renderFeedHeader(totalCount: number, locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+  const homePath = getLocalizedPath('/', locale);
   const categoryTabs = FEED_CATEGORY_KEYS.map((key, idx) => {
-    const defaultLabel = (UI_STRINGS.ko as unknown as Record<string, string>)[`cat_${key}`] || `[${key}]`;
+    const defaultLabel = (ui as unknown as Record<string, string>)[`cat_${key}`] || `[${key}]`;
     return `
-    <a href="${key === 'ALL' ? '/' : `/?cat=${key}`}"
+    <a href="${key === 'ALL' ? homePath : `${homePath}?cat=${key}`}"
       data-action="filter-category"
       data-category="${key}"
       data-i18n="cat_${key}"
@@ -65,7 +70,8 @@ export function renderFeedHeader(totalCount: number): string {
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      ${renderSearchTriggerButton()}
+      ${renderLanguageDropdownHtml('/', locale)}
+      ${renderSearchTriggerButton(locale)}
       <div class="font-mono text-[11px] text-neutral-400 border border-neutral-800 px-2.5 py-1 hidden md:flex items-center gap-1.5 whitespace-nowrap">
         <span data-i18n="catalogCountPrefix">${ui.catalogCountPrefix}</span>
         <span><span class="text-white font-bold">${totalCount}</span><span data-i18n="catalogCountSuffix">${ui.catalogCountSuffix}</span></span>
@@ -108,7 +114,7 @@ export function renderFeedHeader(totalCount: number): string {
         <span id="sort-toggle-label" data-i18n="sort_latest">${ui.sort_latest}</span>
         <span id="sort-toggle-arrow" aria-hidden="true" class="text-[10px] text-neutral-400">▼</span>
       </button>
-      <div id="sort-dropdown-menu" role="listbox" aria-labelledby="sort-toggle-btn" class="hidden absolute right-0 top-full mt-1 min-w-[13.5rem] w-max max-w-[calc(100vw-2rem)] bg-[#121212] border border-[#404040] shadow-2xl z-30 flex flex-col font-mono text-xs">${renderSortOptionButtons()}
+      <div id="sort-dropdown-menu" role="listbox" aria-labelledby="sort-toggle-btn" class="hidden absolute right-0 top-full mt-1 min-w-[13.5rem] w-max max-w-[calc(100vw-2rem)] bg-[#121212] border border-[#404040] shadow-2xl z-30 flex flex-col font-mono text-xs">${renderSortOptionButtons(locale)}
       </div>
     </div>
   </div>

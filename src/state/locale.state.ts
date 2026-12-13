@@ -10,11 +10,25 @@ export function getLocaleRuntimeScript(): string {
     window.__SUPPORTED_LOCALES__ = ${JSON.stringify(Object.keys(SUPPORTED_LOCALES))};
 
     /**
-     * W3C 표준 브라우저 헤더 및 환경 감지 (URL -> navigator.language -> 기본값)
+     * URL 하위 경로 기반 언어 판별 및 경로 전환 유틸
      */
+    var LOCALE_SLUGS_CLIENT = { ko: '', en: 'en', ja: 'ja', es: 'es', de: 'de', pt: 'pt', 'zh-TW': 'zh-tw' };
+
+    function buildLocalizedPathClient(targetLocale) {
+      var slug = LOCALE_SLUGS_CLIENT[targetLocale];
+      if (slug === undefined) return '/';
+      var rawPath = (window.__PROTOCOL_BASE_PATH__) || (window.location && window.location.pathname) || '/';
+      var cleanPath = String(rawPath).replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
+      if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\\/+$/, '');
+      cleanPath = cleanPath.replace(/^\\/(en|ja|es|de|pt|zh-tw)(?=\\/|$)/i, '') || '/';
+      if (/^\\/(about|privacy|terms|contact)$/i.test(cleanPath)) return cleanPath;
+      var targetPath = slug ? (cleanPath === '/' ? '/' + slug : '/' + slug + cleanPath) : cleanPath;
+      return targetPath + ((window.location && window.location.hash) || '');
+    }
+
     function detectInitialLocale() {
       ${CLIENT_LOCALE_DETECTOR_BODY}
-      return (lang && window.__PROTOCOLS__ && window.__PROTOCOLS__[lang]) ? lang : 'ko';
+      return (lang && window.__PROTOCOLS__ && window.__PROTOCOLS__[lang]) ? lang : ((document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko');
     }
 
     function escapeClientHtml(str) {
@@ -134,7 +148,15 @@ export function getLocaleRuntimeScript(): string {
       try {
         var proto = window.__PROTOCOLS__ && window.__PROTOCOLS__[targetLocale];
         var ui = window.__UI_STRINGS__ && window.__UI_STRINGS__[targetLocale];
-        if (!proto || !ui) {
+        if (!proto) {
+          if (LOCALE_SLUGS_CLIENT[targetLocale] !== undefined && window.location) {
+            window.location.href = buildLocalizedPathClient(targetLocale);
+            return;
+          }
+          showToast('해당 언어는 현재 준비 중입니다.');
+          return;
+        }
+        if (!ui) {
           showToast('해당 언어는 현재 준비 중입니다.');
           return;
         }
@@ -352,41 +374,6 @@ export function getLocaleRuntimeScript(): string {
         // 7. 체크리스트 카운터 및 댓글 다국어 피드 실시간 재연산
         if (typeof updateChecklist === 'function') updateChecklist();
         if (typeof window.__refreshCommentLocale__ === 'function') window.__refreshCommentLocale__(targetLocale);
-
-
-        // 8. 내부 네비게이션 링크 언어 파라미터 동기화 (기존 쿼리 ?cat= 등 및 해시 보존, 정적 자산·한국어 정책 경로 제외)
-        document.querySelectorAll('a[href^="/"]').forEach(function(link) {
-          var rawHref = link.getAttribute('href');
-          if (!rawHref) return;
-          try {
-            var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
-            var parsed = new URL(rawHref, baseOrigin);
-            if (/\\.(xml|webmanifest|json|svg|png|jpe?g|webp)$/i.test(parsed.pathname)) return;
-            if (/^\\/(about|privacy|terms|contact)\\/?$/i.test(parsed.pathname)) return;
-            if (targetLocale === 'ko') {
-              parsed.searchParams.delete('lang');
-            } else {
-              parsed.searchParams.set('lang', targetLocale);
-            }
-            var qs = parsed.searchParams.toString();
-            link.setAttribute('href', parsed.pathname + (qs ? '?' + qs : '') + (parsed.hash || ''));
-          } catch (_e) {}
-        });
-
-        // 9. URL 파라미터 무새로고침 동기화 (기존 쿼리·해시 보존)
-        if (window.history && window.history.replaceState) {
-          try {
-            var curUrl = new URL(window.location.href);
-            if (targetLocale === 'ko') {
-              curUrl.searchParams.delete('lang');
-            } else {
-              curUrl.searchParams.set('lang', targetLocale);
-            }
-            var curQs = curUrl.searchParams.toString();
-            var newUrl = curUrl.pathname + (curQs ? '?' + curQs : '') + (curUrl.hash || '');
-            window.history.replaceState(null, '', newUrl);
-          } catch (_e2) {}
-        }
       } catch (err) {
         console.error('[i18n] Switch error:', err);
       } finally {

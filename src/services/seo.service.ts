@@ -1,4 +1,13 @@
 import type { Protocol, ProtocolFaqItem } from '../types/index.ts';
+import type { SupportedLocale } from '../i18n/locales.ts';
+import {
+  SUPPORTED_LOCALES,
+  LOCALE_HREFLANG,
+  POLICY_CLEAN_PATHS,
+  getLocalizedPath,
+  stripLocalePrefix,
+} from '../i18n/locales.ts';
+import { UI_STRINGS } from '../i18n/ui-strings.ts';
 import { SITE_META, ADSENSE_CONFIG, SEO_CONFIG } from '../site.config.ts';
 import { escapeHtml, escapeJsonForScript } from '../utils/sanitize.util.ts';
 
@@ -14,16 +23,27 @@ export const EEA_TIMEZONE_REGEX_LITERAL =
  */
 export class SeoService {
   /**
-   * 특정 경로에 대한 정규(자기참조) HTML <link rel="alternate" hreflang="..."> 태그 생성
-   * - 정적 HTML이 한국어 단일 SSG이므로 비자기참조 ?lang= 링크를 방출하지 않고 ko + x-default만 명시한다.
+   * 특정 경로에 대한 7개국어 양방향 <link rel="alternate" hreflang="..."> 및 x-default 태그 생성
+   * - 정책 페이지(/about 등)는 한국어 전용 SSOT이므로 ko + x-default만 방출
    */
-  public static renderHreflangTags(pagePath: string = '/'): string {
-    const cleanPath = pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
-    const fullUrl = escapeHtml(`${SITE_META.siteUrl}${cleanPath}`);
-    return [
-      `<link rel="alternate" hreflang="ko" href="${fullUrl}">`,
-      `<link rel="alternate" hreflang="x-default" href="${fullUrl}">`,
-    ].join('\n  ');
+  public static renderHreflangTags(pagePath: string = '/', siteUrl: string = SITE_META.siteUrl): string {
+    const cleanBase = stripLocalePrefix(pagePath).basePath;
+    if (POLICY_CLEAN_PATHS.has(cleanBase)) {
+      const policyUrl = escapeHtml(`${siteUrl}${cleanBase}`);
+      return [
+        `<link rel="alternate" hreflang="ko" href="${policyUrl}">`,
+        `<link rel="alternate" hreflang="x-default" href="${policyUrl}">`,
+      ].join('\n  ');
+    }
+
+    const tags = (Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]).map((loc) => {
+      const hreflang = LOCALE_HREFLANG[loc];
+      const fullUrl = escapeHtml(`${siteUrl}${getLocalizedPath(cleanBase, loc)}`);
+      return `<link rel="alternate" hreflang="${hreflang}" href="${fullUrl}">`;
+    });
+    const defaultUrl = escapeHtml(`${siteUrl}${getLocalizedPath(cleanBase, 'ko')}`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${defaultUrl}">`);
+    return tags.join('\n  ');
   }
 
   /**
@@ -50,31 +70,54 @@ export class SeoService {
   </script>`;
   }
 
+  private static renderXhtmlAlternates(basePath: string, siteUrl: string): string {
+    const links = (Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]).map((loc) => {
+      const hreflang = LOCALE_HREFLANG[loc];
+      const href = escapeHtml(`${siteUrl}${getLocalizedPath(basePath, loc)}`);
+      return `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`;
+    });
+    const defaultHref = escapeHtml(`${siteUrl}${getLocalizedPath(basePath, 'ko')}`);
+    links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultHref}" />`);
+    return links.join('\n');
+  }
+
   /**
-   * Google / Naver / Bing 표준 XML 사이트맵 생성 (정규 클린 URL 43종, 중복/비자기참조 ?lang= 제외)
+   * Google / Naver / Bing 표준 다국어 XML 사이트맵 생성
+   * - 7개국어 인덱스(7) + 7개국어 프로토콜(38×7=266) + 한국어 정책 페이지(4) = 총 277개 클린 URL 및 xhtml:link 상호 참조
    */
   public static generateSitemap(protocols: Protocol[], siteUrl: string = SITE_META.siteUrl): string {
     const today = new Date().toISOString().split('T')[0];
+    const locales = Object.keys(SUPPORTED_LOCALES) as SupportedLocale[];
+    const entries: string[] = [];
 
-    const entries: string[] = [
-      `  <url>
-    <loc>${siteUrl}/</loc>
+    const indexAlternates = this.renderXhtmlAlternates('/', siteUrl);
+    for (const loc of locales) {
+      const indexUrl = escapeHtml(`${siteUrl}${getLocalizedPath('/', loc)}`);
+      entries.push(`  <url>
+    <loc>${indexUrl}</loc>
+${indexAlternates}
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>`,
-    ];
+    <priority>${loc === 'ko' ? '1.0' : '0.9'}</priority>
+  </url>`);
+    }
 
     for (const p of protocols) {
       const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-      const pagePath = `${siteUrl}/protocol-${num}`;
+      const basePath = `/protocol-${num}`;
       const lastmodDate = (p.updatedAt || p.createdAt || today).slice(0, 10);
-      entries.push(`  <url>
-    <loc>${pagePath}</loc>
+      const protoAlternates = this.renderXhtmlAlternates(basePath, siteUrl);
+
+      for (const loc of locales) {
+        const pageUrl = escapeHtml(`${siteUrl}${getLocalizedPath(basePath, loc)}`);
+        entries.push(`  <url>
+    <loc>${pageUrl}</loc>
+${protoAlternates}
     <lastmod>${lastmodDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);
+      }
     }
 
     const policyPages = [
@@ -85,7 +128,7 @@ export class SeoService {
     ];
 
     for (const pol of policyPages) {
-      const pagePath = `${siteUrl}${pol.path}`;
+      const pagePath = escapeHtml(`${siteUrl}${pol.path}`);
       entries.push(`  <url>
     <loc>${pagePath}</loc>
     <lastmod>${today}</lastmod>
@@ -95,7 +138,7 @@ export class SeoService {
     }
 
     return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.join('\n')}
 </urlset>`.trim();
   }
@@ -194,10 +237,11 @@ Sitemap: ${siteUrl}/sitemap.xml
   public static generateJsonLd(
     protocol: Protocol,
     siteUrl: string = SITE_META.siteUrl,
-    ogImageUrl?: string
+    ogImageUrl?: string,
+    locale: SupportedLocale = 'ko'
   ): string {
     const num = protocol.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-    const pageUrl = `${siteUrl}/protocol-${num}`;
+    const pageUrl = `${siteUrl}${getLocalizedPath(`/protocol-${num}`, locale)}`;
     const totalTime = this.parseIsoDuration(protocol.timeRequired);
     const resolvedImage = ogImageUrl || `${siteUrl}${SEO_CONFIG.defaultOgImage}`;
 
@@ -208,6 +252,7 @@ Sitemap: ${siteUrl}/sitemap.xml
       description: this.stripMarkdown(protocol.summary),
       image: resolvedImage,
       url: pageUrl,
+      inLanguage: LOCALE_HREFLANG[locale],
       estimatedCost: {
         '@type': 'MonetaryAmount',
         currency: 'USD',
@@ -239,11 +284,16 @@ Sitemap: ${siteUrl}/sitemap.xml
   public static generateArticleJsonLd(
     protocol: Protocol,
     siteUrl: string = SITE_META.siteUrl,
-    ogImageUrl?: string
+    ogImageUrl?: string,
+    locale: SupportedLocale = 'ko'
   ): string {
     const num = protocol.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-    const pageUrl = `${siteUrl}/protocol-${num}`;
+    const pageUrl = `${siteUrl}${getLocalizedPath(`/protocol-${num}`, locale)}`;
     const today = new Date().toISOString().split('T')[0];
+    const orgName =
+      locale === 'ko'
+        ? SITE_META.name
+        : (UI_STRINGS[locale]?.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
 
     const schema = {
       '@context': 'https://schema.org',
@@ -253,7 +303,7 @@ Sitemap: ${siteUrl}/sitemap.xml
       image: ogImageUrl || `${siteUrl}${SEO_CONFIG.defaultOgImage}`,
       datePublished: (protocol.createdAt || today).slice(0, 10),
       dateModified: (protocol.updatedAt || protocol.createdAt || today).slice(0, 10),
-      inLanguage: 'ko',
+      inLanguage: LOCALE_HREFLANG[locale],
       isAccessibleForFree: true,
       publishingPrinciples: `${siteUrl}/about`,
       mainEntityOfPage: {
@@ -262,12 +312,12 @@ Sitemap: ${siteUrl}/sitemap.xml
       },
       author: {
         '@type': 'Organization',
-        name: SITE_META.name,
-        url: siteUrl,
+        name: orgName,
+        url: locale === 'ko' ? siteUrl : `${siteUrl}${getLocalizedPath('/', locale)}`,
       },
       publisher: {
         '@type': 'Organization',
-        name: SITE_META.name,
+        name: orgName,
         url: siteUrl,
         logo: {
           '@type': 'ImageObject',
@@ -282,8 +332,14 @@ Sitemap: ${siteUrl}/sitemap.xml
   /**
    * Google 검색결과 리치 스니펫용 Schema.org FAQPage JSON-LD 구조화 데이터 생성
    */
-  public static generateFaqJsonLd(faqs: ProtocolFaqItem[]): string | null {
+  public static generateFaqJsonLd(
+    faqs: ProtocolFaqItem[],
+    locale: SupportedLocale = 'ko'
+  ): string | null {
     if (!faqs || faqs.length === 0) return null;
+    const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+    const causeTag = (ui.faqCauseLabel || '[원인 진단]').replace(/:\s*$/, '');
+    const resTag = (ui.faqResolutionLabel || '[조치 방법]').replace(/:\s*$/, '');
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -293,7 +349,7 @@ Sitemap: ${siteUrl}/sitemap.xml
         acceptedAnswer: {
           '@type': 'Answer',
           text: f.causeDiagnostic
-            ? `[원인 진단] ${this.stripMarkdown(f.causeDiagnostic)}\n[조치 방법] ${this.stripMarkdown(f.resolution)}`
+            ? `${causeTag} ${this.stripMarkdown(f.causeDiagnostic)}\n${resTag} ${this.stripMarkdown(f.resolution)}`
             : this.stripMarkdown(f.resolution),
         },
       })),

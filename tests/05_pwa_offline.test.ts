@@ -50,8 +50,9 @@ test('PWA Suite: buildServiceWorker는 필수 생명주기와 오프라인 캐�
   assert.ok(swCode.includes('clients.claim()'), '즉시 제어를 위한 clients.claim이 있어야 합니다.');
   assert.ok(swCode.includes("request.mode === 'navigate'"), '네비게이션 요청 처리가 분기되어야 합니다.');
   assert.ok(swCode.includes("url.pathname === '/assets/ui-strings.js'"), 'ui-strings.js Network-First 분기가 존재해야 합니다.');
-  assert.ok(swCode.includes('cleanPrecacheResponse'), 'Vercel cleanUrls 리디렉트 응답 복제 처리가 있어야 합니다.');
+  assert.ok(swCode.includes('cleanPrecacheResponse'), 'Cloudflare/CDN 리디렉트 응답 복제 처리가 있어야 합니다.');
   assert.ok(swCode.includes(".replace(/\\.html$/, '')"), 'matchNavigation에서 .html 역정규화가 존재해야 합니다.');
+  assert.ok(swCode.includes('resolveOfflineFallback'), 'Subdirectory 언어별 오프라인 루트 폴백이 존재해야 합니다.');
   assert.ok(swCode.includes('.catch(() => offlineResponse())'), '동일 출처 비프리캐시 자산 오프라인 실패 격리가 있어야 합니다.');
 });
 
@@ -83,7 +84,12 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성 및 PRECACHE_URLS 디�
     const clean = u === '/' ? '/index.html' : u;
     const directPath = path.join(publicDir, clean);
     const htmlPath = path.join(publicDir, `${clean}.html`);
-    assert.ok(fs.existsSync(directPath) || fs.existsSync(htmlPath), `PRECACHE 대상 실존 확인 실패: ${u}`);
+    const dirIndexPath = path.join(publicDir, clean, 'index.html');
+    const existsAsFile =
+      (fs.existsSync(directPath) && fs.statSync(directPath).isFile()) ||
+      fs.existsSync(htmlPath) ||
+      fs.existsSync(dirIndexPath);
+    assert.ok(existsAsFile, `PRECACHE 대상 실존 확인 실패: ${u}`);
   }
 });
 

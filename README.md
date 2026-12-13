@@ -9,7 +9,7 @@
 
 * **완전 오프라인 PWA (Progressive Web App)**: 1회 방문 시 모든 교범 데이터와 스타일이 기기에 사전 캐시되어 비행기 모드 및 통신 두절 시에도 100% 작동
 * **인메모리 초고속 검색 & 초성 탐색 엔진**: `Fuse.js` 기반 0ms 반응 속도, 한글 자음 초성 분해 검색(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기), 실시간 택티컬 하이라이팅 및 35자 스니펫, `Cmd+K` / `/` 단축키 및 방향키 내비게이션 완비
-* **7대 글로벌 다국어 지원**: `ko` (한국어), `en` (영어), `ja` (일본어), `es` (스페인어), `de` (독일어), `pt` (포르투갈어), `zh-TW` (중국어 번체) 무새로고침 0.01초 핫스왑
+* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 277종 정적 HTML 빌드 + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화 (`/about`, `/privacy`, `/terms`, `/contact` 정책 4종은 한국어 단일 경로 유지)
 * **5대 핵심 생존 공학 체계 (SSOT 강타입 `PROTOCOL_CATEGORIES`)**: `[물·식량·보존] (FOOD)`, `[불·거처·보온] (SHELTER)`, `[도구·의복·공작] (TOOLS)`, `[소재·천연화학] (MATERIALS)`, `[의약·위생·방호] (MEDICINE)`
 * **완제품 우선 활용 & 비상 대체 호환 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·고체연료·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품 고갈 시 생활 폐자재/자연물 기반 DIY 대체 제작법을 함께 제시
 * **5개 단위 페이징 피드 & 최신순 정렬 토글**: 최신 등록 순서 기본 정렬, 최신순 ↔ 오래된순 1-클릭 토글 및 0.01초 무새로고침 페이징
@@ -83,7 +83,7 @@ primitive-survival/
 │   ├── state/             # [State Layer] 페이징, 카테고리 필터, 검색 런타임, 테마, 댓글, 선언적 바인딩 스크립트
 │   │   ├── search.state.ts # 인메모리 검색, 초성 탐색, 카테고리 필터 칩 및 키보드 단축키(Cmd+K, /, ESC, Tab, 방향키) 런타임
 │   │   ├── feed.state.ts   # 동적 피드 페이징 및 정렬 상태 관리
-│   │   ├── locale.state.ts # 7개국어 0.01초 무새로고침 핫스왑 엔진 (FAQ·댓글 실시간 연동)
+│   │   ├── locale.state.ts # 7개국어 Subdirectory 경로 라우팅 & 언어 드롭다운 상태 관리 엔진
 │   │   ├── crosslink.state.ts # a[data-proto="crosslink"] 호버 프리뷰 싱글톤 HUD 팝오버 런타임
 │   │   ├── comment.state.ts # Firebase RTDB 댓글·1단 대댓글, 2FA SHA-256 PIN 수정/삭제, 스팸 차단 및 1-클릭 번역
 │   │   ├── theme.state.ts  # 다크/라이트 테마 토글 및 로컬 스토리지 동기화
@@ -125,9 +125,9 @@ primitive-survival/
 ├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 ├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
-│   └── index.ts           # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
-├── public/                # [Build Artifacts] 최종 정적 HTML, sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 228개 테스트 (전수 PASS)
+│   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
+├── public/                # [Build Artifacts] 277종 정적 HTML(7개국어 Subdirectory SSG + 정책 4종), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 230개 테스트 (전수 PASS)
 ```
 
 ---
@@ -156,7 +156,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 / 228개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · PR-01~06·09~25 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시, 6) 5개 페이징 & 피드, 8) 자동 생성 파이프라인, 9) SEO & AdSense · Cloudflare Worker 엣지 헤더 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
+*(21개 테스트 파일 / 230개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 한글 누수 0건 · PR-01~06·09~25 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(94개 스마트 프리캐시 & 언어별 오프라인 폴백), 6) 5개 페이징 & 피드, 8) 자동 생성 파이프라인, 9) SEO & AdSense · 277 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 단일 홉 301 리디렉션 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash

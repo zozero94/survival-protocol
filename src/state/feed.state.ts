@@ -203,7 +203,7 @@ export function getFeedRuntimeScript(): string {
 
       function detectInitialFeedLocale() {
         ${CLIENT_LOCALE_DETECTOR_BODY}
-        return (lang && window.__UI_STRINGS__ && window.__UI_STRINGS__[lang]) ? lang : 'ko';
+        return (window.__FEED_LOCALE__) || (lang && window.__UI_STRINGS__ && window.__UI_STRINGS__[lang] ? lang : 'ko');
       }
 
       function renderHighlightTermsClient(text) {
@@ -268,23 +268,6 @@ export function getFeedRuntimeScript(): string {
               el.textContent = '[' + feedMap[pid].materials[mIdx] + ']';
             }
           });
-          document.querySelectorAll('a[href^="/"]').forEach(function (link) {
-            var rawHref = link.getAttribute('href');
-            if (!rawHref) return;
-            try {
-              var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
-              var parsed = new URL(rawHref, baseOrigin);
-              if (/\\.(xml|webmanifest|json|svg|png|jpe?g|webp)$/i.test(parsed.pathname)) return;
-              if (/^\\/(about|privacy|terms|contact)\\/?$/i.test(parsed.pathname)) return;
-              if (targetLocale === 'ko') {
-                parsed.searchParams.delete('lang');
-              } else {
-                parsed.searchParams.set('lang', targetLocale);
-              }
-              var qs = parsed.searchParams.toString();
-              link.setAttribute('href', parsed.pathname + (qs ? '?' + qs : '') + (parsed.hash || ''));
-            } catch (_e) {}
-          });
         } catch (err) {
           console.error('[Feed i18n] Switch error:', err);
         } finally {
@@ -341,14 +324,21 @@ export function getFeedRuntimeScript(): string {
           paginationNav.style.display = filtered.length === 0 ? 'none' : '';
         }
 
+        function getFeedBasePath() {
+          var rawPath = (window.location && window.location.pathname) || '/';
+          var clean = rawPath.replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
+          if (clean.length > 1) clean = clean.replace(/\\/+$/, '');
+          return clean;
+        }
+
         function buildFeedPageHref(pageNum) {
           var p = new URLSearchParams();
           if (currentCategory && currentCategory !== 'ALL') p.set('cat', currentCategory);
           if (currentSort && currentSort !== 'latest') p.set('sort', currentSort);
           if (pageNum && pageNum > 1) p.set('page', String(pageNum));
-          if (currentLang && currentLang !== 'ko') p.set('lang', currentLang);
           var qs = p.toString();
-          return qs ? ('/?' + qs) : '/';
+          var base = getFeedBasePath();
+          return qs ? (base + '?' + qs) : base;
         }
 
         // 페이지 번호 링크 재생성 ([01], [02], ...)
@@ -477,26 +467,14 @@ export function getFeedRuntimeScript(): string {
           return;
         }
 
-        // 크로스링크 클릭 시 해당 링크로 직접 이동 (현재 언어 및 해시 보존)
+        // 크로스링크 클릭 시 해당 링크로 직접 이동
         var crosslink = target.closest('a[data-proto="crosslink"]');
         if (crosslink) {
           var crossHref = crosslink.getAttribute('href');
           if (crossHref) {
             if (e.metaKey || e.ctrlKey) return;
             e.preventDefault();
-            try {
-              var crossBase = (window.location && window.location.origin) || 'https://survival-protocol.com';
-              var parsedCross = new URL(crossHref, crossBase);
-              if (currentLang && currentLang !== 'ko') {
-                parsedCross.searchParams.set('lang', currentLang);
-              } else {
-                parsedCross.searchParams.delete('lang');
-              }
-              var crossQs = parsedCross.searchParams.toString();
-              window.location.href = parsedCross.pathname + (crossQs ? '?' + crossQs : '') + (parsedCross.hash || '');
-            } catch (_eCross) {
-              window.location.href = crossHref;
-            }
+            window.location.href = crossHref;
             return;
           }
         }
@@ -508,24 +486,10 @@ export function getFeedRuntimeScript(): string {
           if (selText) return;
           var href = card.getAttribute('data-protocol-href');
           if (href) {
-            var targetUrl = href;
-            try {
-              var baseOrigin = (window.location && window.location.origin) || 'https://survival-protocol.com';
-              var parsedCardUrl = new URL(href, baseOrigin);
-              if (currentLang && currentLang !== 'ko') {
-                parsedCardUrl.searchParams.set('lang', currentLang);
-              } else {
-                parsedCardUrl.searchParams.delete('lang');
-              }
-              var cardQs = parsedCardUrl.searchParams.toString();
-              targetUrl = parsedCardUrl.pathname + (cardQs ? '?' + cardQs : '') + (parsedCardUrl.hash || '');
-            } catch (_e) {
-              targetUrl = (currentLang && currentLang !== 'ko') ? (href + '?lang=' + currentLang) : href;
-            }
             if (e.metaKey || e.ctrlKey) {
-              window.open(targetUrl, '_blank', 'noopener');
+              window.open(href, '_blank', 'noopener');
             } else {
-              window.location.href = targetUrl;
+              window.location.href = href;
             }
             return;
           }
@@ -623,7 +587,9 @@ export function getFeedRuntimeScript(): string {
       applySortUI(currentSort);
       updateFeed();
       var initLang = detectInitialFeedLocale();
-      if (initLang && initLang !== 'ko') {
+      currentLang = initLang || 'ko';
+      var curDocLang = (document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko';
+      if (initLang && window.__FEED_PROTOCOLS__ && window.__FEED_PROTOCOLS__[initLang] && initLang !== curDocLang) {
         switchFeedLocale(initLang);
       } else {
         document.documentElement.removeAttribute('data-fouc');

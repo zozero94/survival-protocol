@@ -1,7 +1,7 @@
 /* 자동 생성 파일 - 직접 수정하지 말 것 (src/services/pwa.service.ts) */
-const CACHE_VERSION = "survival-1148cb8e4183";
+const CACHE_VERSION = "survival-6faeb84823e6";
 const CACHE_PREFIX = 'survival-';
-const PRECACHE_URLS = ["/","/svgs/pr01-outcome.svg","/svgs/pr02-outcome.svg","/svgs/pr03-outcome.svg","/svgs/pr04-outcome.svg","/svgs/pr05-outcome.svg","/svgs/pr06-outcome.svg","/svgs/pr09-outcome.svg","/svgs/pr10-outcome.svg","/svgs/pr11-outcome.svg","/svgs/pr12-outcome.svg","/svgs/pr13-outcome.svg","/svgs/pr14-outcome.svg","/svgs/pr15-outcome.svg","/svgs/pr16-outcome.svg","/svgs/pr17-outcome.svg","/svgs/pr18-outcome.svg","/svgs/pr19-outcome.svg","/svgs/pr20-outcome.svg","/svgs/pr21-outcome.svg","/svgs/pr22-outcome.svg","/svgs/pr23-outcome.svg","/svgs/pr24-outcome.svg","/svgs/pr25-outcome.svg","/svgs/pr26-outcome.svg","/svgs/pr27-outcome.svg","/svgs/pr28-outcome.svg","/svgs/pr29-outcome.svg","/svgs/pr30-outcome.svg","/svgs/pr31-outcome.svg","/svgs/pr32-outcome.svg","/svgs/pr33-outcome.svg","/svgs/pr34-outcome.svg","/svgs/pr35-outcome.svg","/svgs/pr36-outcome.svg","/svgs/pr37-outcome.svg","/svgs/pr38-outcome.svg","/svgs/pr39-outcome.svg","/svgs/pr40-outcome.svg","/assets/fuse.basic.min.js","/assets/search-index.js","/assets/ui-strings.js","/protocol-01","/protocol-02","/protocol-03","/protocol-04","/protocol-05","/protocol-06","/protocol-09","/protocol-10","/protocol-11","/protocol-12","/protocol-13","/protocol-14","/protocol-15","/protocol-16","/protocol-17","/protocol-18","/protocol-19","/protocol-20","/protocol-21","/protocol-22","/protocol-23","/protocol-24","/protocol-25","/protocol-26","/protocol-27","/protocol-28","/protocol-29","/protocol-30","/protocol-31","/protocol-32","/protocol-33","/protocol-34","/protocol-35","/protocol-36","/protocol-37","/protocol-38","/protocol-39","/protocol-40","/about","/privacy","/terms","/contact","/manifest.webmanifest","/icons/icon.svg","/assets/icon-192.png","/assets/icon-512.png"];
+const PRECACHE_URLS = ["/","/en","/ja","/es","/de","/pt","/zh-tw","/svgs/pr01-outcome.svg","/svgs/pr02-outcome.svg","/svgs/pr03-outcome.svg","/svgs/pr04-outcome.svg","/svgs/pr05-outcome.svg","/svgs/pr06-outcome.svg","/svgs/pr09-outcome.svg","/svgs/pr10-outcome.svg","/svgs/pr11-outcome.svg","/svgs/pr12-outcome.svg","/svgs/pr13-outcome.svg","/svgs/pr14-outcome.svg","/svgs/pr15-outcome.svg","/svgs/pr16-outcome.svg","/svgs/pr17-outcome.svg","/svgs/pr18-outcome.svg","/svgs/pr19-outcome.svg","/svgs/pr20-outcome.svg","/svgs/pr21-outcome.svg","/svgs/pr22-outcome.svg","/svgs/pr23-outcome.svg","/svgs/pr24-outcome.svg","/svgs/pr25-outcome.svg","/svgs/pr26-outcome.svg","/svgs/pr27-outcome.svg","/svgs/pr28-outcome.svg","/svgs/pr29-outcome.svg","/svgs/pr30-outcome.svg","/svgs/pr31-outcome.svg","/svgs/pr32-outcome.svg","/svgs/pr33-outcome.svg","/svgs/pr34-outcome.svg","/svgs/pr35-outcome.svg","/svgs/pr36-outcome.svg","/svgs/pr37-outcome.svg","/svgs/pr38-outcome.svg","/svgs/pr39-outcome.svg","/svgs/pr40-outcome.svg","/assets/fuse.basic.min.js","/assets/search-index.js","/assets/ui-strings.js","/protocol-01","/protocol-02","/protocol-03","/protocol-04","/protocol-05","/protocol-06","/protocol-09","/protocol-10","/protocol-11","/protocol-12","/protocol-13","/protocol-14","/protocol-15","/protocol-16","/protocol-17","/protocol-18","/protocol-19","/protocol-20","/protocol-21","/protocol-22","/protocol-23","/protocol-24","/protocol-25","/protocol-26","/protocol-27","/protocol-28","/protocol-29","/protocol-30","/protocol-31","/protocol-32","/protocol-33","/protocol-34","/protocol-35","/protocol-36","/protocol-37","/protocol-38","/protocol-39","/protocol-40","/about","/privacy","/terms","/contact","/manifest.webmanifest","/icons/icon.svg","/assets/icon-192.png","/assets/icon-512.png"];
 const EXTERNAL_URLS = ["https://cdn.tailwindcss.com","https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"];
 const NAVIGATION_FALLBACK = "/";
 const ALLOWED_EXTERNAL_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -50,13 +50,19 @@ function cleanPrecacheResponse(response) {
 }
 
 async function matchNavigation(cache, url) {
-  const cleanPath = (url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '')) || '/';
+  let cleanPath = url.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
+  if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\/+$/, '');
   const exactClean = await cache.match(url.origin + cleanPath);
   if (exactClean) return exactClean;
   const exactRaw = await cache.match(url.origin + url.pathname);
   if (exactRaw) return exactRaw;
   const alt = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname + '.html';
   return cache.match(url.origin + alt);
+}
+
+function resolveOfflineFallback(url) {
+  const m = String(url.pathname || '/').match(/^\/(en|ja|es|de|pt|zh-tw)(?:\/|$)/i);
+  return m ? ('/' + m[1].toLowerCase()) : NAVIGATION_FALLBACK;
 }
 
 self.addEventListener('install', (event) => {
@@ -111,15 +117,26 @@ self.addEventListener('fetch', (event) => {
   const cachePromise = caches.open(CACHE_VERSION);
 
   if (request.mode === 'navigate') {
-    const key = url.origin + url.pathname;
+    let cleanNavPath = url.pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '') || '/';
+    if (cleanNavPath.length > 1) cleanNavPath = cleanNavPath.replace(/\/+$/, '');
+    const key = url.origin + cleanNavPath;
     event.respondWith(cachePromise.then(async (cache) => {
       try {
-        const fresh = await fetchAndStore(cache, key, request, 4000);
-        if (fresh && fresh.ok) return fresh;
+        if (!url.searchParams.has('lang')) {
+          const fresh = await fetchAndStore(cache, key, request, 4000);
+          if (fresh && fresh.ok) return fresh;
+        } else {
+          const freshRedirect = await fetchWithTimeout(request, 4000);
+          if (freshRedirect && freshRedirect.ok) return freshRedirect;
+        }
       } catch (error) {}
       const cached = await matchNavigation(cache, url);
       if (cached) return cached;
-      return (await cache.match(toAbsolute(NAVIGATION_FALLBACK))) || offlineResponse();
+      return (
+        (await cache.match(toAbsolute(resolveOfflineFallback(url)))) ||
+        (await cache.match(toAbsolute(NAVIGATION_FALLBACK))) ||
+        offlineResponse()
+      );
     }));
     return;
   }

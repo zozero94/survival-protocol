@@ -4,7 +4,12 @@ import { fileURLToPath } from 'url';
 import { CONFIG } from './config.ts';
 import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
-import { SUPPORTED_LOCALES } from './i18n/locales.ts';
+import {
+  SUPPORTED_LOCALES,
+  LOCALE_URL_SLUG,
+  NON_KO_LOCALE_SLUGS,
+  getLocalizedPath,
+} from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
 import { renderCanonicalProtocolPage } from './render.ts';
 import { renderIndexPage } from './render-index.ts';
@@ -185,7 +190,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     searchDocsByLocale[lang] = SearchService.buildSlimIndex(protosForLang, lang);
   }
 
-  // 3-1. 메인 인덱스 대문 피드 컴파일 (최신순 기본 정렬 + 5개 카드 단위 페이징 + 7개국어 무새로고침 핫스왑)
+  // 3-1. 메인 인덱스 대문 피드 컴파일 (7개국어 Subdirectory SSG: /, /en, /ja, /es, /de, /pt, /zh-tw)
   const sortedForFeed = [...allMasterProtocols].sort((a, b) => {
     const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
@@ -194,15 +199,21 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     if (timeB !== timeA) return timeB - timeA;
     return numB - numA;
   });
-  const indexHtml = renderIndexPage(sortedForFeed, localesByProtocolId, searchDocsByLocale);
-  fs.writeFileSync(path.join(publicDir, 'index.html'), indexHtml, 'utf-8');
-  log(`📑 [3/4 Presentational] 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편, 최신순 정렬, 5개 페이징 탑재): public/index.html`);
+  const allLocales = Object.keys(SUPPORTED_LOCALES) as SupportedLocale[];
+  const precacheEntries: Array<{ url: string; content: string }> = [];
+  const compiledPages: string[] = [];
 
-  // 3-2. 프로토콜 상세 페이지 전수 컴파일 (클린 URL만 사전 캐시)
-  const precacheEntries = [
-    { url: '/', content: indexHtml },
-  ];
-  const compiledPages: string[] = ['index.html'];
+  for (const lang of allLocales) {
+    const slug = LOCALE_URL_SLUG[lang];
+    const targetDir = slug ? path.join(publicDir, slug) : publicDir;
+    fs.mkdirSync(targetDir, { recursive: true });
+    const indexHtml = renderIndexPage(sortedForFeed, localesByProtocolId, searchDocsByLocale, lang);
+    fs.writeFileSync(path.join(targetDir, 'index.html'), indexHtml, 'utf-8');
+    const relPage = slug ? `${slug}/index.html` : 'index.html';
+    compiledPages.push(relPage);
+    precacheEntries.push({ url: getLocalizedPath('/', lang), content: indexHtml });
+  }
+  log(`📑 [3/4 Presentational] 7개국어 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편 × 7개국어)`);
 
   // 3-2-1. 호버 프리뷰 썸네일용 초경량 SVG 도면 PWA 사전 캐시 등록 (중복 제거 및 8MB+ 대용량 PNG 제외)
   const precachedThumbUrls = new Set<string>();
@@ -240,9 +251,13 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   const activeProtoFiles = new Set(
     allMasterProtocols.map((p) => `protocol-${p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}.html`)
   );
-  for (const existingFile of fs.readdirSync(publicDir)) {
-    if (/^protocol-\d+\.html$/.test(existingFile) && !activeProtoFiles.has(existingFile)) {
-      fs.unlinkSync(path.join(publicDir, existingFile));
+  for (const lang of allLocales) {
+    const slug = LOCALE_URL_SLUG[lang];
+    const langDir = slug ? path.join(publicDir, slug) : publicDir;
+    for (const existingFile of fs.readdirSync(langDir)) {
+      if (/^protocol-\d+\.html$/.test(existingFile) && !activeProtoFiles.has(existingFile)) {
+        fs.unlinkSync(path.join(langDir, existingFile));
+      }
     }
   }
 
@@ -254,7 +269,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
 
     const nextProto = allMasterProtocols[(i + 1) % allMasterProtocols.length];
     const nextNum = nextProto.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-    const nextHref = `/protocol-${nextNum}`;
+    const nextBasePath = `/protocol-${nextNum}`;
 
     if (allMasterProtocols.length > 1) {
       const nextMap = localesByProtocolId[nextProto.protocolId] || { ko: nextProto };
@@ -267,13 +282,21 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       }
     }
 
-    const nextTitleKo = pMap.ko?.nextProtocolTitle;
-    const html = renderCanonicalProtocolPage(pMap, svgsMap, 'ko', nextTitleKo, nextHref, searchDocsByLocale);
-    fs.writeFileSync(path.join(publicDir, fileName), html, 'utf-8');
-    precacheEntries.push({ url: `/protocol-${num}`, content: html });
-    compiledPages.push(fileName);
+    for (const lang of allLocales) {
+      const slug = LOCALE_URL_SLUG[lang];
+      const langDir = slug ? path.join(publicDir, slug) : publicDir;
+      const localizedNextHref = getLocalizedPath(nextBasePath, lang);
+      const nextTitle = pMap[lang]?.nextProtocolTitle || pMap.ko?.nextProtocolTitle;
+      const html = renderCanonicalProtocolPage(pMap, svgsMap, lang, nextTitle, localizedNextHref, searchDocsByLocale);
+      fs.writeFileSync(path.join(langDir, fileName), html, 'utf-8');
+      const relFile = slug ? `${slug}/${fileName}` : fileName;
+      compiledPages.push(relFile);
+      if (lang === 'ko') {
+        precacheEntries.push({ url: `/protocol-${num}`, content: html });
+      }
+    }
   }
-  log(`🌐 [3/4 Presentational] 상세 교범 웹 페이지 (${allMasterProtocols.length}개) 컴파일 완료`);
+  log(`🌐 [3/4 Presentational] 상세 교범 웹 페이지 (${allMasterProtocols.length}편 × 7개국어 = ${allMasterProtocols.length * allLocales.length}개) 컴파일 완료`);
 
   // 3-4. Google AdSense & E-E-A-T 신뢰성 4대 규정 페이지 컴파일 (About, Privacy, Terms, Contact)
   const aboutHtml = renderAboutPage();
@@ -367,6 +390,16 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '/protocol-08.html / 301',
     '/protocol-8 / 301',
     '/protocol-8.html / 301',
+    ...NON_KO_LOCALE_SLUGS.flatMap((slug) => [
+      `/${slug}/protocol-07 /${slug} 301`,
+      `/${slug}/protocol-07.html /${slug} 301`,
+      `/${slug}/protocol-7 /${slug} 301`,
+      `/${slug}/protocol-7.html /${slug} 301`,
+      `/${slug}/protocol-08 /${slug} 301`,
+      `/${slug}/protocol-08.html /${slug} 301`,
+      `/${slug}/protocol-8 /${slug} 301`,
+      `/${slug}/protocol-8.html /${slug} 301`,
+    ]),
     '',
   ].join('\n');
   fs.writeFileSync(path.join(publicDir, '_headers'), cfHeaders, 'utf-8');

@@ -9,38 +9,78 @@ export interface WorkerEnv {
 const CANONICAL_HOST = 'survival-protocol.com';
 const WWW_HOST = 'www.survival-protocol.com';
 
-const PERMANENT_HOME_REDIRECTS = new Set([
-  '/protocol-07',
-  '/protocol-07.html',
-  '/protocol-7',
-  '/protocol-7.html',
-  '/protocol-08',
-  '/protocol-08.html',
-  '/protocol-8',
-  '/protocol-8.html',
-]);
+const LOCALE_SLUG_MAP: Record<string, string> = {
+  ko: '',
+  en: 'en',
+  ja: 'ja',
+  es: 'es',
+  de: 'de',
+  pt: 'pt',
+  'zh-tw': 'zh-tw',
+};
+
+const POLICY_PATHS = new Set(['/about', '/privacy', '/terms', '/contact']);
+const ARCHIVED_PROTOCOL_RE = /^\/protocol-0?[78](?:\.html)?$/i;
+
+function normalizeBaseSegment(rawPath: string): string {
+  const collapsed = (rawPath || '/').replace(/\/+/g, '/');
+  if (collapsed === '/index.html') return '/';
+  const withoutIndexHtml = collapsed.replace(/\/index\.html$/i, '') || '/';
+  const withoutHtml =
+    withoutIndexHtml.length > 1 ? withoutIndexHtml.replace(/\.html$/i, '') : withoutIndexHtml;
+  return withoutHtml.length > 1 ? withoutHtml.replace(/\/+$/, '') : withoutHtml;
+}
 
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
+    const isWww = url.hostname.toLowerCase() === WWW_HOST;
 
-    if (url.hostname.toLowerCase() === WWW_HOST) {
-      const target = `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
+    const rawPath = url.pathname || '/';
+    const prefixMatch = rawPath.match(/^\/(en|ja|es|de|pt|zh-tw)(?:(\/.*))?$/i);
+    const rawSlug = prefixMatch ? prefixMatch[1] : '';
+    const normalizedSlug = rawSlug.toLowerCase();
+    const hasUppercaseSlug = Boolean(rawSlug && rawSlug !== normalizedSlug);
+    const rawRest = prefixMatch ? (prefixMatch[2] || '/') : rawPath;
+    const basePath = normalizeBaseSegment(rawRest);
+
+    const isArchived = ARCHIVED_PROTOCOL_RE.test(basePath);
+    const hadLangParam = url.searchParams.has('lang');
+
+    if (isWww || hasUppercaseSlug || isArchived || hadLangParam) {
+      const cleanParams = new URLSearchParams(url.searchParams);
+      let targetSlug = normalizedSlug;
+
+      if (hadLangParam) {
+        const rawLang = (cleanParams.get('lang') || '').trim().toLowerCase();
+        cleanParams.delete('lang');
+        if (rawLang in LOCALE_SLUG_MAP) {
+          targetSlug = LOCALE_SLUG_MAP[rawLang];
+        }
+      }
+
+      let targetBase = isArchived ? '/' : basePath;
+      if (POLICY_PATHS.has(targetBase)) {
+        targetSlug = '';
+      }
+
+      const finalPath = targetSlug
+        ? targetBase === '/'
+          ? `/${targetSlug}`
+          : `/${targetSlug}${targetBase}`
+        : targetBase;
+      const qs = cleanParams.toString();
+      const relativeTarget = `${finalPath}${qs ? `?${qs}` : ''}`;
+      const location = isWww ? `https://${CANONICAL_HOST}${relativeTarget}` : relativeTarget;
+
       return new Response(null, {
         status: 301,
         headers: {
-          Location: target,
-          'Cache-Control': 'public, max-age=3600',
-        },
-      });
-    }
-
-    if (PERMANENT_HOME_REDIRECTS.has(url.pathname)) {
-      return new Response(null, {
-        status: 301,
-        headers: {
-          Location: '/',
-          'Cache-Control': 'public, max-age=86400',
+          Location: location,
+          'Cache-Control':
+            isWww && !hasUppercaseSlug && !isArchived && !hadLangParam
+              ? 'public, max-age=3600'
+              : 'public, max-age=86400',
         },
       });
     }
@@ -51,10 +91,6 @@ export default {
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('X-Frame-Options', 'SAMEORIGIN');
-
-    if (url.searchParams.has('lang')) {
-      headers.set('X-Robots-Tag', 'noindex, follow');
-    }
 
     if (url.pathname === '/sw.js') {
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');

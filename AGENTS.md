@@ -8,7 +8,7 @@
 - **사이트명**: 재난에서 살아남기 (`survival-protocol.com`)
 - **미션**: 대규모 재난(정전·단수·전쟁)부터 문명이 멈춘 포스트 아포칼립스 상황까지, 주변의 버려진 생활 폐자재와 자연물을 활용해 생명을 유지하기 위한 실전 생존 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙.
 - **핵심 기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (100% 완전 오프라인 캐시), Fuse.js (인메모리 초성 검색), Tailwind CSS (Brutalist Dark HUD).
-- **글로벌 7대 다국어**: `ko` (한국어 SSOT), `en`, `ja`, `es`, `de`, `pt`, `zh-TW` (0.01초 무새로고침 핫스왑).
+- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (한국어 SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`) — 277종 정적 HTML + 7개국어 양방향 `hreflang` · 단일 홉 301 정규화.
 
 ---
 
@@ -25,7 +25,7 @@ AI 에이전트가 탐색할 때 무차별 검색(`grep/find`) 대신 아래 경
 | **사이트 메타 & 환경** | [src/site.config.ts](src/site.config.ts) | 도메인, PWA 경로, AdSense, Firebase 설정 |
 | **타입 인터페이스** | [src/types/protocol.types.ts](src/types/protocol.types.ts) | `Protocol`, `ProtocolStep`, `MaterialItem` 등 강타입 SSOT |
 | **다국어 사전** | [src/i18n/ui-strings.ts](src/i18n/ui-strings.ts) | 7개국어 UI 텍스트 사전 (`UI_STRINGS`) |
-| **Cloudflare 엣지/라우팅** | [wrangler.jsonc](wrangler.jsonc), [worker/index.ts](worker/index.ts) | Workers Static Assets 배포 설정, `?lang=` `X-Robots-Tag: noindex, follow`, `www`/아카이브 301 리디렉션 |
+| **Cloudflare 엣지/라우팅** | [wrangler.jsonc](wrangler.jsonc), [worker/index.ts](worker/index.ts) | Workers Static Assets 배포 설정, `?lang=` ➔ `/{lang}` 단일 홉 301 통합, `/zh-TW` 소문자 정규화, `www`/아카이브 전 언어 301 리디렉션 |
 | **이미지 생성 CLI** | [scripts/generate-image.ts](scripts/generate-image.ts) | `.env` `GEMINI_API_KEY` 기반 `gemini-nano-banana-3` 단일/배치 생성 및 `cwebp` 자동 압축 (`npm run gen:image`) |
 
 ---
@@ -67,7 +67,7 @@ git pull --ff-only origin main
 # 1. 의존성 설치
 npm install
 
-# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 228개 테스트)
+# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 230개 테스트)
 npm test
 
 # 3. 정적 웹진 컴파일 & PWA 오프라인 캐시 빌드 (public/ 생성)

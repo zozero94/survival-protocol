@@ -5,7 +5,7 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 9;
+export const SW_TEMPLATE_REVISION = 10;
 
 export interface PrecacheEntry {
   url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01')
@@ -105,13 +105,19 @@ function cleanPrecacheResponse(response) {
 }
 
 async function matchNavigation(cache, url) {
-  const cleanPath = (url.pathname.replace(/\\/index\\.html$/, '/').replace(/\\.html$/, '')) || '/';
+  let cleanPath = url.pathname.replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
+  if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\\/+$/, '');
   const exactClean = await cache.match(url.origin + cleanPath);
   if (exactClean) return exactClean;
   const exactRaw = await cache.match(url.origin + url.pathname);
   if (exactRaw) return exactRaw;
   const alt = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname + '.html';
   return cache.match(url.origin + alt);
+}
+
+function resolveOfflineFallback(url) {
+  const m = String(url.pathname || '/').match(/^\\/(en|ja|es|de|pt|zh-tw)(?:\\/|$)/i);
+  return m ? ('/' + m[1].toLowerCase()) : NAVIGATION_FALLBACK;
 }
 
 self.addEventListener('install', (event) => {
@@ -166,15 +172,26 @@ self.addEventListener('fetch', (event) => {
   const cachePromise = caches.open(CACHE_VERSION);
 
   if (request.mode === 'navigate') {
-    const key = url.origin + url.pathname;
+    let cleanNavPath = url.pathname.replace(/\\/index\\.html$/, '').replace(/\\.html$/, '') || '/';
+    if (cleanNavPath.length > 1) cleanNavPath = cleanNavPath.replace(/\\/+$/, '');
+    const key = url.origin + cleanNavPath;
     event.respondWith(cachePromise.then(async (cache) => {
       try {
-        const fresh = await fetchAndStore(cache, key, request, 4000);
-        if (fresh && fresh.ok) return fresh;
+        if (!url.searchParams.has('lang')) {
+          const fresh = await fetchAndStore(cache, key, request, 4000);
+          if (fresh && fresh.ok) return fresh;
+        } else {
+          const freshRedirect = await fetchWithTimeout(request, 4000);
+          if (freshRedirect && freshRedirect.ok) return freshRedirect;
+        }
       } catch (error) {}
       const cached = await matchNavigation(cache, url);
       if (cached) return cached;
-      return (await cache.match(toAbsolute(NAVIGATION_FALLBACK))) || offlineResponse();
+      return (
+        (await cache.match(toAbsolute(resolveOfflineFallback(url)))) ||
+        (await cache.match(toAbsolute(NAVIGATION_FALLBACK))) ||
+        offlineResponse()
+      );
     }));
     return;
   }

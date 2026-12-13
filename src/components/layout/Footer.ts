@@ -1,41 +1,47 @@
 import { PROTOCOL_CATEGORIES } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
+import { renderLanguageRailHtml } from './LanguageSwitcher.ts';
 
 /**
  * [Presentational Component]
  * 글로벌 통합 푸터 컴포넌트
- * Google AdSense 필수 4대 신뢰성 링크(About, Privacy, Terms, Contact) 및 5대 생존 분과 색인 영구 고정 노출
+ * Google AdSense 필수 4대 신뢰성 링크(About, Privacy, Terms, Contact), 5대 생존 분과 색인, 7개국어 링크 레일 노출
  */
 export type FooterActivePage = 'index' | 'about' | 'privacy' | 'terms' | 'contact' | 'protocol';
 
 export function renderFooter(
   activePage: FooterActivePage = 'index',
-  locale: SupportedLocale = 'ko'
+  locale: SupportedLocale = 'ko',
+  basePath: string = '/'
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const isAbout = activePage === 'about';
   const isPrivacy = activePage === 'privacy';
   const isTerms = activePage === 'terms';
   const isContact = activePage === 'contact';
+  const homePath = escapeHtml(getLocalizedPath('/', locale));
+  const showLangRail = activePage === 'index' || activePage === 'protocol';
 
   const categoryItemsHtml = PROTOCOL_CATEGORIES.map((cat, idx) => {
     const key = `footerCat${idx + 1}` as `footerCat${1 | 2 | 3 | 4 | 5}`;
-    return `<li><a href="/?cat=${cat}" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="${key}">${escapeHtml(ui[key])}</span></a></li>`;
+    return `<li><a href="${homePath}?cat=${cat}" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="${key}">${escapeHtml(ui[key])}</span></a></li>`;
   }).join('\n        ');
 
   return `
 <footer class="border-t border-neutral-800 bg-[#0a0a0a] text-neutral-400 font-mono text-xs w-full mt-auto">
-  <!-- 상단 오프라인 안내 및 공익 교육 헤더 레일 -->
+  <!-- 상단 오프라인 안내, 공익 교육 헤더 및 7개국어 네비게이션 레일 -->
   <div class="border-b border-neutral-900 px-4 sm:px-8 py-2.5 bg-[#0e0e0e]/80">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px]">
       <div class="flex items-center gap-2 text-neutral-300">
         <span aria-hidden="true" class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
         <span data-i18n="footerStatusText" class="font-bold tracking-wide">${escapeHtml(ui.footerStatusText)}</span>
       </div>
-      <div class="flex items-center gap-3 text-neutral-400 text-[10px]">
+      <div class="flex flex-wrap items-center gap-3 text-neutral-400 text-[10px]">
         <span data-i18n="footerEditorialNotice">${escapeHtml(ui.footerEditorialNotice)}</span>
+        ${showLangRail ? renderLanguageRailHtml(basePath, locale) : ''}
       </div>
     </div>
   </div>
@@ -46,7 +52,7 @@ export function renderFooter(
     <div class="space-y-3">
       <div class="flex items-center gap-2">
         <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-        <a href="/" data-i18n="brandLong" class="text-white font-bold text-xs uppercase tracking-widest hover:text-white/80 transition-colors">
+        <a href="${homePath}" data-i18n="brandLong" class="text-white font-bold text-xs uppercase tracking-widest hover:text-white/80 transition-colors">
           ${escapeHtml(ui.brandLong)}
         </a>
       </div>

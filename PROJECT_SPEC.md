@@ -2,8 +2,8 @@
 
 ## 1. 프로젝트 개요
 - **목적**: 대규모 재난(정전·단수·도시가스 중단·전쟁)부터 인류 문명이 멈춘 포스트 아포칼립스 상황까지, 가정 내 완제품 비상장비 우선 활용 안내는 물론 완제품/연료 고갈 시 도시에 버려진 생활 폐자재(빈 깡통·식용유·화장지·은박지·폐전선 등)와 야생 자연물(나무·돌·흙)을 활용해 살아남는 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙하고, 이를 45초 유튜브 쇼츠 영상으로 원소스 멀티유즈(OSMU) 자동 확장
-- **글로벌 다국어 지원 (7대 언어)**:
-  - `ko` (한국어), `en` (영어), `ja` (일본어), `es` (스페인어), `de` (독일어), `pt` (포르투갈어), `zh-TW` (중국어 번체)
+- **글로벌 다국어 Subdirectory SSG (7대 언어)**:
+  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 언어별 독립 정적 URL, 7개국어 양방향 `hreflang` + `x-default`, 단일 언어 데이터 임베딩(페이지당 HTML 페이로드 약 17~19% 경량화) & `?lang=` ➔ `/{lang}` 단일 홉 301 정규화 (`/about`, `/privacy`, `/terms`, `/contact` 4종은 한국어 단일 경로 유지)
 - **디자인 철학 (Utilitarian Brutalism)**: 
   - Pure Monochrome Brutalism (순수 흑백 피치 블랙, 곡선 배제, 1px/2px 그리드 선화)
   - 직관적 야전 가독성 ([최종 완성 형태 // TARGET OUTCOME] 16:9 도면 ➔ 준비물 체크리스트 ➔ 3~8단계 가변 행동 지침 ➔ 치명적 실수 반전)
@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 228개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 230개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -57,18 +57,18 @@ flowchart TD
     subgraph Tier2["2. 컴파일 & 검색 인덱싱 (Gemini Model Resolver + Fuse.js)"]
         D --> F[GeminiModelResolverService<br/>최신 Flash 무과금 6개국 병렬 번역]
         F --> G[7대 다국어 데이터셋<br/>content/protocols/locales/]
-        G --> H[renderCanonicalProtocolPage & renderIndexPage<br/>정적 웹진 컴파일]
+        G --> H[renderCanonicalProtocolPage & renderIndexPage<br/>7개국어 Subdirectory SSG 컴파일]
         G --> I[ShortsService<br/>45초 글로벌 쇼츠 대본]
         G --> SRCH[SearchService.buildSlimIndex<br/>7개국어 슬림 인덱스 압축]
         SRCH --> SIDX[public/assets/search-index.js & fuse.basic.min.js]
-        H --> J[public/index.html & public/protocol-XX.html]
-        H & SIDX --> K[public/sw.js 오프라인 캐시 & sitemap/ads.txt]
+        H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 277종 정적 HTML]
+        H & SIDX --> K[public/sw.js 94개 스마트 프리캐시 & 277 URL sitemap.xml]
     end
 
     subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
         J & K --> O[Git Commit & Push<br/>origin/main]
         O --> WB[Cloudflare Workers Builds<br/>npm run build & npx wrangler deploy]
-        WB --> P[Cloudflare Edge + worker/index.ts<br/>survival-protocol.com · ?lang= noindex · www/07·08 301]
+        WB --> P[Cloudflare Edge + worker/index.ts<br/>survival-protocol.com · ?lang=→/lang · /zh-TW→/zh-tw · www/07·08 301]
     end
 ```
 
@@ -93,7 +93,7 @@ primitive-survival/
 │   ├── state/                   # [State Layer] SSOT 런타임 스크립트 직렬화 (0.01초 핫스왑)
 │   │   ├── search.state.ts      # Fuse.js 인스턴스 싱글톤 캐시, 카테고리 필터 칩, IME 방어, 키보드 단축키 런타임
 │   │   ├── feed.state.ts        # 동적 피드 페이징 및 정렬 상태 관리
-│   │   ├── locale.state.ts      # 7개국어 0.01초 무새로고침 핫스왑 엔진 (FAQ·댓글 실시간 연동)
+│   │   ├── locale.state.ts      # 7개국어 Subdirectory 경로 라우팅 및 언어 드롭다운 상태 관리 엔진
 │   │   ├── crosslink.state.ts   # a[data-proto="crosslink"] 호버 프리뷰 싱글톤 HUD 팝오버 런타임
 │   │   ├── comment.state.ts     # Firebase RTDB 2FA 댓글·1단 대댓글·스팸 차단·1-클릭 번역 런타임
 │   │   ├── theme.state.ts       # 다크/라이트 테마 토글 및 로컬 스토리지 동기화
@@ -130,9 +130,9 @@ primitive-survival/
 ├── database.rules.json          # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN 검증·검증 토큰 소각, 스팸 차단)
 ├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
-│   └── index.ts                 # www→apex 301, PR-07/08 301, ?lang= X-Robots-Tag: noindex, follow, 보안/PWA 헤더
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 43종, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 / 228개 테스트 (전수 PASS)
+│   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 277종: 7개국어 273 + 정책 4, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
+├── tests/                       # [Quality Audit] 21개 테스트 파일 / 230개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -158,14 +158,14 @@ primitive-survival/
    - 50회 연속 검색 시 평균 5ms 이내의 서브 밀리초 고속 탐색 및 0건 누락 보장.
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
-6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 9`)**:
-   - 정적 HTML(43종 클린 URL), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG를 사전 캐시하고, `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 Cache-First로 영구 캐시합니다(`survival-{hash}`).
+6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 10`)**:
+   - 한국어 기본 정적 HTML 43종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js`, PWA 아이콘 및 Outcome SVG 등 **94개 핵심 경로**를 사전 캐시하고, 방문한 외국어 상세 페이지와 `.webp`·`id-*.jpg`·스텝 SVG는 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백과 301 리다이렉트 캐시 오염 차단을 수행합니다(`survival-{hash}`).
 7. **고효율 하이브리드 경제성**:
    - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 정적 빌드/PWA 캐시 & 228개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 230개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:

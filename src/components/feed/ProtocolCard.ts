@@ -1,4 +1,6 @@
 import type { Protocol, ProtocolCategory } from '../../types/protocol.types.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { highlightTechnicalTerms } from '../protocol/StepCard.ts';
@@ -39,8 +41,8 @@ function formatDate(iso?: string): string {
  * 단일 프로토콜 피드 카드 컴포넌트 (Stitch 디자인 1:1 완벽 이식 + 7개국어 선언적 바인딩)
  * 40×40 정밀 인라인 벡터 도면 + 헤더 레일 + 재료 칩 + 직관적 제목 + 업로드 날짜
  */
-export function renderProtocolCard(protocol: Protocol): string {
-  const ui = UI_STRINGS.ko;
+export function renderProtocolCard(protocol: Protocol, locale: SupportedLocale = 'ko'): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const catKey = `cat_${protocol.category}` as keyof typeof ui;
   const categoryLabel = (ui[catKey] as string) || `[${protocol.category}]`;
   const iconSvg =
@@ -65,7 +67,7 @@ export function renderProtocolCard(protocol: Protocol): string {
     .join('');
 
   const num = protocol.protocolId.replace(/[^0-9]/g, '').padStart(2, '0') || '01';
-  const detailLink = `/protocol-${num}`;
+  const detailLink = getLocalizedPath(`/protocol-${num}`, locale);
   const dateStr = formatDate(protocol.createdAt);
   const dateHtml = dateStr
     ? `<span aria-hidden="true" class="text-neutral-600">/</span><span data-card-date="${escapeHtml(protocol.protocolId)}" class="text-neutral-400 font-mono text-[11px]">${escapeHtml(dateStr)}</span>`
@@ -114,7 +116,7 @@ export function renderProtocolCard(protocol: Protocol): string {
         </a>
       </h2>
       <p data-card-summary="${protocol.protocolId}" class="text-neutral-400 text-xs sm:text-sm mt-1.5 line-clamp-2 leading-relaxed">
-        ${highlightTechnicalTerms(protocol.summary)}
+        ${highlightTechnicalTerms(protocol.summary, locale)}
       </p>
     </div>
   </div>
@@ -125,7 +127,7 @@ export function renderProtocolCard(protocol: Protocol): string {
       ${materialsHtml}
     </div>
     <a href="${detailLink}" tabindex="-1" aria-hidden="true" data-i18n="readProtocolBtn" class="text-white font-bold group-hover:translate-x-1 transition-transform uppercase tracking-wider shrink-0 flex items-center gap-1">
-      [자세히 보기 →]
+      ${escapeHtml(ui.readProtocolBtn)}
     </a>
   </div>
 </article>

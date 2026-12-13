@@ -1,4 +1,6 @@
 import type { ProtocolOutcome } from '../../types/protocol.types.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
+import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml, isSafeAssetFileName } from '../../utils/sanitize.util.ts';
 import { renderDiagramLegendHtml } from './StepCard.ts';
 
@@ -10,16 +12,20 @@ import { renderDiagramLegendHtml } from './StepCard.ts';
  */
 export function renderOutcomePreview(
   outcome: ProtocolOutcome,
-  svgsMap: Record<string, string> = {}
+  svgsMap: Record<string, string> = {},
+  locale: SupportedLocale = 'ko'
 ): string {
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const rawSvg = (outcome.svgFileName && svgsMap[outcome.svgFileName]) || outcome.svgCode || '';
+  const outcomeLabels = Array.isArray(outcome.svgLabels) ? outcome.svgLabels : [];
   let labelCounter = 0;
-  const processedSvg = rawSvg.replace(/<text\b([^>]*)>/gi, (_full, attrs: string) => {
+  const processedSvg = rawSvg.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/gi, (_full, attrs: string, inner: string) => {
     const lIdx = labelCounter++;
     const cleanAttrs = attrs
       .replace(/\s*data-svg\s*=\s*["'][^"']*["']/gi, '')
       .replace(/\s*data-svg-outcome-label\s*=\s*["'][^"']*["']/gi, '');
-    return `<text data-svg="outcome" data-svg-outcome-label="${lIdx}"${cleanAttrs}>`;
+    const localizedLabel = outcomeLabels[lIdx] !== undefined ? escapeHtml(String(outcomeLabels[lIdx])) : inner;
+    return `<text data-svg="outcome" data-svg-outcome-label="${lIdx}"${cleanAttrs}>${localizedLabel}</text>`;
   });
 
   let visualContent = '';
@@ -53,7 +59,7 @@ export function renderOutcomePreview(
     <div class="flex items-center gap-2 min-w-0">
       <span aria-hidden="true" class="inline-block w-2 h-2 bg-[#E02424] shrink-0"></span>
       <h2 id="ui-outcome-title" data-i18n="outcomeTitle" class="font-bold text-white tracking-wider uppercase shrink-0">
-        최종 완성 형태
+        ${escapeHtml(ui.outcomeTitle)}
       </h2>
       <span class="text-[#a3a3a3] hidden sm:inline shrink-0" aria-hidden="true">//</span>
       <span id="proto-outcome-title" data-proto-outcome="title" class="text-neutral-300 font-sans font-bold text-xs sm:text-sm truncate max-w-[200px] sm:max-w-md">
@@ -61,7 +67,7 @@ export function renderOutcomePreview(
       </span>
     </div>
     <span class="text-[11px] text-white border border-[#444] px-1.5 py-0.5 bg-[#222] font-mono tracking-tight shrink-0" data-i18n="outcomeBadge">
-      실전 완성 미리보기
+      ${escapeHtml(ui.outcomeBadge)}
     </span>
   </div>
 
@@ -79,7 +85,7 @@ export function renderOutcomePreview(
   <div class="border-l-2 border-[#E02424] pl-3.5 py-2 bg-[#141414] text-xs font-sans leading-relaxed">
     <div class="font-mono text-[10px] text-[#888] uppercase tracking-wider mb-1 flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 bg-[#E02424] inline-block"></span>
-      <span data-i18n="outcomeStandard">완성 검수 기준</span>
+      <span data-i18n="outcomeStandard">${escapeHtml(ui.outcomeStandard)}</span>
     </div>
     <p id="proto-outcome-desc" data-proto-outcome="description" class="text-xs sm:text-sm text-[#e0e0e0]">
       ${escapeHtml(outcome.description || (outcome as unknown as { standard?: string }).standard || '')}

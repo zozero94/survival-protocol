@@ -1,4 +1,5 @@
 import type { ProtocolFaqItem } from '../../types/index.ts';
+import type { SupportedLocale } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { highlightTechnicalTerms } from './StepCard.ts';
@@ -9,16 +10,19 @@ import { highlightTechnicalTerms } from './StepCard.ts';
  * 기본적으로 접혀있는(<details> without open) 상태로 배치되어 가독성과 직관성을 보존하며,
  * FAQPage 구조화 데이터와 1:1 매핑된다.
  */
-export function renderFaqSection(faqs: ProtocolFaqItem[] = []): string {
+export function renderFaqSection(
+  faqs: ProtocolFaqItem[] = [],
+  locale: SupportedLocale = 'ko'
+): string {
   if (!faqs || faqs.length === 0) return '';
-  const ui = UI_STRINGS.ko;
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
 
   const cardsHtml = faqs
     .map((item, idx) => {
       const qNum = String(idx + 1).padStart(2, '0');
       const safeQ = escapeHtml(item.question);
-      const safeCause = highlightTechnicalTerms(item.causeDiagnostic || '');
-      const safeResolution = highlightTechnicalTerms(item.resolution || '');
+      const safeCause = highlightTechnicalTerms(item.causeDiagnostic || '', locale);
+      const safeResolution = highlightTechnicalTerms(item.resolution || '', locale);
 
       return `
     <details class="group border border-[#262626] bg-[#141414] hover:border-[#404040] transition-colors">
