@@ -18,6 +18,7 @@
     "serve": "node --experimental-strip-types scripts/serve.ts",
     "sync:timestamps": "node --experimental-strip-types scripts/sync-timestamps.ts",
     "audit:svg-design": "node --experimental-strip-types scripts/audit-svg-design.ts",
+    "gen:image": "node --experimental-strip-types scripts/generate-image.ts",
     "test": "node --test --experimental-strip-types tests/**/*.test.ts"
   },
   "dependencies": {

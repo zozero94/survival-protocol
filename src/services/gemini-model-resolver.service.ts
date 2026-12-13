@@ -38,7 +38,7 @@ export class GeminiModelResolverService {
   public static readonly BASELINE_MODELS: Record<GeminiModelCategory, string> = {
     flash: 'gemini-2.5-flash',
     pro: 'gemini-2.5-pro',
-    image: 'gemini-2.5-flash',
+    image: 'gemini-nano-banana-3',
     tts: 'gemini-2.0-flash',
   };
 
@@ -224,36 +224,58 @@ export class GeminiModelResolverService {
 
   /**
    * [Image 모델 랭킹]
-   * 1순위: gemini-{major}-pro-image (tierWeight: 100)
-   * 2순위: gemini-{major}.{minor}-flash-image (tierWeight: 50)
-   * 3순위: imagen-3.* (tierWeight: 10)
-   * 계층 분리: tierWeight * 100000 + major * 1000 + minor * 10
+   * 1순위: gemini-nano-banana-{major}.{minor} (tierWeight: 200)
+   * 2순위: gemini-{major}-pro-image (tierWeight: 100)
+   * 3순위: gemini-{major}.{minor}-flash(-lite)?-image (tierWeight: 50)
+   * 4순위: imagen-{major}.{minor} (tierWeight: 10)
+   * 계층 분리: tierWeight * 100000 + major * 1000 + minor * 10 + stabilityBonus
    */
   public static selectBestImageModel(modelIds: string[]): string {
     const candidates: ModelRankingInfo[] = [];
 
     for (const id of modelIds) {
-      // 1. gemini-*-pro-image
-      const proImageMatch = id.match(/^gemini-(\d+)(?:\.(\d+))?-pro-image(?:-(?:001|002|latest|\d{3}))?$/i);
+      // 1. gemini-nano-banana-* (최신 플래그십 네이티브 이미지 생성 라인업)
+      const nanoBananaMatch = id.match(
+        /^gemini-nano-banana-(\d+)(?:\.(\d+))?(?:-(preview|001|002|latest|\d{3}))?$/i
+      );
+      if (nanoBananaMatch) {
+        const major = parseInt(nanoBananaMatch[1], 10);
+        const minor = nanoBananaMatch[2] ? parseInt(nanoBananaMatch[2], 10) : 0;
+        const isPreview = nanoBananaMatch[3]?.toLowerCase() === 'preview';
+        const tierScore = 200 * 100000 + major * 1000 + minor * 10 + (isPreview ? 0 : 5);
+        candidates.push({ id, major, minor, tierScore });
+        continue;
+      }
+
+      // 2. gemini-*-pro-image
+      const proImageMatch = id.match(
+        /^gemini-(\d+)(?:\.(\d+))?-pro-image(?:-(preview|001|002|latest|\d{3}))?$/i
+      );
       if (proImageMatch) {
         const major = parseInt(proImageMatch[1], 10);
         const minor = proImageMatch[2] ? parseInt(proImageMatch[2], 10) : 0;
-        const tierScore = 100 * 100000 + major * 1000 + minor * 10;
+        const isPreview = proImageMatch[3]?.toLowerCase() === 'preview';
+        const tierScore = 100 * 100000 + major * 1000 + minor * 10 + (isPreview ? 0 : 5);
         candidates.push({ id, major, minor, tierScore });
         continue;
       }
 
-      // 2. gemini-*-flash-image
-      const flashImageMatch = id.match(/^gemini-(\d+)(?:\.(\d+))?-flash(?:-lite)?-image(?:-(?:001|002|latest|\d{3}))?$/i);
+      // 3. gemini-*-flash(-lite)?-image
+      const flashImageMatch = id.match(
+        /^gemini-(\d+)(?:\.(\d+))?-flash(?:-(lite))?-image(?:-(preview|001|002|latest|\d{3}))?$/i
+      );
       if (flashImageMatch) {
         const major = parseInt(flashImageMatch[1], 10);
         const minor = flashImageMatch[2] ? parseInt(flashImageMatch[2], 10) : 0;
-        const tierScore = 50 * 100000 + major * 1000 + minor * 10;
+        const isLite = Boolean(flashImageMatch[3]);
+        const isPreview = flashImageMatch[4]?.toLowerCase() === 'preview';
+        const tierScore =
+          50 * 100000 + major * 1000 + minor * 10 + (isLite ? 0 : 3) + (isPreview ? 0 : 2);
         candidates.push({ id, major, minor, tierScore });
         continue;
       }
 
-      // 3. imagen-3.*
+      // 4. imagen-*
       const imagenMatch = id.match(/^imagen-(\d+)(?:\.(\d+))?/i);
       if (imagenMatch) {
         const major = parseInt(imagenMatch[1], 10);

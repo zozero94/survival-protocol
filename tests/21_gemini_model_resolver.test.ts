@@ -421,4 +421,171 @@ describe('🤖 [Suite 21: 제미나이 및 이미지 모델 동적 자동 리졸
       globalThis.fetch = originalFetch;
     }
   });
+
+  it('21-19: BASELINE_MODELS.image는 gemini-nano-banana-3여야 하며 selectBestImageModel이 Nano Banana 계보를 최우선 선택해야 한다', () => {
+    assert.strictEqual(GeminiModelResolverService.BASELINE_MODELS.image, 'gemini-nano-banana-3');
+
+    const fullCatalog = [
+      'imagen-3.0-generate-002',
+      'gemini-2.5-flash-image',
+      'gemini-3.1-flash-lite-image',
+      'gemini-3.1-flash-image',
+      'gemini-3-pro-image-preview',
+      'gemini-3-pro-image',
+      'gemini-nano-banana-2.1',
+      'gemini-nano-banana-3',
+    ];
+    assert.strictEqual(GeminiModelResolverService.selectBestImageModel(fullCatalog), 'gemini-nano-banana-3');
+
+    // 정식 모델은 동일 버전 preview보다 우선
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['gemini-3-pro-image-preview', 'gemini-3-pro-image']),
+      'gemini-3-pro-image'
+    );
+
+    // 차기 버전 자동 승격
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['gemini-nano-banana-3', 'gemini-nano-banana-4']),
+      'gemini-nano-banana-4'
+    );
+
+    // 2.1 vs 3-pro-image: Nano Banana 2.1이 최상위 티어
+    assert.strictEqual(
+      GeminiModelResolverService.selectBestImageModel(['gemini-3-pro-image', 'gemini-nano-banana-2.1']),
+      'gemini-nano-banana-2.1'
+    );
+  });
+
+  it('21-20: ImageGeneratorService는 imageSize 검증, imageConfig 및 referenceImages inlineData 첨부를 올바르게 처리해야 한다', async () => {
+    await assert.rejects(
+      async () => {
+        await ImageGeneratorService.generateImage('test-key', 'Blueprint', {
+          model: 'gemini-nano-banana-3',
+          imageSize: '8K' as any,
+        });
+      },
+      { message: /유효하지 않은 imageSize/ }
+    );
+
+    const originalFetch = globalThis.fetch;
+    let capturedBody: any = null;
+    const outputBytes = Buffer.from('nano-banana-3-output');
+
+    globalThis.fetch = (async (_url: any, init: any) => {
+      capturedBody = JSON.parse(init.body);
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    inlineData: {
+                      mimeType: 'image/jpeg',
+                      data: outputBytes.toString('base64'),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      const refBase64 = Buffer.from('style-ref-webp').toString('base64');
+      const res = await ImageGeneratorService.generateImage('test-key', 'Charcoal water filter cutaway', {
+        model: 'gemini-nano-banana-3',
+        aspectRatio: '16:9',
+        imageSize: '2K',
+        referenceImages: [{ base64Data: refBase64, mimeType: 'image/webp' }],
+      });
+
+      assert.strictEqual(res.modelUsed, 'gemini-nano-banana-3');
+      assert.deepStrictEqual(res.buffer, outputBytes);
+
+      const sentParts = capturedBody.contents[0].parts;
+      assert.strictEqual(sentParts.length, 2);
+      assert.deepStrictEqual(sentParts[0], {
+        inlineData: { mimeType: 'image/webp', data: refBase64 },
+      });
+      assert.ok(String(sentParts[1].text).includes('Charcoal water filter cutaway'));
+      assert.deepStrictEqual(capturedBody.generationConfig.imageConfig, {
+        aspectRatio: '16:9',
+        imageSize: '2K',
+      });
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it('21-21: ImageGeneratorService는 일시적 503/429 오류 시 지수 백오프 재시도로 복구하되 SAFETY 차단 시 즉시 예외를 던져야 한다', async () => {
+    const originalFetch = globalThis.fetch;
+    let callCount = 0;
+    const okBytes = Buffer.from('recovered-image-bytes');
+
+    globalThis.fetch = (async () => {
+      callCount++;
+      if (callCount === 1) {
+        return { ok: false, status: 503, text: async () => 'Service Unavailable' } as any;
+      }
+      if (callCount === 2) {
+        return { ok: false, status: 429, text: async () => 'Rate Limit' } as any;
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [
+            {
+              content: {
+                parts: [{ inlineData: { mimeType: 'image/jpeg', data: okBytes.toString('base64') } }],
+              },
+            },
+          ],
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      const res = await ImageGeneratorService.generateImage('test-key', 'Shelter frame', {
+        model: 'gemini-nano-banana-3',
+        maxRetries: 3,
+        retryBaseDelayMs: 1,
+      });
+      assert.strictEqual(callCount, 3);
+      assert.deepStrictEqual(res.buffer, okBytes);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    // SAFETY 차단은 재시도 없이 1회 호출 후 즉시 중단
+    let safetyCallCount = 0;
+    globalThis.fetch = (async () => {
+      safetyCallCount++;
+      return {
+        ok: true,
+        json: async () => ({
+          promptFeedback: { blockReason: 'SAFETY' },
+        }),
+      } as any;
+    }) as any;
+
+    try {
+      await assert.rejects(
+        async () => {
+          await ImageGeneratorService.generateImage('test-key', 'Blocked prompt', {
+            model: 'gemini-nano-banana-3',
+            maxRetries: 3,
+            retryBaseDelayMs: 1,
+          });
+        },
+        { message: /Image Generator Safety Block/ }
+      );
+      assert.strictEqual(safetyCallCount, 1);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });
