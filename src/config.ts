@@ -27,10 +27,6 @@ loadEnv(path.resolve(__dirname, '../.env'));
 
 export const CONFIG = {
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  telegram: {
-    botToken: process.env.TELEGRAM_BOT_TOKEN || '',
-    chatId: process.env.TELEGRAM_CHAT_ID || '',
-  },
   stitch: {
     projectId: process.env.STITCH_PROJECT_ID || '13694637465817419411',
     indexScreenId: process.env.STITCH_INDEX_SCREEN_ID || '975499b2fe0f412dac240ceae5b9570e',
