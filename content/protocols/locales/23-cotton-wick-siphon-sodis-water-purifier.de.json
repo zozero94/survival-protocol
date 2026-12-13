@@ -69,7 +69,15 @@
             "fieldUse": "Notwassergewinnung in Wohnungen bei Leitungsausfall und Grobstoff-Vorabscheidung"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // NOTWASSER + 1 STD. ABSETZUNG",
+        "Chemiefreies Spülkasten- (12L) oder Regenwasser holen",
+        "1 Std. ruhig stehen lassen bis Rost/Sand absinkt",
+        "Obere 2/3 Klarwasser ohne Aufwirbeln abschöpfen",
+        "[KERN] Kein Tuch-Verstopfen + 70% Schlamm weg"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Trübungsreduktion von Regen- und Rostwasser in Innenräumen ohne Kohle oder Sand"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // STUFEN-KAPILLARSIPHON MIT BAUMWOLLTUCH",
+        "Oberes Gefäß 15-20cm höher als unteren Topf stellen",
+        "100% Baumwolltuch handgelenkdick als Seil drehen",
+        "Unteres Ende tiefer als oberer Pegel (1 Tropfen/Sek)",
+        "[KERN] Aufwärts-Kapillarzug hält 95% Schlamm zurück"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Sauerstoffsättigung und optische Trübungsprüfung (<30 NTU) vor brennstofffreier Solarsterilisation"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // KLARE PET #1 + 20S O2-SCHÜTTELN",
+        "Etikettenfreie farblose <=2L PET-Flasche (#1) nutzen",
+        "Klare Sichtbarkeit der Handlinien durch die Flasche",
+        "Zu 3/4 füllen und 20s schütteln für O2-Mikroblasen",
+        "[KERN] Maximiert gelösten O2 für UV-Photooxidation"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Brennstofffreie Trinkwasserentkeimung bei städtischem Wasser- und Stromnetzausfall"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // 6 STD. ALUFOLIEN-REFLEKTOR SOLAR-SODIS",
+        "V-förmige Wellpappe beklebt mit glänzender Alufolie",
+        "Klare PET-Flasche flach hinlegen (Tiefe <10cm)",
+        "6 Std. pralle Sonne für UV-A + 50C Hitze-Entkeimung",
+        "[KERN] 0% Brennstoff tötet 99,9% Keime/Viren"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: 6H ALU-SODIS",
       "UV-A + 50C tötet 99,9% Keime",
       "FELDGEPRÜFT // 0% BRENNSTOFF TRINKWASSER IM BLACKOUT"
+    ],
+    "imageFileName": "pr23-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-23 // 0% BRENNSTOFF BAUMWOLL-SIPHON + SOLAR-SODIS",
+      "STAGE 01: 1H ABSETZEN — Spülkasten/Regen-Sediment",
+      "STAGE 02: TUCH-SIPHON — 15cm Gefälle Kapillarfilter",
+      "STAGE 03: 20S O2-SCHÜTTELN — Klare PET 3/4 mit O2 sättigen",
+      "STAGE 04: 6H ALU-SODIS — UV-A + 50C tötet 99,9% Keime",
+      "FELDGEPRÜFT // 0% BRENNSTOFF TRINKWASSER IM BLACKOUT"
     ]
   },
   "createdAt": "2026-11-04T02:22:36.760Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "80133e7e7bde48b3"
+  "updatedAt": "2026-12-13T08:46:59.981Z",
+  "contentHash": "36c88d41e5ce0f75"
 }

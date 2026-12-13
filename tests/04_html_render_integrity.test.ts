@@ -242,6 +242,26 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-20', 'protocol-20.html', '20-clay-bamboo-seawater-distiller', 'pr20', 4, 7);
   });
 
+  test('Option A+ 넘버링 도면(PR-21 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-21', 'protocol-21.html', '21-tuna-can-oil-wick-heater', 'pr21', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-22 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-22', 'protocol-22.html', '22-cardboard-newspaper-thermal-capsule', 'pr22', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-23 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-23', 'protocol-23.html', '23-cotton-wick-siphon-sodis-water-purifier', 'pr23', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-24 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-24', 'protocol-24.html', '24-ors-electrolyte-saline-solution', 'pr24', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-25 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-25', 'protocol-25.html', '25-waterless-emergency-dry-toilet', 'pr25', 4, 6);
+  });
+
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {
     const htmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
     for (const fileName of htmlFiles) {

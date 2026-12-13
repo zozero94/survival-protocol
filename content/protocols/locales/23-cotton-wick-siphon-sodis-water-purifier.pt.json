@@ -69,7 +69,15 @@
             "fieldUse": "Captação doméstica de emergência em cortes de água e remoção primária de lama"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // RESERVA INTERNA E DECANTAÇÃO DE 1H",
+        "Coletar água de caixa acoplada sem química (12L)",
+        "Repousar 1h no chão plano para assentar ferrugem",
+        "Separar os 2/3 superiores claros sem mexer o fundo",
+        "[CHAVE] Evita entupir a toalha e remove 70% do lodo"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Clarificação interna de água de chuva ou encanamento sem precisar de carvão ou areia"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // SIFÃO CAPILAR DE TOALHA EM DESNÍVEL",
+        "Elevar tigela superior 15-20cm acima da panela",
+        "Torcer toalha 100% algodão como corda grossa",
+        "Ponta inferior abaixo do nível superior (1 gota/s)",
+        "[CHAVE] Subida capilar barra 95% do barro/ferrugem"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Oxigenação pré-solar e verificação visual de limpidez (<30 NTU) para esterilização sem fogo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // SELEÇÃO PET #1 E AERAÇÃO DE 20S",
+        "Garrafa PET (#1) incolor <=2L limpa sem rótulo",
+        "Confirmar nitidez vendo linhas da mão atrás",
+        "Encher 3/4 e agitar 20s para dissolver oxigênio",
+        "[CHAVE] Maximiza O2 dissolvido para foto-oxidação"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Esterilização em massa de água potável sem combustível em colapsos urbanos"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // ESTERILIZAÇÃO SOLAR SODIS 6H NO ALUMÍNIO",
+        "Refletor em V de papelão forrado com papel-alumínio",
+        "Deitar garrafa PET mantendo profundidade <10cm",
+        "6h de sol direto para esterilização UV-A + 50C",
+        "[CHAVE] 0% combustível mata 99,9% dos germes/vírus"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: SODIS 6H ALUMÍNIO",
       "UV-A + 50C mata 99,9% germes",
       "VERIFICADO // ÁGUA POTÁVEL URBANA COM 0% COMBUSTÍVEL"
+    ],
+    "imageFileName": "pr23-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-23 // SIFÃO DE ALGODÃO + ESTERILIZADOR SOLAR SODIS",
+      "STAGE 01: DECANTAR 1H — Caixa/chuva por gravidade",
+      "STAGE 02: SIFÃO ALGODÃO — Desnível 15cm filtra barro",
+      "STAGE 03: AGITAR O2 20S — PET incolor 3/4 oxigenado",
+      "STAGE 04: SODIS 6H ALUMÍNIO — UV-A + 50C mata 99,9% germes",
+      "VERIFICADO // ÁGUA POTÁVEL URBANA COM 0% COMBUSTÍVEL"
     ]
   },
   "createdAt": "2026-11-04T02:22:36.760Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "80133e7e7bde48b3"
+  "updatedAt": "2026-12-13T08:46:59.981Z",
+  "contentHash": "36c88d41e5ce0f75"
 }

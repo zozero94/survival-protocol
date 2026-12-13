@@ -69,7 +69,15 @@
             "fieldUse": "Obtenção de solvente estéril e exato para soro oral (SRO) e soro fisiológico para feridas"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // FERVURA DE 3 MIN + MEDICAO EXATA DE 1 LITRO",
+        "Ferver agua filtrada com bolhas grandes por 3+ min",
+        "Esfriar tampado ate ficar morno no dorso da mao (36C)",
+        "Usar 2 frascos de 500mL (5,5 copos) para 1.000mL exatos",
+        "[CHAVE] Evita osmose reversa + infeccao bacteriana"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Reposição oral urgente de líquidos e eletrólitos em diarreia aguda, vômitos, insolação e queimaduras"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // PROPORCAO EXATA DE SAL E ACUCAR (SRO OMS)",
+        "Em 1L de agua por 2 pitadas de 3 dedos de sal (2,5g)",
+        "Adicionar 2 colheres de sopa rasas de acucar (30g)",
+        "Provar gota na mao: deve ser menos salgada que lagrima",
+        "[CHAVE] Cotransporte SGLT-1 triplica absorcao de agua"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Reidratação oral segura sem sobrecarga gástrica para pacientes com náuseas, vômitos e diarreia aguda"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // DOSAGEM FRACIONADA A CADA 5 MIN SEM VOMITO",
+        "Elevar tronco em 45 graus para evitar broncoaspiracao",
+        "Proibido beber tudo de uma vez: 1-2 goles a cada 5 min",
+        "Se vomitar, pausar 10 min e retomar 1 colher a cada 3-5m",
+        "[CHAVE] Inibe reflexo de vomito + descartar soro em 24h"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Remoção indolor de terra e prevenção de tétano e infecção em cortes, ralados e queimaduras"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SORO FISIOLOGICO 0,9% SEM ACUCAR PARA FERIDAS",
+        "Zero acucar: 500mL agua fervida + 1/2 col. cha sal (4,5g)",
+        "Iguala 0,9% dos fluidos do corpo para lavar sem dor",
+        "Despejar de 15-20cm de altura para remover terra a jato",
+        "[CHAVE] Evita necrose bacteriana + infeccao por tetano"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: SALINA 0,9%",
       "0 acucar: 500mL + 4,5g sal",
       "VERIFICADO // RESGATE DE DESIDRATACAO + LAVAGEM INDOLOR"
+    ],
+    "imageFileName": "pr24-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-24 COMPLETO // SORO ORAL OMS + SALINA 0,9% FERIDAS",
+      "STAGE 01: BASE ESTERIL 1L — Agua fervida 3m: 2 de 500mL",
+      "STAGE 02: SORO ORAL (SRO) — 1L + 2 pitadas sal + 2 col acucar",
+      "STAGE 03: GOLES A CADA 5M — Sabor lagrima + 2 goles / 5 min",
+      "STAGE 04: SALINA 0,9% — 0 acucar: 500mL + 4,5g sal",
+      "VERIFICADO // RESGATE DE DESIDRATACAO + LAVAGEM INDOLOR"
     ]
   },
   "createdAt": "2026-11-05T01:35:36.454Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "a55c704f612d632e"
+  "updatedAt": "2026-12-13T08:45:20.922Z",
+  "contentHash": "a6af490d9b366ec8"
 }

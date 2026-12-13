@@ -69,7 +69,15 @@
             "fieldUse": "Preparing sterile, accurately measured water solvent for oral rehydration and wound irrigation"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // 3-MIN BOIL STERILIZATION + 1L VOLUMETRIC LOCK",
+        "Boil filtered clear water at rolling boil for 3+ mins",
+        "Cool with lid on until lukewarm to back of hand (36C)",
+        "Use two 500mL bottles (5.5 cups) for exact 1,000mL base",
+        "[CORE] Prevents reverse osmosis + secondary infection"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Emergency oral fluid and electrolyte replacement for acute diarrhea, vomiting, heatstroke, and burns"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // WHO STANDARD ORS SALT + SUGAR RATIO",
+        "Add two 3-finger pinches of pure salt (2.5g) to 1L water",
+        "Add 2 level tablespoons of sugar (6 tsp, 30g) + stir",
+        "Taste drop on hand: must be less salty than human tears",
+        "[CORE] SGLT-1 co-transport triples gut water absorption"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Safe oral rehydration for patients with nausea, vomiting, and severe diarrheal dehydration"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // ANTI-EMESIS 5-MIN FRACTIONAL SIPPING PROTOCOL",
+        "Elevate upper torso 45 degrees to prevent aspiration",
+        "No rapid gulping: give 1-2 small sips every 5 minutes",
+        "If vomiting occurs, rest gut 10 mins then resume slowly",
+        "[CORE] Stops gastric stretch reflex + discard after 24h"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Painless soil removal and tetanus/infection prevention for lacerations, abrasions, and burns"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SUGAR-FREE 0.9% SALINE + WOUND IRRIGATION",
+        "Zero sugar: 500mL boiled water + 1/2 tsp pure salt (4.5g)",
+        "Matches 0.9% body fluid salinity for painless cell safety",
+        "Pour from 15-20cm height to flush dirt via stream pressure",
+        "[CORE] Prevents bacterial necrosis + tetanus infection"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: 0.9% SALINE",
       "0 sugar: 500mL + 4.5g salt",
       "FIELD VERIFIED // DEHYDRATION RESCUE + PAINLESS WOUND WASH"
+    ],
+    "imageFileName": "pr24-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-24 COMPLETE // WHO ORS FLUID + 0.9% WOUND SALINE",
+      "STAGE 01: STERILE 1L BASE — 3-min boiled water in two 500mL",
+      "STAGE 02: WHO ORS MIX — 1L + 2 pinches salt + 2 tbsp sugar",
+      "STAGE 03: FRACTIONAL SIPS — Tear-taste check + 2 sips / 5m",
+      "STAGE 04: 0.9% SALINE — 0 sugar: 500mL + 4.5g salt",
+      "FIELD VERIFIED // DEHYDRATION RESCUE + PAINLESS WOUND WASH"
     ]
   },
   "createdAt": "2026-11-05T01:35:36.454Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "a55c704f612d632e"
+  "updatedAt": "2026-12-13T08:45:20.922Z",
+  "contentHash": "a6af490d9b366ec8"
 }

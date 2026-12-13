@@ -69,7 +69,15 @@
             "fieldUse": "Depósito de estufa interior en apagones, sustituto de velas y combustible sólido"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // STEEL TIN CAN PREP & BOTTOM HEAT BUFFER LAYER",
+        "Lata Baja de Acero sin Etiqueta de Papel Exterior",
+        "Capa Aislante Inferior de Gravilla y Arena (1cm)",
+        "Base Protectora de Cerámica o Losa de Piedra",
+        "[CLAVE] Limpieza de Lata y Doble Aislamiento Inferior"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Mechas para estufa de aceite de cocina, mechas para lámpara de grasa animal"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWISTED TISSUE WICKS & FOIL BRIDGE CLIP",
+        "3 Mechas de Papel Retorcido Firme (4-5mm Diámetro)",
+        "Puntas Expuestas Sobre el Clip (Mantener en 0.8-1cm)",
+        "Puente Fijador en Cruz de Lámina Metálica de 4 Pliegues",
+        "[CLAVE] Soporte Antivuelco y Combustión Limpia sin Hollín"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Combustible de calefacción para 72h de apagón, iluminación y calor interior sin humo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 80% COOKING OIL FILL & WICK SATURATION",
+        "Aceite de Cocina a 4/5 de Altura (1cm Libre Arriba)",
+        "Cebar las Puntas con 3-4 Gotas Directas de Aceite",
+        "Mechas Saturadas en Amarillo Translúcido tras 5 Min",
+        "[CLAVE] Punto de Inflamación >300C con 0% Riesgo Explosivo"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Abrigo de manos y cuerpo en apagones invernales, calentar agua y raciones, luz nocturna"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // IGNITION, FOIL HEAT REFLECTOR & WIRE POT STAND",
+        "Triple Llama Limpia sin Hollín (Altura Estable 2-3cm)",
+        "Reflector Metálico que Dirige el 90% del Calor al Frente",
+        "2 Barras de Alambre Superior para Paso de Oxígeno",
+        "[CLAVE] Calor Interior 72h, Agua Caliente y Ventilación 3h"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: FOIL REFLECTOR & POT",
       "Pared Reflectora y Soporte",
       "FIELD VERIFIED // ZERO-SMOKE INDOOR HEAT & HOT WATER SYSTEM"
+    ],
+    "imageFileName": "pr21-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-21 OUTCOME // 72-HOUR TUNA CAN & COOKING OIL WICK HEATER",
+      "STAGE 01: CAN & PEBBLE BUFFER — Fondo Aislante de 1cm de Gravilla",
+      "STAGE 02: 3X TISSUE WICK & FOIL — 3 Mechas de Papel y Puente",
+      "STAGE 03: 80% COOKING OIL — Aceite al 80% y 72h de Calor",
+      "STAGE 04: FOIL REFLECTOR & POT — Pared Reflectora y Soporte",
+      "FIELD VERIFIED // ZERO-SMOKE INDOOR HEAT & HOT WATER SYSTEM"
     ]
   },
-  "contentHash": "18c78a934ff9172d",
+  "contentHash": "2b649c72314025b9",
   "createdAt": "2026-11-02T06:35:00.000Z",
-  "updatedAt": "2026-11-09T08:43:31Z"
+  "updatedAt": "2026-12-13T08:43:54.683Z"
 }

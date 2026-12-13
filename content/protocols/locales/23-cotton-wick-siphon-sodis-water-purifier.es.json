@@ -69,7 +69,15 @@
             "fieldUse": "Captación de agua de emergencia en viviendas y eliminación primaria de lodo pesado"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // RESERVA INTERIOR Y SEDIMENTACIÓN 1H",
+        "Extraer agua de cisterna sin químicos (12L) o lluvia",
+        "Reposar 1h en suelo plano para asentar óxido/arena",
+        "Separar los 2/3 superiores claros sin agitar fondo",
+        "[CLAVE] Evita tapar la toalla y quita 70% de lodo"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Clarificación de agua de lluvia o tuberías en interiores sin carbón ni arena"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // SIFÓN CAPILAR CON TOALLA EN DESNIVEL",
+        "Elevar cuenco superior 15-20cm sobre olla inferior",
+        "Retorcer toalla 100% algodón como cuerda firme",
+        "Punta inferior más baja que nivel superior (1 gota/s)",
+        "[CLAVE] Flujo capilar antigravedad retiene 95% lodo"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Oxigenación previa y control visual de turbidez (<30 NTU) para esterilización solar"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // SELECCIÓN PET #1 Y OXIGENACIÓN 20S",
+        "Botella PET (#1) incolora de <=2L sin etiquetas",
+        "Verificar nitidez viendo líneas de la mano detrás",
+        "Llenar 3/4 y agitar 20s para disolver microburbujas",
+        "[CLAVE] Maximiza O2 disuelto para fotooxidación UV"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Potabilización masiva sin combustible durante colapsos de agua y energía en ciudades"
           }
         ]
-      }
+      },
+      "imageFileName": "pr23-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // ESTERILIZACIÓN SOLAR SODIS 6H EN ALUMINIO",
+        "Reflector en V de cartón forrado con aluminio",
+        "Acostar envase PET para mantener espesor <10cm",
+        "6h de sol directo para esterilización UV-A + 50C",
+        "[CLAVE] 0% combustible para destruir 99.9% gérmenes"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: SODIS 6H ALUMINIO",
       "UV-A + 50C mata 99.9% microbios",
       "VERIFICADO // AGUA POTABLE URBANA CON 0% COMBUSTIBLE"
+    ],
+    "imageFileName": "pr23-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-23 // SIFÓN DE ALGODÓN + ESTERILIZADOR SOLAR SODIS",
+      "STAGE 01: DECANTAR 1H — Cisterna/lluvia por gravedad",
+      "STAGE 02: SIFÓN ALGODÓN — Desnivel 15cm filtra lodo",
+      "STAGE 03: AGITAR O2 20S — PET incoloro 3/4 oxigenado",
+      "STAGE 04: SODIS 6H ALUMINIO — UV-A + 50C mata 99.9% microbios",
+      "VERIFICADO // AGUA POTABLE URBANA CON 0% COMBUSTIBLE"
     ]
   },
   "createdAt": "2026-11-04T02:22:36.760Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "80133e7e7bde48b3"
+  "updatedAt": "2026-12-13T08:46:59.981Z",
+  "contentHash": "36c88d41e5ce0f75"
 }

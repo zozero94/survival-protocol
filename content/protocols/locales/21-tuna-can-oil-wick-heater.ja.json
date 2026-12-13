@@ -69,7 +69,15 @@
             "fieldUse": "停電時の室内非常ストーブ燃料槽、固形燃料・ろうそく代替火口"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // STEEL TIN CAN PREP & BOTTOM HEAT BUFFER LAYER",
+        "外側の紙ラベルを除去した低いスチール缶詰",
+        "缶底の過熱を遮断する小石・粗砂緩衝層 (厚さ1cm)",
+        "床・卓上の熱損傷を防ぐ陶器皿・石板ベース",
+        "[核心] 既製品枯渇時の空き缶洗浄 & 底面2重断熱確保"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "非常用サラダ油ストーブ芯、動物脂（ラード・牛脂）ランプの芯"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TWISTED TISSUE WICKS & FOIL BRIDGE CLIP",
+        "固くねじったティッシュ芯3本 (直径4〜5mm)",
+        "ホイル上に露出した芯の先端 (0.8〜1cm以内に維持)",
+        "4重に折った銀紙ホイル十字固定ブリッジ",
+        "[核心] 芯の転倒防止 & ススが出ない定量燃焼の誘導"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "ブラックアウト72時間非常暖房燃料、室内無煙照明および保温熱源"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 80% COOKING OIL FILL & WICK SATURATION",
+        "サラダ油・廃食油を4/5高さまで充填 (上部1cm余裕)",
+        "芯の先端に呼び油3〜4滴を直接垂らして湿らせる",
+        "5分待機後に芯全体が黄色く浸透した状態",
+        "[核心] 引火点300℃のサラダ油で爆発危険0%の安全燃料完成"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "厳冬期停電時の手足の保温、非常飲料水・缶詰の温め、夜間非常照明"
           }
         ]
-      }
+      },
+      "imageFileName": "pr21-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // IGNITION, FOIL HEAT REFLECTOR & WIRE POT STAND",
+        "ススの出ない3重無煙フレーム (高さ2〜3cm安定維持)",
+        "後方輻射熱の90%を前方へ集める銀紙ホイル反射壁",
+        "酸素流入隙間を確保する上部針金五徳バー2本",
+        "[核心] 72時間室内保温・温水加熱 & 3時間周期の換気"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: FOIL REFLECTOR & POT",
       "銀紙熱反射壁 & 針金五徳",
       "FIELD VERIFIED // ZERO-SMOKE INDOOR HEAT & HOT WATER SYSTEM"
+    ],
+    "imageFileName": "pr21-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-21 OUTCOME // 72-HOUR TUNA CAN & COOKING OIL WICK HEATER",
+      "STAGE 01: CAN & PEBBLE BUFFER — 1cm小石・砂の底面断熱層",
+      "STAGE 02: 3X TISSUE WICK & FOIL — ティッシュ3重芯 & 銀紙ブリッジ",
+      "STAGE 03: 80% COOKING OIL — サラダ油4/5充填 & 72時間燃焼",
+      "STAGE 04: FOIL REFLECTOR & POT — 銀紙熱反射壁 & 針金五徳",
+      "FIELD VERIFIED // ZERO-SMOKE INDOOR HEAT & HOT WATER SYSTEM"
     ]
   },
-  "contentHash": "18c78a934ff9172d",
+  "contentHash": "2b649c72314025b9",
   "createdAt": "2026-11-02T06:35:00.000Z",
-  "updatedAt": "2026-11-09T08:43:31Z"
+  "updatedAt": "2026-12-13T08:43:54.683Z"
 }

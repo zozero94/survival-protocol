@@ -69,7 +69,15 @@
             "fieldUse": "Obtención de solvente estéril y exacto para suero oral (SRO) y solución salina para heridas"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // HERVOR DE 3 MIN + MEDICION EXACTA DE 1 LITRO",
+        "Hervir agua filtrada con burbujas grandes por 3+ min",
+        "Enfriar tapado hasta sentir tibio al dorso de mano (36C)",
+        "Usar 2 envases de 500mL (5.5 vasos) para 1,000mL exactos",
+        "[CLAVE] Evita osmosis inversa + infeccion bacteriana"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Reposición oral urgente de líquidos y electrolitos en diarrea aguda, vómitos, golpe de calor y quemaduras"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // PROPORCION EXACTA DE SAL Y AZUCAR (SRO OMS)",
+        "En 1L de agua anadir 2 pizcas de 3 dedos de sal (2.5g)",
+        "Anadir 2 cucharadas soperas rasas de azucar (6 cdta, 30g)",
+        "Probar gota en mano: debe ser menos salada que lagrimas",
+        "[CLAVE] Cotransporte SGLT-1 triplica absorcion de agua"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Rehidratación oral segura sin sobrecarga gástrica en pacientes con náuseas, vómitos y diarrea aguda"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // DOSIFICACION FRACCIONADA CADA 5 MIN SIN VOMITO",
+        "Elevar torso 45 grados para evitar broncoaspiracion",
+        "Prohibido beber de golpe: dar 1-2 sorbos cada 5 minutos",
+        "Si vomita, pausar 10 min y reanudar 1 cucharada cada 3-5m",
+        "[CLAVE] Frena reflejo de vomito + desechar suero a las 24h"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Limpieza indolora de tierra y prevención de tétanos e infecciones en cortes, raspaduras y quemaduras"
           }
         ]
-      }
+      },
+      "imageFileName": "pr24-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SOLUCION SALINA 0.9% SIN AZUCAR PARA HERIDAS",
+        "Cero azucar: 500mL agua hervida + 1/2 cdta sal pura (4.5g)",
+        "Iguala el 0.9% corporal para lavar sin dolor ni dano celular",
+        "Verter desde 15-20cm de altura para barrer tierra a presion",
+        "[CLAVE] Previene necrosis bacteriana + infeccion por tetanos"
+      ]
     }
   ],
   "fatalMistake": {
@@ -238,9 +270,18 @@
       "STAGE 04: SALINA 0.9%",
       "0 azucar: 500mL + 4.5g sal",
       "VERIFICADO // RESCATE DE DESHIDRATACION + LAVADO INDOLORO"
+    ],
+    "imageFileName": "pr24-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-24 COMPLETO // SUERO ORAL OMS + SALINA 0.9% HERIDAS",
+      "STAGE 01: BASE ESTERIL 1L — Agua hervida 3m: 2 de 500mL",
+      "STAGE 02: SUERO ORAL (SRO) — 1L + 2 pizcas sal + 2 cdas azucar",
+      "STAGE 03: SORBOS CADA 5 MIN — Menos sal que lagrima + 2 sorbos",
+      "STAGE 04: SALINA 0.9% — 0 azucar: 500mL + 4.5g sal",
+      "VERIFICADO // RESCATE DE DESHIDRATACION + LAVADO INDOLORO"
     ]
   },
   "createdAt": "2026-11-05T01:35:36.454Z",
-  "updatedAt": "2026-11-09T08:43:31Z",
-  "contentHash": "a55c704f612d632e"
+  "updatedAt": "2026-12-13T08:45:20.922Z",
+  "contentHash": "a6af490d9b366ec8"
 }
