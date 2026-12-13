@@ -3424,7 +3424,7 @@
         try {
           var host = (window.location && window.location.hostname) ? String(window.location.hostname).toLowerCase() : '';
           if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true;
-          if (host.slice(-11) === '.vercel.app' || host.slice(-6) === '.local') return true;
+          if (host.slice(-12) === '.workers.dev' || host.slice(-10) === '.pages.dev' || host.slice(-11) === '.vercel.app' || host.slice(-6) === '.local') return true;
           return false;
         } catch (e) {
           return false;

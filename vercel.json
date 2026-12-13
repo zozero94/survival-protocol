@@ -2,11 +2,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "functions": {
-    "api/*.js": {
-      "maxDuration": 300
-    }
-  },
   "redirects": [
     {
       "source": "/protocol-07",

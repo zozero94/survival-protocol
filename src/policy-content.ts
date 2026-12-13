@@ -333,7 +333,7 @@ export const PRIVACY_MAIN_CONTENT = `
               <td class="p-3">AdSense 광고 게재, GA4 통계, Firebase DB 운영, Google Fonts 제공, 1차 댓글 번역 (동의 시/요청 시 처리, 서비스 종료 또는 삭제 요청 시까지)</td>
             </tr>
             <tr>
-              <td class="p-3">Vercel Inc. (미국 등 글로벌 CDN · <a href="mailto:privacy@vercel.com" class="underline text-[#fde68a]">privacy@vercel.com</a>)</td>
+              <td class="p-3">Cloudflare, Inc. (미국 등 글로벌 CDN · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">개인정보 처리방침</a>)</td>
               <td class="p-3">HTTP 접속 IP·요청 헤더 (HTTPS 전송)</td>
               <td class="p-3">정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)</td>
             </tr>
@@ -351,7 +351,7 @@ export const PRIVACY_MAIN_CONTENT = `
         </table>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
-        <div>• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Vercel·Tailwind) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.</div>
+        <div>• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Cloudflare·Tailwind) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.</div>
         <div>• <strong>운영 및 개인정보 관리책임자:</strong> 생존 교범 운영팀 (<a href="mailto:contact@survival-protocol.com" class="text-[#fde68a] underline break-all">contact@survival-protocol.com</a>)</div>
         <div>• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 동일한 브라우저·기기 환경(<code class="px-1 bg-[#121212] border border-[#333333]">ps_comment_device_token</code> 유지 시)에서 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 브라우저 데이터 초기화 이후나 타 기기에서의 삭제·권리 행사는 위 이메일 또는 <a href="/contact" class="text-[#fde68a] underline">문의 페이지</a>로 접수하면 72시간 이내 처리합니다.</div>
         <div>• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청</div>

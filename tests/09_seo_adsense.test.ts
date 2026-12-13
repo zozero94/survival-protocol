@@ -8,6 +8,7 @@ import { ProtocolGeneratorService } from '../src/services/protocol-generator.ser
 import { PROTOCOL_FAQS } from '../src/content/protocol-faqs.ts';
 import { renderFaqSection } from '../src/components/index.ts';
 import { escapeJsonForScript, isSafeHref } from '../src/utils/sanitize.util.ts';
+import worker from '../worker/index.ts';
 
 describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드센스 규격 전수 검증', () => {
   const protocols = ProtocolGeneratorService.listProtocols();
@@ -51,20 +52,52 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.strictEqual(diskRobots.trim(), robots.trim(), '디스크 public/robots.txt가 SeoService 출력과 1:1 일치해야 함');
   });
 
-  it('?lang= 쿼리 URL 접속 시 vercel.json X-Robots-Tag 헤더와 <head> meta robots noindex, follow가 이중 적용되어야 한다', () => {
-    const vercelConfig = JSON.parse(fs.readFileSync(path.resolve('vercel.json'), 'utf-8'));
-    const langHeaderRule = (vercelConfig.headers || []).find(
-      (h: any) =>
-        Array.isArray(h.has) &&
-        h.has.some((cond: any) => cond.type === 'query' && cond.key === 'lang')
-    );
-    assert.ok(langHeaderRule, 'vercel.json에 ?lang= 쿼리 조건 헤더 규칙이 존재해야 함');
-    assert.ok(
-      (langHeaderRule.headers || []).some(
-        (hdr: any) => hdr.key === 'X-Robots-Tag' && hdr.value === 'noindex, follow'
-      ),
-      'vercel.json ?lang= 응답 헤더에 X-Robots-Tag: noindex, follow가 설정되어야 함'
-    );
+  it('?lang= 쿼리 URL 접속 시 Cloudflare Worker X-Robots-Tag 헤더와 <head> meta robots noindex, follow가 이중 적용되어야 한다', async () => {
+    const wranglerRaw = fs.readFileSync(path.resolve('wrangler.jsonc'), 'utf-8');
+    const wranglerConfig = JSON.parse(wranglerRaw);
+    assert.strictEqual(wranglerConfig.assets?.directory, './public', 'wrangler.jsonc assets.directory는 ./public이어야 함');
+    assert.strictEqual(wranglerConfig.assets?.html_handling, 'drop-trailing-slash', 'wrangler.jsonc html_handling은 drop-trailing-slash여야 함');
+    assert.ok(Array.isArray(wranglerConfig.assets?.run_worker_first), 'run_worker_first 배열이 설정되어야 함');
+    assert.ok(wranglerConfig.assets.run_worker_first.includes('/protocol-*'), 'run_worker_first에 /protocol-*가 포함되어야 함');
+    assert.ok(wranglerConfig.assets.run_worker_first.includes('/'), 'run_worker_first에 /가 포함되어야 함');
+
+    const headersFile = fs.readFileSync(path.resolve('public/_headers'), 'utf-8');
+    assert.ok(headersFile.includes('X-Content-Type-Options: nosniff'), 'public/_headers에 보안 헤더가 포함되어야 함');
+
+    const mockAssets = {
+      fetch: async (req: Request | string) => {
+        const u = new URL(typeof req === 'string' ? req : req.url);
+        if (u.pathname === '/sw.js') return new Response('// sw', { status: 200, headers: { 'Content-Type': 'application/javascript' } });
+        if (u.pathname === '/manifest.webmanifest') return new Response('{}', { status: 200 });
+        return new Response('<html></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      },
+    };
+
+    const langRes = await worker.fetch(new Request('https://survival-protocol.com/protocol-36?lang=es'), { ASSETS: mockAssets });
+    assert.strictEqual(langRes.headers.get('X-Robots-Tag'), 'noindex, follow', '?lang= 요청에는 X-Robots-Tag: noindex, follow가 설정되어야 함');
+    assert.strictEqual(langRes.headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.strictEqual(langRes.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+    assert.strictEqual(langRes.headers.get('X-Frame-Options'), 'SAMEORIGIN');
+
+    const canonRes = await worker.fetch(new Request('https://survival-protocol.com/protocol-36'), { ASSETS: mockAssets });
+    assert.strictEqual(canonRes.headers.get('X-Robots-Tag'), null, '기본 URL에는 X-Robots-Tag가 없어야 함');
+
+    for (const archived of ['/protocol-07', '/protocol-08.html']) {
+      const redirRes = await worker.fetch(new Request(`https://survival-protocol.com${archived}`), { ASSETS: mockAssets });
+      assert.strictEqual(redirRes.status, 301);
+      assert.strictEqual(redirRes.headers.get('Location'), '/');
+    }
+
+    const wwwRes = await worker.fetch(new Request('https://www.survival-protocol.com/protocol-36?lang=en'), { ASSETS: mockAssets });
+    assert.strictEqual(wwwRes.status, 301);
+    assert.strictEqual(wwwRes.headers.get('Location'), 'https://survival-protocol.com/protocol-36?lang=en');
+
+    const swRes = await worker.fetch(new Request('https://survival-protocol.com/sw.js'), { ASSETS: mockAssets });
+    assert.strictEqual(swRes.headers.get('Cache-Control'), 'public, max-age=0, must-revalidate');
+    assert.strictEqual(swRes.headers.get('Service-Worker-Allowed'), '/');
+
+    const manifestRes = await worker.fetch(new Request('https://survival-protocol.com/manifest.webmanifest'), { ASSETS: mockAssets });
+    assert.strictEqual(manifestRes.headers.get('Content-Type'), 'application/manifest+json; charset=utf-8');
 
     const targets = ['index.html', 'protocol-01.html', 'protocol-36.html', 'about.html'];
     for (const file of targets) {

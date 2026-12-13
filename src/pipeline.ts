@@ -198,7 +198,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   fs.writeFileSync(path.join(publicDir, 'index.html'), indexHtml, 'utf-8');
   log(`📑 [3/4 Presentational] 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편, 최신순 정렬, 5개 페이징 탑재): public/index.html`);
 
-  // 3-2. 프로토콜 상세 페이지 전수 컴파일 (Vercel cleanUrls:true 정합 클린 URL만 사전 캐시)
+  // 3-2. 프로토콜 상세 페이지 전수 컴파일 (클린 URL만 사전 캐시)
   const precacheEntries = [
     { url: '/', content: indexHtml },
   ];
@@ -341,13 +341,37 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'ads.txt'), adsTxt, 'utf-8');
-  log(`🔍 [5/5 SEO & AdSense] sitemap.xml, robots.txt, ads.txt 생성 완료`);
 
-  // 6. Vercel Cloud Serverless Webhook 번들(dist/) 자동 컴파일 (루트 빌드 시)
-  if (root === defaultRootDir) {
-    const { buildServerlessBundle } = await import('./build-serverless.ts');
-    buildServerlessBundle(root, Boolean(options.silent));
-  }
+  // 5-1. Cloudflare Workers Static Assets _headers / _redirects 생성
+  const cfHeaders = [
+    '/*',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '  X-Frame-Options: SAMEORIGIN',
+    '',
+    '/sw.js',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '  Service-Worker-Allowed: /',
+    '',
+    '/manifest.webmanifest',
+    '  Content-Type: application/manifest+json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '',
+  ].join('\n');
+  const cfRedirects = [
+    '/protocol-07 / 301',
+    '/protocol-07.html / 301',
+    '/protocol-7 / 301',
+    '/protocol-7.html / 301',
+    '/protocol-08 / 301',
+    '/protocol-08.html / 301',
+    '/protocol-8 / 301',
+    '/protocol-8.html / 301',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(publicDir, '_headers'), cfHeaders, 'utf-8');
+  fs.writeFileSync(path.join(publicDir, '_redirects'), cfRedirects, 'utf-8');
+  log(`🔍 [5/5 SEO & Edge] sitemap.xml, robots.txt, ads.txt, _headers, _redirects 생성 완료`);
 
   return {
     totalProtocols: allMasterProtocols.length,
