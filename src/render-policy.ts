@@ -24,7 +24,7 @@ export interface PolicyPageOptions {
 
 /**
  * [Policy Page Compiler]
- * Google AdSense 및 E-E-A-T 신뢰성 필수 4대 페이지(About, Privacy, Terms, Contact) 정적 HTML 생성기
+ * 4대 운영 안내 및 정책 페이지(About, Privacy, Terms, Contact) 정적 HTML 생성기
  * 다크 브루탈리즘 정책 페이지 공통 쉘 및 PWA 오프라인 캐시 탑재 (한국어 전용 정적 HTML)
  */
 export function renderPolicyShell(options: PolicyPageOptions): string {
@@ -243,15 +243,15 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
 }
 
 /**
- * 1. About Us (운영 목적 및 E-E-A-T 검증 체계) 페이지 렌더러
+ * 1. About Us (사이트 소개 및 이용 안내) 페이지 렌더러
  */
 export function renderAboutPage(): string {
   return renderPolicyShell({
-    title: '운영 목적 및 검증 체계 (About Us)',
-    description: '재난·정전·단수·통신 두절 상황에 대비하는 과학 기반 공익 생존 가이드. 공인 재난·응급 문헌 기반 작성 원칙, 분기별 정기 검수 및 72시간 정정 반영, CC0 1.0 공공 도메인 배포 안내.',
+    title: '사이트 소개 및 이용 안내 (About)',
+    description: '정전·단수·통신 두절 상황에 대비하는 재난 생존 가이드 소개. 사이트 운영 목적, 비상 시 우선 확인할 공식 안전 안내, 오프라인 열람(PWA) 및 오류 제보 안내.',
     canonicalPath: '/about',
     categoryLabel: '운영 안내',
-    shortTitle: '프로젝트 소개 및 검증 체계',
+    shortTitle: '사이트 소개',
     activePage: 'about',
     mainContent: ABOUT_MAIN_CONTENT,
   });
@@ -352,7 +352,7 @@ export function renderPrivacyPage(): string {
 export function renderTermsPage(): string {
   return renderPolicyShell({
     title: '이용약관 및 안전 면책고지 (Terms of Service)',
-    description: '재난 대비 공익 교육 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·산림 현행 법령 준수 의무, CC0 1.0 라이선스 및 분기별 검수 원칙.',
+    description: '재난 대비 교육 및 광고 기반 무료 공개 안내, 전문의 진료·119 응급의료 대체 불가 면책, 화재·산림 현행 법령 준수 의무 및 이용 범위 안내.',
     canonicalPath: '/terms',
     categoryLabel: '운영 정책',
     shortTitle: '이용약관 및 안전 면책',
@@ -366,11 +366,11 @@ export function renderTermsPage(): string {
  */
 export function renderContactPage(): string {
   return renderPolicyShell({
-    title: '문의 및 오류 제보 (Contact & Errata)',
-    description: '생존 가이드 오류 정정(Errata), 안전 주의사항 보강 제안, 공식 이메일 및 GitHub Issues 문의 채널, 72시간 이내 검토 기준 및 119/112 응급 신고 안내.',
+    title: '문의 및 오류 제보 (Contact)',
+    description: '생존 가이드 오탈자 및 안전 주의사항 수정 제보, 이메일(zozero94@gmail.com) 및 GitHub Issues 문의 채널, 실제 응급 상황 시 119/112 신고 안내.',
     canonicalPath: '/contact',
     categoryLabel: '문의 및 제보',
-    shortTitle: '오류 정정 및 문의',
+    shortTitle: '오류 제보 및 문의',
     activePage: 'contact',
     mainContent: CONTACT_MAIN_CONTENT,
   });

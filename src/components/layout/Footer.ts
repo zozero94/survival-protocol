@@ -65,7 +65,7 @@ export function renderFooter(
       </div>
     </div>
 
-    <!-- Col 2: 신뢰성 & 법적 필수 규정 (Google AdSense E-E-A-T) -->
+    <!-- Col 2: 운영 안내 및 규정 링크 -->
     <div class="space-y-3">
       <div class="text-white font-bold text-xs tracking-wider pb-1.5 border-b border-neutral-800">
         <span data-i18n="footerCol2Title">${escapeHtml(ui.footerCol2Title)}</span>
@@ -116,7 +116,7 @@ export function renderFooter(
       </ul>
     </div>
 
-    <!-- Col 4: 오프라인 데이터 및 라이선스 -->
+    <!-- Col 4: 오프라인 저장 및 이용 안내 -->
     <div class="space-y-3">
       <div class="text-white font-bold text-xs tracking-wider pb-1.5 border-b border-neutral-800">
         <span data-i18n="footerCol4Title">${escapeHtml(ui.footerCol4Title)}</span>

@@ -12,12 +12,12 @@
   - 피드 카드 상단 레일 등록일(`YYYY.MM.DD`) 및 상세 히어로 섹션 최종 수정 시간(`YYYY.MM.DD HH:mm`) 표기
   - 독해 시간("소요 30초 독해") 문구 완전 배제 및 모노스페이스 브루탈리즘 제원 스트립 정밀 배치
   - 듀얼 모드 (야간 전술 다크모드 ↔ 재생지 인쇄 라이트모드)
-  - 글로벌 통합 푸터 (`Footer.ts`): Stitch Tactical HUD Dark Brutalist 4-컬럼 그리드 규격, 모바일 하단 액션바 오프셋(`pb-20 md:pb-4`), AdSense 4대 규정 링크, 5대 핵심 생존 분과 색인(`FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` — SSOT 강타입 상수 배열 `PROTOCOL_CATEGORIES` 기반) 및 CC0 라이선스 스트립 탑재
-- **Google AdSense 승인 및 E-E-A-T 신뢰성 4대 규정 페이지 (클린 URL)**:
-  - `/about`: 운영 목적, 공인 재난/생존 교범 참고 문헌(행정안전부 국민재난안전포털·미 육군 FM 21-76/FM 3-05.70·WHO·적십자), 분기별(연 4회) 정기 검수 및 제보 72시간 이내 검토·반영, 비제휴 공익 안내, PWA 오프라인 보존 및 CC0 1.0 공개 원칙
-  - `/privacy`: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키(`_gads`/`_gpi`) 및 맞춤형 광고 해제(`adssettings.google.com`, `policies.google.com/technologies/ads`, `aboutads.info/choices`), Consent Mode v2 거부 보존/전환, GA4/Firebase 익명 지표, 로컬·세션 스토리지 키·국외 이전 안내 및 즉시 삭제(`executeHardPurge()`)
-  - `/terms`: 공익 교육 목적 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·식물·산림/소방법 준수 의무, AS-IS 무보증 및 분기별 정기 검수
-  - `/contact`: 공식 이메일(`mailto:contact@survival-protocol.com`), GitHub Issues 피드백 채널, 72시간 이내 검토 기준 및 실제 응급 상황 119/112 안내
+  - 글로벌 통합 푸터 (`Footer.ts`): Stitch Tactical HUD Dark Brutalist 4-컬럼 그리드 규격, 모바일 하단 액션바 오프셋(`pb-20 md:pb-4`), AdSense 4대 규정 링크, 5대 핵심 생존 분과 색인(`FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` — SSOT 강타입 상수 배열 `PROTOCOL_CATEGORIES` 기반) 및 무료 열람 안내 스트립 탑재
+- **사이트 운영 및 AdSense 규정 4대 페이지 (클린 URL)**:
+  - `/about`: 사이트 운영 목적, 개인 독립 운영 안내, 실제 위급 시 우선 확인할 공식 안전 기관 안내(국민재난안전포털·소방청·산림청·질병관리청·대한적십자사·WHO), 비제휴 안내, PWA 오프라인 보존 및 무료 열람·광고 운영 안내
+  - `/privacy`: 개인식별정보 최소 수집 원칙, Google AdSense DART 쿠키(`_gads`/`_gpi`) 및 맞춤형 광고 해제(`adssettings.google.com`, `policies.google.com/technologies/ads`, `aboutads.info/choices`), Consent Mode v2 거부 보존/전환, GA4/Firebase 익명 지표, 로컬·세션 스토리지 키·국외 이전 안내, 즉시 삭제(`executeHardPurge()`) 및 운영자 이메일(`zozero94@gmail.com`)
+  - `/terms`: 공익 교육 목적 및 광고 기반 무료 공개 원칙, 전문의 진료·119 응급의료 대체 불가 면책, 화재·식물·산림/소방법 준수 의무, 결과 보증 제한("있는 그대로") 및 이용 범위 안내
+  - `/contact`: 이메일(`mailto:zozero94@gmail.com`), GitHub Issues 피드백 채널 및 실제 응급 상황 119/112 안내
 - **클라이언트 인메모리 초고속 검색 & 초성 탐색 엔진**:
   - `Fuse.js` 및 순수 유니코드 연산 초성 분해 엔진(`hangul.util.ts`) 탑재로 0ms 초고속 반응 속도 구현
   - 한글 자음 초성(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기) 및 완성형 키워드 하이브리드 퍼지 매칭

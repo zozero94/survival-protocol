@@ -11,12 +11,12 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
 
-describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 전수 감사]', () => {
+describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 감사]', () => {
   const policyPages = [
-    { file: 'about.html', path: '/about', expectedKey: 'E-E-A-T' },
+    { file: 'about.html', path: '/about', expectedKey: '사이트 소개' },
     { file: 'privacy.html', path: '/privacy', expectedKey: 'Google AdSense' },
     { file: 'terms.html', path: '/terms', expectedKey: '면책' },
-    { file: 'contact.html', path: '/contact', expectedKey: 'contact@survival-protocol.com' },
+    { file: 'contact.html', path: '/contact', expectedKey: 'zozero94@gmail.com' },
   ];
 
   it('19-1: 4대 정책 페이지(about, privacy, terms, contact)가 public/에 정적 컴파일되어 존재해야 한다', () => {
@@ -67,6 +67,11 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
       'LEAD-EXPEDITION',
       'LEAD-PHYSICS',
       '응급 수술 매뉴얼',
+      'CC0 1.0',
+      'contact@survival-protocol.com',
+      '분기별(연 4회)',
+      '72시간 이내',
+      '편집부는',
     ];
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
     assert.equal(allHtmlFiles.length, 43, '전체 HTML 43개 대상 전수 감사');
@@ -78,17 +83,18 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
     }
   });
 
-  it('19-3: about.html은 운영 목적, 공인 참고 교범(국민재난안전포털·FM 21-76·WHO·적십자), 분기별 검수, 비제휴 안내 및 CC0 원칙을 포함해야 한다', () => {
+  it('19-3: about.html은 사이트 소개, 공식 안전 안내(국민재난안전포털·WHO), 비제휴 안내, 이메일 및 오프라인 지원 안내를 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'about.html'), 'utf-8');
-    assert.ok(html.includes('국민재난안전포털'), '행정안전부 국민재난안전포털 기준 포함');
-    assert.ok(html.includes('FM 21-76'), '미 육군 야전 생존교범 FM 21-76 기준 포함');
-    assert.ok(html.includes('WHO'), '세계보건기구(WHO) 기준 포함');
-    assert.ok(html.includes('분기별(연 4회) 정기 검수'), '분기별 정기 검수 원칙 포함');
-    assert.ok(html.includes('72시간 이내 검토'), '제보 72시간 검토 원칙 포함');
-    assert.ok(html.includes('독립 공익 안내'), '공식 기관 비제휴 안내 포함');
-    assert.ok(html.includes('CC0 1.0'), 'CC0 공공 도메인 원칙 포함');
+    assert.ok(html.includes('사이트 소개'), '사이트 소개 헤딩 포함');
+    assert.ok(html.includes('국민재난안전포털'), '행정안전부 국민재난안전포털 안내 포함');
+    assert.ok(html.includes('WHO'), '세계보건기구(WHO) 안내 포함');
+    assert.ok(html.includes('공식 제휴'), '공식 기관 비제휴 안내 포함');
+    assert.ok(html.includes('zozero94@gmail.com'), '운영자 이메일 포함');
     assert.ok(html.includes('text-headline-xl'), '정책 페이지 타이포그래피 text-headline-xl 적용 확인');
     assert.equal(html.includes('매듭'), false, 'about.html에 영구 제외 주제인 매듭 문구가 남아있으면 안 됨');
+    assert.equal(html.includes('CC0'), false, 'about.html에 CC0 문구가 남아있으면 안 됨');
+    assert.equal(html.includes('FM 21-76'), false, 'about.html에 FM 21-76 과장 문구가 남아있으면 안 됨');
+    assert.equal(html.includes('E-E-A-T'), false, 'about.html에 E-E-A-T 내부 용어가 노출되면 안 됨');
   });
 
   it('19-4: privacy.html은 Google AdSense DART 쿠키, 맞춤형 광고 해제, 국외 이전, 로컬 캐시 키 및 executeHardPurge 실행을 만족해야 한다', async () => {
@@ -144,23 +150,26 @@ describe('📜 [Suite 19: Google AdSense E-E-A-T & 법적 규정 4대 페이지 
     assert.ok(purgeBtn.innerHTML.includes('로컬 데이터 초기화 완료'), 'executeHardPurge 실행 시 버튼 상태 갱신');
   });
 
-  it('19-5: terms.html은 광고 기반 무료 공개 원칙, 전문의·119 대체 불가 면책, AS-IS, 법령 준수 및 분기별 검수를 포함해야 한다', () => {
+  it('19-5: terms.html은 광고 기반 무료 공개 안내, 전문의·119 대체 불가 면책, 있는 그대로 제공 원칙, 법령 준수 및 문의 이메일을 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'terms.html'), 'utf-8');
     assert.ok(html.includes('재난 대비 생존 교육 및 야전 안전 면책 조항'), '면책 조항 대제목 포함');
     assert.ok(html.includes('Google AdSense'), '광고 기반 무료 공개 운영 원칙 명시');
     assert.ok(html.includes('대체할 수 없습니다'), '전문의 진료·119 응급의료 대체 불가 명시');
-    assert.ok(html.includes('AS-IS'), '무보증 원칙 명시');
+    assert.ok(html.includes('있는 그대로'), '결과 보증 제한 명시');
     assert.ok(html.includes('산림보호법'), '현행법령 준수 의무 명시');
-    assert.ok(html.includes('분기별(연 4회) 정기 검수'), 'About과 동일한 검수 주기 명시');
+    assert.ok(html.includes('zozero94@gmail.com'), '문의 이메일 포함');
+    assert.equal(html.includes('CC0'), false, 'terms.html에 CC0 문구가 남아있으면 안 됨');
+    assert.equal(html.includes('AS-IS'), false, 'terms.html에 영문 약어(AS-IS)가 남아있으면 안 됨');
   });
 
-  it('19-6: contact.html은 공식 이메일(mailto), GitHub Issues, 72시간 검토 기준 및 실제 재난 119/112 안내를 포함해야 한다', () => {
+  it('19-6: contact.html은 이메일(mailto), GitHub Issues 및 실제 재난 119/112 안내를 포함해야 한다', () => {
     const html = fs.readFileSync(path.join(publicDir, 'contact.html'), 'utf-8');
-    assert.ok(html.includes('contact@survival-protocol.com'), '대표 공식 이메일 포함');
-    assert.ok(html.includes('mailto:contact@survival-protocol.com'), '실동작 mailto 링크 포함');
+    assert.ok(html.includes('zozero94@gmail.com'), '대표 이메일 포함');
+    assert.ok(html.includes('mailto:zozero94@gmail.com'), '실동작 mailto 링크 포함');
     assert.ok(html.includes('https://github.com/zozero94/survival-protocol/issues'), '공식 깃허브 이슈 저장소 링크 포함');
-    assert.ok(html.includes('72시간 이내'), 'About/Terms와 통일된 제보 검토 SLA 포함');
     assert.ok(html.includes('119'), '실제 응급 상황 시 119 연락 안내 포함');
+    assert.equal(html.includes('contact@survival-protocol.com'), false, '구 이메일 잔존 금지');
+    assert.equal(html.includes('72시간'), false, '과장 검토 SLA 문구 잔존 금지');
   });
 
   it('19-7: 모든 정책 페이지의 인라인 <script> 블록에 JS 문법 오류(SyntaxError)가 0건이어야 한다', () => {

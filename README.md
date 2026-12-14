@@ -184,4 +184,4 @@ npm run gen:image -- --aspect 1:1 --quality 84 --resize 800 --ref content/images
 
 ## 📜 라이선스
 - **소스 코드 (빌드 파이프라인·런타임·컴포넌트)**: MIT License
-- **생존 가이드 본문 텍스트 및 자체 제작 도면**: Creative Commons Zero 1.0 (CC0 1.0 Public Domain) — 재난 대비 공익 교육 및 오프라인 인쇄·복제에 자유롭게 활용할 수 있습니다.
+- **생존 가이드 본문 텍스트 및 자체 제작 도면**: 개인 학습 및 재난 대비 목적의 무료 열람·오프라인 저장·인쇄 가능 (상업적 재배포 문의: `zozero94@gmail.com`)
