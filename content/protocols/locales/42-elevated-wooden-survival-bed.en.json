@@ -1,0 +1,295 @@
+{
+  "protocolId": "PR-42",
+  "category": "SHELTER",
+  "title": "How to Build an Elevated Wooden Bed Above Flooded Ground",
+  "iconFileName": "pr42-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[HEAVY RAIN WOODLAND SURVIVAL ELEVATED LOG BED: 4 Y-STAKES, CROSS-POLES & HAND-SPAN LEAF MATTRESS]",
+  "summary": "If a folding camp cot, thick closed-cell foam pad, or waterproof tent floor sheet is available at a campsite or shelter, deploy that factory gear first to block ground moisture and cold quickly. When heavy rain leaves the forest floor saturated with no commercial gear on hand, build a knee-high elevated wooden survival bed using 100% natural logs, evergreen boughs, and dry leaves. Pick high ground away from valley runoff, drive four sturdy forked Y-stakes knee-high (16-20 inches / 40-50 cm) deep into firm soil, seat two thick longitudinal beams in the forks, lay tight wrist-thick cross-poles, and stack springy boughs plus a hand-span (6-8 inches / 15-20 cm) layer of dry leaves alongside your [Debris Hut Shelter](/protocol-03) so rainwater and conductive ground chill stay below.",
+  "timeRequired": "About 40-60 minutes to gather poles, set stakes, and stack dry bedding",
+  "successRate": "93% (high-ground clearing, deep knee-high green Y-stakes, forearm-thick side rails, hand-span dry leaves & pre-sleep load check)",
+  "difficulty": "Beginner-Intermediate (No cordage or metal spikes required; purely gravity-locked Y-fork timber joinery)",
+  "outputPerHour": "Single-person knee-high stormproof log bed elevating sleeper safely above rainwater runoff, mud, and cold earth",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Four Sturdy Sound Y-Forked Hardwood Stakes (ankle-to-forearm thick, waist-length before driving)",
+      "desc": "Select rot-free live or sound timber long enough that knee-high (16-20 inches / 40-50 cm) clearance remains after driving deeply, sharpening tips with a [Stone Axe](/protocol-04) if needed."
+    },
+    {
+      "id": "mat-02",
+      "name": "Two Straight Forearm-Thick Longitudinal Side Beams (a hand-span longer than body height) & Four Short Bracing Pegs",
+      "desc": "Because these two rails support full body weight, test each beam across logs or knees first and reject any hollow, cracked, or punky dead wood."
+    },
+    {
+      "id": "mat-03",
+      "name": "Sixteen to Twenty Straight Wrist-Thick Cross-Poles (wider than shoulder width by a hand-span)",
+      "desc": "Lay cross-poles nearly touching across the side rails so ribs and hips feel flat support and dry leaves cannot fall through."
+    },
+    {
+      "id": "mat-04",
+      "name": "Armful of Springy Evergreen Pine or Fir Boughs & Two Armfuls of Crisp Dry Autumn Leaves and Needles",
+      "desc": "Weave green boughs for bounce and base sealing, then pile dry leaves to a compressed hand-span depth (6-8 inches / 15-20 cm), paired with [Friction Fire](/protocol-02) warmth if available."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Pick Flood-Safe High Ground and Drive Four Knee-High Y-Stakes with an Uphill Trench",
+      "description": "1. **Select level high ground above any valley channel**: Avoid dry stream beds by marking out a body-length rectangle on an elevated flat woodland crest.\n2. **Drive four Y-fork stakes knee-high (16-20 inches / 40-50 cm)**: Pound the sharpened ends deep with a heavy stone or log maul until each post feels rock-solid when shaken hard.\n3. **Dig a curved uphill rainwater trench**: Carve a palm-deep runoff channel wrapping the upslope side so storm water routes around the legs as in [Drainage Flood Barriers](/protocol-35).",
+      "actionNote": "> Why must you avoid flat sandy creek bottoms even when they look completely dry? A single hour of heavy rain turns dry ravines into rushing flash-flood channels that uproot stakes and soak sleepers in freezing runoff.",
+      "svgFileName": "pr42-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // HIGH GROUND + 4 Y-STAKES + TRENCH",
+        "1. High clearing above valley runoff",
+        "2. Drive 4 Y-stakes knee-high solid",
+        "3. Curved uphill rain ditch around bed",
+        "[KEY] High site, deep posts & drain first"
+      ],
+      "deepDive": {
+        "badge": "HIGH GROUND & Y-STAKE ANCHOR",
+        "title": "Flash-Flood Site Rejection and Four-Corner Forked Stake Geometry",
+        "text": "Keeping forks **knee-high (16-20 inches / 40-50 cm)** prevents mud splash during downpours and gives space for airflow inspection below. Sight across all four Y-notches at eye level so the bed rests level.",
+        "fieldSpecs": [
+          {
+            "name": "Four Deep-Driven Knee-High Y-Stakes With Curved Uphill Drainage Trench",
+            "scientificName": "Four Knee-High Forked Hardwood Stakes With Curved Uphill Drainage Trench",
+            "categoryTag": "High-Ground Site / Forked Anchors",
+            "imageFileName": "id-high-ground-four-stake-frame.jpg",
+            "hudCode": "FIG. SHL-42A // MACRO OPTIC",
+            "hudStatus": "ANCHOR: KNEE-HIGH 4-STAKE BASE",
+            "traits": [
+              {
+                "label": "Terrain",
+                "value": "Stay well above gullies on flat elevated ground so storm runoff drains away."
+              },
+              {
+                "label": "Depth",
+                "value": "Seat stakes deep until forceful hand shakes produce **zero wobble**."
+              },
+              {
+                "label": "Trench",
+                "value": "Dig a **palm-deep curved uphill ditch** directing runoff past the legs."
+              }
+            ],
+            "fieldUse": "Cordless upright foundation holding longitudinal beams securely above saturated earth"
+          }
+        ]
+      },
+      "imageFileName": "pr42-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // High Ground Clearing + Four Knee-High Y-Stakes + Drain Trench",
+        "Elevated flat woodland site well above valley rainwater channels",
+        "Four sturdy knee-high Y-forked hardwood stakes driven rock-solid into soil",
+        "Curved uphill rainwater diversion trench routing storm water past the posts",
+        "[KEY] Elevated terrain, immovable posts, and uphill drainage prevent washouts"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Seat Two Forearm-Thick Rails in Y-Forks, Lock Outer Flanks & Lay Tight Cross-Poles",
+      "description": "1. **Drop two thick longitudinal beams cleanly into the Y-notches**: Rest straight **forearm-thick** side rails along both stake lines so downward weight locks into the forks.\n2. **Drive four angled outer bracing pegs**: Stop outward rolling by pounding short wooden pegs snug against the outside of each beam, or bind with [Natural Cordage](/protocol-05) if available.\n3. **Pack wrist-thick cross-poles finger-width tight**: Lay straight poles side by side across both rails until no gap wider than one finger remains.",
+      "actionNote": "> Can notched Y-forks really support full body weight without lashing? Gravity presses the rails deeper into the wooden crotches, while angled outer stakes block sideways splay.",
+      "svgFileName": "pr42-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // Y-NOTCH RAILS + TIGHT CROSS-POLES",
+        "1. Seat 2 thick side rails in Y-forks",
+        "2. Brace outer flanks with short pegs",
+        "3. Pack wrist-thick cross-poles tight",
+        "[KEY] Notch-and-peg joinery locks tight"
+      ],
+      "deepDive": {
+        "badge": "MORTISE CRUTCH & DECKING",
+        "title": "Gravity-Lock Fork Seating and Zero-Splay Peg Reinforcement",
+        "text": "Both side rails carry your entire torso weight, so never compromise under **forearm thickness (3-4 inches / 8-10 cm)**. Narrow finger-width spacing across the cross-poles supports bedding firmly without sagging.",
+        "fieldSpecs": [
+          {
+            "name": "Notched Longitudinal Side Beams, Outer Bracing Pegs & Tight Cross-Pole Platform",
+            "scientificName": "Notched Side Beams Locked By Outer Support Pegs And Tight Cross-Pole Platform",
+            "categoryTag": "Cordless Joinery / Pole Deck",
+            "imageFileName": "id-notched-rail-crossbeam-bed.jpg",
+            "hudCode": "FIG. SHL-42B // MACRO OPTIC",
+            "hudStatus": "DECK: INTERLOCKED WOOD FRAME",
+            "traits": [
+              {
+                "label": "Side Rails",
+                "value": "Use straight **forearm-thick sound timber** nested snugly inside Y-forks."
+              },
+              {
+                "label": "Anti-Roll",
+                "value": "Drive **short outer stakes tight** against both rails to stop splay."
+              },
+              {
+                "label": "Deck Gap",
+                "value": "Space **wrist-thick cross-poles within a finger-width** so leaves stay put."
+              }
+            ],
+            "fieldUse": "Flat load-bearing wooden bed platform built strictly from natural forest poles"
+          }
+        ]
+      },
+      "imageFileName": "pr42-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Notched Y-Fork Side Rails, Outer Pegs & Tight Cross-Pole Deck",
+        "Thick forearm-grade longitudinal side rails seated firmly inside Y-fork notches",
+        "Short angled outer bracing pegs keeping side beams from rolling outward",
+        "Tightly packed wrist-thick horizontal cross-poles spaced within one finger-width",
+        "[KEY] Gravity-locked Y-notches and outer pegs build a solid frame with zero rope"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Layer Springy Evergreen Boughs and Pile Crisp Dry Leaves a Hand-Span Deep",
+      "description": "1. **Interlock fresh pine or fir boughs across the pole deck**: Cushion hard poles and plug gaps by laying overlapping **two-layer springy evergreen branches**.\n2. **Stack crisp dry leaves a full compressed hand-span deep**: Heap bone-dry oak leaves and pine needles until pressing down still leaves **6-8 inches (15-20 cm) of trapped air fluff**.\n3. **Tuck outer bedding edges inward**: Keep rain splatter from wicking inside by rounding and tucking leaf edges just inside the rail perimeter.",
+      "actionNote": "> Why not sleep directly on bare logs? Cold night breeze sweeping under an uninsulated pole frame steals body heat rapidly; boughs act as springs and dry leaves trap still warm air underneath your back.",
+      "svgFileName": "pr42-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // BOUGH SPRING + HAND-SPAN LEAF BED",
+        "1. Weave springy pine boughs over poles",
+        "2. Stack dry leaves hand-span deep",
+        "3. Air gap below blocks damp chill",
+        "[KEY] Bough cushion & dry leaves retain heat"
+      ],
+      "deepDive": {
+        "badge": "BOUGH SPRING & LEAF INSULATION",
+        "title": "Two-Layer Natural Bough Cushion and Trapped-Air Thermal Loft",
+        "text": "Choose flexible green evergreen boughs for resilience and check top leaves by squeezing — they must **rustle crisply without dampness** so trapped air warms fast.",
+        "fieldSpecs": [
+          {
+            "name": "Springy Green Pine Boughs Beneath Hand-Span Thick Crisp Dry Leaf Mattress",
+            "scientificName": "Springy Evergreen Pine Boughs Topped With Hand-Span Dry Autumn Leaf Mattress",
+            "categoryTag": "Bough Base / Hand-Span Insulation",
+            "imageFileName": "id-green-bough-dry-leaf-mattress.jpg",
+            "hudCode": "FIG. SHL-42C // MACRO OPTIC",
+            "hudStatus": "MATTRESS: HAND-SPAN DRY LEAVES",
+            "traits": [
+              {
+                "label": "Boughs",
+                "value": "**Overlapping 2-ply pine twigs** eliminate pressure points over round poles."
+              },
+              {
+                "label": "Depth",
+                "value": "Maintain **a compressed hand-span (6-8 in / 15-20 cm)** of lofty dry leaves."
+              },
+              {
+                "label": "Dryness",
+                "value": "Verify leaves **crackle crisply**; damp leaves chill the spine overnight."
+              }
+            ],
+            "fieldUse": "Natural thermal mattress insulating hips and back from convective wind chill"
+          }
+        ]
+      },
+      "imageFileName": "pr42-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Springy Evergreen Bough Cushion + Hand-Span Dry Leaf Insulation",
+        "Overlapping springy evergreen pine boughs cushioning poles and holding leaves",
+        "Lofty hand-span-deep crisp dry oak leaf and pine-needle top mattress",
+        "Open knee-high dry air clearance separating timber deck from cold wet ground",
+        "[KEY] Two-stage bough-and-leaf loft stops pole bruising and nighttime hypothermia"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Press Center and Corners Firmly Before Lying Down and Verify Underside Runoff",
+      "description": "1. **Load-test the center and all four corners with hands and one knee**: Before shifting full weight onto the bed, press down firmly listening for **any sharp crack or joint wobble**.\n2. **Verify rainwater drains safely beneath without pooling around stakes**: Inspect the uphill ditch and underside clearance to ensure runoff flows past muddy soil while posts stay firm.\n3. **Scan overhead for dead branches and mount gently from the side**: Check above for widowmakers, sit smoothly on the edge first, and ease onto the mattress.",
+      "actionNote": "> Why test every joint before lying down? Hidden internal rot inside dried deadwood can snap suddenly under torso weight at night; pre-loading reveals weak poles right away while you are still on your feet.",
+      "svgFileName": "pr42-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // PRE-SLEEP LOAD & DRAINAGE CHECK",
+        "1. Press center & corners for cracks",
+        "2. Confirm rain drains under deck",
+        "3. Dry knee-high clearance verified",
+        "[KEY] Zero creaks or snaps before sleeping"
+      ],
+      "deepDive": {
+        "badge": "LOAD TEST & RUNOFF SAFETY",
+        "title": "Pre-Sleep Static Load Audit and Wet-Soil Stake Stabilization",
+        "text": "During prolonged downpours, saturated soil softens around stake bases. Wedge **fist-sized flat stones tightly around every post collar** if you detect even slight sinking during your knee test.",
+        "fieldSpecs": [
+          {
+            "name": "Load-Tested Dry Elevated Leaf Bed Above Cleanly Draining Rainwater Runoff",
+            "scientificName": "Load-Tested Dry Elevated Leaf Bed Above Cleanly Draining Rainwater Runoff",
+            "categoryTag": "Load Test / Storm Drainage Check",
+            "imageFileName": "id-body-load-test-rain-runoff.jpg",
+            "hudCode": "FIG. SHL-42D // MACRO OPTIC",
+            "hudStatus": "VERIFIED: DRY LOAD-SAFE DECK",
+            "traits": [
+              {
+                "label": "Load Sound",
+                "value": "Demand **zero loud snaps or leg shift** under strong hand-and-knee force."
+              },
+              {
+                "label": "Drainage",
+                "value": "Confirm **steady water flow underneath** without softening stake holes."
+              },
+              {
+                "label": "Clearance",
+                "value": "Keep full **knee-high elevation** above mud, puddles, and ground pests."
+              }
+            ],
+            "fieldUse": "Final structural and drainage safety verification before overnight rest"
+          }
+        ]
+      },
+      "imageFileName": "pr42-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Pre-Sleep Center & Corner Load Test + Underside Storm Runoff",
+        "Firm hand-and-knee downward load test checking center poles and corner stakes",
+        "Storm rainwater flowing harmlessly through carved channels beneath the bed",
+        "Safe knee-high dry elevation protecting sleeper from wet mud and ground cold",
+        "[KEY] Replace any creaking rail immediately before climbing onto the bed"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Rotten Deadwood Beams Snapping Mid-Sleep & Building Inside Dry Stream Beds",
+    "description": "Selecting punky, hollow, or brittle dead poles for side beams or Y-stakes invites sudden collapse under full body weight in the middle of the night, dropping your spine or ribs across broken timber onto rocks. Always strike each timber end firmly against a stone and demand a crisp, solid ring before building. Likewise, setting stakes inside flat dry creek beds or valley bottoms risks swift flash flooding during upstream rain that can sweep bed and sleeper away in cold torrential water.",
+    "consequence": "Spinal or rib fractures from mid-sleep frame collapse, or sudden flash-flood drowning in low gullies."
+  },
+  "faqs": [
+    {
+      "question": "How do I support the side beams if rocky ground stops me from driving four Y-stakes deep?",
+      "causeDiagnostic": "Shallow soil over bedrock prevents stakes from sinking enough to resist sideways tipping.",
+      "resolution": "Stack **crisscross log cribbing two-to-three tiers high (well-character cribbing)** using short thick billets at both head and foot ends, and wedge **head-sized stones snugly against every outer side** so the stack cannot roll. Even at ankle-to-shin height, pairing stone wedges with a carved perimeter rain trench keeps the platform dry and level."
+    },
+    {
+      "question": "How can I stop cold night winds blowing underneath the raised bed from chilling my hips?",
+      "causeDiagnostic": "Open air space under an elevated platform eliminates conductive mud chill but allows convective wind cooling beneath the poles.",
+      "resolution": "Lean spare evergreen branches and broad twigs **slanted inward along all four lower edges under the rails**, banking loose leaves and soil along the windward side to trap dead air beneath the deck. Always leave a **two-hand-span drainage gap** on the lowest downhill corner so rainwater escapes freely."
+    }
+  ],
+  "outcome": {
+    "title": "High-Ground Y-Stake Log Frame, Tight Cross-Poles & Hand-Span Dry Leaf Survival Bed",
+    "badge": "TARGET OUTCOME // Flood-Proof Elevated Woodland Bed Engineering",
+    "description": "A single-person knee-high stormproof log bed built strictly from natural wood, evergreen boughs, and dry leaves: anchored on high ground with an uphill trench, locked by Y-fork notches and outer pegs, insulated with hand-span leaf loft, and load-tested above storm runoff.",
+    "svgFileName": "pr42-outcome.svg",
+    "svgLabels": [
+      "PR-42 OUTCOME // HIGH GROUND ELEVATED WOOD BED",
+      "STAGE 01: HIGH SITE",
+      "Elevated clearing · 4 Y-stakes",
+      "STAGE 02: LOG FRAME",
+      "Y-rails · tight cross-poles",
+      "STAGE 03: LEAF LOFT",
+      "Pine boughs + dry leaves",
+      "STAGE 04: LOAD CHECK",
+      "Load test · storm runoff clear",
+      "[PRINCIPLE] Knee-high log frame and hand-span leaf loft stop flood and chill"
+    ],
+    "imageFileName": "pr42-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-42 OUTCOME // High-Ground Elevated Wooden Bed & Dry Leaf Insulation",
+      "STAGE 01: Site & Stakes — Flat high clearing, 4 knee-high Y-stakes & rain ditch",
+      "STAGE 02: Cordless Frame — Thick rails in Y-forks, outer pegs & tight cross-poles",
+      "STAGE 03: Thermal Loft — Springy pine boughs topped with hand-span dry leaf bed",
+      "STAGE 04: Safety Check — Center/corner knee load test & clean underside rain flow",
+      "[PRINCIPLE] Knee-high air gap, uphill trench, and thick dry leaves defeat flood chill"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Sleeping directly on wet forest soil in heavy rain drains your body heat fast! Build an elevated log bed with zero rope!",
+    "body": "First, pick flood-safe high ground away from gullies, drive four knee-high Y-stakes solid, and dig a curved uphill drain trench! Second, seat two forearm-thick beams inside the Y-notches, drive outer pegs so they cannot roll, and pack wrist-thick cross-poles finger-width tight! Third, weave springy pine boughs across the deck and stack crisp dry leaves a full compressed hand-span deep! Finally, press the center and every corner with hands and knee listening for cracks—zero creaks means dry sleep while storm rain flows harmlessly underneath!"
+  },
+  "createdAt": "2026-12-14T14:11:25.484Z",
+  "contentHash": "d7d501e42563d833"
+}

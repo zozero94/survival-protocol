@@ -347,8 +347,8 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.strictEqual(recordedUrl, '/en?sort=oldest&page=2', 'syncFeedUrl은 정규 /en 인덱스 경로를 유지해야 함');
   });
 
-  test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(39/39) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
-    const headerHtml = renderFeedHeader(39, 'ko');
+  test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(40/40) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
+    const headerHtml = renderFeedHeader(40, 'ko');
     assert.ok(headerHtml.includes('src="/icons/icon.svg"'), 'FeedHeader에 브랜드 아이콘이 포함되어야 함');
     for (const key of ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE']) {
       assert.ok(
@@ -362,7 +362,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     const indexHtml = fs.readFileSync(indexPath, 'utf-8');
     const protocolsDir = path.resolve(__dirname, '../content/protocols');
     const masterFiles = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).sort();
-    assert.equal(masterFiles.length, 39, '활성 마스터 프로토콜은 39편이어야 함');
+    assert.equal(masterFiles.length, 40, '활성 마스터 프로토콜은 40편이어야 함');
     for (const file of masterFiles) {
       const proto = JSON.parse(fs.readFileSync(path.join(protocolsDir, file), 'utf-8'));
       assert.ok(proto.iconFileName, `${file}: iconFileName이 정의되어야 함`);

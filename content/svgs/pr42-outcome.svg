@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg42out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid42out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg42out)"/>
+  <rect width="800" height="450" fill="url(#grid42out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="monospace" font-size="11" font-weight="bold">PR-42 완성체 // 높은 터 · 고상식 나무 침상 4단계</text>
+
+  <!-- STAGE 01 -->
+  <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+  <text x="34" y="102" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="bold">STAGE 01: 높은 터 · 기둥</text>
+  <line x1="65" y1="230" x2="65" y2="178" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+  <line x1="150" y1="230" x2="150" y2="178" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+  <line x1="36" y1="232" x2="180" y2="232" stroke="#78716c" stroke-width="2"/>
+  <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="34" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">높은 평지 · Y자 기둥 4개</text>
+
+  <!-- STAGE 02 -->
+  <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+  <text x="228" y="102" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="bold">STAGE 02: 들보 · 가로대</text>
+  <line x1="255" y1="230" x2="255" y2="182" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+  <line x1="350" y1="230" x2="350" y2="182" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="242" y="176" width="122" height="10" rx="3" fill="#d97706" stroke="#fde047"/>
+  <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="228" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">세로 들보 · 촘촘 가로 막대</text>
+
+  <!-- STAGE 03 -->
+  <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#dc2626" stroke-width="1"/>
+  <text x="422" y="102" fill="#ef4444" font-family="monospace" font-size="8" font-weight="bold">STAGE 03: 생가지 · 낙엽</text>
+  <rect x="436" y="182" width="122" height="12" rx="3" fill="#14532d" stroke="#22c55e"/>
+  <rect x="436" y="156" width="122" height="24" rx="6" fill="#78350f" stroke="#fbbf24"/>
+  <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="422" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">생가지 + 손뼘 마른 낙엽</text>
+
+  <!-- STAGE 04 -->
+  <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+  <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+  <text x="616" y="102" fill="#10b981" font-family="monospace" font-size="8" font-weight="bold">STAGE 04: 하중 · 배수</text>
+  <rect x="630" y="166" width="122" height="22" rx="5" fill="#78350f" stroke="#fbbf24"/>
+  <path d="M 632 228 Q 670 220 710 228 T 752 228" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="616" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">하중 점검 · 빗물 바닥 회피</text>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="monospace" font-size="9.8" font-weight="bold">[공학 원리] 무릎 높이 고상식 나무 틀과 손뼘 낙엽 이불로 침수·냉기 동시 차단</text>
+</svg>
