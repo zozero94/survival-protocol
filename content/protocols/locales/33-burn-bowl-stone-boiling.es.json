@@ -74,7 +74,15 @@
             "fieldUse": "Ahuecado inicial con combustión dirigida sustituyendo gubias y formones metálicos"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // DIQUE DE BARRO HÚMEDO + QUEMA CENTRAL CON TUBO",
+        "Cubrir borde con 3-4cm de barro húmedo contra el fuego",
+        "Soplar por caña hueca para quemar verticalmente al centro",
+        "Fijar base del tronco en tierra y piedras sin volcar",
+        "[CLAVE] El barro enfriado protege paredes y ahueca centro"
+      ]
     },
     {
       "stepNumber": "02",
@@ -118,7 +126,15 @@
             "fieldUse": "Vasija primitiva impermeable de 5 litros resistente al calor de agua hirviendo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // CICLOS DE RASPADO CON PIEDRA HASTA 15CM DE FONDO",
+        "Raspar capa negra aislante hasta exponer madera clara",
+        "Lograr 15cm de profundidad + paredes y base de 3-4cm",
+        "Pulir interior con arena + agua para quitar sabor a humo",
+        "[CLAVE] 3-4 ciclos crean una olla de madera impermeable"
+      ]
     },
     {
       "stepNumber": "03",
@@ -162,7 +178,15 @@
             "fieldUse": "Rocas térmicas seguras para hervir 2–3 litros de agua sin riesgo de estallido"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // GRANITO SECO DE COLINA + PRECALENTAMIENTO DE 30MIN",
+        "Prohibido usar piedra de río (explosión de vapor x1.600)",
+        "Elegir 5-6 granitos o basaltos secos tamaño puño",
+        "Enterrar 30+ min en brasas rojas hasta acumular calor",
+        "[CLAVE] Elegir roca seca de ladera evita estallidos mortales"
+      ]
     },
     {
       "stepNumber": "04",
@@ -206,7 +230,15 @@
             "fieldUse": "Esterilización de 2–3 litros de agua potable a 100°C y cocción sin ollas metálicas"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // TENAZAS VERDES QUITA-CENIZA + EBULLICIÓN A 100C",
+        "Llenar solo al 70% para evitar desbordes y salpicaduras",
+        "Rozar hierba húmeda <1s para lavar ceniza superficial",
+        "Sumergir suave con tenaza verde y rotar para lograr 100C",
+        "[CLAVE] Esteriliza agua potable a 100C sin quemar la madera"
+      ]
     }
   ],
   "fatalMistake": {
@@ -242,6 +274,15 @@
       "ETAPA 04: HERVOR 100C TENAZA",
       "Lavar ceniza 1s + rotar piedras",
       "[PRINCIPIO] Dique de arcilla forma olla estanca y granito seco logra ebullición segura a 100C"
+    ],
+    "imageFileName": "pr33-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-33 OUTCOME // OLLA DE MADERA QUEMADA Y HERVOR A 100C",
+      "ETAPA 01: DIQUE BARRO Y QUEMA — Borde 3-4cm barro + brasas tubo",
+      "ETAPA 02: CICLOS CON LASCA — Raspar 3-4x hasta 15cm de fondo",
+      "ETAPA 03: GRANITO SECO 30MIN — Sin piedra de río! Rocas colina",
+      "ETAPA 04: HERVOR 100C TENAZA — Lavar ceniza 1s + rotar piedras",
+      "[PRINCIPIO] Dique de arcilla forma olla estanca y granito seco logra ebullición segura a 100C"
     ]
   },
   "shortsScript": {
@@ -249,6 +290,6 @@
     "body": "Si pones un plato de madera directo al fuego se perfora. Primero, rodea el borde superior de un tronco seco con barro húmedo protector, pon brasas de roble en el centro y sopla por una caña hueca. Segundo, raspa el carbón negro con una piedra afilada y repite tres o cuatro veces hasta lograr una olla profunda. Tercero, ¡jamás calientes piedras de río porque explotan como granadas! Elige granito seco de colina alta y caliéntalo 30 minutos en brasas. Cuarto, sujétalo con tenazas de rama verde, sacude la ceniza en hierba mojada y altérnalas en el agua hasta hervir a 100°C en 3 minutos!"
   },
   "createdAt": "2026-11-17T05:55:43.049Z",
-  "contentHash": "8f0775ee775d23d0",
-  "updatedAt": "2026-11-17T15:03:29+09:00"
+  "contentHash": "0dbc3123489d940a",
+  "updatedAt": "2026-12-14T00:56:52.024Z"
 }

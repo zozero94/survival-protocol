@@ -69,7 +69,15 @@
             "fieldUse": "Bloqueo inmediato en 5 minutos de los desagües más bajos propensos a rebalsar"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // DESAGÜE 3 CAPAS GOMA + PESO DE 10KG+",
+        "No abrir rejilla; cubrir ancho con 3 capas planas",
+        "Guante de goma + bolsas bajo bidón de agua 10kg+",
+        "El contrapeso vence la presión cloacal ascendente",
+        "[CLAVE] Sellar primero el desagüe más bajo con carga"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Detención inmediata de reflujos cloacales en inodoros de planta baja y sótano"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // LLAVE CERRADA + TAPÓN BOLSA DOBLE AL 50%",
+        "Cerrar válvula trasera y prohibir usar palanca",
+        "Bolsa doble al 50% de agua sin nada de aire",
+        "Encajar bolsa blanda en garganta curva del sifón",
+        "[CLAVE] El tapón flexible sella 100% la curva cerámica"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Creación rápida de ladrillos anti-inundación con agua del grifo sin sacos de arena"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // BOLSA DOBLE AL 50-60% LADRILLO PLANO",
+        "Siempre bolsa doble 50-70L para evitar rotura",
+        "Cargar solo 50-60% de agua, sacar aire y atar alto",
+        "Bola tensa (X) prohibida: ladrillo plano (V) sella",
+        "[CLAVE] Carga media se aplana sin rendijas en el piso"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Barrera final en accesos bajos para frenar la entrada de lodo sin electricidad"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // LÁMINA EN U + PRESA ALTERNA 2 HILERAS 30CM",
+        "Cubrir suelo y marcos 30cm alto con lámina continua",
+        "Trabar 2a hilera medio ladrillo evitando juntas rectas",
+        "Plegar faldón frontal arriba; la crecida sella la presa",
+        "[CLAVE] Lámina en U + doble fila alterna frena 30cm"
+      ]
     }
   ],
   "fatalMistake": {
@@ -237,6 +269,15 @@
       "FASE 04: LÁMINA U + 2 FILAS",
       "Trabado alterno frena 30cm",
       "[PRINCIPIO] El contrapeso vence desagües y la lámina en U con filas alternas frena 30cm"
+    ],
+    "imageFileName": "pr35-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-35 OUTCOME // SELLO CLOACAL Y PRESA DE 30CM",
+      "FASE 01: SELLO DE DESAGÜE — 3 capas goma + bidón 10kg+",
+      "FASE 02: TAPÓN DE INODORO — Cerrar llave + bolsa 50%",
+      "FASE 03: LADRILLO DE AGUA — Doble bolsa 50% plano sin aire",
+      "FASE 04: LÁMINA U + 2 FILAS — Trabado alterno frena 30cm",
+      "[PRINCIPIO] El contrapeso vence desagües y la lámina en U con filas alternas frena 30cm"
     ]
   },
   "shortsScript": {
@@ -244,6 +285,6 @@
     "body": "Primero corta la luz si hay agua cerca de enchufes y nunca quites la rejilla del baño: tápala ancho con dos bolsas y guantes de goma presionados con un bidón de 10 kilos. Segundo, cierra la llave del inodoro y encaja en el fondo una bolsa doble medio llena para sellar el sifón. Tercero, mete bolsas grandes de dos en dos, llénalas solo al 50%, saca el aire y ata alto para hacer ladrillos planos, no bolas tensas. Cuarto, forra el marco en U hasta 30 centímetros, apila dos filas alternas y dobla la lámina encima!"
   },
   "createdAt": "2026-11-19T04:34:21.301Z",
-  "contentHash": "2158ee9a7123cd30",
-  "updatedAt": "2026-11-19T13:42:04+09:00"
+  "contentHash": "0768aa18505789d6",
+  "updatedAt": "2026-12-14T00:57:46.110Z"
 }

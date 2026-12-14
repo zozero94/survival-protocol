@@ -74,7 +74,15 @@
             "fieldUse": "Escavação inicial por fogo controlado substituindo formões e goivas de metal"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // DIQUE DE BARRO ÚMIDO + QUEIMA CENTRAL COM TUBO",
+        "Cobrir borda com 3-4cm de barro úmido contra queima",
+        "Soprar por tubo oco para queimar reto no centro",
+        "Firmar tronco na terra e pedras sem tombar brasas",
+        "[NÚCLEO] Barro úmido salva paredes e escava o miolo"
+      ]
     },
     {
       "stepNumber": "02",
@@ -118,7 +126,15 @@
             "fieldUse": "Vasilha primitiva de 5 litros estanque e resistente ao calor de água fervente"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // CICLOS DE RASPAGEM A PEDRA ATÉ 15CM DE FUNDO",
+        "Raspar carvão isolante até expor madeira clara crua",
+        "Obter 15cm de profundidade + paredes e fundo de 3-4cm",
+        "Esfregar com areia + água para tirar gosto queimado",
+        "[NÚCLEO] 3-4 ciclos formam panela de madeira sem vazamento"
+      ]
     },
     {
       "stepNumber": "03",
@@ -162,7 +178,15 @@
             "fieldUse": "Massa térmica segura para ferver 2–3 litros de água sem perigo de estilhaços"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // GRANITO SECO DE MORRO + AQUECIMENTO 30MIN",
+        "Proibido pedra de rio (explosão por vapor 1.600x!)",
+        "Pegar 5-6 granitos ou basaltos secos tamanho punho",
+        "Enterrar 30+ min nas brasas para aquecer até o núcleo",
+        "[NÚCLEO] Pedra seca de morro elimina risco de explosão"
+      ]
     },
     {
       "stepNumber": "04",
@@ -206,7 +230,15 @@
             "fieldUse": "Esterilizar 2–3 litros de água a 100°C e cozinhar caldos sem panelas de metal"
           }
         ]
-      }
+      },
+      "imageFileName": "pr33-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // PINÇA VERDE LIMPA-CINZA + FERVURA A 100C",
+        "Encher só até 70% evitando transbordar e respingos",
+        "Passar em capim úmido <1s para lavar cinza superficial",
+        "Descer suave com pinça verde e revezar até 100C",
+        "[NÚCLEO] Ferve água a 100C sem queimar a madeira"
+      ]
     }
   ],
   "fatalMistake": {
@@ -242,6 +274,15 @@
       "ETAPA 04: FERVURA 100C PINÇA",
       "Lavar cinza 1s + alternar pedras",
       "[PRINCÍPIO] Barreira de argila molda panela estanque e granito seco ferve seguro a 100C"
+    ],
+    "imageFileName": "pr33-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-33 OUTCOME // PANELA DE MADEIRA E FERVURA A 100C",
+      "ETAPA 01: BARREIRA BARRO — Borda 3-4cm barro + brasas tubo",
+      "ETAPA 02: CICLOS COM LASCA — Raspar 3-4x até 15cm de fundo",
+      "ETAPA 03: GRANITO SECO 30MIN — Sem pedra de rio! Rocha morro",
+      "ETAPA 04: FERVURA 100C PINÇA — Lavar cinza 1s + alternar pedras",
+      "[PRINCÍPIO] Barreira de argila molda panela estanque e granito seco ferve seguro a 100C"
     ]
   },
   "shortsScript": {
@@ -249,6 +290,6 @@
     "body": "Colocar madeira direto no fogo fura o fundo. Primeiro, faça um anel de barro úmido na borda de um tronco seco para proteger, ponha brasas no centro e sopre por um bambu oco. Segundo, raspe o carvão preto com uma pedra afiada e repita três a quatro vezes até abrir uma panela funda. Terceiro, nunca aqueça pedras de rio — elas explodem na fogueira! Escolha granito seco de morro alto e asse na brasa por 30 minutos. Quarto, pegue com pinça de galho verde, passe rápido na erva úmida e alterne na água até ferver a 100°C em 3 minutos!"
   },
   "createdAt": "2026-11-17T05:55:43.049Z",
-  "contentHash": "8f0775ee775d23d0",
-  "updatedAt": "2026-11-17T15:03:29+09:00"
+  "contentHash": "0dbc3123489d940a",
+  "updatedAt": "2026-12-14T00:56:52.024Z"
 }

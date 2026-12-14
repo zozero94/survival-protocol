@@ -69,7 +69,15 @@
             "fieldUse": "Rutschfeste Hebelgeometrie vor Beginn des stufenweisen Unterbaus"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // GEFAHRENCHECK + NAHER DREHKLOTZ & HEBEL",
+        "Schutt fegen; festen Klotz dicht vor Kante setzen",
+        "Hebelspitze nur 2 Fingerbreit (3-5cm) einschieben",
+        "Langer 4:1-Hebelarm vervielfacht Körpergewicht",
+        "[KERN] Naher fester Drehpunkt hebt Last sicher an"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Hochtragfähige Holzpfeiler seitlich verschütteter Personen errichten"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // 90-GRAD-KREUZSTAPEL AUS VIERKANT-KANTHOLZ",
+        "Kantholzpaare jede Lage im 90-Grad-Winkel kreuzen",
+        "Enden 2 Finger überstehen + Höhe <= 3x Basisbreite",
+        "Rundholz & Hohlstein (X) tabu: nur Kantholz (V)",
+        "[KERN] Vier flache Kreuzpunkte verteilen Last gleich"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Schwerste Trümmer sicher Zentimeter um Zentimeter hochkeilen"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // '2-3CM HEBEN, SOFORT UNTERBAUEN' + KEILE",
+        "Helfer 1: Kante immer nur 2 Finger (2-3cm) heben",
+        "Helfer 2: Holz & Keile per Stock von außen drücken",
+        "Hände darunter (X) strikt tabu: Lastübergabe testen",
+        "[KERN] 2-3cm-Nachführung schließt tiefe Stürze aus"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Rettung ohne Sekundärsturzgefahr mit voller medizinischer Vorbereitung"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // ALLEINIGER DOPPELSTAND + SICHERE BERGUNG",
+        "Ohne Hebel prüfen: Beide Holztürme stehen ruhig",
+        "Doppelkeile klemmen Spalt und blockieren Verrutschen",
+        "Vor Ziehen erst Blutung stillen & Glieder schienen",
+        "[KERN] Erst eintreten wenn Holzstapel alles tragen"
+      ]
     }
   ],
   "fatalMistake": {
@@ -237,6 +269,15 @@
       "STUFE 04: AUTARKER STAND",
       "Ohne Hebel stützen & bergen",
       "[PRINZIP] 2-3cm-Nachführen auf 2x2-Kantholz verhindert tödliche Zweitstürze"
+    ],
+    "imageFileName": "pr37-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-37 OUTCOME // HEBEL & 2X2-KREUZSTAPEL RETTUNG",
+      "STUFE 01: KRAFT-DREHPUNKT — Fester Boden + naher 4:1-Hebel",
+      "STUFE 02: 2X2-KREUZSTAPEL — Kantholz 90 Grad fest gekreuzt",
+      "STUFE 03: 2-3CM UNTERBAUEN — Keile mit Stock von außen ein",
+      "STUFE 04: AUTARKER STAND — Ohne Hebel stützen & bergen",
+      "[PRINZIP] 2-3cm-Nachführen auf 2x2-Kantholz verhindert tödliche Zweitstürze"
     ]
   },
   "shortsScript": {
@@ -244,6 +285,6 @@
     "body": "Erstens: Decke und Gasgeruch prüfen, Boden sauber fegen, flachen Drehklotz dicht an die Kante legen und langen Balken 3-5 cm einschieben. Zweitens: Seitlich zwei flache Kantholz-Türme im 90-Grad-Kreuzstapel aufbauen — niemals Rundholz oder Hohlsteine! Drittens die goldene Regel: Hebel immer nur 2-3 cm drücken, OHNE eine Hand unter den Beton zu stecken Klötze und Keile von außen mit einem Stock nachschieben und langsam absetzen. Viertens: Hebel ganz entfernen — erst wenn beide Holztürme allein felsenfest stehen, Wunden verbinden und Verletzte sicher herausziehen!"
   },
   "createdAt": "2026-11-21T02:46:35.405Z",
-  "contentHash": "8218fbb5e2e98f21",
-  "updatedAt": "2026-11-21T11:52:47+09:00"
+  "contentHash": "a55064cb68dca5ad",
+  "updatedAt": "2026-12-14T00:58:42.723Z"
 }

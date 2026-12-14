@@ -69,7 +69,15 @@
             "fieldUse": "Bloqueio imediato em 5 minutos contra refluxo nos ralos baixos da casa"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // RALO 3 CAMADAS BORRACHA + PESO DE 10KG+",
+        "Manter grelha fechada; cobrir largo com 3 camadas",
+        "Luva de borracha + sacos sob galão de água 10kg+",
+        "Contrapeso vertical vence pressão do refluxo",
+        "[CHAVE] Vedar ralo mais baixo primeiro com carga"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Interrupção instantânea de jatos de esgoto em vasos de térreo e subsolo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // REGISTRO FECHADO + TAMPÃO DUPLO 50%",
+        "Fechar registro traseiro e proibir dar descarga",
+        "Saco duplo só 50% com água, zero ar e nó alto",
+        "Encaixar tampão flexível fundo na garganta curva",
+        "[CHAVE] Tampão moldável veda 100% a curva da louça"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Produção rápida de blocos antienchente com água encanada sem sacos de areia"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // SACO DUPLO 50-60% TIJOLO DE ÁGUA PLANO",
+        "Sempre usar 2 sacos 50-70L contra furos no piso",
+        "Encher só 50-60%, tirar ar e dar nó na ponta",
+        "Saco redondo (X) proibido: tijolo plano (V) veda",
+        "[CHAVE] Meia carga mole assenta plana sem frestas"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Barreira definitiva sem energia protegendo portas térreas contra entrada de lama"
           }
         ]
-      }
+      },
+      "imageFileName": "pr35-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // LONA EM U + 2 FILAS ALTERNADAS 30CM",
+        "Forrar piso e batentes 30cm com lona contínua",
+        "Desencontrar 2a fila em meio tijolo sem emenda reta",
+        "Dobrar aba frontal no topo; cheia prensa a vedação",
+        "[CHAVE] Lona em U + 2 filas alternadas barra 30cm"
+      ]
     }
   ],
   "fatalMistake": {
@@ -237,6 +269,15 @@
       "ETAPA 04: LONA U + 2 FILAS",
       "Amarração alterna segura 30cm",
       "[PRINCÍPIO] Contrapeso trava o ralo e lona em U com blocos alternados segura 30cm"
+    ],
+    "imageFileName": "pr35-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-35 OUTCOME // SELO DE RALO E DIQUE DE 30CM",
+      "ETAPA 01: PESO NO RALO — 3 camadas borracha + galão 10kg+",
+      "ETAPA 02: TRAVA DO VASO — Fecha registro + saco 50% fundo",
+      "ETAPA 03: TIJOLOS DE ÁGUA — Saco duplo 50% plano e sem ar",
+      "ETAPA 04: LONA U + 2 FILAS — Amarração alterna segura 30cm",
+      "[PRINCÍPIO] Contrapeso trava o ralo e lona em U com blocos alternados segura 30cm"
     ]
   },
   "shortsScript": {
@@ -244,6 +285,6 @@
     "body": "Primeiro desligue o disjuntor se já há água perto das tomadas e nunca abra a grelha do ralo: cubra largo com dois sacos grossos e luvas de borracha apertados por um galão de 10 quilos. Segundo, feche o registro atrás do vaso e encaixe um saco duplo meio cheio bem fundo no ralo da louça. Terceiro, junte dois sacos grandes de 50 litros, encha só metade, tire o ar e amarre alto formando tijolos chatos e não bolas duras. Quarto, forre o batente em U até 30 cm, empilhe duas filas alternadas e dobre a lona por cima!"
   },
   "createdAt": "2026-11-19T04:34:21.301Z",
-  "contentHash": "2158ee9a7123cd30",
-  "updatedAt": "2026-11-19T13:42:04+09:00"
+  "contentHash": "0768aa18505789d6",
+  "updatedAt": "2026-12-14T00:57:46.110Z"
 }

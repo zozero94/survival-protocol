@@ -69,7 +69,15 @@
             "fieldUse": "Establecer apalancamiento antideslizante antes del izado paso a paso"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // CHEQUEO + FULCRO FIRME Y PALANCA 4:1",
+        "Barrer polvo; apoyar bloque plano junto al borde",
+        "Meter punta solo 2 nudillos (3-5cm) bajo la losa",
+        "Brazo largo 4:1 multiplica su peso con control",
+        "[CLAVE] Fulcro próximo alza hormigón con seguridad"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Construir columnas de apoyo seguras junto a víctimas atrapadas"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TORRE EN CAJA 2X2 CRUZADA A 90 GRADOS",
+        "Apilar pares planos cruzando a 90 grados cada capa",
+        "Sobresalir 2 dedos en esquina y altura <= 3x base",
+        "Rollizos y huecos (X) prohibidos: taco plano (V)",
+        "[CLAVE] Cuatro cruces planos reparten el peso igual"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Ganar altura de escape paso a paso con riesgo de desplome casi nulo"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 'ALZAR 2-3CM, CALZAR 2-3CM' CON CUÑAS",
+        "Rescatista 1: Elevar solo dos dedos (2-3cm) por vez",
+        "Auxiliar 2: Empujar taco y cuñas desde fuera",
+        "Mano bajo losa (X) prohibida: probar asiento real",
+        "[CLAVE] Calce cada 2-3cm frena caídas si rompe viga"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Garantizar corredor de rescate estático libre de rebotes o deslizamientos"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SOPORTE BILATERAL SOLO + EXTRACCIÓN SEGURA",
+        "Sacar palanca; validar 2 torres firmes sin vaivén",
+        "Cuñas opuestas trabadas anulan deslizamientos",
+        "Detener sangrado y entablillar antes de deslizar",
+        "[CLAVE] Entrar solo cuando madera sola soporta todo"
+      ]
     }
   ],
   "fatalMistake": {
@@ -237,6 +269,15 @@
       "FASE 04: SOPORTE PROPIO",
       "Sin palanca: auxiliar y extraer",
       "[PRINCIPIO] Calce gradual 2-3cm en caja 2x2 frena toda caída ante fallo de palanca"
+    ],
+    "imageFileName": "pr37-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-37 OUTCOME // PALANCA Y CAJA 2X2 EN DERRUMBES",
+      "FASE 01: FULCRO Y PALANCA — Piso limpio + brazo 4:1 cercano",
+      "FASE 02: BASE CAJA 2X2 — Tacos planos cruzados a 90 deg",
+      "FASE 03: ALZAR Y CALZAR — Empujar cuñas 2-3cm desde fuera",
+      "FASE 04: SOPORTE PROPIO — Sin palanca: auxiliar y extraer",
+      "[PRINCIPIO] Calce gradual 2-3cm en caja 2x2 frena toda caída ante fallo de palanca"
     ]
   },
   "shortsScript": {
@@ -244,6 +285,6 @@
     "body": "Primero revisa techo y olor a gas, barre el piso, pon un taco firme pegado a la losa y mete la palanca solo 3 a 5 cm. Segundo, a los lados arma torres cuadradas 2x2 cruzando madera plana a 90 grados—¡nunca troncos ni bloques huecos! Tercero, la regla vital: levanta solo 2-3 cm, SIN meter manos debajo empuja tacos y cuñas por fuera con un palo y suelta lento. Cuarto, retira la palanca por completo: solo cuando ambas torres aguantan solas aplicas torniquete o tablilla y sacas recto al herido!"
   },
   "createdAt": "2026-11-21T02:46:35.405Z",
-  "contentHash": "8218fbb5e2e98f21",
-  "updatedAt": "2026-11-21T11:52:47+09:00"
+  "contentHash": "a55064cb68dca5ad",
+  "updatedAt": "2026-12-14T00:58:42.723Z"
 }

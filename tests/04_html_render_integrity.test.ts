@@ -285,6 +285,46 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-30', 'protocol-30.html', '30-transpiration-bag-solar-still', 'pr30', 4, 6);
   });
 
+  test('Option A+ 넘버링 도면(PR-31 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-31', 'protocol-31.html', '31-blast-window-tape-safe-zone', 'pr31', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-32 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-32', 'protocol-32.html', '32-wartime-tourniquet-chest-seal', 'pr32', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-33 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-33', 'protocol-33.html', '33-burn-bowl-stone-boiling', 'pr33', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-34 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-34', 'protocol-34.html', '34-solar-water-bottle-light', 'pr34', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-35 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-35', 'protocol-35.html', '35-flood-waterbag-drain-barrier', 'pr35', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-36 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-36', 'protocol-36.html', '36-acorn-cold-leaching-starch-jelly', 'pr36', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-37 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-37', 'protocol-37.html', '37-lever-box-cribbing-collapse-rescue', 'pr37', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-38 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-38', 'protocol-38.html', '38-window-bubble-wrap-draft-insulation', 'pr38', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-39 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-39', 'protocol-39.html', '39-heatstroke-evaporative-artery-cooling', 'pr39', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-40 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-40', 'protocol-40.html', '40-improvised-jacket-pole-stretcher', 'pr40', 4, 6);
+  });
+
   test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 234개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
     const localeDirs: Array<{ slug: string; htmlLang: string; sampleTitle: string }> = [
       { slug: 'en', htmlLang: 'en', sampleTitle: 'Natural Water Filter' },

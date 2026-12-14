@@ -69,7 +69,15 @@
             "fieldUse": "Garantir apoio antiderrapante antes de erguer etapa por etapa"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // CHECAGEM + FULCRO FIRME E ALAVANCA 4:1",
+        "Varrer piso; apoiar bloco plano junto à quina",
+        "Meter ponta só 2 dedos (3-5cm) sob o concreto",
+        "Braço longo 4:1 multiplica o peso sem esforço",
+        "[CHAVE] Fulcro próximo ergue laje com total firmeza"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Construir colunas de apoio estáveis ao lado do local de resgate"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // TORRE 2X2 CRUZADA A 90 GRAUS EM FOGUEIRA",
+        "Empilhar pares planos a 90 graus por andar firme",
+        "Sobrar 2 dedos nas pontas e altura <= 3x a base",
+        "Tora & tijolo furado (X) proibidos: caibro plano (V)",
+        "[CHAVE] Quatro cruzamentos planos dividem o peso"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Subir escombros pesados centímetro a centímetro sem colapso"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // 'ERGUE 2-3CM, CALÇA 2-3CM' COM CUNHAS",
+        "Pessoa 1: Subir só dois dedos (2-3cm) por etapa",
+        "Pessoa 2: Empurrar madeira e cunhas só por fora",
+        "Mão sob laje (X) proibida: checar apoio em cada vez",
+        "[CHAVE] Calço a cada 2-3cm zera risco de queda fatal"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Abrir corredor seguro livre de rebote para atendimento e resgate"
           }
         ]
-      }
+      },
+      "imageFileName": "pr37-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // APOIO DUPLO AUTÔNOMO + RETIRADA SEGURA",
+        "Tirar alavanca; checar 2 torres firmes sem jogo",
+        "Cunhas opostas travadas bloqueiam todo escorregão",
+        "Estancar sangue e entalar antes de deslizar fora",
+        "[CHAVE] Só entrar após a madeira sozinha sustentar"
+      ]
     }
   ],
   "fatalMistake": {
@@ -237,6 +269,15 @@
       "ETAPA 04: APOIO PRÓPRIO",
       "Sem alavanca: socorrer e sair",
       "[PRINCÍPIO] Calço gradual 2-3cm em grade 2x2 bloqueia quedas se a alavanca falhar"
+    ],
+    "imageFileName": "pr37-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-37 OUTCOME // ALAVANCA E TORRE 2X2 EM DESABAMENTO",
+      "ETAPA 01: FULCRO E BARRA — Chão limpo + alavanca 4:1 perto",
+      "ETAPA 02: TORRE BASE 2X2 — Caibros planos cruzados a 90 deg",
+      "ETAPA 03: ERGUE E CALÇA — Empurrar cunhas 2-3cm por fora",
+      "ETAPA 04: APOIO PRÓPRIO — Sem alavanca: socorrer e sair",
+      "[PRINCÍPIO] Calço gradual 2-3cm em grade 2x2 bloqueia quedas se a alavanca falhar"
     ]
   },
   "shortsScript": {
@@ -244,6 +285,6 @@
     "body": "Primeiro cheque o teto e cheiro de gás, varra o chão, apoie um bloco quadrado rente à borda e enfie a alavanca só 3 a 5 cm. Segundo, dos lados monte torres 2x2 cruzando caibros planos a 90 graus—jamais toras ou blocos furados! Terceiro, regra de ouro: erga apenas 2-3 cm, SEM meter dedos dentro empurre caibros e cunhas por fora com uma vara e solte devagar. Quarto, tire a alavanca inteira: só quando as duas torres firmes segurarem sozinhas aplique torniquete ou tala e puxe reto!"
   },
   "createdAt": "2026-11-21T02:46:35.405Z",
-  "contentHash": "8218fbb5e2e98f21",
-  "updatedAt": "2026-11-21T11:52:47+09:00"
+  "contentHash": "a55064cb68dca5ad",
+  "updatedAt": "2026-12-14T00:58:42.723Z"
 }

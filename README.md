@@ -19,7 +19,7 @@
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 28/38)
+## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 38/38 · 100%)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -51,16 +51,16 @@
 | **SHELTER** | [한파·침수 시 발 동상 막는 방수 깔창 만드는 법](public/protocol-28.html) | `pr28-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 5mm골판지은박깔창·15mm구긴신문지에어포켓·비닐증기방수막1마디여유·3~4h신문지교체혈류체크 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **SHELTER** | [라이터 없을 때 햇빛 모아 불 피우는 법](public/protocol-29.html) | `pr29-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 캔바닥오목반사경연마·무기포페트병물렌즈·1.5mm흑색부싯깃초점점화·새둥지산소공급화염 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **FOOD** | [물 없을 때 나뭇잎과 땅에서 식수 모으는 법](public/protocol-30.html) | `pr30-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 잎증산포집·지지목격리·지중풀잎증류·45도응축수적 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **SHELTER** | [폭격·지진 시 창문 파편 막고 대피 구역 만드는 법](public/protocol-31.html) | `pr31-outcome.svg` | 4단계 (FIG 01~04 + 격자테이프·습윤신문지·암막커튼·내력벽삼각구역 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **MEDICINE** | [대량 출혈 지혈대와 가슴 구멍 응급 처치하는 법](public/protocol-32.html) | `pr32-outcome.svg` | 4단계 (FIG 01~04 + 광폭벨트결속·막대360도회전·시각T기록·3면비닐밸브 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **TOOLS** | [냄비 없을 때 나무 그릇 만들어 물 끓이는 법](public/protocol-33.html) | `pr33-outcome.svg` | 4단계 (FIG 01~04 + 진흙둑숯불태우기·돌날긁기목재그릇·육지화강암예열·생나무집게100℃비등 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **SHELTER** | [정전 시 페트병과 햇빛으로 어두운 실내 밝히는 법](public/protocol-34.html) | `pr34-outcome.svg` | 4단계 (FIG 01~04 + 라벨제거띠연마·표백제3방울만수·1:2판자끼움·방수밀봉55W조명 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **MATERIALS** | [폭우·침수 시 하수구 역류와 현관 침수 막는 법](public/protocol-35.html) | `pr35-outcome.svg` | 4단계 (FIG 01~04 + 배수구3겹고무중량·변기반충전마개·납작물주머니벽돌·30cm지그재그둑 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **FOOD** | [야생 고립 시 도토리 독성 빼고 가루·묵 만드는 법](public/protocol-36.html) | `pr36-outcome.svg` | 4단계 (FIG 01~04 + 부력선별껍질까기·화강암미세분쇄·면천찬물해독·1년건조가루도토리묵 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **TOOLS** | [지진·건물 붕괴 시 무거운 잔해 들어 올리는 법](public/protocol-37.html) | `pr37-outcome.svg` | 4단계 (FIG 01~04 + 맨바닥받침점4:1지렛대·90도교차우물정탑·2~3cm쐐기외부밀기·양쪽괴임단독지지 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **MATERIALS** | [한파·난방 중단 시 창문 외풍과 열 손실 막는 법](public/protocol-38.html) | `pr38-outcome.svg` | 4단계 (FIG 01~04 + 젖은손등외풍탐색·물분무공기방울밀착·은박복사열차폐·아침결로닦기5분환기 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **MEDICINE** | [폭염·야외 고립 시 열사병 체온 빠르게 낮추는 법](public/protocol-39.html) | `pr39-outcome.svg` | 4단계 (FIG 01~04 + 그늘속흙1뼘침상·3대동맥젖은천·3~5분재적심바람·의식확인소량ORS 실사 4종) | 7개국어 완비 | ✅ 라이브 |
-| **TOOLS** | [구급차 불통 시 응급 들것 만들어 부상자 옮기는 법](public/protocol-40.html) | `pr40-outcome.svg` | 4단계 (FIG 01~04 + 소매뒤집기긴막대·지퍼바닥2벌관통·중앙10초하중시험·머리수건4인이송 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **SHELTER** | [폭격·지진 시 창문 파편 막고 대피 구역 만드는 법](public/protocol-31.html) | `pr31-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 격자테이프·습윤신문지·암막커튼·내력벽삼각구역 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MEDICINE** | [대량 출혈 지혈대와 가슴 구멍 응급 처치하는 법](public/protocol-32.html) | `pr32-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 광폭벨트결속·막대360도회전·시각T기록·3면비닐밸브 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **TOOLS** | [냄비 없을 때 나무 그릇 만들어 물 끓이는 법](public/protocol-33.html) | `pr33-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 진흙둑숯불태우기·돌날긁기목재그릇·육지화강암예열·생나무집게100℃비등 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **SHELTER** | [정전 시 페트병과 햇빛으로 어두운 실내 밝히는 법](public/protocol-34.html) | `pr34-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 라벨제거띠연마·표백제3방울만수·1:2판자끼움·방수밀봉55W조명 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MATERIALS** | [폭우·침수 시 하수구 역류와 현관 침수 막는 법](public/protocol-35.html) | `pr35-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 배수구3겹고무중량·변기반충전마개·납작물주머니벽돌·30cm지그재그둑 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **FOOD** | [야생 고립 시 도토리 독성 빼고 가루·묵 만드는 법](public/protocol-36.html) | `pr36-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 부력선별껍질까기·화강암미세분쇄·면천찬물해독·1년건조가루도토리묵 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **TOOLS** | [지진·건물 붕괴 시 무거운 잔해 들어 올리는 법](public/protocol-37.html) | `pr37-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 맨바닥받침점4:1지렛대·90도교차우물정탑·2~3cm쐐기외부밀기·양쪽괴임단독지지 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MATERIALS** | [한파·난방 중단 시 창문 외풍과 열 손실 막는 법](public/protocol-38.html) | `pr38-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 젖은손등외풍탐색·물분무공기방울밀착·은박복사열차폐·아침결로닦기5분환기 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MEDICINE** | [폭염·야외 고립 시 열사병 체온 빠르게 낮추는 법](public/protocol-39.html) | `pr39-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 그늘속흙1뼘침상·3대동맥젖은천·3~5분재적심바람·의식확인소량ORS 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **TOOLS** | [구급차 불통 시 응급 들것 만들어 부상자 옮기는 법](public/protocol-40.html) | `pr40-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 소매뒤집기긴막대·지퍼바닥2벌관통·중앙10초하중시험·머리수건4인이송 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 
 > **[주제 정책 공지: 매듭(Knot) 및 복잡 조립 덫 주제 영구 제외]**: 2D/3D 정적 도면만으로 직관적 공간·기계 조립 조작을 전달하기 어렵고 야전·시각 혼선을 초래하는 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 파이프라인에서 영구 제외되었습니다 (`PR-07`은 `_archived_shells/` 격리, `PR-08`은 JSON·래스터 삭제 후 `worker/index.ts` 및 `public/_redirects` 301 리디렉션 처리 · 레거시 SVG 벡터 자산은 보존).
 
@@ -72,7 +72,7 @@ primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
 │   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~30-*-diagram.webp 140종 등 PR-01~06·09~30 전환, 28/38) & 3D 실물/식생 식별 에셋(총 252종, og-default.jpg 포함)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~40-*-diagram.webp 190종 등 PR-01~06·09~40 전편 38/38 100% 전환) & 3D 실물/식생 식별 에셋(총 302종, og-default.jpg 포함)
 │   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 219종: 활성 190종[스텝 152 + 결과 38], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
@@ -127,7 +127,7 @@ primitive-survival/
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
 ├── public/                # [Build Artifacts] 277종 정적 HTML(7개국어 Subdirectory SSG + 정책 4종), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 236개 테스트 (전수 PASS)
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 246개 테스트 (전수 PASS)
 ```
 
 ---
@@ -156,7 +156,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 / 236개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 234페이지 한글 누수 0건 · PR-01~06·09~30 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(94개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 277 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
+*(21개 테스트 파일 / 246개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 234페이지 한글 누수 0건 · PR-01~06·09~40 전편 38/38 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(94개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 277 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) Google AdSense E-E-A-T 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash
