@@ -1,3 +1,4 @@
+export * from './icons.ts';
 export * from './layout/Header.ts';
 export * from './layout/Footer.ts';
 export * from './layout/LanguageSwitcher.ts';

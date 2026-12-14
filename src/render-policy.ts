@@ -4,6 +4,7 @@ import { LOCALE_OG_CODE, getLocalizedPath, type SupportedLocale } from './i18n/l
 import { UI_STRINGS } from './i18n/ui-strings.ts';
 import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.ts';
 import {
+  renderBrandMarkHtml,
   renderSearchModal,
   renderSearchTriggerButton,
   renderLanguageDropdownHtml,
@@ -221,7 +222,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="${homeHref}" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
-          <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
+          ${renderBrandMarkHtml('w-4 h-4')}
           <span class="lg:hidden">${escapeHtml(shellText.headerMobileBrand)}</span>
           <span class="hidden lg:inline">${escapeHtml(shellText.headerDesktopBrand)}</span>
         </a>

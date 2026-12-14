@@ -14,7 +14,7 @@
 * **완제품 우선 활용 & 비상 대체 호환 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·고체연료·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품 고갈 시 생활 폐자재/자연물 기반 DIY 대체 제작법을 함께 제시
 * **5개 단위 페이징 피드 & 최신순 정렬 토글**: 최신 등록 순서 기본 정렬, 최신순 ↔ 오래된순 1-클릭 토글 및 0.01초 무새로고침 페이징
 * **피드 & 상세 일시 정밀 표기**: 피드 카드 헤더 및 상세 히어로 제원 배지에 등록일(`YYYY.MM.DD`) 및 최종 수정 일시(`YYYY.MM.DD HH:mm`) 표기 (소요 독해 시간 문구 완전 배제)
-* **브루탈리즘 테크니컬 디자인**: 칠흑의 피치 블랙(`border-radius: 0px`), 방안 A+ 넘버링 다크 테크니컬 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`), 레거시 SVG 폴백, 3D 실물 이미지 에셋 및 16:9 와이드스크린 결과물 프리뷰(Target Outcome)
+* **브루탈리즘 테크니컬 디자인**: 칠흑의 피치 블랙(`border-radius: 0px`), Stitch 다크 브루탈리즘 브랜드 엠블럼·5대 카테고리 SVG 아이콘(`icons.ts`), 주제별 고유 WebP 카드 아이콘(`prXX-icon.webp`, 전편 39/39 100% 전환), 방안 A+ 넘버링 다크 테크니컬 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`), 레거시 SVG 폴백, 3D 실물 이미지 에셋 및 16:9 와이드스크린 결과물 프리뷰(Target Outcome)
 * **비번호 독립 문서 체계**: 가이드 간 읽는 순서 제약이 없도록 사용자 화면 전반에서 `PR-XX` 일련번호 전면 배제
 
 ---
@@ -73,7 +73,7 @@ primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
 │   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-41 중 39편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~41-*-diagram.webp 195종 등 PR-01~06·09~41 전편 39/39 100% 전환) & 3D 실물/식생 식별 에셋(총 311종, og-default.jpg 포함)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~41-*-diagram.webp 195종 등 PR-01~06·09~41 전편 39/39 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~41-icon.webp 전편 39/39 100% 전환) & 3D 실물/식생 식별 에셋(총 350종, og-default.jpg 포함)
 │   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 224종: 활성 195종[스텝 156 + 결과 39], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
@@ -128,7 +128,7 @@ primitive-survival/
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
 ├── public/                # [Build Artifacts] 308종 정적 HTML(7개국어 Subdirectory SSG 44×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 249개 테스트 (전수 PASS)
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 250개 테스트 (전수 PASS)
 ```
 
 ---

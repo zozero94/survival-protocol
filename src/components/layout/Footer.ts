@@ -4,6 +4,7 @@ import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderLanguageRailHtml } from './LanguageSwitcher.ts';
+import { renderBrandMarkHtml } from '../icons.ts';
 
 /**
  * [Presentational Component]
@@ -54,7 +55,7 @@ export function renderFooter(
     <!-- Col 1: 브랜드 선언문 & 사명 -->
     <div class="space-y-3">
       <div class="flex items-center gap-2">
-        <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
+        ${renderBrandMarkHtml('w-4 h-4')}
         <a href="${homePath}" data-i18n="brandLong" class="text-white font-bold text-xs uppercase tracking-widest hover:text-white/80 transition-colors">
           ${escapeHtml(ui.brandLong)}
         </a>

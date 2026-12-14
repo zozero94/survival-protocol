@@ -5,6 +5,7 @@ import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderSearchTriggerButton } from './SearchModal.ts';
 import { renderLanguageDropdownHtml } from './LanguageSwitcher.ts';
+import { renderBrandMarkHtml } from '../icons.ts';
 
 /**
  * [Presentational Component]
@@ -27,7 +28,7 @@ export function renderHeader(
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
     <div class="flex items-center space-x-2 min-w-0">
       <a href="${homeHref}" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
-        <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
+        ${renderBrandMarkHtml('w-4 h-4')}
         <span data-i18n="brandShort">${escapeHtml(ui.brandShort)}</span>
       </a>
       <span aria-hidden="true" class="text-[#555] font-normal">/</span>

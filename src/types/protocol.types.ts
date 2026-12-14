@@ -104,6 +104,7 @@ export interface Protocol {
   protocolId: string;
   category: ProtocolCategory;
   title: string;
+  iconFileName?: string;
   iconSvg?: string;
 
   threatLevel: ThreatLevel;

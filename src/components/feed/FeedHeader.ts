@@ -8,6 +8,7 @@ import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderSearchTriggerButton } from '../layout/SearchModal.ts';
 import { renderLanguageDropdownHtml } from '../layout/LanguageSwitcher.ts';
+import { CATEGORY_NAV_ICONS, renderBrandMarkHtml } from '../icons.ts';
 
 function renderSortOptionButtons(locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
@@ -45,14 +46,13 @@ export function renderFeedHeader(totalCount: number, locale: SupportedLocale = '
     <a href="${key === 'ALL' ? homePath : `${homePath}?cat=${key}`}"
       data-action="filter-category"
       data-category="${key}"
-      data-i18n="cat_${key}"
       ${idx === 0 ? 'aria-current="true"' : ''}
-      class="inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
+      class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
         idx === 0
           ? 'bg-white text-black font-bold'
           : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
       }">
-      ${defaultLabel}
+      ${CATEGORY_NAV_ICONS[key]}<span data-i18n="cat_${key}">${defaultLabel}</span>
     </a>
   `;
   }).join('');
@@ -63,6 +63,7 @@ export function renderFeedHeader(totalCount: number, locale: SupportedLocale = '
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5 min-w-0">
       <div class="flex items-center gap-2">
+        ${renderBrandMarkHtml('w-5 h-5 border border-neutral-700')}
         <span data-i18n="feedHeaderTitle" class="font-mono text-xs sm:text-sm font-black tracking-widest text-white uppercase truncate">${escapeHtml(ui.feedHeaderTitle)}</span>
       </div>
       <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-400 truncate">

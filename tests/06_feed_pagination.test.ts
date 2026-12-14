@@ -8,6 +8,7 @@ import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../src/i18n/locales.ts';
 import { FEED_SORT_OPTIONS } from '../src/types/protocol.types.ts';
 import { renderFeedHeader } from '../src/components/feed/FeedHeader.ts';
+import { renderProtocolCard } from '../src/components/feed/ProtocolCard.ts';
 import { getFeedRuntimeScript } from '../src/state/feed.state.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -344,5 +345,52 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
       h({ target: page2Btn, metaKey: false, ctrlKey: false, preventDefault() {} });
     }
     assert.strictEqual(recordedUrl, '/en?sort=oldest&page=2', 'syncFeedUrl은 정규 /en 인덱스 경로를 유지해야 함');
+  });
+
+  test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(39/39) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
+    const headerHtml = renderFeedHeader(39, 'ko');
+    assert.ok(headerHtml.includes('src="/icons/icon.svg"'), 'FeedHeader에 브랜드 아이콘이 포함되어야 함');
+    for (const key of ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE']) {
+      assert.ok(
+        headerHtml.includes(`data-category="${key}"`) && headerHtml.includes(`<span data-i18n="cat_${key}">`),
+        `카테고리 탭(${key})은 SVG 아이콘이 i18n textContent 교체에 지워지지 않도록 내부 <span>에 data-i18n을 배치해야 함`
+      );
+      const tabSegment = headerHtml.slice(headerHtml.indexOf(`data-category="${key}"`), headerHtml.indexOf(`data-i18n="cat_${key}"`));
+      assert.ok(tabSegment.includes('<svg'), `카테고리 탭(${key})에 Stitch SVG 아이콘이 포함되어야 함`);
+    }
+
+    const indexHtml = fs.readFileSync(indexPath, 'utf-8');
+    const protocolsDir = path.resolve(__dirname, '../content/protocols');
+    const masterFiles = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).sort();
+    assert.equal(masterFiles.length, 39, '활성 마스터 프로토콜은 39편이어야 함');
+    for (const file of masterFiles) {
+      const proto = JSON.parse(fs.readFileSync(path.join(protocolsDir, file), 'utf-8'));
+      assert.ok(proto.iconFileName, `${file}: iconFileName이 정의되어야 함`);
+      assert.ok(
+        indexHtml.includes(`src="/images/${proto.iconFileName}"`),
+        `index.html에 ${file}의 주제 전용 WebP 아이콘(${proto.iconFileName})이 렌더링되어야 함`
+      );
+      assert.ok(
+        fs.existsSync(path.join(publicDir, 'images', proto.iconFileName)),
+        `public/images/${proto.iconFileName} 복사 확인`
+      );
+    }
+
+    const unsafeCardHtml = renderProtocolCard({
+      protocolId: 'PR-99',
+      category: 'TOOLS',
+      title: '경로 차단 검증',
+      iconFileName: '../evil.webp',
+      threatLevel: 'LOW',
+      threatLevelText: '[LOW]',
+      summary: '테스트',
+      timeRequired: '5분',
+      successRate: '90%',
+      difficulty: '초급',
+      materials: [],
+      steps: [],
+      fatalMistake: { title: 't', description: 'd', consequence: 'c' },
+    });
+    assert.equal(unsafeCardHtml.includes('../evil.webp'), false, '안전하지 않은 iconFileName은 차단하고 폴백 SVG로 전환해야 함');
   });
 });

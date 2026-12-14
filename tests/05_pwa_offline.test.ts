@@ -153,11 +153,23 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성, PRECACHE_URLS 디스�
   assert.strictEqual(enFallback.body, 'EN_ROOT', '오프라인 미방문 /en/protocol-01 접근 시 /en 루트로 폴백되어야 함');
 });
 
-test('PWA Suite: buildIconSvg는 표준 SVG 문법을 만족해야 한다', () => {
+test('PWA Suite: buildIconSvg 및 래스터 192/512 아이콘 PNG 매직 바이트·규격을 만족해야 한다', () => {
   const svg = PwaService.buildIconSvg();
   assert.ok(svg.startsWith('<svg'), 'SVG 루트 태그로 시작해야 합니다.');
   assert.ok(svg.includes('viewBox="0 0 512 512"'), '512x512 뷰포트가 지정되어야 합니다.');
+  assert.ok(svg.includes('#fde68a'), 'Stitch 다크 브루탈리즘 앰버 비콘 컬러가 포함되어야 합니다.');
   assert.ok(svg.endsWith('</svg>\n'), 'SVG 닫는 태그로 끝나야 합니다.');
+
+  const assetsDir = path.resolve(import.meta.dirname, '../content/assets');
+  for (const name of ['icon-192.png', 'icon-512.png']) {
+    const buf = fs.readFileSync(path.join(assetsDir, name));
+    assert.ok(buf.byteLength > 1500, `${name} 크기가 충분해야 함 (${buf.byteLength})`);
+    assert.deepStrictEqual(
+      [...buf.subarray(0, 4)],
+      [0x89, 0x50, 0x4e, 0x47],
+      `${name} PNG 매직 바이트 검증`
+    );
+  }
 });
 
 test('PWA Suite: getPwaRuntimeScript는 선언적 HTML 속성을 동기화해야 한다', () => {

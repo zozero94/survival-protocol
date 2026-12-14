@@ -22,6 +22,11 @@ describe('📦 [Suite 2: 확장성] 전체 발행 프로토콜 데이터 무결�
       assert.ok(content.protocolId, `${file}: protocolId 누락`);
       assert.ok(content.title, `${file}: title 누락`);
       assert.ok(content.threatLevel, `${file}: threatLevel 누락`);
+      assert.ok(content.iconFileName, `${file}: iconFileName 누락`);
+      assert.ok(
+        fs.existsSync(path.resolve(__dirname, '../content/images', content.iconFileName)),
+        `${file}: iconFileName(${content.iconFileName}) 실파일이 content/images/에 존재해야 함`
+      );
 
       // 2. 도면 단계 필수성 (주제 난이도에 따라 3~8단계 가변 구성)
       assert.ok(
@@ -92,6 +97,11 @@ describe('📦 [Suite 2: 확장성] 전체 발행 프로토콜 데이터 무결�
         const localePath = path.join(localesDir, localeFile);
         if (fs.existsSync(localePath)) {
           const localeContent = JSON.parse(fs.readFileSync(localePath, 'utf-8'));
+          assert.equal(
+            localeContent.iconFileName,
+            content.iconFileName,
+            `${localeFile}: iconFileName(${localeContent.iconFileName})이 마스터(${content.iconFileName})와 일치해야 함`
+          );
           assert.ok(localeContent.outcome, `${localeFile}: outcome 누락`);
           assert.ok(localeContent.outcome.title, `${localeFile}: outcome.title 누락`);
           assert.ok(localeContent.outcome.description, `${localeFile}: outcome.description 누락`);

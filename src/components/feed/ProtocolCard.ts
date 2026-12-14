@@ -1,29 +1,10 @@
-import type { Protocol, ProtocolCategory } from '../../types/protocol.types.ts';
+import type { Protocol } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
 import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
-import { escapeHtml } from '../../utils/sanitize.util.ts';
+import { escapeHtml, isSafeAssetFileName } from '../../utils/sanitize.util.ts';
+import { CATEGORY_CARD_FALLBACK_ICONS } from '../icons.ts';
 import { highlightTechnicalTerms } from '../protocol/StepCard.ts';
-
-const DEFAULT_SVGS: Record<ProtocolCategory, string> = {
-  FOOD: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="18" rx="14" ry="4" stroke-width="1.8"></ellipse><path d="M10 18C10 27 15 33 24 33C33 33 38 27 38 18" stroke-width="2"></path><ellipse cx="11" cy="38" rx="5" ry="3" stroke-width="1.6"></ellipse><ellipse cx="24" cy="40" rx="6" ry="3" stroke-width="1.6"></ellipse><ellipse cx="37" cy="38" rx="5" ry="3" stroke-width="1.6"></ellipse></svg>`,
-  SHELTER: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6L6 38H42L24 6Z" stroke-width="2"></path><line x1="24" y1="6" x2="24" y2="38" stroke-width="1.5"></line><line x1="15" y1="22" x2="33" y2="22" stroke-width="1.2"></line><path d="M18 38V30H30V38" stroke-width="1.5"></path></svg>`,
-  TOOLS: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38L12 32C15 29 17 30 20 27L26 21C29 18 31 19 34 16L42 8" stroke-width="2.2"></path><path d="M9 41L15 35C18 32 20 33 23 30L29 24C32 21 34 22 37 19L45 11" stroke-width="2.2"></path><line x1="9" y1="35" x2="12" y2="38" stroke-width="1.2"></line><line x1="16" y1="28" x2="19" y2="31" stroke-width="1.2"></line><line x1="23" y1="20" x2="26" y2="23" stroke-width="1.2"></line></svg>`,
-  MATERIALS: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12 L12 32 H28 L32 12 H8 Z" stroke-width="1.6"></path><path d="M12 24 C16 26 24 26 28 24" stroke-dasharray="2 1.5" stroke-width="1.2"></path><circle cx="20" cy="18" r="2.5" stroke-width="1.4"></circle><path d="M18 10 L20 6 L22 10 Z" fill="currentColor"></path><line x1="14" y1="36" x2="16" y2="34" stroke-width="1.5"></line><line x1="20" y1="36" x2="20" y2="33" stroke-width="1.5"></line><line x1="26" y1="36" x2="24" y2="34" stroke-width="1.5"></line><circle cx="16" cy="28" r="1" fill="currentColor"></circle><circle cx="24" cy="28" r="1" fill="currentColor"></circle><circle cx="20" cy="29" r="1" fill="currentColor"></circle></svg>`,
-  MEDICINE: `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38L18 26L30 14" stroke-width="2.2"></path><path d="M23 27C21 31 21 35 25 39C29 39 30 35 27 31C25 28 24 26 23 27Z" stroke-width="1.6"></path><rect x="30" y="26" width="14" height="14" stroke-width="1.2" stroke-dasharray="2 1.5"></rect><path d="M37 29V37M33 33H41" stroke-width="2"></path></svg>`,
-};
-
-const WATER_ICON_SVG = `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6H34M16 6L18 20L21 34L24 38L27 34L30 20L32 6" stroke-width="1.8"></path><path d="M17.5 11H30.5M19 15H29M20 19H28" stroke-width="1.2" stroke-dasharray="1 2" opacity="0.7"></path><circle cx="21" cy="13" r="1" fill="currentColor"></circle><circle cx="24" cy="14" r="1.2" fill="currentColor"></circle><circle cx="27" cy="12.5" r="0.9" fill="currentColor"></circle><circle cx="23" cy="17" r="1" fill="currentColor"></circle><line x1="18.2" y1="20" x2="29.8" y2="20" stroke-width="1.5"></line><path d="M19.5 24H28.5M20 27H28M20.8 30H27.2" stroke-width="1" opacity="0.8"></path><line x1="21" y1="34" x2="27" y2="34" stroke-width="1.5"></line><circle cx="24" cy="42" r="1.5" fill="currentColor"></circle><path d="M24 40V38" stroke-width="1.5"></path></svg>`;
-
-const FIRE_ICON_SVG = `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12C14 8 28 8 38 18" stroke-width="2.2"></path><path d="M9 12L37 18" stroke-width="1.2" stroke-dasharray="3 1.5"></path><rect x="22" y="8" width="6" height="28" rx="1" stroke-width="1.6"></rect><line x1="25" y1="8" x2="25" y2="36" stroke-width="1" opacity="0.6"></line><path d="M19 6H31V9H19Z" stroke-width="1.5"></path><rect x="12" y="36" width="26" height="6" stroke-width="1.8"></rect><path d="M23 36L25 39L27 36" stroke-width="1.5"></path></svg>`;
-
-const PROTOCOL_ICON_OVERRIDES: Record<string, string> = {
-  'PR-01': WATER_ICON_SVG,
-  'PR-20': WATER_ICON_SVG,
-  'PR-02': FIRE_ICON_SVG,
-  'PR-12': FIRE_ICON_SVG,
-  'PR-16': `<svg class="shrink-0 mt-0.5 text-white" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 L10 34 H30 L34 10 H6 Z" stroke-dasharray="2 1" stroke-width="1.5"></path><path d="M12 12 L15 30 H25 L28 12 H12 Z" stroke-width="1.5"></path><line x1="8" x2="13" y1="20" y2="20" stroke-width="1"></line><line x1="27" x2="32" y1="20" y2="20" stroke-width="1"></line><line x1="10" x2="14" y1="26" y2="26" stroke-width="1"></line><line x1="26" x2="30" y1="26" y2="26" stroke-width="1"></line><path d="M16 6 L16 3 M20 7 L20 2 M24 6 L24 3" stroke-width="1.2"></path><circle cx="20" cy="21" r="1.5" fill="currentColor"></circle></svg>`,
-};
 
 function formatDate(iso?: string): string {
   if (!iso) return '';
@@ -39,17 +20,21 @@ function formatDate(iso?: string): string {
 /**
  * [Presentational Component]
  * 단일 프로토콜 피드 카드 컴포넌트 (Stitch 디자인 1:1 완벽 이식 + 7개국어 선언적 바인딩)
- * 40×40 정밀 인라인 벡터 도면 + 헤더 레일 + 재료 칩 + 직관적 제목 + 업로드 날짜
+ * 주제별 고유 WebP 아이콘(prXX-icon.webp 우선) / 폴백 택티컬 SVG + 헤더 레일 + 재료 칩 + 직관적 제목 + 업로드 날짜
  */
 export function renderProtocolCard(protocol: Protocol, locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const catKey = `cat_${protocol.category}` as keyof typeof ui;
   const categoryLabel = (ui[catKey] as string) || `[${protocol.category}]`;
-  const iconSvg =
-    protocol.iconSvg ||
-    PROTOCOL_ICON_OVERRIDES[protocol.protocolId] ||
-    DEFAULT_SVGS[protocol.category] ||
-    DEFAULT_SVGS.FOOD;
+  const safeIconFile =
+    isSafeAssetFileName(protocol.iconFileName) && /\.(?:webp|png|svg)$/i.test(protocol.iconFileName!)
+      ? protocol.iconFileName!
+      : '';
+  const iconBoxHtml = safeIconFile
+    ? `<div aria-hidden="true" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-[#0b0d10] border border-neutral-700 group-hover:border-[#fde68a]/70 transition-colors overflow-hidden"><img src="/images/${escapeHtml(safeIconFile)}" alt="" width="56" height="56" loading="lazy" decoding="async" class="w-full h-full object-cover block" /></div>`
+    : `<div aria-hidden="true" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center bg-[#0b0d10] border border-neutral-800 group-hover:border-neutral-600 transition-colors">${
+        protocol.iconSvg || CATEGORY_CARD_FALLBACK_ICONS[protocol.category] || CATEGORY_CARD_FALLBACK_ICONS.FOOD
+      }</div>`;
 
   const threatBadge =
     protocol.threatLevel === 'CRITICAL'
@@ -104,11 +89,9 @@ export function renderProtocolCard(protocol: Protocol, locale: SupportedLocale =
     ${threatBadge}
   </div>
 
-  <!-- 메인 본문: 인라인 정밀 SVG 도면 + 행동 중심 대제목 -->
+  <!-- 메인 본문: 주제별 고유 WebP 아이콘(또는 택티컬 SVG 폴백) + 행동 중심 대제목 -->
   <div class="flex gap-3 sm:gap-4 items-start py-1">
-    <div aria-hidden="true" class="shrink-0 p-1.5 bg-black border border-neutral-800">
-      ${iconSvg}
-    </div>
+    ${iconBoxHtml}
     <div class="flex flex-col flex-1 min-w-0">
       <h2 class="text-base sm:text-lg md:text-xl font-bold font-mono text-white group-hover:underline underline-offset-4 tracking-tight leading-snug">
         <a href="${detailLink}" data-card-title="${escapeHtml(protocol.protocolId)}" class="block focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">

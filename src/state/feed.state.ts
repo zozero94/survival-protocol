@@ -430,10 +430,10 @@ export function getFeedRuntimeScript(): string {
               var isSel = btn.getAttribute('data-category') === currentCategory;
               if (isSel) {
                 btn.setAttribute('aria-current', 'true');
-                btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
+                btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
               } else {
                 btn.removeAttribute('aria-current');
-                btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
+                btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
               }
             });
 
@@ -573,10 +573,10 @@ export function getFeedRuntimeScript(): string {
             var isSel = btn.getAttribute('data-category') === currentCategory;
             if (isSel) {
               btn.setAttribute('aria-current', 'true');
-              btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
+              btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
             } else {
               btn.removeAttribute('aria-current');
-              btn.className = 'inline-flex items-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
+              btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
             }
           });
         }

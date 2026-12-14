@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#050505"/>
-  <rect x="48" y="48" width="416" height="416" fill="none" stroke="#E5E5E5" stroke-width="12"/>
-  <path d="M256 128 L368 352 L144 352 Z" fill="none" stroke="#E5E5E5" stroke-width="16" stroke-linejoin="miter"/>
-  <line x1="112" y1="392" x2="400" y2="392" stroke="#E5E5E5" stroke-width="16"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0b0d10"/>
+  <path d="M24 56V24H56M456 24H488V56M24 456V488H56M456 488H488V456" fill="none" stroke="#333333" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="256" y1="80" x2="256" y2="432" stroke="#333333" stroke-width="4"/>
+  <path d="M128 112H384V272L256 408L128 272V112Z" fill="none" stroke="#f8fafc" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M172 256L256 164L340 256" fill="none" stroke="#f8fafc" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polygon points="256,220 292,256 256,292 220,256" fill="#fde68a"/>
 </svg>
