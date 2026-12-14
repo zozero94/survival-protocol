@@ -23,7 +23,11 @@ export function renderFooter(
   const isTerms = activePage === 'terms';
   const isContact = activePage === 'contact';
   const homePath = escapeHtml(getLocalizedPath('/', locale));
-  const showLangRail = activePage === 'index' || activePage === 'protocol';
+  const aboutHref = escapeHtml(getLocalizedPath('/about', locale));
+  const privacyHref = escapeHtml(getLocalizedPath('/privacy', locale));
+  const termsHref = escapeHtml(getLocalizedPath('/terms', locale));
+  const contactHref = escapeHtml(getLocalizedPath('/contact', locale));
+  const showLangRail = true;
 
   const categoryItemsHtml = PROTOCOL_CATEGORIES.map((cat, idx) => {
     const key = `footerCat${idx + 1}` as `footerCat${1 | 2 | 3 | 4 | 5}`;
@@ -72,7 +76,7 @@ export function renderFooter(
       </div>
       <ul class="space-y-2 text-[11px]">
         <li>
-          <a href="/about" ${isAbout ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
+          <a href="${aboutHref}" ${isAbout ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
             isAbout ? 'text-white font-bold' : 'text-neutral-400 hover:text-white'
           }">
             <span aria-hidden="true" class="${isAbout ? 'text-emerald-400' : 'text-neutral-500'}">■</span>
@@ -80,7 +84,7 @@ export function renderFooter(
           </a>
         </li>
         <li>
-          <a href="/privacy" ${isPrivacy ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
+          <a href="${privacyHref}" ${isPrivacy ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
             isPrivacy ? 'text-white font-bold' : 'text-neutral-400 hover:text-white'
           }">
             <span aria-hidden="true" class="${isPrivacy ? 'text-emerald-400' : 'text-neutral-500'}">■</span>
@@ -88,7 +92,7 @@ export function renderFooter(
           </a>
         </li>
         <li>
-          <a href="/terms" ${isTerms ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
+          <a href="${termsHref}" ${isTerms ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
             isTerms ? 'text-white font-bold' : 'text-neutral-400 hover:text-white'
           }">
             <span aria-hidden="true" class="${isTerms ? 'text-emerald-400' : 'text-neutral-500'}">■</span>
@@ -96,7 +100,7 @@ export function renderFooter(
           </a>
         </li>
         <li>
-          <a href="/contact" ${isContact ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
+          <a href="${contactHref}" ${isContact ? 'aria-current="page"' : ''} class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors ${
             isContact ? 'text-white font-bold' : 'text-neutral-400 hover:text-white'
           }">
             <span aria-hidden="true" class="${isContact ? 'text-emerald-400' : 'text-neutral-500'}">■</span>

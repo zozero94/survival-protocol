@@ -5,7 +5,7 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 11;
+export const SW_TEMPLATE_REVISION = 12;
 
 export interface PrecacheEntry {
   url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01')
@@ -89,7 +89,7 @@ async function fetchAndStore(cache, key, request, timeoutMs) {
 }
 
 function offlineResponse() {
-  return new Response('오프라인 상태입니다. 이 페이지는 아직 기기에 저장되지 않았습니다.', {
+  return new Response('Offline: This page is not cached on this device yet. / 오프라인 상태입니다. 이 페이지는 아직 기기에 저장되지 않았습니다.', {
     status: 503,
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });

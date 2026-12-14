@@ -3,7 +3,7 @@
 ## 1. 프로젝트 개요
 - **목적**: 대규모 재난(정전·단수·도시가스 중단·전쟁)부터 인류 문명이 멈춘 포스트 아포칼립스 상황까지, 가정 내 완제품 비상장비 우선 활용 안내는 물론 완제품/연료 고갈 시 도시에 버려진 생활 폐자재(빈 깡통·식용유·화장지·은박지·폐전선 등)와 야생 자연물(나무·돌·흙)을 활용해 살아남는 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙하고, 이를 45초 유튜브 쇼츠 영상으로 원소스 멀티유즈(OSMU) 자동 확장
 - **글로벌 다국어 Subdirectory SSG (7대 언어)**:
-  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 언어별 독립 정적 URL, 7개국어 양방향 `hreflang` + `x-default`, 단일 언어 데이터 임베딩(페이지당 HTML 페이로드 약 17~19% 경량화) & `?lang=` ➔ `/{lang}` 단일 홉 301 정규화 (`/about`, `/privacy`, `/terms`, `/contact` 4종은 한국어 단일 경로 유지)
+  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 인덱스·38편 가이드·4대 정책 페이지(`43 × 7 = 301`종) 언어별 독립 정적 URL, 7개국어 양방향 `hreflang` + `x-default`, 단일 언어 데이터 임베딩(페이지당 HTML 페이로드 약 17~19% 경량화) & `?lang=` ➔ `/{lang}` 단일 홉 301 정규화
 - **디자인 철학 (Utilitarian Brutalism)**: 
   - Pure Monochrome Brutalism (순수 흑백 피치 블랙, 곡선 배제, 1px/2px 그리드 선화)
   - 직관적 야전 가독성 ([최종 완성 형태 // TARGET OUTCOME] 16:9 도면 ➔ 준비물 체크리스트 ➔ 3~8단계 가변 행동 지침 ➔ 치명적 실수 반전)
@@ -61,8 +61,8 @@ flowchart TD
         G --> I[ShortsService<br/>45초 글로벌 쇼츠 대본]
         G --> SRCH[SearchService.buildSlimIndex<br/>7개국어 슬림 인덱스 압축]
         SRCH --> SIDX[public/assets/search-index.js & fuse.basic.min.js]
-        H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 277종 정적 HTML]
-        H & SIDX --> K[public/sw.js 94개 스마트 프리캐시 & 277 URL sitemap.xml]
+        H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 301종 정적 HTML]
+        H & SIDX --> K[public/sw.js 94개 스마트 프리캐시 & 301 URL sitemap.xml]
     end
 
     subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
@@ -131,7 +131,7 @@ primitive-survival/
 ├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 277종: 7개국어 273 + 정책 4, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 301종: 43페이지 × 7개국어, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
 ├── tests/                       # [Quality Audit] 21개 테스트 파일 / 246개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본

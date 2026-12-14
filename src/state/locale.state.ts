@@ -163,11 +163,11 @@ export function getLocaleRuntimeScript(): string {
             window.location.href = buildLocalizedPathClient(targetLocale);
             return;
           }
-          showToast('해당 언어는 현재 준비 중입니다.');
+          showToast(document.documentElement.getAttribute('lang') === 'ko' ? '해당 언어는 현재 준비 중입니다.' : 'This language is currently unavailable.');
           return;
         }
         if (!ui) {
-          showToast('해당 언어는 현재 준비 중입니다.');
+          showToast(document.documentElement.getAttribute('lang') === 'ko' ? '해당 언어는 현재 준비 중입니다.' : 'This language is currently unavailable.');
           return;
         }
 

@@ -312,25 +312,29 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   }
   log(`🌐 [3/4 Presentational] 상세 교범 웹 페이지 (${allMasterProtocols.length}편 × 7개국어 = ${allMasterProtocols.length * allLocales.length}개) 컴파일 완료`);
 
-  // 3-4. Google AdSense & E-E-A-T 신뢰성 4대 규정 페이지 컴파일 (About, Privacy, Terms, Contact)
-  const aboutHtml = renderAboutPage();
-  const privacyHtml = renderPrivacyPage();
-  const termsHtml = renderTermsPage();
-  const contactHtml = renderContactPage();
+  // 3-4. 7개국어 운영 안내 및 규정 4대 페이지 컴파일 (About, Privacy, Terms, Contact × 7개국어 = 28개)
+  for (const lang of allLocales) {
+    const slug = LOCALE_URL_SLUG[lang];
+    const langDir = slug ? path.join(publicDir, slug) : publicDir;
+    fs.mkdirSync(langDir, { recursive: true });
 
-  const policyFiles = [
-    { name: 'about.html', path: '/about', html: aboutHtml },
-    { name: 'privacy.html', path: '/privacy', html: privacyHtml },
-    { name: 'terms.html', path: '/terms', html: termsHtml },
-    { name: 'contact.html', path: '/contact', html: contactHtml },
-  ];
+    const policyFiles = [
+      { name: 'about.html', path: getLocalizedPath('/about', lang), html: renderAboutPage(lang) },
+      { name: 'privacy.html', path: getLocalizedPath('/privacy', lang), html: renderPrivacyPage(lang) },
+      { name: 'terms.html', path: getLocalizedPath('/terms', lang), html: renderTermsPage(lang) },
+      { name: 'contact.html', path: getLocalizedPath('/contact', lang), html: renderContactPage(lang) },
+    ];
 
-  for (const pol of policyFiles) {
-    fs.writeFileSync(path.join(publicDir, pol.name), pol.html, 'utf-8');
-    precacheEntries.push({ url: pol.path, content: pol.html });
-    compiledPages.push(pol.name);
+    for (const pol of policyFiles) {
+      fs.writeFileSync(path.join(langDir, pol.name), pol.html, 'utf-8');
+      const relFile = slug ? `${slug}/${pol.name}` : pol.name;
+      compiledPages.push(relFile);
+      if (lang === 'ko') {
+        precacheEntries.push({ url: pol.path, content: pol.html });
+      }
+    }
   }
-  log(`⚖️ [3/4 Presentational] Google AdSense 4대 신뢰성 규정 페이지 컴파일 완료 (about, privacy, terms, contact)`);
+  log(`⚖️ [3/4 Presentational] 운영 안내·규정 4대 페이지 컴파일 완료 (about, privacy, terms, contact × 7개국어 = ${4 * allLocales.length}개)`);
 
   // 4. PWA 오프라인 캐시 시스템 빌드 (Service Worker, Manifest, Icon)
   const manifestCode = PwaService.buildManifest('/');

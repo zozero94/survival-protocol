@@ -3,7 +3,6 @@ import type { SupportedLocale } from '../i18n/locales.ts';
 import {
   SUPPORTED_LOCALES,
   LOCALE_HREFLANG,
-  POLICY_CLEAN_PATHS,
   getLocalizedPath,
   stripLocalePrefix,
 } from '../i18n/locales.ts';
@@ -24,17 +23,9 @@ export const EEA_TIMEZONE_REGEX_LITERAL =
 export class SeoService {
   /**
    * 특정 경로에 대한 7개국어 양방향 <link rel="alternate" hreflang="..."> 및 x-default 태그 생성
-   * - 정책 페이지(/about 등)는 한국어 전용 SSOT이므로 ko + x-default만 방출
    */
   public static renderHreflangTags(pagePath: string = '/', siteUrl: string = SITE_META.siteUrl): string {
     const cleanBase = stripLocalePrefix(pagePath).basePath;
-    if (POLICY_CLEAN_PATHS.has(cleanBase)) {
-      const policyUrl = escapeHtml(`${siteUrl}${cleanBase}`);
-      return [
-        `<link rel="alternate" hreflang="ko" href="${policyUrl}">`,
-        `<link rel="alternate" hreflang="x-default" href="${policyUrl}">`,
-      ].join('\n  ');
-    }
 
     const tags = (Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]).map((loc) => {
       const hreflang = LOCALE_HREFLANG[loc];
@@ -83,7 +74,7 @@ export class SeoService {
 
   /**
    * Google / Naver / Bing 표준 다국어 XML 사이트맵 생성
-   * - 7개국어 인덱스(7) + 7개국어 프로토콜(38×7=266) + 한국어 정책 페이지(4) = 총 277개 클린 URL 및 xhtml:link 상호 참조
+   * - 7개국어 인덱스(7) + 7개국어 프로토콜(38×7=266) + 7개국어 정책 페이지(4×7=28) = 총 301개 클린 URL 및 xhtml:link 상호 참조
    */
   public static generateSitemap(protocols: Protocol[], siteUrl: string = SITE_META.siteUrl): string {
     const today = new Date().toISOString().split('T')[0];
@@ -128,13 +119,17 @@ ${protoAlternates}
     ];
 
     for (const pol of policyPages) {
-      const pagePath = escapeHtml(`${siteUrl}${pol.path}`);
-      entries.push(`  <url>
+      const polAlternates = this.renderXhtmlAlternates(pol.path, siteUrl);
+      for (const loc of locales) {
+        const pagePath = escapeHtml(`${siteUrl}${getLocalizedPath(pol.path, loc)}`);
+        entries.push(`  <url>
     <loc>${pagePath}</loc>
+${polAlternates}
     <lastmod>${today}</lastmod>
     <changefreq>${pol.changefreq}</changefreq>
     <priority>${pol.priority}</priority>
   </url>`);
+      }
     }
 
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -307,7 +302,7 @@ Sitemap: ${siteUrl}/sitemap.xml
       dateModified: (protocol.updatedAt || protocol.createdAt || today).slice(0, 10),
       inLanguage: LOCALE_HREFLANG[locale],
       isAccessibleForFree: true,
-      publishingPrinciples: `${siteUrl}/about`,
+      publishingPrinciples: `${siteUrl}${getLocalizedPath('/about', locale)}`,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': pageUrl,

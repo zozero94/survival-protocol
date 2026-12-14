@@ -20,7 +20,6 @@ const LOCALE_SLUG_MAP = new Map<string, string>([
   ['zh-hant', 'zh-tw'],
 ]);
 
-const POLICY_PATHS = new Set(['/about', '/privacy', '/terms', '/contact']);
 const STATIC_ROOT_PATHS = new Set(['/sw.js', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/ads.txt']);
 const ARCHIVED_PROTOCOL_RE = /^\/protocol-0?[78](?:\.html)?$/i;
 
@@ -56,9 +55,9 @@ export default {
 
     const isArchived = ARCHIVED_PROTOCOL_RE.test(basePath);
     const hadLangParam = url.searchParams.has('lang');
-    const isLocalizedPolicy = Boolean(normalizedSlug) && POLICY_PATHS.has(basePath);
+    const isPrefixedStaticAsset = Boolean(normalizedSlug) && STATIC_ROOT_PATHS.has(basePath);
 
-    if (isWww || hasUppercaseSlug || isArchived || hadLangParam || isLocalizedPolicy) {
+    if (isWww || hasUppercaseSlug || isArchived || hadLangParam || isPrefixedStaticAsset) {
       const cleanParams = new URLSearchParams(url.searchParams);
       let targetSlug = normalizedSlug;
 
@@ -71,7 +70,7 @@ export default {
       }
 
       const targetBase = isArchived ? '/' : basePath;
-      if (POLICY_PATHS.has(targetBase) || STATIC_ROOT_PATHS.has(targetBase)) {
+      if (STATIC_ROOT_PATHS.has(targetBase)) {
         targetSlug = '';
       }
 
@@ -84,7 +83,7 @@ export default {
       const qs = cleanParams.toString();
       const relativeTarget = `${safeFinalPath}${qs ? `?${qs}` : ''}`;
       const location = isWww ? `https://${CANONICAL_HOST}${relativeTarget}` : relativeTarget;
-      const isHostOnlyRedirect = isWww && !hasUppercaseSlug && !isArchived && !hadLangParam && !isLocalizedPolicy;
+      const isHostOnlyRedirect = isWww && !hasUppercaseSlug && !isArchived && !hadLangParam && !isPrefixedStaticAsset;
 
       return new Response(null, {
         status: 301,

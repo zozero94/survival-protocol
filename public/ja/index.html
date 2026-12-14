@@ -2887,25 +2887,25 @@
       </div>
       <ul class="space-y-2 text-[11px]">
         <li>
-          <a href="/about"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+          <a href="/ja/about"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
             <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkAbout">サイトについて (About)</span>
           </a>
         </li>
         <li>
-          <a href="/privacy"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+          <a href="/ja/privacy"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
             <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkPrivacy">プライバシーポリシー (Privacy)</span>
           </a>
         </li>
         <li>
-          <a href="/terms"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+          <a href="/ja/terms"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
             <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkTerms">利用規約および免責事項 (Terms)</span>
           </a>
         </li>
         <li>
-          <a href="/contact"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
+          <a href="/ja/contact"  class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center gap-1.5 transition-colors text-neutral-400 hover:text-white">
             <span aria-hidden="true" class="text-neutral-500">■</span>
             <span data-i18n="footerLinkContact">お問い合わせ・誤記報告 (Contact)</span>
           </a>
@@ -2987,16 +2987,23 @@
       document.body.classList.remove(other.bodyBg, other.bodyText);
       document.body.classList.add(cfg.bodyBg, cfg.bodyText);
 
+      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
       const label = document.getElementById('mode-label');
       const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = cfg.label;
+      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
       if (icon) icon.innerText = cfg.icon;
     }
 
     function toggleTheme() {
       const isDark = !document.documentElement.classList.contains('dark');
       applyTheme(isDark);
-      showToast(isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.');
+      const lang = document.documentElement.getAttribute('lang') || 'ko';
+      const uiMap = window.__UI_STRINGS__ || {};
+      const ui = uiMap[lang] || {};
+      const fallbackMsg = lang === 'ko'
+        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
+        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
+      showToast(ui.toastThemeSwitched || fallbackMsg);
     }
     (function () {
       var root = document.documentElement;

@@ -325,7 +325,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-40', 'protocol-40.html', '40-improvised-jacket-pole-stretcher', 'pr40', 4, 6);
   });
 
-  test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 234개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
+  test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 258개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
     const localeDirs: Array<{ slug: string; htmlLang: string; sampleTitle: string }> = [
       { slug: 'en', htmlLang: 'en', sampleTitle: 'Natural Water Filter' },
       { slug: 'ja', htmlLang: 'ja', sampleTitle: '自然浄水器' },
@@ -340,7 +340,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       const dir = path.join(publicDir, slug);
       assert.ok(fs.existsSync(dir), `public/${slug} 디렉터리가 생성되어야 함`);
       const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
-      assert.strictEqual(files.length, 39, `public/${slug} 내 HTML은 index + 38개 프로토콜 = 39개여야 함`);
+      assert.strictEqual(files.length, 43, `public/${slug} 내 HTML은 index + 38개 프로토콜 + 4개 정책 = 43개여야 함`);
       totalHtmlCount += files.length;
 
       for (const f of files) {
@@ -360,7 +360,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       assert.ok(p14Html.includes(`data-locale-link="${htmlLang}"`), `${slug}/protocol-14.html 언어 스위처 링크 탑재 확인`);
     }
 
-    assert.strictEqual(totalHtmlCount, 277, '전체 Subdirectory SSG 정적 HTML 총량은 277개(7+266+4)여야 함');
+    assert.strictEqual(totalHtmlCount, 301, '전체 Subdirectory SSG 정적 HTML 총량은 301개(43*7)여야 함');
   });
 
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {

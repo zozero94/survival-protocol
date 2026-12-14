@@ -1,20 +1,30 @@
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService, EEA_TIMEZONE_REGEX_LITERAL } from './services/seo.service.ts';
+import { getLocalizedPath, type SupportedLocale } from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
 import { escapeHtml } from './utils/sanitize.util.ts';
-import { renderSearchModal, renderSearchTriggerButton, renderFooter, type FooterActivePage } from './components/index.ts';
+import {
+  renderSearchModal,
+  renderSearchTriggerButton,
+  renderLanguageDropdownHtml,
+  renderFooter,
+  type FooterActivePage,
+} from './components/index.ts';
 import { getThemeRuntimeScript, getPwaRuntimeScript, getSearchRuntimeScript } from './state/index.ts';
 import {
-  ABOUT_MAIN_CONTENT,
-  PRIVACY_MAIN_CONTENT,
-  TERMS_MAIN_CONTENT,
-  CONTACT_MAIN_CONTENT,
+  buildAboutMainContent,
+  buildPrivacyMainContent,
+  buildTermsMainContent,
+  buildContactMainContent,
+  getPolicyPageMeta,
+  getPolicyShellText,
 } from './policy-content.ts';
 
 export interface PolicyPageOptions {
+  locale?: SupportedLocale;
+  basePath: '/about' | '/privacy' | '/terms' | '/contact';
   title: string;
   description: string;
-  canonicalPath: string;
   categoryLabel: string;
   shortTitle: string;
   activePage: FooterActivePage;
@@ -25,21 +35,25 @@ export interface PolicyPageOptions {
 /**
  * [Policy Page Compiler]
  * 4대 운영 안내 및 정책 페이지(About, Privacy, Terms, Contact) 정적 HTML 생성기
- * 다크 브루탈리즘 정책 페이지 공통 쉘 및 PWA 오프라인 캐시 탑재 (한국어 전용 정적 HTML)
+ * 다크 브루탈리즘 정책 페이지 공통 쉘 및 7개국어 Subdirectory SSG + PWA 오프라인 캐시 탑재
  */
 export function renderPolicyShell(options: PolicyPageOptions): string {
-  const ui = UI_STRINGS.ko;
-  const searchModalHtml = renderSearchModal('ko');
-  const footerHtml = renderFooter(options.activePage, 'ko');
+  const locale: SupportedLocale = options.locale || 'ko';
+  const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+  const shellText = getPolicyShellText(locale);
+  const localizedPath = getLocalizedPath(options.basePath, locale);
+  const homeHref = escapeHtml(getLocalizedPath('/', locale));
+  const searchModalHtml = renderSearchModal(locale);
+  const footerHtml = renderFooter(options.activePage, locale, options.basePath);
   const themeScript = getThemeRuntimeScript();
   const pwaScript = getPwaRuntimeScript();
   const searchScript = getSearchRuntimeScript();
-  const pageFullTitle = `${options.title} // ${SITE_META.name}`;
-  const canonicalUrl = `${SITE_META.siteUrl}${options.canonicalPath}`;
+  const pageFullTitle = `${options.title} // ${shellText.siteName}`;
+  const canonicalUrl = `${SITE_META.siteUrl}${localizedPath}`;
   const ogImageUrl = `${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}`;
 
   return `<!DOCTYPE html>
-<html class="dark" lang="ko">
+<html class="dark" lang="${escapeHtml(locale)}">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
@@ -47,13 +61,14 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <meta name="description" content="${escapeHtml(options.description)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  ${SeoService.renderHreflangTags(options.basePath, SITE_META.siteUrl)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
-  <meta property="og:site_name" content="${escapeHtml(SITE_META.name)}">
+  <meta property="og:site_name" content="${escapeHtml(shellText.siteName)}">
   <meta property="og:title" content="${escapeHtml(pageFullTitle)}">
   <meta property="og:description" content="${escapeHtml(options.description)}">
   <meta property="og:type" content="website">
@@ -183,18 +198,18 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <div id="offline-banner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider font-bold relative z-50">
     ${escapeHtml(ui.offlineBanner)}
   </div>
-  <!-- 상단 공익 교육 및 오프라인 열람 안내 스트립 -->
-  <aside aria-label="페이지 안내" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <!-- 상단 오프라인 열람 안내 스트립 -->
+  <aside aria-label="${escapeHtml(shellText.topAriaLabel)}" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-        오프라인 열람 지원 · 재난 대비 공익 생존 가이드
+        ${escapeHtml(shellText.topBadge)}
       </span>
     </div>
     <div class="flex items-center space-x-3 text-[10px] text-neutral-400">
-      <span>무료 공공 교육 자료</span>
+      <span>${escapeHtml(shellText.topFreeTag)}</span>
       <span aria-hidden="true" class="text-neutral-600">|</span>
-      <a href="/" class="text-white hover:underline font-bold">← 전체 가이드 목록</a>
+      <a href="${homeHref}" class="text-white hover:underline font-bold">${escapeHtml(shellText.topBackAll)}</a>
     </div>
   </aside>
 
@@ -202,10 +217,10 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
-        <a href="/" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
+        <a href="${homeHref}" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">생존 교범</span>
-          <span class="hidden sm:inline">생존 교범 · 재난 대비 가이드</span>
+          <span class="sm:hidden">${escapeHtml(shellText.headerMobileBrand)}</span>
+          <span class="hidden sm:inline">${escapeHtml(shellText.headerDesktopBrand)}</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
@@ -214,11 +229,12 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
           <span class="text-white font-semibold truncate">${escapeHtml(options.shortTitle)}</span>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="/" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
-          ← 목록으로
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="${homeHref}" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+          ${escapeHtml(shellText.headerBackList)}
         </a>
-        ${renderSearchTriggerButton()}
+        ${renderLanguageDropdownHtml(options.basePath, locale)}
+        ${renderSearchTriggerButton(locale)}
       </div>
     </div>
   </header>
@@ -245,22 +261,26 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
 /**
  * 1. About Us (사이트 소개 및 이용 안내) 페이지 렌더러
  */
-export function renderAboutPage(): string {
+export function renderAboutPage(locale: SupportedLocale = 'ko'): string {
+  const meta = getPolicyPageMeta('about', locale);
   return renderPolicyShell({
-    title: '사이트 소개 및 이용 안내 (About)',
-    description: '정전·단수·통신 두절 상황에 대비하는 재난 생존 가이드 소개. 사이트 운영 목적, 비상 시 우선 확인할 공식 안전 안내, 오프라인 열람(PWA) 및 오류 제보 안내.',
-    canonicalPath: '/about',
-    categoryLabel: '운영 안내',
-    shortTitle: '사이트 소개',
+    locale,
+    basePath: '/about',
+    title: meta.title,
+    description: meta.description,
+    categoryLabel: meta.categoryLabel,
+    shortTitle: meta.shortTitle,
     activePage: 'about',
-    mainContent: ABOUT_MAIN_CONTENT,
+    mainContent: buildAboutMainContent(locale),
   });
 }
 
 /**
  * 2. Privacy Policy (개인정보처리방침 및 광고 쿠키·로컬 저장소 안내) 페이지 렌더러
  */
-export function renderPrivacyPage(): string {
+export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
+  const meta = getPolicyPageMeta('privacy', locale);
+  const shellText = getPolicyShellText(locale);
   const purgeScript = `
     function getEffectiveAnalyticsConsent() {
       var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
@@ -275,7 +295,7 @@ export function renderPrivacyPage(): string {
       var curState = getEffectiveAnalyticsConsent();
       var stateTag = btn.querySelector('[data-consent-state]');
       if (stateTag) {
-        stateTag.textContent = curState === 'denied' ? '(현재: 거부)' : '(현재: 허용)';
+        stateTag.textContent = curState === 'denied' ? ${JSON.stringify(shellText.consentDenied)} : ${JSON.stringify(shellText.consentGranted)};
       }
     }
     function executeHardPurge() {
@@ -296,13 +316,13 @@ export function renderPrivacyPage(): string {
         if (statusBox) {
           statusBox.classList.remove('hidden');
           statusBox.textContent = preservedConsent === 'denied'
-            ? '로컬 스토리지·세션·오프라인 캐시가 삭제되었습니다. (광고·통계 거부 설정은 유지됩니다)'
-            : '이 브라우저의 localStorage, sessionStorage 및 오프라인 Cache Storage가 모두 삭제되었습니다.';
+            ? ${JSON.stringify(shellText.purgeStatusDenied)}
+            : ${JSON.stringify(shellText.purgeStatusAll)};
         }
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
-          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>로컬 데이터 초기화 완료</span>';
+          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>' + ${JSON.stringify(shellText.purgeBtnDone)} + '</span>';
         }
       } catch (e) {
         console.error('Purge error:', e);
@@ -326,8 +346,8 @@ export function renderPrivacyPage(): string {
         if (statusBox) {
           statusBox.classList.remove('hidden');
           statusBox.textContent = next === 'denied'
-            ? '방문 통계(GA4) 및 개인화 광고 수집이 거부(Denied)되었습니다.'
-            : '방문 통계(GA4) 및 광고 설정이 허용(Granted)되었습니다.';
+            ? ${JSON.stringify(shellText.consentToastDenied)}
+            : ${JSON.stringify(shellText.consentToastGranted)};
         }
       } catch (e) {}
     }
@@ -335,13 +355,14 @@ export function renderPrivacyPage(): string {
   `;
 
   return renderPolicyShell({
-    title: '개인정보처리방침 (Privacy Policy)',
-    description: '개인 식별 정보 최소 수집 원칙, Google AdSense DART 쿠키 및 맞춤형 광고 해제 안내, GA4 익명 통계, Firebase 실시간 지표, 국외 이전 및 PWA 로컬 저장소 규정.',
-    canonicalPath: '/privacy',
-    categoryLabel: '운영 정책',
-    shortTitle: '개인정보처리방침',
+    locale,
+    basePath: '/privacy',
+    title: meta.title,
+    description: meta.description,
+    categoryLabel: meta.categoryLabel,
+    shortTitle: meta.shortTitle,
     activePage: 'privacy',
-    mainContent: PRIVACY_MAIN_CONTENT,
+    mainContent: buildPrivacyMainContent(locale),
     pageScript: purgeScript,
   });
 }
@@ -349,29 +370,33 @@ export function renderPrivacyPage(): string {
 /**
  * 3. Terms of Service (이용약관 및 안전 면책고지) 페이지 렌더러
  */
-export function renderTermsPage(): string {
+export function renderTermsPage(locale: SupportedLocale = 'ko'): string {
+  const meta = getPolicyPageMeta('terms', locale);
   return renderPolicyShell({
-    title: '이용약관 및 안전 면책고지 (Terms of Service)',
-    description: '재난 대비 교육 및 광고 기반 무료 공개 안내, 전문의 진료·119 응급의료 대체 불가 면책, 화재·산림 현행 법령 준수 의무 및 이용 범위 안내.',
-    canonicalPath: '/terms',
-    categoryLabel: '운영 정책',
-    shortTitle: '이용약관 및 안전 면책',
+    locale,
+    basePath: '/terms',
+    title: meta.title,
+    description: meta.description,
+    categoryLabel: meta.categoryLabel,
+    shortTitle: meta.shortTitle,
     activePage: 'terms',
-    mainContent: TERMS_MAIN_CONTENT,
+    mainContent: buildTermsMainContent(locale),
   });
 }
 
 /**
  * 4. Contact (문의 및 오류·안전 제보) 페이지 렌더러
  */
-export function renderContactPage(): string {
+export function renderContactPage(locale: SupportedLocale = 'ko'): string {
+  const meta = getPolicyPageMeta('contact', locale);
   return renderPolicyShell({
-    title: '문의 및 오류 제보 (Contact)',
-    description: '생존 가이드 오탈자 및 안전 주의사항 수정 제보, 이메일(zozero94@gmail.com) 및 GitHub Issues 문의 채널, 실제 응급 상황 시 119/112 신고 안내.',
-    canonicalPath: '/contact',
-    categoryLabel: '문의 및 제보',
-    shortTitle: '오류 제보 및 문의',
+    locale,
+    basePath: '/contact',
+    title: meta.title,
+    description: meta.description,
+    categoryLabel: meta.categoryLabel,
+    shortTitle: meta.shortTitle,
     activePage: 'contact',
-    mainContent: CONTACT_MAIN_CONTENT,
+    mainContent: buildContactMainContent(locale),
   });
 }

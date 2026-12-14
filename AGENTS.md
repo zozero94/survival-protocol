@@ -8,7 +8,7 @@
 - **사이트명**: 재난에서 살아남기 (`survival-protocol.com`)
 - **미션**: 대규모 재난(정전·단수·전쟁)부터 문명이 멈춘 포스트 아포칼립스 상황까지, 주변의 버려진 생활 폐자재와 자연물을 활용해 생명을 유지하기 위한 실전 생존 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙.
 - **핵심 기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (100% 완전 오프라인 캐시), Fuse.js (인메모리 초성 검색), Tailwind CSS (Brutalist Dark HUD).
-- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (한국어 SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`) — 277종 정적 HTML + 7개국어 양방향 `hreflang` · 단일 홉 301 정규화.
+- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (한국어 SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`) — 301종 정적 HTML(인덱스·38가이드·4정책 × 7개국어) + 7개국어 양방향 `hreflang` · 단일 홉 301 정규화.
 
 ---
 

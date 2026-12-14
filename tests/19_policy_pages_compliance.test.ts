@@ -43,9 +43,13 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
         `${p.file}에 Google AdSense 공식 헤드 스크립트가 로드되어야 함`
       );
 
-      // SEO & PWA
+      // SEO & PWA (7개국어 양방향 hreflang 및 언어 전환기 포함)
       assert.ok(html.includes(`<link rel="canonical" href="${SITE_META.siteUrl}${p.path}">`), `${p.file} canonical 태그 검증`);
-      assert.equal(html.includes('hreflang="en"'), false, `${p.file} 한국어 전용 정책 페이지에 미번역 ?lang=en hreflang이 없어야 함`);
+      assert.ok(html.includes('hreflang="ko"'), `${p.file} hreflang="ko" 포함 필수`);
+      assert.ok(html.includes('hreflang="en"'), `${p.file} hreflang="en" 포함 필수`);
+      assert.ok(html.includes('hreflang="zh-Hant"'), `${p.file} hreflang="zh-Hant" 포함 필수`);
+      assert.ok(html.includes('hreflang="x-default"'), `${p.file} hreflang="x-default" 포함 필수`);
+      assert.ok(html.includes('data-lang-switcher="true"'), `${p.file} 언어 전환기 포함 필수`);
       assert.ok(html.includes('rel="manifest" href="/manifest.webmanifest"'), `${p.file} manifest 링크 검증`);
       assert.ok(html.includes('id="search-modal"'), `${p.file} 인메모리 검색 모달 탑재 검증`);
       assert.ok(html.includes('오프라인 열람 지원 · 재난 대비 공익 생존 가이드'), `${p.file} 상단 안내 스트립 검증`);
@@ -232,5 +236,60 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     // 거부 전환 후 executeHardPurge() 실행 시 거부 설정 유지
     vm.runInNewContext('toggleAnalyticsConsent(); executeHardPurge();', eeaSandbox);
     assert.equal(store.ps_analytics_consent, 'denied', 'executeHardPurge() 후에도 ps_analytics_consent=denied는 보존되어야 함');
+  });
+
+  it('19-10: 6개 외국어(en, ja, es, de, pt, zh-tw) 정책 페이지 24종이 현지화된 안전 안내·링크·메타 및 0건 한글 누수로 생성되어야 한다', () => {
+    const sitemap = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf-8');
+    const foreignLocales: Array<{ slug: string; htmlLang: string }> = [
+      { slug: 'en', htmlLang: 'en' },
+      { slug: 'ja', htmlLang: 'ja' },
+      { slug: 'es', htmlLang: 'es' },
+      { slug: 'de', htmlLang: 'de' },
+      { slug: 'pt', htmlLang: 'pt' },
+      { slug: 'zh-tw', htmlLang: 'zh-TW' },
+    ];
+    const unwantedTerms = [
+      'CC0 1.0',
+      'contact@survival-protocol.com',
+      'FM 21-76',
+      'E-E-A-T',
+      'Ministry of the Interior and Safety, KR',
+      '韓国行政安全部',
+    ];
+
+    for (const { slug, htmlLang } of foreignLocales) {
+      for (const p of policyPages) {
+        const filePath = path.join(publicDir, slug, p.file);
+        assert.ok(fs.existsSync(filePath), `${slug}/${p.file} 파일이 생성되어야 함`);
+        const html = fs.readFileSync(filePath, 'utf-8');
+
+        assert.ok(html.includes(`<html class="dark" lang="${htmlLang}">`), `${slug}/${p.file} lang 속성 일치 필수`);
+        const expectedCanonical = `${SITE_META.siteUrl}/${slug}${p.path}`;
+        assert.ok(
+          html.includes(`<link rel="canonical" href="${expectedCanonical}">`),
+          `${slug}/${p.file} canonical 불일치`
+        );
+        assert.ok(sitemap.includes(`<loc>${expectedCanonical}</loc>`), `sitemap.xml에 ${expectedCanonical} 등록 필수`);
+        assert.ok(html.includes('hreflang="ko"') && html.includes('hreflang="x-default"'), `${slug}/${p.file} hreflang 필수`);
+        assert.ok(html.includes(`href="/${slug}/about"`), `${slug}/${p.file} 푸터 링크 현지화 필수`);
+        assert.ok(html.includes(`href="/${slug}/privacy"`), `${slug}/${p.file} 개인정보 링크 현지화 필수`);
+        assert.ok(html.includes('zozero94@gmail.com'), `${slug}/${p.file} 최신 이메일 필수`);
+        assert.ok(html.includes(ADSENSE_CONFIG.clientId), `${slug}/${p.file} AdSense 클라이언트 ID 필수`);
+
+        const stripped = html
+          .replace(/<script[\s\S]*?<\/script>/gi, '')
+          .replace(/<style[\s\S]*?<\/style>/gi, '')
+          .replace(/<!--[\s\S]*?-->/g, '');
+        assert.equal(/[가-힣]/.test(stripped), false, `${slug}/${p.file} 본문/헤드에 미번역 한글 잔존 금지`);
+
+        for (const term of unwantedTerms) {
+          assert.equal(html.includes(term), false, `${slug}/${p.file}에 제거 대상 문구('${term}') 잔존 금지`);
+        }
+
+        if (p.file === 'privacy.html') {
+          assert.ok(html.includes('DART') && html.includes('_gads') && html.includes('executeHardPurge'), `${slug}/privacy.html 필수 제어 포함`);
+        }
+      }
+    }
   });
 });

@@ -91,12 +91,11 @@ export function stripLocalePrefix(pathname: string): { locale: SupportedLocale; 
 
 /**
  * 기준 경로(basePath)와 언어를 받아 정규 하위 경로를 반환한다.
- * 정책 페이지(/about 등) 및 정적 자산은 언어 접두사를 붙이지 않는다.
+ * 정적 자산(/assets, .xml 등)은 언어 접두사를 붙이지 않는다.
  */
 export function getLocalizedPath(rawPath: string = '/', locale: SupportedLocale = 'ko'): string {
   const { basePath } = stripLocalePrefix(rawPath);
   if (
-    POLICY_CLEAN_PATHS.has(basePath) ||
     STATIC_ASSET_PREFIX_RE.test(basePath) ||
     STATIC_ASSET_EXT_RE.test(basePath)
   ) {

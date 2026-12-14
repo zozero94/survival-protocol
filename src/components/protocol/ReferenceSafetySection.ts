@@ -1,5 +1,6 @@
 import { isProtocolCategory, type ProtocolCategory } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 
@@ -15,6 +16,10 @@ export function renderReferenceSafetySection(
   const ui = UI_STRINGS[defaultLocale] || UI_STRINGS.ko;
   const resolvedCategory: ProtocolCategory = isProtocolCategory(category) ? category : 'FOOD';
   const categoryRefKey = `refSafetyCat_${resolvedCategory}` as const;
+
+  const aboutHref = escapeHtml(getLocalizedPath('/about', defaultLocale));
+  const termsHref = escapeHtml(getLocalizedPath('/terms', defaultLocale));
+  const contactHref = escapeHtml(getLocalizedPath('/contact', defaultLocale));
 
   return `
 <section id="reference-safety-section" aria-labelledby="reference-safety-section-heading" class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-7 space-y-4">
@@ -51,13 +56,13 @@ export function renderReferenceSafetySection(
   </div>
 
   <div class="no-print pt-2 border-t border-[#262626] flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono">
-    <a href="/about" data-i18n="refSafetyLinkAbout" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+    <a href="${aboutHref}" data-i18n="refSafetyLinkAbout" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
       ${escapeHtml(ui.refSafetyLinkAbout)}
     </a>
-    <a href="/terms" data-i18n="refSafetyLinkTerms" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+    <a href="${termsHref}" data-i18n="refSafetyLinkTerms" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
       ${escapeHtml(ui.refSafetyLinkTerms)}
     </a>
-    <a href="/contact" data-i18n="refSafetyLinkContact" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+    <a href="${contactHref}" data-i18n="refSafetyLinkContact" class="inline-flex items-center min-h-[44px] sm:min-h-0 py-1.5 sm:py-0.5 text-neutral-400 hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
       ${escapeHtml(ui.refSafetyLinkContact)}
     </a>
   </div>
