@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -215,10 +216,23 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   }
   log(`📑 [3/4 Presentational] 7개국어 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편 × 7개국어)`);
 
-  // 3-2-1. 호버 프리뷰 썸네일용 초경량 SVG 도면 PWA 사전 캐시 등록 (중복 제거 및 8MB+ 대용량 PNG 제외)
+  // 3-2-1. 호버 프리뷰 썸네일용 초경량 도면(방안 A+ WebP 우선, 레거시 SVG 폴백) PWA 사전 캐시 등록 (대용량 PNG 제외)
+  const MAX_PRECACHE_THUMB_BYTES = 512 * 1024;
   const precachedThumbUrls = new Set<string>();
   for (const doc of searchDocsByLocale.ko || []) {
-    if (doc.thumbnailUrl && doc.thumbnailUrl.startsWith('/svgs/') && !precachedThumbUrls.has(doc.thumbnailUrl)) {
+    if (!doc.thumbnailUrl || precachedThumbUrls.has(doc.thumbnailUrl)) continue;
+    if (doc.thumbnailUrl.startsWith('/images/') && /\.webp$/i.test(doc.thumbnailUrl)) {
+      const imgFileName = doc.thumbnailUrl.replace(/^\/images\//, '');
+      const imgPath = path.join(publicImagesDir, imgFileName);
+      if (fs.existsSync(imgPath)) {
+        const buf = fs.readFileSync(imgPath);
+        if (buf.byteLength <= MAX_PRECACHE_THUMB_BYTES) {
+          const digest = createHash('sha256').update(buf).digest('hex');
+          precacheEntries.push({ url: doc.thumbnailUrl, content: digest });
+          precachedThumbUrls.add(doc.thumbnailUrl);
+        }
+      }
+    } else if (doc.thumbnailUrl.startsWith('/svgs/')) {
       const svgFileName = doc.thumbnailUrl.replace(/^\/svgs\//, '');
       const svgContent = svgsMap[svgFileName];
       if (svgContent) {

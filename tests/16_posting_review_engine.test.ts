@@ -162,17 +162,27 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
     );
   });
 
-  await t.test('16-7: 전 프로토콜(PR-01 ~ PR-12)에 모듈형 호버 프리뷰 팝오버(#tactical-crosslink-popover) 및 썸네일 인덱스가 자동 이식되어야 한다', () => {
+  await t.test('16-7: 전 프로토콜(38종)에 모듈형 호버 프리뷰 팝오버(#tactical-crosslink-popover) 및 방안 A+ WebP 썸네일 인덱스가 자동 이식되어야 한다', () => {
     const slimDocs = SearchService.buildSlimIndex(allMasterProtocols, 'ko');
     for (const doc of slimDocs) {
       assert.ok(
-        doc.thumbnailUrl && (doc.thumbnailUrl.startsWith('/svgs/pr') || doc.thumbnailUrl.startsWith('/images/pr')),
-        `[${doc.id}] thumbnailUrl이 유효해야 함 (실제: ${doc.thumbnailUrl})`
+        doc.thumbnailUrl && doc.thumbnailUrl.startsWith('/images/pr') && doc.thumbnailUrl.endsWith('.webp'),
+        `[${doc.id}] 호버 프리뷰 thumbnailUrl은 신형 방안 A+ WebP 도면(/images/pr*.webp)을 우선해야 함 (실제: ${doc.thumbnailUrl})`
       );
       assert.ok(doc.timeRequired && doc.timeRequired.length > 0, `[${doc.id}] timeRequired가 포함되어야 함`);
       const assetDiskPath = path.join(PUBLIC_DIR, doc.thumbnailUrl.replace(/^\//, ''));
       assert.equal(fs.existsSync(assetDiskPath), true, `[${doc.id}] 정적 썸네일 도면(${assetDiskPath})이 public/에 존재해야 함`);
     }
+
+    // WebP imageFileName이 누락된 경우 레거시 SVG 도면으로 안전하게 폴백되는지 단위 검증
+    const legacyFallbackProto: Protocol = JSON.parse(JSON.stringify(allMasterProtocols[0]));
+    if (legacyFallbackProto.outcome) delete legacyFallbackProto.outcome.imageFileName;
+    if (legacyFallbackProto.steps?.[0]) delete legacyFallbackProto.steps[0].imageFileName;
+    const [fallbackDoc] = SearchService.buildSlimIndex([legacyFallbackProto], 'ko');
+    assert.ok(
+      fallbackDoc.thumbnailUrl && fallbackDoc.thumbnailUrl.startsWith('/svgs/'),
+      `imageFileName 미존재 시 레거시 /svgs/ 폴백이 동작해야 함 (실제: ${fallbackDoc.thumbnailUrl})`
+    );
 
     for (const proto of allMasterProtocols) {
       const num = proto.protocolId.replace(/\D/g, '').padStart(2, '0');
@@ -205,8 +215,14 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
 
     const swCode = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf-8');
     assert.ok(
-      swCode.includes('/svgs/pr02-outcome.svg') && swCode.includes('/svgs/pr12-outcome.svg'),
-      'Service Worker(sw.js) 사전 캐시에 호버 프리뷰 썸네일 SVG들이 등록되어야 함'
+      swCode.includes('/images/pr02-outcome-diagram.webp') && swCode.includes('/images/pr12-outcome-diagram.webp'),
+      'Service Worker(sw.js) 사전 캐시에 호버 프리뷰 방안 A+ WebP 도면들이 등록되어야 함'
+    );
+
+    const searchIndexJs = fs.readFileSync(path.join(PUBLIC_DIR, 'assets', 'search-index.js'), 'utf-8');
+    assert.ok(
+      searchIndexJs.includes('"/images/pr01-outcome-diagram.webp"') && !searchIndexJs.includes('"/svgs/pr01-outcome.svg"'),
+      'search-index.js의 thumbnailUrl이 레거시 SVG 대신 방안 A+ WebP 도면을 가리켜야 함'
     );
   });
 

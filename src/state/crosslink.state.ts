@@ -128,8 +128,23 @@ export function getCrosslinkRuntimeScript(): string {
         }
         if (dom.hudEl) dom.hudEl.textContent = doc.categoryName || 'PREVIEW';
         if (dom.thumbEl) {
-          var rawThumb = doc.thumbnailUrl || ('/svgs/pr' + num + '-outcome.svg');
-          var thumbSrc = /^\\/(svgs|images)\\//.test(rawThumb) ? rawThumb : ('/svgs/pr' + num + '-outcome.svg');
+          var fallbackSvg = '/svgs/pr' + num + '-outcome.svg';
+          var rawThumb = doc.thumbnailUrl || fallbackSvg;
+          var thumbSrc = /^\\/(svgs|images)\\//.test(rawThumb) ? rawThumb : fallbackSvg;
+          if (thumbSrc !== fallbackSvg) {
+            dom.thumbEl.setAttribute('data-fallback-src', fallbackSvg);
+          } else {
+            dom.thumbEl.removeAttribute('data-fallback-src');
+          }
+          dom.thumbEl.onerror = function() {
+            var fb = this.getAttribute('data-fallback-src');
+            if (fb && this.getAttribute('src') !== fb) {
+              this.removeAttribute('data-fallback-src');
+              this.setAttribute('src', fb);
+            } else {
+              this.classList.add('hidden');
+            }
+          };
           if (dom.thumbEl.getAttribute('src') !== thumbSrc) {
             dom.thumbEl.removeAttribute('src');
             dom.thumbEl.setAttribute('src', thumbSrc);

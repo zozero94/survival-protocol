@@ -6,6 +6,7 @@ import type { SupportedLocale } from '../i18n/locales.ts';
 import { getLocalizedPath } from '../i18n/locales.ts';
 import { extractChosung, isPureChosung, cleanSearchText } from '../utils/hangul.util.ts';
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
+import { isSafeAssetFileName } from '../utils/sanitize.util.ts';
 
 /**
  * [Data Layer]
@@ -27,7 +28,7 @@ export interface SearchDocument {
   materialsChosung?: string;// 재료 초성
   steps: string;            // 단계별 제목 및 본문 결합
   deepDives: string;        // 스티치 딥다이브 뱃지 및 과학적 원리
-  thumbnailUrl?: string;    // "/svgs/pr01-outcome.svg" 또는 "/images/pr01-outcome-diagram.webp"
+  thumbnailUrl?: string;    // "/images/pr01-outcome-diagram.webp" (레거시 폴백: "/svgs/pr01-outcome.svg")
   timeRequired?: string;    // "30분"
   successRate?: string;     // "90%"
 }
@@ -117,16 +118,16 @@ export class SearchService {
       const catKey = (`cat_${p.category}`) as keyof typeof ui;
       const categoryName = (ui[catKey] as string) || `[${p.category}]`;
 
-      // 호버 프리뷰 썸네일 경로 추출 (초경량 16:9 Outcome SVG 도면 우선 적용하여 8MB+ PNG 병목 방지)
+      // 호버 프리뷰 썸네일 경로 추출 (초경량 방안 A+ WebP 도면 우선, 미존재 시 레거시 SVG 폴백)
       let thumbnailUrl = `/svgs/pr${num}-outcome.svg`;
-      if (p.outcome?.svgFileName) {
-        thumbnailUrl = `/svgs/${p.outcome.svgFileName}`;
-      } else if (p.steps?.[0]?.svgFileName) {
-        thumbnailUrl = `/svgs/${p.steps[0].svgFileName}`;
-      } else if (p.outcome?.imageFileName) {
-        thumbnailUrl = `/images/${p.outcome.imageFileName}`;
-      } else if (p.steps?.[0]?.imageFileName) {
-        thumbnailUrl = `/images/${p.steps[0].imageFileName}`;
+      if (isSafeAssetFileName(p.outcome?.imageFileName)) {
+        thumbnailUrl = `/images/${p.outcome!.imageFileName}`;
+      } else if (isSafeAssetFileName(p.steps?.[0]?.imageFileName)) {
+        thumbnailUrl = `/images/${p.steps![0].imageFileName}`;
+      } else if (isSafeAssetFileName(p.outcome?.svgFileName)) {
+        thumbnailUrl = `/svgs/${p.outcome!.svgFileName}`;
+      } else if (isSafeAssetFileName(p.steps?.[0]?.svgFileName)) {
+        thumbnailUrl = `/svgs/${p.steps![0].svgFileName}`;
       }
 
       // 물결표(~) 등 수치 범위를 보존하며 괄호 부연 설명만 제거
