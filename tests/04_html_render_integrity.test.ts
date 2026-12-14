@@ -265,6 +265,26 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-25', 'protocol-25.html', '25-waterless-emergency-dry-toilet', 'pr25', 4, 6);
   });
 
+  test('Option A+ 넘버링 도면(PR-26 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-26', 'protocol-26.html', '26-darkroom-bean-sprout-vitamin-farm', 'pr26', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-27 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-27', 'protocol-27.html', '27-emergency-whistle-heliograph', 'pr27', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-28 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-28', 'protocol-28.html', '28-insulated-boot-liner', 'pr28', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-29 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-29', 'protocol-29.html', '29-solar-lens-parabolic-fire', 'pr29', 4, 6);
+  });
+
+  test('Option A+ 넘버링 도면(PR-30 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-30', 'protocol-30.html', '30-transpiration-bag-solar-still', 'pr30', 4, 6);
+  });
+
   test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 234개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
     const localeDirs: Array<{ slug: string; htmlLang: string; sampleTitle: string }> = [
       { slug: 'en', htmlLang: 'en', sampleTitle: 'Natural Water Filter' },

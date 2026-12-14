@@ -69,7 +69,15 @@
             "fieldUse": "Grundlegende Blechbearbeitung für akustische Rettungswerkzeuge ohne Schere in Trümmern"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // T-STREIFEN & STEINSCHLIFF",
+        "Dosenenden ab, Wand in 2 Streifen teilen",
+        "1,5cm x 6cm Streifen & T-Flügelblech",
+        "Schnittkanten am rauen Stein entgraten",
+        "[KERN] Glatte Kanten schützen die Lippen"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Stromloser Strömungsakustik-Verstärker, der schwachen Atem in 120dB Notsignale umwandelt"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // 1MM WINDKANAL & ZYLINDERKAMMER",
+        "Oberteil flach zu 1mm Luftspalt falten",
+        "Unterteil um Zweig zum Zylinder rollen",
+        "2-3mm Tonfenster vor der Zylinderlippe",
+        "[KERN] Luftstrahl teilt sich zur Resonanz"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Akustische Notbake unter Trümmern, bei Nacht, Nebel oder Starkregen ohne Stimmbandverlust"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // SEITENDICHTUNG & 120DB 3-PFIFF",
+        "Zylinderseiten mit Daumen & Zeigefinger zu",
+        "Kurz blasen für 3.000Hz durch Trümmer",
+        "Notruftakt (3 kurze Pfiffe + 1 Min Pause)",
+        "[KERN] 10x weiter als Rufen (80dB)"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Batterielose optische Langstrecken-Signalgebung zu Luftfahrzeugen und Schiffen am Tag"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // SPIEGEL & V-FINGER AUF 10KM",
+        "Spiegel, Display oder Folie ans Auge",
+        "Fernziel im ausgestreckten Finger-V",
+        "Sonnenfleck aufs V legen & SOS blitzen",
+        "[KERN] 3-Punkt-Visier trifft auf 10-15km"
+      ]
     }
   ],
   "fatalMistake": {
@@ -241,9 +273,18 @@
       "STAGE 04: V-FINGER-SPIEGEL",
       "V-Kimme + SOS-Sonnenblitz",
       "FELDGETESTET // 80% Atem gespart · 10km optische Reichweite"
+    ],
+    "imageFileName": "pr27-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-27 OUTCOME // 120dB NOTPFEIFE & 10KM SONNEN-HELIOGRAPH",
+      "STAGE 01: T-BLECH-ZUSCHNITT — 1,5cm Streifen + Steinschliff",
+      "STAGE 02: KANAL & TONKAMMER — 1mm Spalt + Bleistiftzylinder",
+      "STAGE 03: SEITENDICHT 120dB — Daumen-Zeigefinger + 3 Pfiffe",
+      "STAGE 04: V-FINGER-SPIEGEL — V-Kimme + SOS-Sonnenblitz",
+      "FELDGETESTET // 80% Atem gespart · 10km optische Reichweite"
     ]
   },
   "createdAt": "2026-11-10T04:10:00.000Z",
-  "updatedAt": "2026-11-10T04:29:37Z",
-  "contentHash": "8430ebb444645461"
+  "updatedAt": "2026-12-14T00:36:46.880Z",
+  "contentHash": "72a483e6f38c22ae"
 }

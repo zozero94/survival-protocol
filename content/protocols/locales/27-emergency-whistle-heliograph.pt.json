@@ -69,7 +69,15 @@
             "fieldUse": "Processo básico para fabricar peças acústicas de resgate sem tesoura em soterramentos ou isolamento"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // CORTE EM T E LIXAMENTO NA PEDRA",
+        "Abrir lata, achatar parede e cortar 2 tiras",
+        "Tira de 1,5cm x 6cm e chapa com abas em T",
+        "Lixar bordas na pedra para proteger lábios",
+        "[CHAVE] Corte uniforme e bordas sem rebarba"
+      ]
     },
     {
       "stepNumber": "02",
@@ -113,7 +121,15 @@
             "fieldUse": "Amplificador acústico sem energia que converte pouco fôlego em um sinal de resgate de 120dB"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // CANAL DE 1MM E CILINDRO SONORO",
+        "Dobrar topo achatado em fenda de 1mm",
+        "Enrolar cauda em graveto grosso como lápis",
+        "Deixar janela de 2-3mm antes do cilindro",
+        "[CHAVE] Jato de ar divide-se e gera som"
+      ]
     },
     {
       "stepNumber": "03",
@@ -157,7 +173,15 @@
             "fieldUse": "Sinalizador acústico para soterramentos, noite, neblina ou chuva forte sem lesão vocal"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // VEDAÇÃO LATERAL E SOS DE 120DB",
+        "Tapar ambos os lados com polegar e indicador",
+        "Soprar curto e forte (3.000Hz) em escombros",
+        "3 toques curtos + 1 minuto de escuta",
+        "[CHAVE] Alcance 10x maior que gritar (80dB)"
+      ]
     },
     {
       "stepNumber": "04",
@@ -201,7 +225,15 @@
             "fieldUse": "Comunicação óptica diurna sem bateria para aeronaves e embarcações a dezenas de quilômetros"
           }
         ]
-      }
+      },
+      "imageFileName": "pr27-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // ESPELHO E MIRA EM V A 10KM",
+        "Segurar espelho, tela ou folha junto ao olho",
+        "Enquadrar alvo distante entre dedos em V",
+        "Sobrepor sol no V e piscar lampejos SOS",
+        "[CHAVE] Mira de 3 pontos alcança 10-15km"
+      ]
     }
   ],
   "fatalMistake": {
@@ -241,9 +273,18 @@
       "STAGE 04: ESPELHO MIRA EM V",
       "Mira de Dedos + Lampejo SOS",
       "VERIFICADO // Poupa 80% de Fôlego · Alcance Óptico 10km"
+    ],
+    "imageFileName": "pr27-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-27 OUTCOME // APITO 120dB E HELIÓGRAFO SOLAR 10KM",
+      "STAGE 01: CORTE CHAPA EM T — Tira 1,5cm + Lixar na Pedra",
+      "STAGE 02: BOCAL E CÂMARA — Fenda 1mm + Cilindro Lápis",
+      "STAGE 03: VEDAR LADOS 120dB — Polegar-Indicador + 3 Toques",
+      "STAGE 04: ESPELHO MIRA EM V — Mira de Dedos + Lampejo SOS",
+      "VERIFICADO // Poupa 80% de Fôlego · Alcance Óptico 10km"
     ]
   },
   "createdAt": "2026-11-10T04:10:00.000Z",
-  "updatedAt": "2026-11-10T04:29:37Z",
-  "contentHash": "8430ebb444645461"
+  "updatedAt": "2026-12-14T00:36:46.880Z",
+  "contentHash": "72a483e6f38c22ae"
 }

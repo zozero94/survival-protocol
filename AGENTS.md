@@ -67,7 +67,7 @@ git pull --ff-only origin main
 # 1. 의존성 설치
 npm install
 
-# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 231개 테스트)
+# 2. 전수 단위/통합 테스트 (21개 테스트 파일 / 236개 테스트)
 npm test
 
 # 3. 정적 웹진 컴파일 & PWA 오프라인 캐시 빌드 (public/ 생성)
