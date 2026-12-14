@@ -44,7 +44,7 @@ export function renderCrosslinkPopover(locale: SupportedLocale = 'ko'): string {
         </div>
 
         <!-- 2. 16:9 대표 썸네일 뷰포트 (방안 A+ WebP 도면 우선 / 레거시 SVG 폴백) -->
-        <div class="relative w-full h-[152px] bg-[#0b0d10] border-b border-[#262626] overflow-hidden flex items-center justify-center">
+        <div class="relative w-full aspect-[16/9] bg-[#0b0d10] border-b border-[#262626] overflow-hidden flex items-center justify-center">
           <span
             id="popover-hud-code"
             class="absolute top-1.5 left-2 z-10 text-[9px] font-mono text-[#fde68a] bg-black/85 px-1.5 py-0.5 border border-[#383838] tracking-widest uppercase"
@@ -52,8 +52,10 @@ export function renderCrosslinkPopover(locale: SupportedLocale = 'ko'): string {
           <img
             id="popover-thumb"
             alt=""
-            onerror="this.classList.add('hidden')"
-            class="hidden w-full h-full object-contain p-1 group-hover:scale-[1.02] transition-transform duration-150"
+            width="1024"
+            height="572"
+            decoding="async"
+            class="hidden w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-150"
           />
         </div>
 

@@ -2,6 +2,7 @@ import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
 import {
   CLIENT_LOCALE_DETECTOR_BODY,
+  LOCALE_OG_CODE,
   getLocalizedPath,
 } from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
@@ -139,16 +140,7 @@ export function renderCanonicalProtocolPage(
     locale === 'ko'
       ? `${master.title}, 재난에서 살아남기, 비상대처, 비상사태, ${master.category}, survival protocol`
       : `${master.title}, ${ui.brandArchive}, ${master.category}, survival protocol`;
-  const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
-    ko: 'ko_KR',
-    en: 'en_US',
-    ja: 'ja_JP',
-    es: 'es_ES',
-    de: 'de_DE',
-    pt: 'pt_BR',
-    'zh-TW': 'zh_TW',
-  };
-  const ogLocale = OG_LOCALE_MAP[locale] || 'ko_KR';
+  const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
 
   const themeScript = getThemeRuntimeScript();
   const checklistScript = getChecklistRuntimeScript();

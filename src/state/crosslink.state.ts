@@ -11,6 +11,10 @@ export function getCrosslinkRuntimeScript(): string {
       var hideTimer = null;
       var activeAnchor = null;
       var domCache = null;
+      var failedThumbs = Object.create(null);
+      var thumbErrorBound = false;
+      var hoverNoneMq = (typeof window.matchMedia === 'function') ? window.matchMedia('(hover: none)') : null;
+      var SAFE_THUMB_RE = /^\\/(?:images\\/[a-zA-Z0-9._-]+\\.webp|svgs\\/[a-zA-Z0-9._-]+\\.svg)$/i;
 
       function getDom() {
         if (domCache && domCache.popover) return domCache;
@@ -126,30 +130,43 @@ export function getCrosslinkRuntimeScript(): string {
           dom.rateEl.textContent = doc.successRate || '';
           dom.rateEl.style.display = doc.successRate ? 'inline-block' : 'none';
         }
-        if (dom.hudEl) dom.hudEl.textContent = doc.categoryName || 'PREVIEW';
+        if (dom.hudEl) dom.hudEl.textContent = doc.id || ('PR-' + num);
         if (dom.thumbEl) {
           var fallbackSvg = '/svgs/pr' + num + '-outcome.svg';
           var rawThumb = doc.thumbnailUrl || fallbackSvg;
-          var thumbSrc = /^\\/(svgs|images)\\//.test(rawThumb) ? rawThumb : fallbackSvg;
-          if (thumbSrc !== fallbackSvg) {
-            dom.thumbEl.setAttribute('data-fallback-src', fallbackSvg);
-          } else {
+          var thumbSrc = (SAFE_THUMB_RE.test(rawThumb) && rawThumb.indexOf('..') === -1) ? rawThumb : fallbackSvg;
+          if (failedThumbs[thumbSrc]) {
+            thumbSrc = fallbackSvg;
+          }
+          if (!thumbErrorBound) {
+            thumbErrorBound = true;
+            dom.thumbEl.onerror = function() {
+              var cur = this.getAttribute('src');
+              if (cur) failedThumbs[cur] = true;
+              var fb = this.getAttribute('data-fallback-src');
+              if (fb && fb !== cur && !failedThumbs[fb]) {
+                this.removeAttribute('data-fallback-src');
+                this.setAttribute('src', fb);
+              } else {
+                this.classList.add('hidden');
+              }
+            };
+          }
+          if (failedThumbs[thumbSrc]) {
             dom.thumbEl.removeAttribute('data-fallback-src');
-          }
-          dom.thumbEl.onerror = function() {
-            var fb = this.getAttribute('data-fallback-src');
-            if (fb && this.getAttribute('src') !== fb) {
-              this.removeAttribute('data-fallback-src');
-              this.setAttribute('src', fb);
+            dom.thumbEl.classList.add('hidden');
+          } else {
+            if (thumbSrc !== fallbackSvg && !failedThumbs[fallbackSvg]) {
+              dom.thumbEl.setAttribute('data-fallback-src', fallbackSvg);
             } else {
-              this.classList.add('hidden');
+              dom.thumbEl.removeAttribute('data-fallback-src');
             }
-          };
-          if (dom.thumbEl.getAttribute('src') !== thumbSrc) {
-            dom.thumbEl.removeAttribute('src');
-            dom.thumbEl.setAttribute('src', thumbSrc);
+            if (dom.thumbEl.getAttribute('src') !== thumbSrc) {
+              dom.thumbEl.removeAttribute('src');
+              dom.thumbEl.setAttribute('src', thumbSrc);
+            }
+            dom.thumbEl.classList.remove('hidden');
           }
-          dom.thumbEl.classList.remove('hidden');
           dom.thumbEl.setAttribute('alt', doc.title || '');
         }
         if (dom.titleEl) dom.titleEl.textContent = doc.title || '';
@@ -186,7 +203,7 @@ export function getCrosslinkRuntimeScript(): string {
       }
 
       document.addEventListener('mouseover', function(e) {
-        if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+        if (hoverNoneMq && hoverNoneMq.matches) return;
         var target = e.target;
         if (!target || typeof target.closest !== 'function') return;
 

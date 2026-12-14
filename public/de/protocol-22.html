@@ -429,7 +429,7 @@
         </div>
 
         <!-- 2. 16:9 대표 썸네일 뷰포트 (방안 A+ WebP 도면 우선 / 레거시 SVG 폴백) -->
-        <div class="relative w-full h-[152px] bg-[#0b0d10] border-b border-[#262626] overflow-hidden flex items-center justify-center">
+        <div class="relative w-full aspect-[16/9] bg-[#0b0d10] border-b border-[#262626] overflow-hidden flex items-center justify-center">
           <span
             id="popover-hud-code"
             class="absolute top-1.5 left-2 z-10 text-[9px] font-mono text-[#fde68a] bg-black/85 px-1.5 py-0.5 border border-[#383838] tracking-widest uppercase"
@@ -437,8 +437,10 @@
           <img
             id="popover-thumb"
             alt=""
-            onerror="this.classList.add('hidden')"
-            class="hidden w-full h-full object-contain p-1 group-hover:scale-[1.02] transition-transform duration-150"
+            width="1024"
+            height="572"
+            decoding="async"
+            class="hidden w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-150"
           />
         </div>
 
@@ -514,7 +516,7 @@
       <span id="proto-time" data-proto="timeRequired" class="text-white font-bold text-xs sm:text-sm">20 Min. (3-Lagen-Kartonmatte 5m + Folien-Kartonhaube 5m + Zeitungspapier-Schlafsack 5m + Deckenvorhang 5m)</span>
     </div>
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="successRate" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">Überlebensrate</span>
+      <span data-i18n="successRate" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">Erfolgsquote</span>
       <span id="proto-success" data-proto="successRate" class="text-white font-bold text-xs sm:text-sm">99% (Bei mind. 1,5cm 3-Lagen-Karton am Boden und einer faustgroßen Lüftungsöffnung an der Unterkante)</span>
     </div>
     <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
@@ -2086,7 +2088,7 @@
   <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
     <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
-      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne personenbezogene Daten verwendet.
+      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne Registrierung und ohne direkte Identifikationsdaten (Name, Adresse, Telefon) verwendet.
     </p>
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
       <div data-i18n="footerCopyright">
@@ -2161,7 +2163,7 @@
       const fallbackMsg = lang === 'ko'
         ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
         : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
+      if (typeof showToast === 'function') showToast(ui.toastThemeSwitched || fallbackMsg);
     }
     function updateChecklist() {
       var checkboxes = document.querySelectorAll('input[type="checkbox"][data-material]');
@@ -2200,7 +2202,6 @@
       var cleanPath = String(rawPath).replace(/\/index\.html$/i, '').replace(/\.html$/i, '') || '/';
       if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\/+$/, '');
       cleanPath = cleanPath.replace(/^\/(en|ja|es|de|pt|zh-tw)(?=\/|$)/i, '') || '/';
-      if (/^\/(about|privacy|terms|contact)$/i.test(cleanPath)) return cleanPath;
       var targetPath = slug ? (cleanPath === '/' ? '/' + slug : '/' + slug + cleanPath) : cleanPath;
       return targetPath + ((window.location && window.location.hash) || '');
     }
@@ -3362,6 +3363,10 @@
       var hideTimer = null;
       var activeAnchor = null;
       var domCache = null;
+      var failedThumbs = Object.create(null);
+      var thumbErrorBound = false;
+      var hoverNoneMq = (typeof window.matchMedia === 'function') ? window.matchMedia('(hover: none)') : null;
+      var SAFE_THUMB_RE = /^\/(?:images\/[a-zA-Z0-9._-]+\.webp|svgs\/[a-zA-Z0-9._-]+\.svg)$/i;
 
       function getDom() {
         if (domCache && domCache.popover) return domCache;
@@ -3477,30 +3482,43 @@
           dom.rateEl.textContent = doc.successRate || '';
           dom.rateEl.style.display = doc.successRate ? 'inline-block' : 'none';
         }
-        if (dom.hudEl) dom.hudEl.textContent = doc.categoryName || 'PREVIEW';
+        if (dom.hudEl) dom.hudEl.textContent = doc.id || ('PR-' + num);
         if (dom.thumbEl) {
           var fallbackSvg = '/svgs/pr' + num + '-outcome.svg';
           var rawThumb = doc.thumbnailUrl || fallbackSvg;
-          var thumbSrc = /^\/(svgs|images)\//.test(rawThumb) ? rawThumb : fallbackSvg;
-          if (thumbSrc !== fallbackSvg) {
-            dom.thumbEl.setAttribute('data-fallback-src', fallbackSvg);
-          } else {
+          var thumbSrc = (SAFE_THUMB_RE.test(rawThumb) && rawThumb.indexOf('..') === -1) ? rawThumb : fallbackSvg;
+          if (failedThumbs[thumbSrc]) {
+            thumbSrc = fallbackSvg;
+          }
+          if (!thumbErrorBound) {
+            thumbErrorBound = true;
+            dom.thumbEl.onerror = function() {
+              var cur = this.getAttribute('src');
+              if (cur) failedThumbs[cur] = true;
+              var fb = this.getAttribute('data-fallback-src');
+              if (fb && fb !== cur && !failedThumbs[fb]) {
+                this.removeAttribute('data-fallback-src');
+                this.setAttribute('src', fb);
+              } else {
+                this.classList.add('hidden');
+              }
+            };
+          }
+          if (failedThumbs[thumbSrc]) {
             dom.thumbEl.removeAttribute('data-fallback-src');
-          }
-          dom.thumbEl.onerror = function() {
-            var fb = this.getAttribute('data-fallback-src');
-            if (fb && this.getAttribute('src') !== fb) {
-              this.removeAttribute('data-fallback-src');
-              this.setAttribute('src', fb);
+            dom.thumbEl.classList.add('hidden');
+          } else {
+            if (thumbSrc !== fallbackSvg && !failedThumbs[fallbackSvg]) {
+              dom.thumbEl.setAttribute('data-fallback-src', fallbackSvg);
             } else {
-              this.classList.add('hidden');
+              dom.thumbEl.removeAttribute('data-fallback-src');
             }
-          };
-          if (dom.thumbEl.getAttribute('src') !== thumbSrc) {
-            dom.thumbEl.removeAttribute('src');
-            dom.thumbEl.setAttribute('src', thumbSrc);
+            if (dom.thumbEl.getAttribute('src') !== thumbSrc) {
+              dom.thumbEl.removeAttribute('src');
+              dom.thumbEl.setAttribute('src', thumbSrc);
+            }
+            dom.thumbEl.classList.remove('hidden');
           }
-          dom.thumbEl.classList.remove('hidden');
           dom.thumbEl.setAttribute('alt', doc.title || '');
         }
         if (dom.titleEl) dom.titleEl.textContent = doc.title || '';
@@ -3537,7 +3555,7 @@
       }
 
       document.addEventListener('mouseover', function(e) {
-        if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+        if (hoverNoneMq && hoverNoneMq.matches) return;
         var target = e.target;
         if (!target || typeof target.closest !== 'function') return;
 

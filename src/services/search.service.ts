@@ -120,14 +120,18 @@ export class SearchService {
 
       // 호버 프리뷰 썸네일 경로 추출 (초경량 방안 A+ WebP 도면 우선, 미존재 시 레거시 SVG 폴백)
       let thumbnailUrl = `/svgs/pr${num}-outcome.svg`;
-      if (isSafeAssetFileName(p.outcome?.imageFileName)) {
-        thumbnailUrl = `/images/${p.outcome!.imageFileName}`;
-      } else if (isSafeAssetFileName(p.steps?.[0]?.imageFileName)) {
-        thumbnailUrl = `/images/${p.steps![0].imageFileName}`;
-      } else if (isSafeAssetFileName(p.outcome?.svgFileName)) {
-        thumbnailUrl = `/svgs/${p.outcome!.svgFileName}`;
-      } else if (isSafeAssetFileName(p.steps?.[0]?.svgFileName)) {
-        thumbnailUrl = `/svgs/${p.steps![0].svgFileName}`;
+      const outcomeWebp = p.outcome?.imageFileName;
+      const step0Webp = p.steps?.[0]?.imageFileName;
+      const outcomeSvg = p.outcome?.svgFileName;
+      const step0Svg = p.steps?.[0]?.svgFileName;
+      if (isSafeAssetFileName(outcomeWebp) && /\.webp$/i.test(outcomeWebp!)) {
+        thumbnailUrl = `/images/${outcomeWebp}`;
+      } else if (isSafeAssetFileName(step0Webp) && /\.webp$/i.test(step0Webp!)) {
+        thumbnailUrl = `/images/${step0Webp}`;
+      } else if (isSafeAssetFileName(outcomeSvg) && /\.svg$/i.test(outcomeSvg!)) {
+        thumbnailUrl = `/svgs/${outcomeSvg}`;
+      } else if (isSafeAssetFileName(step0Svg) && /\.svg$/i.test(step0Svg!)) {
+        thumbnailUrl = `/svgs/${step0Svg}`;
       }
 
       // 물결표(~) 등 수치 범위를 보존하며 괄호 부연 설명만 제거

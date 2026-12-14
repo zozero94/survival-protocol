@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { ADSENSE_CONFIG, SITE_META } from '../src/site.config.ts';
+import { getThemeRuntimeScript } from '../src/state/theme.state.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,7 +79,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       '편집부는',
     ];
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
-    assert.equal(allHtmlFiles.length, 43, '전체 HTML 43개 대상 전수 감사');
+    assert.equal(allHtmlFiles.length, 44, '전체 HTML 44개 대상 전수 감사');
     for (const fileName of allHtmlFiles) {
       const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
       for (const pat of bannedPatterns) {
@@ -123,9 +124,16 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     let ssCleared = false;
     const deletedCaches: string[] = [];
     const statusBox = { classes: new Set(['hidden']), classList: { remove(c: string) { statusBox.classes.delete(c); } } };
+    const labelEl = { textContent: '' };
+    const iconEl = { textContent: '' };
     const purgeBtn = {
       classes: new Set(['border-rose-600', 'text-rose-400']),
-      innerHTML: '',
+      textContent: '',
+      querySelector(sel: string) {
+        if (sel === '[data-purge-label]') return labelEl;
+        if (sel === '.material-symbols-outlined') return iconEl;
+        return null;
+      },
       classList: {
         remove(...cs: string[]) { cs.forEach((c) => purgeBtn.classes.delete(c)); },
         add(...cs: string[]) { cs.forEach((c) => purgeBtn.classes.add(c)); },
@@ -151,7 +159,8 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     assert.equal(ssCleared, true, 'executeHardPurge 실행 시 sessionStorage.clear() 호출');
     assert.deepEqual(deletedCaches, ['survival-test'], 'executeHardPurge 실행 시 Cache Storage 삭제 완료');
     assert.equal(statusBox.classes.has('hidden'), false, 'executeHardPurge 실행 시 #purgeStatus 노출');
-    assert.ok(purgeBtn.innerHTML.includes('로컬 데이터 초기화 완료'), 'executeHardPurge 실행 시 버튼 상태 갱신');
+    assert.equal(labelEl.textContent, '로컬 데이터 초기화 완료', 'executeHardPurge 실행 시 버튼 라벨 textContent 갱신');
+    assert.equal(iconEl.textContent, 'done_all', 'executeHardPurge 실행 시 아이콘 갱신');
   });
 
   it('19-5: terms.html은 광고 기반 무료 공개 안내, 전문의·119 대체 불가 면책, 있는 그대로 제공 원칙, 법령 준수 및 문의 이메일을 포함해야 한다', () => {
@@ -176,21 +185,41 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     assert.equal(html.includes('72시간'), false, '과장 검토 SLA 문구 잔존 금지');
   });
 
-  it('19-7: 모든 정책 페이지의 인라인 <script> 블록에 JS 문법 오류(SyntaxError)가 0건이어야 한다', () => {
+  it('19-7: 전 7개국어 28개 정책 페이지의 인라인 <script> 무결성, UX/글꼴/og:locale 및 HTML 엔티티 이스케이프를 검증해야 한다', () => {
     const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
-    for (const p of policyPages) {
-      const html = fs.readFileSync(path.join(publicDir, p.file), 'utf-8');
-      let m: RegExpExecArray | null;
-      let sIdx = 0;
-      while ((m = scriptRe.exec(html)) !== null) {
-        sIdx++;
-        const attrs = m[1] || '';
-        const code = m[2] || '';
-        if (attrs.includes('application/ld+json') || !code.trim()) continue;
-        assert.doesNotThrow(
-          () => new vm.Script(code, { filename: `${p.file}#script${sIdx}` }),
-          `${p.file}#script${sIdx} 인라인 스크립트에 JS 문법 오류가 없어야 함`
+    const allSlugs = ['', 'en', 'ja', 'es', 'de', 'pt', 'zh-tw'];
+    for (const slug of allSlugs) {
+      for (const p of policyPages) {
+        const relFile = slug ? path.join(slug, p.file) : p.file;
+        const html = fs.readFileSync(path.join(publicDir, relFile), 'utf-8');
+        let m: RegExpExecArray | null;
+        let sIdx = 0;
+        while ((m = scriptRe.exec(html)) !== null) {
+          sIdx++;
+          const attrs = m[1] || '';
+          const code = m[2] || '';
+          if (attrs.includes('application/ld+json') || !code.trim()) continue;
+          assert.doesNotThrow(
+            () => new vm.Script(code, { filename: `${relFile}#script${sIdx}` }),
+            `${relFile}#script${sIdx} 인라인 스크립트에 JS 문법 오류가 없어야 함`
+          );
+        }
+        assert.ok(html.includes('summary::-webkit-details-marker'), `${relFile} WebKit 마커 숨김 CSS 필수`);
+        assert.ok(html.includes('bindLangSwitcherUx'), `${relFile} 언어 스위처 UX 스크립트 필수`);
+        assert.ok(html.includes('<meta property="og:locale"'), `${relFile} og:locale 메타 필수`);
+        assert.ok(html.includes('"Noto Sans JP"'), `${relFile} 일본어 글꼴 폴백 필수`);
+
+        const visibleText = html
+          .replace(/<script[\s\S]*?<\/script>/gi, '')
+          .replace(/<style[\s\S]*?<\/style>/gi, '')
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/<[^>]+>/g, ' ');
+        assert.equal(
+          /&(?!(?:amp|lt|gt|quot|#39|#x27|nbsp);)/.test(visibleText),
+          false,
+          `${relFile} 가시 텍스트에 미이스케이프 & 문자가 남아있으면 안 됨`
         );
+        assert.equal(visibleText.includes('&amp;amp;'), false, `${relFile} 이중 이스케이프(&amp;amp;) 금지`);
       }
     }
   });
@@ -206,36 +235,94 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     }
   });
 
-  it('19-9: EEA 방문자의 Consent Mode v2 첫 클릭 시 granted 전환 및 executeHardPurge 시 denied 설정 보존을 검증해야 한다', () => {
-    const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf-8');
-    const consentScriptMatch = html.match(/function getEffectiveAnalyticsConsent\(\)[\s\S]*?\n\s{4}syncConsentStatusLabel\(\);/);
-    assert.ok(consentScriptMatch, 'privacy.html에 EEA 동의 전환 스크립트가 존재해야 함');
+  it('19-9: 7개국어 privacy.html 전수 EEA Consent Mode v2 전환·executeHardPurge 동기화 및 theme.state.ts 가드를 검증해야 한다', () => {
+    for (const slug of ['', 'en', 'ja', 'es', 'de', 'pt', 'zh-tw']) {
+      const rel = slug ? path.join(slug, 'privacy.html') : 'privacy.html';
+      const html = fs.readFileSync(path.join(publicDir, rel), 'utf-8');
+      const consentScriptMatch = html.match(/function getEffectiveAnalyticsConsent\(\)[\s\S]*?\n\s{4}syncConsentStatusLabel\(\);/);
+      assert.ok(consentScriptMatch, `${rel}에 EEA 동의 전환 스크립트가 존재해야 함`);
 
-    const store: Record<string, string> = {};
-    const consentCalls: any[] = [];
-    const statusBox = { textContent: '', classList: { remove() {}, add() {} } };
-    const eeaSandbox: Record<string, any> = {
-      localStorage: {
-        getItem: (k: string) => (k in store ? store[k] : null),
-        setItem: (k: string, v: string) => { store[k] = String(v); },
-        clear: () => { Object.keys(store).forEach((k) => delete store[k]); },
-      },
-      sessionStorage: { clear: () => {} },
-      Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: 'Atlantic/Reykjavik' }) }) },
-      gtag: (...args: any[]) => consentCalls.push(args),
+      const store: Record<string, string> = {};
+      const consentCalls: any[] = [];
+      const statusBox = { textContent: '', classList: { remove() {}, add() {} } };
+      const stateTag = { textContent: '' };
+      const labelEl = { textContent: '' };
+      const iconEl = { textContent: '' };
+      const consentBtn = { querySelector: (s: string) => (s === '[data-consent-state]' ? stateTag : null) };
+      const purgeBtn = {
+        classList: { remove() {}, add() {} },
+        querySelector: (s: string) => (s === '[data-purge-label]' ? labelEl : s === '.material-symbols-outlined' ? iconEl : null),
+      };
+      const eeaSandbox: Record<string, any> = {
+        localStorage: {
+          getItem: (k: string) => (k in store ? store[k] : null),
+          setItem: (k: string, v: string) => { store[k] = String(v); },
+          clear: () => { Object.keys(store).forEach((k) => delete store[k]); },
+        },
+        sessionStorage: { clear: () => {} },
+        Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: 'Atlantic/Reykjavik' }) }) },
+        gtag: (...args: any[]) => consentCalls.push(args),
+        document: {
+          getElementById: (id: string) => {
+            if (id === 'purgeStatus') return statusBox;
+            if (id === 'analyticsConsentBtn') return consentBtn;
+            if (id === 'purgeBtn') return purgeBtn;
+            return null;
+          },
+        },
+        console,
+      };
+      eeaSandbox.window = eeaSandbox;
+
+      // 1) 초기 EEA 상태 -> refused 라벨 표시
+      vm.runInNewContext(consentScriptMatch[0], eeaSandbox);
+      const initialDeniedLabel = stateTag.textContent;
+      assert.ok(initialDeniedLabel.length > 0, `${rel} 초기 동의 거부 라벨이 표시되어야 함`);
+
+      // 2) 첫 클릭 -> granted 전환 & 라벨 갱신
+      vm.runInNewContext('toggleAnalyticsConsent();', eeaSandbox);
+      assert.equal(store.ps_analytics_consent, 'granted', `${rel} EEA 미설정 첫 클릭 시 denied->granted 전환`);
+      assert.equal(consentCalls[0][2].ad_storage, 'granted');
+      assert.notEqual(stateTag.textContent, initialDeniedLabel, `${rel} granted 전환 시 라벨 갱신`);
+
+      // 3) EEA granted 상태에서 executeHardPurge() 실행 -> denied 복귀 + gtag update + 라벨 동기화
+      vm.runInNewContext('executeHardPurge();', eeaSandbox);
+      assert.equal(store.ps_analytics_consent, undefined, `${rel} granted 상태는 clear로 제거되어 EEA 기본 denied 복귀`);
+      const lastGtag = consentCalls[consentCalls.length - 1];
+      assert.equal(lastGtag[2].ad_storage, 'denied', `${rel} executeHardPurge 후 EEA gtag consent denied 호출 필수`);
+      assert.equal(stateTag.textContent, initialDeniedLabel, `${rel} executeHardPurge 후 동의 상태 라벨 동기화 필수`);
+
+      // 4) 명시적 denied 전환 후 executeHardPurge() 실행 -> denied 보존
+      vm.runInNewContext("localStorage.setItem('ps_analytics_consent', 'denied'); executeHardPurge();", eeaSandbox);
+      assert.equal(store.ps_analytics_consent, 'denied', `${rel} executeHardPurge 후에도 명시적 denied 보존`);
+    }
+
+    // theme.state.ts: showToast 미정의 환경에서 toggleTheme() 실행 시 ReferenceError 금지
+    const bodyClasses = new Set<string>(['bg-black', 'text-white']);
+    const htmlClasses = new Set<string>(['dark']);
+    const themeSandbox: Record<string, any> = {
       document: {
-        getElementById: (id: string) => (id === 'purgeStatus' ? statusBox : null),
+        documentElement: {
+          classList: {
+            contains: (c: string) => htmlClasses.has(c),
+            add: (c: string) => htmlClasses.add(c),
+            remove: (c: string) => htmlClasses.delete(c),
+          },
+          getAttribute: () => 'ko',
+        },
+        body: {
+          classList: {
+            add: (...cs: string[]) => cs.forEach((c) => bodyClasses.add(c)),
+            remove: (...cs: string[]) => cs.forEach((c) => bodyClasses.delete(c)),
+          },
+        },
+        getElementById: () => null,
       },
-      console,
     };
-    eeaSandbox.window = eeaSandbox;
-    vm.runInNewContext(`${consentScriptMatch[0]}; toggleAnalyticsConsent();`, eeaSandbox);
-    assert.equal(store.ps_analytics_consent, 'granted', 'EEA(Atlantic/Reykjavik) 미설정 첫 클릭 시 denied->granted로 전환되어야 함');
-    assert.equal(consentCalls[0][2].ad_storage, 'granted');
-
-    // 거부 전환 후 executeHardPurge() 실행 시 거부 설정 유지
-    vm.runInNewContext('toggleAnalyticsConsent(); executeHardPurge();', eeaSandbox);
-    assert.equal(store.ps_analytics_consent, 'denied', 'executeHardPurge() 후에도 ps_analytics_consent=denied는 보존되어야 함');
+    themeSandbox.window = themeSandbox;
+    assert.doesNotThrow(() => {
+      vm.runInNewContext(`${getThemeRuntimeScript()}; toggleTheme();`, themeSandbox);
+    }, 'showToast가 없는 페이지에서도 toggleTheme()가 예외를 던지지 않아야 함');
   });
 
   it('19-10: 6개 외국어(en, ja, es, de, pt, zh-tw) 정책 페이지 24종이 현지화된 안전 안내·링크·메타 및 0건 한글 누수로 생성되어야 한다', () => {

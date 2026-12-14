@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg41out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid41out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+    <filter id="shadow41out" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg41out)"/>
+  <rect width="800" height="450" fill="url(#grid41out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="monospace" font-size="11.5" font-weight="bold">PR-41 완성체 // 밸브 차단·2겹 고무·나무판 압착 방수</text>
+
+  <g filter="url(#shadow41out)">
+    <!-- STAGE 01 -->
+    <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+    <text x="34" y="102" fill="#f59e0b" font-family="monospace" font-size="8.2" font-weight="bold">STAGE 01: 밸브 차단·건조</text>
+    <rect x="38" y="192" width="142" height="28" rx="3" fill="#334155" stroke="#94a3b8"/>
+    <ellipse cx="70" cy="166" rx="20" ry="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.6"/>
+    <rect x="118" y="156" width="44" height="24" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+    <text x="34" y="341" fill="#94a3b8" font-family="monospace" font-size="7.8">계량기 잠금 + 녹·물기 건조</text>
+
+    <!-- STAGE 02 -->
+    <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+    <text x="228" y="102" fill="#38bdf8" font-family="monospace" font-size="8.2" font-weight="bold">STAGE 02: 2겹 고무 피복</text>
+    <rect x="232" y="192" width="142" height="28" rx="3" fill="#334155" stroke="#94a3b8"/>
+    <rect x="260" y="178" width="86" height="12" rx="2" fill="#0f766e" stroke="#22d3ee"/>
+    <rect x="260" y="164" width="86" height="12" rx="2" fill="#115e59" stroke="#5eead4"/>
+    <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+    <text x="228" y="341" fill="#94a3b8" font-family="monospace" font-size="7.8">두 마디 넓은 2겹 고무 밀착</text>
+
+    <!-- STAGE 03 -->
+    <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#ef4444" stroke-width="1.2"/>
+    <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#dc2626" stroke-width="1"/>
+    <text x="422" y="102" fill="#ef4444" font-family="monospace" font-size="8.2" font-weight="bold">STAGE 03: 나무·끈 결속</text>
+    <rect x="426" y="192" width="142" height="28" rx="3" fill="#334155" stroke="#94a3b8"/>
+    <rect x="452" y="170" width="90" height="14" rx="2" fill="#d97706" stroke="#fde047"/>
+    <line x1="464" y1="166" x2="464" y2="224" stroke="#f59e0b" stroke-width="3"/>
+    <line x1="480" y1="166" x2="480" y2="224" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="514" y1="166" x2="514" y2="224" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="530" y1="166" x2="530" y2="224" stroke="#f59e0b" stroke-width="3"/>
+    <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+    <text x="422" y="341" fill="#94a3b8" font-family="monospace" font-size="7.8">평면 나무판·끈 겹쳐 감기</text>
+
+    <!-- STAGE 04 -->
+    <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+    <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+    <text x="616" y="102" fill="#10b981" font-family="monospace" font-size="8.2" font-weight="bold">STAGE 04: 1/4 감압·점검</text>
+    <rect x="620" y="174" width="142" height="24" rx="3" fill="#334155" stroke="#94a3b8"/>
+    <rect x="656" y="168" width="66" height="36" rx="2" fill="#b45309" stroke="#fbbf24"/>
+    <polygon points="650,224 728,224 718,256 660,256" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+    <text x="616" y="341" fill="#94a3b8" font-family="monospace" font-size="7.8">1/4 개방·대야·콘센트 격리</text>
+  </g>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="monospace" font-size="10.2" font-weight="bold">[공학 원리] 수압 차단 건조 후 2겹 고무와 평면 나무 덧대기로 균일한 압착 마개 형성</text>
+</svg>

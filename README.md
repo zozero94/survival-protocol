@@ -9,7 +9,7 @@
 
 * **완전 오프라인 PWA (Progressive Web App)**: 1회 방문 시 모든 교범 데이터와 스타일이 기기에 사전 캐시되어 비행기 모드 및 통신 두절 시에도 100% 작동
 * **인메모리 초고속 검색 & 초성 탐색 엔진**: `Fuse.js` 기반 0ms 반응 속도, 한글 자음 초성 분해 검색(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기), 실시간 택티컬 하이라이팅 및 35자 스니펫, `Cmd+K` / `/` 단축키 및 방향키 내비게이션 완비
-* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 301종 정적 HTML 빌드(인덱스·38편 가이드·4대 정책 페이지 × 7개국어) + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화
+* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 308종 정적 HTML 빌드(인덱스·39편 가이드·4대 정책 페이지 × 7개국어) + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화
 * **5대 핵심 생존 공학 체계 (SSOT 강타입 `PROTOCOL_CATEGORIES`)**: `[물·식량·보존] (FOOD)`, `[불·거처·보온] (SHELTER)`, `[도구·의복·공작] (TOOLS)`, `[소재·천연화학] (MATERIALS)`, `[의약·위생·방호] (MEDICINE)`
 * **완제품 우선 활용 & 비상 대체 호환 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·고체연료·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품 고갈 시 생활 폐자재/자연물 기반 DIY 대체 제작법을 함께 제시
 * **5개 단위 페이징 피드 & 최신순 정렬 토글**: 최신 등록 순서 기본 정렬, 최신순 ↔ 오래된순 1-클릭 토글 및 0.01초 무새로고침 페이징
@@ -19,7 +19,7 @@
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 38편 배포 완료 · Option A+ 전환 38/38 · 100%)
+## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 39편 배포 완료 · Option A+ 전환 39/39 · 100%)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -61,6 +61,7 @@
 | **MATERIALS** | [한파·난방 중단 시 창문 외풍과 열 손실 막는 법](public/protocol-38.html) | `pr38-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 젖은손등외풍탐색·물분무공기방울밀착·은박복사열차폐·아침결로닦기5분환기 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **MEDICINE** | [폭염·야외 고립 시 열사병 체온 빠르게 낮추는 법](public/protocol-39.html) | `pr39-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 그늘속흙1뼘침상·3대동맥젖은천·3~5분재적심바람·의식확인소량ORS 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **TOOLS** | [구급차 불통 시 응급 들것 만들어 부상자 옮기는 법](public/protocol-40.html) | `pr40-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 소매뒤집기긴막대·지퍼바닥2벌관통·중앙10초하중시험·머리수건4인이송 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **MATERIALS** | [배관 파열 시 누수와 침수 막는 법](public/protocol-41.html) | `pr41-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 밸브차단표면건조·2겹고무광폭패치·나무덧대기압착결속·1/4감압대야격리 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 
 > **[주제 정책 공지: 매듭(Knot) 및 복잡 조립 덫 주제 영구 제외]**: 2D/3D 정적 도면만으로 직관적 공간·기계 조립 조작을 전달하기 어렵고 야전·시각 혼선을 초래하는 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 파이프라인에서 영구 제외되었습니다 (`PR-07`은 `_archived_shells/` 격리, `PR-08`은 JSON·래스터 삭제 후 `worker/index.ts` 및 `public/_redirects` 301 리디렉션 처리 · 레거시 SVG 벡터 자산은 보존).
 
@@ -70,11 +71,11 @@
 ```text
 primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
-│   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-40 중 38편, PR-07·PR-08 제외)
+│   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-41 중 39편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~40-*-diagram.webp 190종 등 PR-01~06·09~40 전편 38/38 100% 전환) & 3D 실물/식생 식별 에셋(총 302종, og-default.jpg 포함)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~41-*-diagram.webp 195종 등 PR-01~06·09~41 전편 39/39 100% 전환) & 3D 실물/식생 식별 에셋(총 311종, og-default.jpg 포함)
 │   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
-│   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 219종: 활성 190종[스텝 152 + 결과 38], 보존 29종)
+│   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 224종: 활성 195종[스텝 156 + 결과 39], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
 ├── src/
 │   ├── types/             # [Type Layer] TypeScript 엄격 규격 (단일 진실 공급원)
@@ -126,8 +127,8 @@ primitive-survival/
 ├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
-├── public/                # [Build Artifacts] 301종 정적 HTML(7개국어 Subdirectory SSG 43×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 246개 테스트 (전수 PASS)
+├── public/                # [Build Artifacts] 308종 정적 HTML(7개국어 Subdirectory SSG 44×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 249개 테스트 (전수 PASS)
 ```
 
 ---

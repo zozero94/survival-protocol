@@ -1,8 +1,8 @@
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService, EEA_TIMEZONE_REGEX_LITERAL } from './services/seo.service.ts';
-import { getLocalizedPath, type SupportedLocale } from './i18n/locales.ts';
+import { LOCALE_OG_CODE, getLocalizedPath, type SupportedLocale } from './i18n/locales.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
-import { escapeHtml } from './utils/sanitize.util.ts';
+import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.ts';
 import {
   renderSearchModal,
   renderSearchTriggerButton,
@@ -10,7 +10,7 @@ import {
   renderFooter,
   type FooterActivePage,
 } from './components/index.ts';
-import { getThemeRuntimeScript, getPwaRuntimeScript, getSearchRuntimeScript } from './state/index.ts';
+import { getLangSwitcherUxScript, getPwaRuntimeScript, getSearchRuntimeScript } from './state/index.ts';
 import {
   buildAboutMainContent,
   buildPrivacyMainContent,
@@ -45,12 +45,13 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   const homeHref = escapeHtml(getLocalizedPath('/', locale));
   const searchModalHtml = renderSearchModal(locale);
   const footerHtml = renderFooter(options.activePage, locale, options.basePath);
-  const themeScript = getThemeRuntimeScript();
   const pwaScript = getPwaRuntimeScript();
   const searchScript = getSearchRuntimeScript();
+  const langSwitcherUxScript = getLangSwitcherUxScript();
   const pageFullTitle = `${options.title} // ${shellText.siteName}`;
   const canonicalUrl = `${SITE_META.siteUrl}${localizedPath}`;
   const ogImageUrl = `${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}`;
+  const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
 
   return `<!DOCTYPE html>
 <html class="dark" lang="${escapeHtml(locale)}">
@@ -68,6 +69,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="${escapeHtml(ogLocale)}">
   <meta property="og:site_name" content="${escapeHtml(shellText.siteName)}">
   <meta property="og:title" content="${escapeHtml(pageFullTitle)}">
   <meta property="og:description" content="${escapeHtml(options.description)}">
@@ -139,17 +141,17 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -170,6 +172,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -187,7 +190,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -199,7 +202,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
     ${escapeHtml(ui.offlineBanner)}
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="${escapeHtml(shellText.topAriaLabel)}" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="${escapeHtml(shellText.topAriaLabel)}" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -214,23 +217,23 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="${homeHref}" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">${escapeHtml(shellText.headerMobileBrand)}</span>
-          <span class="hidden sm:inline">${escapeHtml(shellText.headerDesktopBrand)}</span>
+          <span class="lg:hidden">${escapeHtml(shellText.headerMobileBrand)}</span>
+          <span class="hidden lg:inline">${escapeHtml(shellText.headerDesktopBrand)}</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">${escapeHtml(options.categoryLabel)}</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">${escapeHtml(options.categoryLabel)}</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">${escapeHtml(options.shortTitle)}</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="${homeHref}" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="${homeHref}" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ${escapeHtml(shellText.headerBackList)}
         </a>
         ${renderLanguageDropdownHtml(options.basePath, locale)}
@@ -249,9 +252,9 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    ${themeScript}
     ${pwaScript}
     ${searchScript}
+    ${langSwitcherUxScript}
     ${options.pageScript || ''}
   </script>
 </body>
@@ -295,7 +298,7 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
       var curState = getEffectiveAnalyticsConsent();
       var stateTag = btn.querySelector('[data-consent-state]');
       if (stateTag) {
-        stateTag.textContent = curState === 'denied' ? ${JSON.stringify(shellText.consentDenied)} : ${JSON.stringify(shellText.consentGranted)};
+        stateTag.textContent = curState === 'denied' ? ${escapeJsonForScript(shellText.consentDenied)} : ${escapeJsonForScript(shellText.consentGranted)};
       }
     }
     function executeHardPurge() {
@@ -311,18 +314,40 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);
           });
         }
+        if (typeof getEffectiveAnalyticsConsent === 'function') {
+          var effectiveAfterPurge = getEffectiveAnalyticsConsent();
+          if (typeof gtag === 'function' && effectiveAfterPurge === 'denied') {
+            gtag('consent', 'update', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          }
+        }
+        if (typeof syncConsentStatusLabel === 'function') {
+          syncConsentStatusLabel();
+        }
         var statusBox = document.getElementById('purgeStatus');
         var purgeBtn = document.getElementById('purgeBtn');
         if (statusBox) {
           statusBox.classList.remove('hidden');
           statusBox.textContent = preservedConsent === 'denied'
-            ? ${JSON.stringify(shellText.purgeStatusDenied)}
-            : ${JSON.stringify(shellText.purgeStatusAll)};
+            ? ${escapeJsonForScript(shellText.purgeStatusDenied)}
+            : ${escapeJsonForScript(shellText.purgeStatusAll)};
         }
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
-          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>' + ${JSON.stringify(shellText.purgeBtnDone)} + '</span>';
+          var doneText = ${escapeJsonForScript(shellText.purgeBtnDone)};
+          var labelEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('[data-purge-label]') : null;
+          var iconEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('.material-symbols-outlined') : null;
+          if (labelEl) {
+            labelEl.textContent = doneText;
+            if (iconEl) iconEl.textContent = 'done_all';
+          } else {
+            purgeBtn.textContent = doneText;
+          }
         }
       } catch (e) {
         console.error('Purge error:', e);
@@ -346,8 +371,8 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
         if (statusBox) {
           statusBox.classList.remove('hidden');
           statusBox.textContent = next === 'denied'
-            ? ${JSON.stringify(shellText.consentToastDenied)}
-            : ${JSON.stringify(shellText.consentToastGranted)};
+            ? ${escapeJsonForScript(shellText.consentToastDenied)}
+            : ${escapeJsonForScript(shellText.consentToastGranted)};
         }
       } catch (e) {}
     }

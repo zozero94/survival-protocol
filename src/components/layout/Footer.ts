@@ -27,7 +27,6 @@ export function renderFooter(
   const privacyHref = escapeHtml(getLocalizedPath('/privacy', locale));
   const termsHref = escapeHtml(getLocalizedPath('/terms', locale));
   const contactHref = escapeHtml(getLocalizedPath('/contact', locale));
-  const showLangRail = true;
 
   const categoryItemsHtml = PROTOCOL_CATEGORIES.map((cat, idx) => {
     const key = `footerCat${idx + 1}` as `footerCat${1 | 2 | 3 | 4 | 5}`;
@@ -45,7 +44,7 @@ export function renderFooter(
       </div>
       <div class="flex flex-wrap items-center gap-3 text-neutral-400 text-[10px]">
         <span data-i18n="footerEditorialNotice">${escapeHtml(ui.footerEditorialNotice)}</span>
-        ${showLangRail ? renderLanguageRailHtml(basePath, locale) : ''}
+        ${renderLanguageRailHtml(basePath, locale)}
       </div>
     </div>
   </div>

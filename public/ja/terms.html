@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Survival Protocol（生存教本）">
   <meta property="og:title" content="利用規約・安全免責事項 (Terms of Service) // Survival Protocol（生存教本）">
   <meta property="og:description" content="無料教育公開と広告運営方針、専門医療・119救急の代替不可免責、消防法・森林法などの現地法令遵守義務、利用範囲のご案内。">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [オフライン] 保存された防災・生存ガイドを表示しています
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="ページ案内" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="ページ案内" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/ja" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">生存教本</span>
-          <span class="hidden sm:inline">生存教本・防災サバイバルガイド</span>
+          <span class="lg:hidden">生存教本</span>
+          <span class="hidden lg:inline">生存教本・防災サバイバルガイド</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">運営ポリシー</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">運営ポリシー</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">利用規約・免責事項</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/ja" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/ja" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← 一覧へ
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -433,7 +435,7 @@
 
   <!-- 메인 본문 캔버스 -->
   
-<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
@@ -443,31 +445,31 @@
       <span class="font-mono text-[11px] text-neutral-400">改定日: 2026年12月14日</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
-      災害対策教育および野戦安全免責事項
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
+      防災教育および安全免責事項
     </h1>
     <p class="font-body text-body-md text-neutral-300 leading-relaxed">Survival Protocol（survival-protocol.com）を閲覧またはオフライン保存して利用される場合、以下の規約および免責基準に同意したものとみなします。</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
       1. 教育目的および広告による無料公開方針
     </h2>
-    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">当サイトの全コンテンツは停電・断水・自然災害等の非常時に備える<strong>公益的教育・参考目的</strong>で作成されています。閲覧やオフライン保存に料金はかかりませんが、サーバー・ドメイン維持費を賄うためGoogle AdSense等の第三者広告が表示される場合があります。</p>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">本サイトの全コンテンツは停電・断水・自然災害等の非常時に備える<strong>公益的教育・参考目的</strong>で作成されています。閲覧やオフライン保存に料金はかかりませんが、サーバー・ドメイン維持費を賄うためGoogle AdSense等の第三者広告が表示される場合があります。</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
       2. 医療診断・救急機関の代替不可について
     </h2>
     <div class="bg-[#141414] border-l-2 border-[#E02424] p-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
-      <p>当サイトの医薬・衛生・応急手当に関する案内は、<strong>医師の診断・治療または119番等の専門救急医療体制を代替するものではありません。</strong></p>
+      <p>本サイトの医薬・衛生・応急手当に関する案内は、<strong>医師の診断・治療または119番等の専門救急医療体制を代替するものではありません。</strong></p>
       <p>実際の災害や事故で重傷・出血・呼吸困難・中毒・高熱などが生じた場合は、自己処置を試みる前に<strong>直ちに119（警察は110、海外は911/112）などの公的緊急機関へ通報</strong>してください。</p>
     </div>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
       3. 平時の実習安全ルールおよび法令遵守義務
     </h2>
     <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-5">
@@ -478,14 +480,14 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
       4. 無保証原則および責任の制限
     </h2>
-    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">当サイトの情報は一般的な工学・生活原理に基づき「現状のまま」提供されます。気象条件・資材状態・技能により結果は異なるため特定の生存や成功を法的に保証するものではなく、利用により生じた損害・事故について運営者は一切の責任を負いません。</p>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">本サイトの情報は一般的な工学・生活原理に基づき「現状のまま」提供されます。気象条件・資材状態・技能により結果は異なるため特定の生存や成功を法的に保証するものではなく、利用により生じた損害・事故について運営者は一切の責任を負いません。</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
       5. 利用範囲および内容の改定
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">掲載テキスト・図面は個人学習および防災準備のための閲覧・オフライン保存・家庭内印刷に自由にご利用いただけます。商用再配布については事前に下記メールへご相談ください。誤りや安全基準の変更があれば確認次第随時修正します。</p>
@@ -629,40 +631,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1404,6 +1372,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
   </script>
 </body>

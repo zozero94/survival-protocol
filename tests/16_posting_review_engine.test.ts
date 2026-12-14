@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { PostingReviewService } from '../src/services/posting-review.service.ts';
 import { CrossLinkerService, ContentEnrichmentService } from '../src/services/content-enrichment.service.ts';
 import { SearchService } from '../src/services/search.service.ts';
+import { getCrosslinkRuntimeScript } from '../src/state/crosslink.state.ts';
 import type { Protocol } from '../src/types/protocol.types.ts';
 
 const PROTOCOLS_DIR = path.resolve(process.cwd(), 'content', 'protocols');
@@ -87,6 +88,22 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
   });
 
   await t.test('16-4: CrossLinkerService가 프로토콜 간 체인 링킹(PR-10 ➔ PR-04/PR-09, PR-04 ➔ PR-05/PR-10)을 정확히 검증하고 깨진 링크가 0건이어야 한다', () => {
+    // 비-webp 확장자(.png) 및 경로 이탈(../evil.webp) imageFileName 차단 검증
+    const unsafeProto: Protocol = JSON.parse(JSON.stringify(allMasterProtocols[0]));
+    if (unsafeProto.outcome) {
+      unsafeProto.outcome.imageFileName = 'legacy-asset.png';
+      delete unsafeProto.outcome.svgFileName;
+    }
+    if (unsafeProto.steps?.[0]) {
+      unsafeProto.steps[0].imageFileName = '../evil.webp';
+      delete unsafeProto.steps[0].svgFileName;
+    }
+    const [unsafeDoc] = SearchService.buildSlimIndex([unsafeProto], 'ko');
+    assert.ok(
+      unsafeDoc.thumbnailUrl && unsafeDoc.thumbnailUrl.startsWith('/svgs/'),
+      `비-WebP 또는 unsafe 파일명은 차단되고 SVG 폴백이어야 함 (실제: ${unsafeDoc.thumbnailUrl})`
+    );
+
     for (const proto of allMasterProtocols) {
       const audit = CrossLinkerService.auditCrossLinks(proto, allMasterProtocols);
       assert.equal(
@@ -120,6 +137,22 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
   });
 
   await t.test('16-5: ContentEnrichmentService가 의미성·쉬운 설명·벡터 밀도·실사 도감(fieldSpecs) 검수를 통과해야 한다', () => {
+    // 비-webp 확장자(.png) 및 경로 이탈(../evil.webp) imageFileName 차단 검증
+    const unsafeProto: Protocol = JSON.parse(JSON.stringify(allMasterProtocols[0]));
+    if (unsafeProto.outcome) {
+      unsafeProto.outcome.imageFileName = 'legacy-asset.png';
+      delete unsafeProto.outcome.svgFileName;
+    }
+    if (unsafeProto.steps?.[0]) {
+      unsafeProto.steps[0].imageFileName = '../evil.webp';
+      delete unsafeProto.steps[0].svgFileName;
+    }
+    const [unsafeDoc] = SearchService.buildSlimIndex([unsafeProto], 'ko');
+    assert.ok(
+      unsafeDoc.thumbnailUrl && unsafeDoc.thumbnailUrl.startsWith('/svgs/'),
+      `비-WebP 또는 unsafe 파일명은 차단되고 SVG 폴백이어야 함 (실제: ${unsafeDoc.thumbnailUrl})`
+    );
+
     for (const proto of allMasterProtocols) {
       const report = ContentEnrichmentService.auditProtocolEnrichment(proto, allMasterProtocols);
       assert.equal(
@@ -184,6 +217,22 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
       `imageFileName 미존재 시 레거시 /svgs/ 폴백이 동작해야 함 (실제: ${fallbackDoc.thumbnailUrl})`
     );
 
+    // 비-webp 확장자(.png) 및 경로 이탈(../evil.webp) imageFileName 차단 검증
+    const unsafeProto: Protocol = JSON.parse(JSON.stringify(allMasterProtocols[0]));
+    if (unsafeProto.outcome) {
+      unsafeProto.outcome.imageFileName = 'legacy-asset.png';
+      delete unsafeProto.outcome.svgFileName;
+    }
+    if (unsafeProto.steps?.[0]) {
+      unsafeProto.steps[0].imageFileName = '../evil.webp';
+      delete unsafeProto.steps[0].svgFileName;
+    }
+    const [unsafeDoc] = SearchService.buildSlimIndex([unsafeProto], 'ko');
+    assert.ok(
+      unsafeDoc.thumbnailUrl && unsafeDoc.thumbnailUrl.startsWith('/svgs/'),
+      `비-WebP 또는 unsafe 파일명은 차단되고 SVG 폴백이어야 함 (실제: ${unsafeDoc.thumbnailUrl})`
+    );
+
     for (const proto of allMasterProtocols) {
       const num = proto.protocolId.replace(/\D/g, '').padStart(2, '0');
       const htmlPath = path.join(PUBLIC_DIR, `protocol-${num}.html`);
@@ -214,10 +263,115 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
     }
 
     const swCode = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf-8');
-    assert.ok(
-      swCode.includes('/images/pr02-outcome-diagram.webp') && swCode.includes('/images/pr12-outcome-diagram.webp'),
-      'Service Worker(sw.js) 사전 캐시에 호버 프리뷰 방안 A+ WebP 도면들이 등록되어야 함'
+    assert.equal(
+      swCode.includes('/images/pr02-outcome-diagram.webp') || swCode.includes('/images/pr12-outcome-diagram.webp'),
+      false,
+      '호버 프리뷰 WebP는 모바일 초기 프리캐시(sw.js PRECACHE_URLS)에서 제외되고 런타임 Cache-First로 캐시되어야 함'
     );
+
+    // crosslink.state.ts VM 실실행 검증: 1회 SVG 폴백 + 실패 WebP Set 캐시 단락 + 2차 폴백 실패 시 hidden
+    const listeners: Record<string, (ev: any) => void> = {};
+    const thumbClasses = new Set<string>(['hidden']);
+    const thumbAttrs: Record<string, string> = {};
+    let assignHistory: string[] = [];
+    const mockThumb = {
+      onerror: null as null | (() => void),
+      classList: {
+        add: (...cs: string[]) => cs.forEach((c) => thumbClasses.add(c)),
+        remove: (...cs: string[]) => cs.forEach((c) => thumbClasses.delete(c)),
+        contains: (c: string) => thumbClasses.has(c),
+      },
+      getAttribute: (k: string) => (k in thumbAttrs ? thumbAttrs[k] : null),
+      setAttribute: (k: string, v: string) => {
+        thumbAttrs[k] = v;
+        if (k === 'src') assignHistory.push(v);
+      },
+      removeAttribute: (k: string) => { delete thumbAttrs[k]; },
+    };
+    const popClasses = new Set<string>(['hidden', 'opacity-0', 'pointer-events-none']);
+    const mockPopover = {
+      style: {} as Record<string, string>,
+      offsetWidth: 320,
+      offsetHeight: 240,
+      classList: {
+        add: (...cs: string[]) => cs.forEach((c) => popClasses.add(c)),
+        remove: (...cs: string[]) => cs.forEach((c) => popClasses.delete(c)),
+      },
+      setAttribute: () => {},
+    };
+    const elements: Record<string, any> = {
+      'tactical-crosslink-popover': mockPopover,
+      'popover-card-link': { setAttribute: () => {} },
+      'popover-category': { textContent: '' },
+      'popover-time': { textContent: '' },
+      'popover-rate': { textContent: '', style: {} as Record<string, string> },
+      'popover-hud-code': { textContent: '' },
+      'popover-thumb': mockThumb,
+      'popover-title': { textContent: '' },
+      'popover-summary': { textContent: '' },
+      'popover-materials': { textContent: '' },
+      'popover-cta': { textContent: '' },
+    };
+    const fakeAnchor = {
+      getAttribute: (k: string) => (k === 'href' ? '/protocol-01' : null),
+      getBoundingClientRect: () => ({ left: 100, top: 200, width: 80, bottom: 220 }),
+      closest: (sel: string) => (sel === 'a[data-proto="crosslink"]' ? fakeAnchor : null),
+    };
+    const fakeSearchDocs = {
+      ko: [{
+        id: 'PR-01',
+        url: '/protocol-01',
+        category: 'FOOD',
+        categoryName: '[식수·식량]',
+        title: '정수기',
+        summary: '요약',
+        thumbnailUrl: '/images/pr01-outcome-diagram.webp',
+      }, {
+        id: 'PR-02',
+        url: '/protocol-02',
+        category: 'SHELTER',
+        categoryName: '[불·은신처]',
+        title: '불 피우기',
+        summary: '요약',
+        thumbnailUrl: '/images/../bad.webp',
+      }],
+    };
+    const vmCtx: Record<string, any> = {
+      window: {
+        innerWidth: 1280,
+        innerHeight: 800,
+        __SEARCH_DOCS__: fakeSearchDocs,
+        matchMedia: () => ({ matches: false }),
+        addEventListener: () => {},
+      },
+      document: {
+        documentElement: { lang: 'ko', getAttribute: () => 'ko' },
+        getElementById: (id: string) => elements[id] || null,
+        addEventListener: (name: string, fn: (ev: any) => void) => { listeners[name] = fn; },
+      },
+      setTimeout,
+      clearTimeout,
+    };
+    vm.runInNewContext(getCrosslinkRuntimeScript(), vmCtx);
+    // 1) WebP 호버 -> onerror 발생 -> SVG 1회 폴백 -> 재호버 시 깨진 WebP 재요청 안 함
+    listeners.mouseover({ target: fakeAnchor });
+    assert.strictEqual(assignHistory[0], '/images/pr01-outcome-diagram.webp');
+    assert.strictEqual(elements['popover-hud-code'].textContent, 'PR-01');
+    mockThumb.onerror?.call(mockThumb);
+    assert.strictEqual(assignHistory[1], '/svgs/pr01-outcome.svg');
+    // 다른 앵커(PR-02 unsafe path -> SVG 바로 폴백) 후 다시 PR-01 호버
+    const fakeAnchor2: any = {
+      ...fakeAnchor,
+      getAttribute: (k: string) => (k === 'href' ? '/protocol-02' : null),
+      closest: (sel: string) => (sel === 'a[data-proto="crosslink"]' ? fakeAnchor2 : null),
+    };
+    listeners.mouseover({ target: fakeAnchor2 });
+    assert.strictEqual(assignHistory[2], '/svgs/pr02-outcome.svg');
+    listeners.mouseover({ target: fakeAnchor });
+    assert.strictEqual(assignHistory[assignHistory.length - 1], '/svgs/pr01-outcome.svg', '실패 기록이 있는 WebP는 재호버 시 즉시 SVG로 단락되어야 함');
+    // SVG 폴백까지 실패하면 hidden 처리
+    mockThumb.onerror?.call(mockThumb);
+    assert.strictEqual(thumbClasses.has('hidden'), true, 'SVG 폴백까지 실패 시 이미지가 hidden 처리되어야 함');
 
     const searchIndexJs = fs.readFileSync(path.join(PUBLIC_DIR, 'assets', 'search-index.js'), 'utf-8');
     assert.ok(

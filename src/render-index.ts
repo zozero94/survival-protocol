@@ -2,6 +2,7 @@ import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
 import {
   CLIENT_LOCALE_DETECTOR_BODY,
+  LOCALE_OG_CODE,
   getLocalizedPath,
 } from './i18n/locales.ts';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
@@ -25,16 +26,6 @@ import {
   getCrosslinkRuntimeScript,
   getFirebaseRuntimeScript,
 } from './state/index.ts';
-
-const INDEX_OG_LOCALE: Record<SupportedLocale, string> = {
-  ko: 'ko_KR',
-  en: 'en_US',
-  ja: 'ja_JP',
-  es: 'es_ES',
-  de: 'de_DE',
-  pt: 'pt_BR',
-  'zh-TW': 'zh_TW',
-};
 
 /**
  * [Index Page Renderer]
@@ -95,7 +86,7 @@ export function renderIndexPage(
     locale === 'ko'
       ? '재난에서 살아남기, 포스트 아포칼립스, 전쟁 생존, 비상사태 생존법, 도시 재난, 단수 대처, 정전 난방, 생존 교범, 서바이벌 프로토콜, survival protocol, post-apocalypse, emergency preparedness'
       : `${ui.feedHeroHeadline}, ${ui.brandArchive}, survival protocol, emergency preparedness`;
-  const ogLocale = INDEX_OG_LOCALE[locale] || 'ko_KR';
+  const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
 
   return `<!DOCTYPE html>
 <html class="dark" lang="${escapeHtml(locale)}">

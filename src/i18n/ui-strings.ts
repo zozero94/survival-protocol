@@ -372,7 +372,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     allProtocols: 'Protocol Index',
     readingTime: 'Field Action Guide',
     timeRequired: 'Time Required',
-    successRate: 'Survival Rate',
+    successRate: 'Success Rate',
     difficulty: 'Skill Level',
     outputPerHour: 'Output / Hour',
     outcomeTitle: 'Target Outcome',
@@ -438,7 +438,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     footerDesc:
       'Once visited, this web archive is permanently preserved in local browser storage and operates 100% in airplane mode or total global grid blackout.',
     footerLegalNotice:
-      '[Safety Disclaimer & Privacy Notice] This archive is provided for emergency preparedness and educational purposes. Observe fire, toxicity, and local legal safety regulations during practice. Google AdSense third-party advertising cookies, anonymized analytics (GA4/Firebase), and browser local storage are used to maintain free access without collecting personally identifiable information.',
+      '[Safety Disclaimer & Privacy Notice] This archive is provided for emergency preparedness and educational purposes. Observe fire, toxicity, and local legal safety regulations during practice. Google AdSense third-party advertising cookies, anonymized analytics (GA4/Firebase), and browser local storage are used to maintain free access without requiring registration or collecting direct identifiers (name, address, or phone number).',
     sort_latest: 'Latest',
     sort_oldest: 'Oldest',
     sort_views: 'Most Viewed',
@@ -465,7 +465,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     toastUnliked: 'Validation withdrawn.',
     faqSectionTitle: 'Field Troubleshooting & Q&A',
     faqBadgeSchema: 'Field Q&A',
-    faqBadgeStatus: 'Verified Answers',
+    faqBadgeStatus: 'Troubleshooting Included',
     faqHeadline: 'Field Troubleshooting & Contingency Q&A',
     faqSubtext: 'Immediate practical countermeasures for unexpected rain, wind, turbidity, or structural looseness.',
     faqExpandText: '[ + EXPAND ]',
@@ -553,7 +553,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     allProtocols: '教本インデックス',
     readingTime: '実践サバイバルガイド',
     timeRequired: '所要時間',
-    successRate: '生存率/成功率',
+    successRate: '成功率',
     difficulty: '技術難易度',
     outputPerHour: '時間あたり生産量',
     outcomeTitle: '最終完成形',
@@ -800,7 +800,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     footerDesc:
       'Una vez visitada, esta página se conserva permanentemente en el almacenamiento local del navegador y funciona al 100% en modo avión o apagón global.',
     footerLegalNotice:
-      '[Aviso Legal y de Privacidad] Este archivo tiene fines educativos de preparación ante emergencias. Prevenga incendios, quemaduras, intoxicación y lesiones, y respete las leyes locales. Para mantener el acceso gratuito se utilizan cookies publicitarias de Google AdSense, estadísticas anónimas (GA4/Firebase) y almacenamiento local sin recopilar datos personales.',
+      '[Aviso Legal y de Privacidad] Este archivo tiene fines educativos de preparación ante emergencias. Prevenga incendios, quemaduras, intoxicación y lesiones, y respete las leyes locales. Para mantener el acceso gratuito se utilizan cookies publicitarias de Google AdSense, estadísticas anónimas (GA4/Firebase) y almacenamiento local sin exigir registro ni recopilar identificadores directos (nombre, dirección o teléfono).',
     sort_latest: 'Más recientes',
     sort_oldest: 'Más antiguos',
     sort_views: 'Más vistos',
@@ -881,7 +881,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     refSafetyBadge: 'Aviso de Seguridad',
     refSafetySourcesLabel: 'Recursos Oficiales a Consultar Primero en Emergencias',
     refSafetyCommon1: 'Portales oficiales de protección civil y gestión de desastres de su localidad o país',
-    refSafetyCommon2: 'Servicios de emergencia, bomberos y rescate: 911 / 112 / 119',
+    refSafetyCommon2: 'Servicios de emergencia, bomberos y rescate: 911 / 112 / número de emergencia local',
     refSafetyCat_FOOD: 'Higiene del agua y alimentos: Guías de agua potable de la OMS y autoridades sanitarias locales',
     refSafetyCat_SHELTER: 'Seguridad contra incendios y calefacción: Normas oficiales de prevención de incendios y monóxido de carbono',
     refSafetyCat_TOOLS: 'Seguridad con herramientas: Use guantes y gafas protectoras y siga medidas básicas de manejo seguro',
@@ -915,7 +915,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     allProtocols: 'Protokoll-Index',
     readingTime: 'Praxis-Leitfaden',
     timeRequired: 'Dauer',
-    successRate: 'Überlebensrate',
+    successRate: 'Erfolgsquote',
     difficulty: 'Schwierigkeitsgrad',
     outputPerHour: 'Leistung / Stunde',
     outcomeTitle: 'Endergebnis & Zielaufbau',
@@ -981,7 +981,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     footerDesc:
       'Nach dem ersten Aufruf wird diese Seite dauerhaft im lokalen Browser-Speicher gesichert und funktioniert im Flugmodus oder bei Netzausfall zu 100%.',
     footerLegalNotice:
-      '[Sicherheitshinweis & Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne personenbezogene Daten verwendet.',
+      '[Sicherheitshinweis & Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne Registrierung und ohne direkte Identifikationsdaten (Name, Adresse, Telefon) verwendet.',
     sort_latest: 'Neueste',
     sort_oldest: 'Älteste',
     sort_views: 'Meiste Aufrufe',
@@ -1096,7 +1096,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     allProtocols: 'Índice Geral',
     readingTime: 'Guia Prático de Campo',
     timeRequired: 'Tempo Necessário',
-    successRate: 'Taxa de Sobrevivência',
+    successRate: 'Taxa de Sucesso',
     difficulty: 'Dificuldade',
     outputPerHour: 'Produção / Hora',
     outcomeTitle: 'Resultado Final do Objetivo',
@@ -1162,7 +1162,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     footerDesc:
       'Uma vez visitada, esta página é preservada permanentemente no armazenamento local do navegador e funciona 100% em modo avião ou apagão global.',
     footerLegalNotice:
-      '[Aviso de Segurança e Privacidade] Este arquivo destina-se à preparação para emergências e fins educativos. Evite incêndios, queimaduras, intoxicação e ferimentos e respeite as leis locais. Para manter o acesso gratuito, usamos cookies de publicidade do Google AdSense, estatísticas anônimas (GA4/Firebase) e armazenamento local sem coleta de dados pessoais.',
+      '[Aviso de Segurança e Privacidade] Este arquivo destina-se à preparação para emergências e fins educativos. Evite incêndios, queimaduras, intoxicação e ferimentos e respeite as leis locais. Para manter o acesso gratuito, usamos cookies de publicidade do Google AdSense, estatísticas anônimas (GA4/Firebase) e armazenamento local sem exigir cadastro nem coletar identificadores diretos (nome, endereço ou telefone).',
     sort_latest: 'Mais recentes',
     sort_oldest: 'Mais antigos',
     sort_views: 'Mais vistos',
@@ -1277,7 +1277,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     allProtocols: '手冊總目錄',
     readingTime: '實戰現場指南',
     timeRequired: '所需時間',
-    successRate: '生存率/成功率',
+    successRate: '成功率',
     difficulty: '技術難度',
     outputPerHour: '每小時產量',
     outcomeTitle: '最終完成成果',
@@ -1343,7 +1343,7 @@ export const UI_STRINGS: Record<SupportedLocale, UiStrings> = {
     footerDesc:
       '本網頁一旦造訪即永久保存於瀏覽器本地儲存空間，即使處於飛航模式或全球通訊網路中斷狀態下仍可100%運作。',
     footerLegalNotice:
-      '[安全免責與隱私聲明] 本手冊僅供災難應變與教育目的使用，平時演練請遵守用火、防毒、安全規範與當地法規。為維持免費公開服務，本網站使用 Google AdSense 第三方廣告 Cookie、去識別化匿名統計(GA4/Firebase)與本地儲存空間，不收集個人識別資料。',
+      '[安全免責與隱私聲明] 本手冊僅供災難應變與教育目的使用，平時演練請遵守用火、防毒、安全規範與當地法規。為維持免費公開服務，本網站使用 Google AdSense 第三方廣告 Cookie、去識別化匿名統計(GA4/Firebase)與本地儲存空間，不要求註冊亦不收集姓名或電話等直接個人識別資料。',
     sort_latest: '最新發布',
     sort_oldest: '最早發布',
     sort_views: '瀏覽最多',

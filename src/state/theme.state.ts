@@ -53,7 +53,7 @@ export function getThemeRuntimeScript(): string {
       const fallbackMsg = lang === 'ko'
         ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
         : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
+      if (typeof showToast === 'function') showToast(ui.toastThemeSwitched || fallbackMsg);
     }
   `.trim();
 }

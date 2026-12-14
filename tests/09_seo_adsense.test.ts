@@ -8,6 +8,8 @@ import { ProtocolGeneratorService } from '../src/services/protocol-generator.ser
 import { PROTOCOL_FAQS } from '../src/content/protocol-faqs.ts';
 import { renderFaqSection } from '../src/components/index.ts';
 import { escapeJsonForScript, isSafeHref } from '../src/utils/sanitize.util.ts';
+import { getLocaleRuntimeScript } from '../src/state/locale.state.ts';
+import { LOCALE_OG_CODE } from '../src/i18n/locales.ts';
 import worker from '../worker/index.ts';
 
 describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드센스 규격 전수 검증', () => {
@@ -133,6 +135,14 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     const swLangRedir = await worker.fetch(new Request('https://survival-protocol.com/sw.js?lang=en'), { ASSETS: mockAssets });
     assert.strictEqual(swLangRedir.status, 301);
     assert.strictEqual(swLangRedir.headers.get('Location'), '/sw.js');
+
+    const prefixedSwRedir = await worker.fetch(new Request('https://survival-protocol.com/en/sw.js'), { ASSETS: mockAssets });
+    assert.strictEqual(prefixedSwRedir.status, 301);
+    assert.strictEqual(prefixedSwRedir.headers.get('Location'), '/sw.js');
+
+    const prefixedManifestRedir = await worker.fetch(new Request('https://survival-protocol.com/ja/manifest.webmanifest'), { ASSETS: mockAssets });
+    assert.strictEqual(prefixedManifestRedir.status, 301);
+    assert.strictEqual(prefixedManifestRedir.headers.get('Location'), '/manifest.webmanifest');
 
     const doubleSlashRedir = await worker.fetch(new Request('https://survival-protocol.com//en/protocol-01?lang=en'), { ASSETS: mockAssets });
     assert.strictEqual(doubleSlashRedir.status, 301);
@@ -302,16 +312,16 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
   it('전 6개 글로벌 언어 234개 페이지(/en, /ja, /es, /de, /pt, /zh-tw)도 자기참조 canonical, hreflang, 현지화 JSON-LD(inLanguage) 및 사이트맵 등재를 만족해야 한다', () => {
     const sitemap = fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf-8');
-    const localeChecks = [
-      { slug: 'en', hreflang: 'en' },
-      { slug: 'ja', hreflang: 'ja' },
-      { slug: 'es', hreflang: 'es' },
-      { slug: 'de', hreflang: 'de' },
-      { slug: 'pt', hreflang: 'pt' },
-      { slug: 'zh-tw', hreflang: 'zh-Hant' },
+    const localeChecks: Array<{ slug: string; hreflang: string; ogLocale: string }> = [
+      { slug: 'en', hreflang: 'en', ogLocale: LOCALE_OG_CODE.en },
+      { slug: 'ja', hreflang: 'ja', ogLocale: LOCALE_OG_CODE.ja },
+      { slug: 'es', hreflang: 'es', ogLocale: LOCALE_OG_CODE.es },
+      { slug: 'de', hreflang: 'de', ogLocale: LOCALE_OG_CODE.de },
+      { slug: 'pt', hreflang: 'pt', ogLocale: LOCALE_OG_CODE.pt },
+      { slug: 'zh-tw', hreflang: 'zh-Hant', ogLocale: LOCALE_OG_CODE['zh-TW'] },
     ];
 
-    for (const { slug, hreflang } of localeChecks) {
+    for (const { slug, hreflang, ogLocale } of localeChecks) {
       const idxUrl = `https://survival-protocol.com/${slug}`;
       assert.ok(sitemap.includes(`<loc>${idxUrl}</loc>`), `sitemap.xml에 ${idxUrl} 누락`);
       const idxHtml = fs.readFileSync(path.resolve('public', slug, 'index.html'), 'utf-8');
@@ -319,6 +329,18 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
       const idxOgUrl = idxHtml.match(/<meta\s+property="og:url"\s+content="([^"]+)">/);
       assert.strictEqual(idxCanon?.[1], idxUrl, `${slug}/index.html canonical 불일치`);
       assert.strictEqual(idxOgUrl?.[1], idxUrl, `${slug}/index.html og:url 불일치`);
+
+      for (const pol of ['about', 'privacy', 'terms', 'contact']) {
+        const polUrl = `https://survival-protocol.com/${slug}/${pol}`;
+        assert.ok(sitemap.includes(`<loc>${polUrl}</loc>`), `sitemap.xml에 ${polUrl} 누락`);
+        const polHtml = fs.readFileSync(path.resolve('public', slug, `${pol}.html`), 'utf-8');
+        const polCanon = polHtml.match(/<link\s+rel="canonical"\s+href="([^"]+)">/);
+        const polOgUrl = polHtml.match(/<meta\s+property="og:url"\s+content="([^"]+)">/);
+        const polOgLocale = polHtml.match(/<meta\s+property="og:locale"\s+content="([^"]+)">/);
+        assert.strictEqual(polCanon?.[1], polUrl, `${slug}/${pol}.html canonical 불일치`);
+        assert.strictEqual(polOgUrl?.[1], polUrl, `${slug}/${pol}.html og:url 불일치`);
+        assert.strictEqual(polOgLocale?.[1], ogLocale, `${slug}/${pol}.html og:locale 불일치`);
+      }
 
       for (const p of protocols) {
         const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
@@ -336,6 +358,7 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
         const faq = jsonLdBlocks.find((d) => d['@type'] === 'FAQPage');
         assert.strictEqual(howTo?.url, expectedUrl, `${slug}/protocol-${num} HowTo.url 불일치`);
         assert.strictEqual(tech?.inLanguage, hreflang, `${slug}/protocol-${num} TechArticle.inLanguage 불일치`);
+        assert.strictEqual(tech?.publishingPrinciples, `https://survival-protocol.com/${slug}/about`, `${slug}/protocol-${num} TechArticle.publishingPrinciples 현지화 불일치`);
         assert.strictEqual(tech?.mainEntityOfPage?.['@id'], expectedUrl, `${slug}/protocol-${num} TechArticle.@id 불일치`);
         assert.strictEqual(
           tech?.publisher?.logo?.url,
@@ -352,6 +375,20 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     const zh1 = fs.readFileSync(path.resolve('public/zh-tw/protocol-01.html'), 'utf-8');
     assert.ok(/"totalTime"\s*:\s*"P/.test(ja1), 'ja/protocol-01 HowTo totalTime 누락 금지');
     assert.ok(/"totalTime"\s*:\s*"P/.test(zh1), 'zh-tw/protocol-01 HowTo totalTime 누락 금지');
+
+    // buildLocalizedPathClient() VM 실실행 검증 (정책 페이지 포함 7개국어 하위 경로 일관성)
+    const localeScriptCode = getLocaleRuntimeScript();
+    const fnMatch = localeScriptCode.match(/var LOCALE_SLUGS_CLIENT = [\s\S]*?function buildLocalizedPathClient\(targetLocale\)\s*\{[\s\S]*?\n\s{4}\}/);
+    assert.ok(fnMatch, 'locale.state.ts에 buildLocalizedPathClient 정의가 있어야 함');
+    const runBuildPath = (pathname: string, targetLocale: string) => {
+      const ctx: Record<string, any> = {
+        window: { location: { pathname, hash: '' } },
+      };
+      return vm.runInNewContext(`${fnMatch[0]}; buildLocalizedPathClient(${JSON.stringify(targetLocale)});`, ctx);
+    };
+    assert.strictEqual(runBuildPath('/about', 'en'), '/en/about');
+    assert.strictEqual(runBuildPath('/en/privacy', 'ja'), '/ja/privacy');
+    assert.strictEqual(runBuildPath('/zh-tw/terms', 'ko'), '/terms');
   });
 
   it('ads.txt는 구글 공식 AdSense 규격 형식을 만족해야 한다', () => {

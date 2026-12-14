@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg41s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <linearGradient id="wood41s3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <pattern id="grid41s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+    <filter id="shadow41s3" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg41s3)"/>
+  <rect width="400" height="400" fill="url(#grid41s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="10.2" font-weight="bold">FIG. 03 // 나무 덧대기 안착 + 양끝→중앙 고압 결속</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="9">1. 2겹 고무 위에 평평하고 튼튼한 나무 덧대기 배치</text>
+
+  <g filter="url(#shadow41s3)">
+    <rect x="40" y="176" width="320" height="46" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+    <rect x="116" y="164" width="168" height="14" rx="2" fill="#0f766e" stroke="#22d3ee" stroke-width="1.3"/>
+    <rect x="112" y="146" width="176" height="16" rx="2" fill="url(#wood41s3)" stroke="#fde047" stroke-width="1.4"/>
+    <!-- Overlapping tight wraps -->
+    <line x1="124" y1="142" x2="124" y2="226" stroke="#f59e0b" stroke-width="3.5"/>
+    <line x1="138" y1="142" x2="138" y2="226" stroke="#fbbf24" stroke-width="3.5"/>
+    <line x1="152" y1="142" x2="152" y2="226" stroke="#f59e0b" stroke-width="3.5"/>
+    <line x1="166" y1="142" x2="166" y2="226" stroke="#fbbf24" stroke-width="3.5"/>
+    <line x1="234" y1="142" x2="234" y2="226" stroke="#fbbf24" stroke-width="3.5"/>
+    <line x1="248" y1="142" x2="248" y2="226" stroke="#f59e0b" stroke-width="3.5"/>
+    <line x1="262" y1="142" x2="262" y2="226" stroke="#fbbf24" stroke-width="3.5"/>
+    <line x1="276" y1="142" x2="276" y2="226" stroke="#f59e0b" stroke-width="3.5"/>
+    <path d="M 102 122 L 164 122" stroke="#38bdf8" stroke-width="2.5"/>
+    <polygon points="160,118 168,122 160,126" fill="#38bdf8"/>
+    <path d="M 298 122 L 236 122" stroke="#38bdf8" stroke-width="2.5"/>
+    <polygon points="240,118 232,122 240,126" fill="#38bdf8"/>
+  </g>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="9">2. 양쪽 바깥 성한 관에서 중앙으로 겹쳐 꽉 감기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="9">3. 꿈쩍 않을 만큼 조여 균일 압착 단면 완성</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="9.5" font-weight="bold">[핵심] 납작한 나무판이 끈의 힘을 고루 분산 압착</text>
+</svg>

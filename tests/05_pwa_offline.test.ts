@@ -79,7 +79,12 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성, PRECACHE_URLS 디스�
   const match = swCode.match(/const PRECACHE_URLS = (\[[\s\S]*?\]);/);
   assert.ok(match, 'PRECACHE_URLS 배열이 sw.js에 존재해야 함');
   const urls: string[] = JSON.parse(match[1]);
-  assert.ok(urls.length >= 80, `PRECACHE_URLS가 충분히 등록되어야 함 (${urls.length})`);
+  assert.ok(urls.length >= 50, `PRECACHE_URLS에 핵심 경로가 등록되어야 함 (${urls.length})`);
+  assert.equal(
+    urls.some((u) => u.startsWith('/images/')),
+    false,
+    '모바일 초기 대역폭 절감을 위해 호버 WebP(/images/*.webp)는 사전 캐시에서 제외되고 런타임 Cache-First로 처리되어야 함'
+  );
   for (const locRoot of ['/en', '/ja', '/es', '/de', '/pt', '/zh-tw']) {
     assert.ok(urls.includes(locRoot), `PRECACHE_URLS에 외국어 루트 ${locRoot}가 등록되어야 함`);
   }

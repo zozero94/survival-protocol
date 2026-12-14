@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Survival Protocol">
   <meta property="og:title" content="Privacy Policy // Survival Protocol">
   <meta property="og:description" content="Minimal data collection policy, Google AdSense DART cookies and opt-out controls, anonymized GA4/Firebase metrics, browser local storage keys, and international transfers.">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [OFFLINE] Viewing cached emergency preparedness guide
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="Page info" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="Page info" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/en" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">SURVIVAL PROTOCOL</span>
-          <span class="hidden sm:inline">SURVIVAL PROTOCOL // FIELD GUIDE</span>
+          <span class="lg:hidden">PROTOCOL</span>
+          <span class="hidden lg:inline">SURVIVAL PROTOCOL // FIELD GUIDE</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">Policies</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">Policies</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">Privacy Policy</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/en" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/en" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← Back to Index
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -439,25 +441,25 @@
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-emerald-400 px-2.5 py-1">
         <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
-        <span>Privacy Policy & Ad Cookie Notice</span>
+        <span>Privacy Policy &amp; Ad Cookie Notice</span>
       </div>
       <span class="font-mono text-[11px] text-neutral-400">Last Updated: December 14, 2026</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">Privacy Policy</h1>
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">Privacy Policy</h1>
     <p class="font-body text-body-md text-neutral-300 leading-relaxed">Survival Protocol (survival-protocol.com) does not require user accounts or logins and does not collect or sell direct personally identifiable information (PII) such as names, national IDs, or phone numbers. To keep the site free and support advertising, analytics, and comments, third-party cookies and anonymized technical metrics are processed as described below.</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      1. Google AdSense & Third-Party Advertising Cookies (DART)
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      1. Google AdSense &amp; Third-Party Advertising Cookies (DART)
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
       <p>We display ads served by <strong>Google LLC (Google AdSense)</strong> to support hosting and maintenance costs. Third-party vendors, including Google, use <strong>cookies (including DART cookies such as <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code> and <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> to serve ads based on a user's prior visits to this site or other websites.</p>
       <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 text-xs sm:text-sm text-neutral-300 list-disc pl-6">
         <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</li>
         <li><strong>Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising at any time using the settings links below.</li>
-        <li><strong>EEA, UK & Regional Visitors:</strong> Where GDPR or similar consent laws apply, non-personalized defaults and Google consent controls are honored.</li>
+        <li><strong>EEA, UK &amp; Regional Visitors:</strong> Where GDPR or similar consent laws apply, non-personalized defaults and Google consent controls are honored.</li>
       </ul>
 
       <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
@@ -465,7 +467,7 @@
           Manage Google Ad Personalization ↗
         </a>
         <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
-          Google Advertising & Cookie Policy ↗
+          Google Advertising &amp; Cookie Policy ↗
         </a>
         <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
           Opt Out via AboutAds ↗
@@ -475,8 +477,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      2. Anonymized Analytics (GA4) & Realtime Interactions (Firebase)
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      2. Anonymized Analytics (GA4) &amp; Realtime Interactions (Firebase)
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
       <p>To measure guide popularity and support anonymous reader comments, only minimal non-identifying technical data is processed:</p>
@@ -486,7 +488,7 @@
             <tr>
               <th class="p-3">Service / Feature</th>
               <th class="p-3">Data Processed</th>
-              <th class="p-3">Purpose & Retention</th>
+              <th class="p-3">Purpose &amp; Retention</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
@@ -502,7 +504,7 @@
             </tr>
             <tr>
               <td class="p-3 font-bold text-white">Google Translate (GTX) / MyMemory</td>
-              <td class="p-3">Comment text only when a reader clicks "Translate" (sent to Google GTX first, MyMemory fallback)</td>
+              <td class="p-3">Comment text only when a reader clicks &quot;Translate&quot; (sent to Google GTX first, MyMemory fallback)</td>
               <td class="p-3">On-demand 7-language comment translation and session cache</td>
             </tr>
           </tbody>
@@ -512,8 +514,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      3. Browser Local Storage & Offline Cache (PWA) Keys
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      3. Browser Local Storage &amp; Offline Cache (PWA) Keys
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">Without user accounts, your browser stores settings and offline pages locally via <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>, <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code>, and <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>:</p>
     <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
@@ -525,16 +527,16 @@
       <div>• <strong class="text-white">Cache Storage (survival-*)</strong> : Offline HTML pages, SVG/WebP diagrams, search index, and UI localization bundles</div>
     </div>
 
-    <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
+    <div class="no-print bg-[#141414] border border-[#333333] p-4 space-y-3">
       <div class="text-xs font-mono text-neutral-300">Use the controls below to immediately clear locally stored browser data and offline caches (preserving your opt-out preference) or toggle GA4/ad consent.</div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
-          <span>Clear Local Data & Offline Cache Now</span>
+          <span data-purge-label>Clear Local Data &amp; Offline Cache Now</span>
         </button>
         <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-          <span>Toggle Analytics (GA4) & Ad Consent <span data-consent-state class="text-neutral-400"></span></span>
+          <span>Toggle Analytics (GA4) &amp; Ad Consent <span data-consent-state class="text-neutral-400"></span></span>
         </button>
         <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
           localStorage, sessionStorage, and offline Cache Storage cleared for this browser.
@@ -544,8 +546,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      4. International Transfers, User Rights & Contact
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      4. International Transfers, User Rights &amp; Contact
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed text-xs sm:text-sm">
       <p>Static CDN delivery, ads, analytics, and comment translation involve the following infrastructure providers (including transfers outside your country under applicable laws such as GDPR/CCPA):</p>
@@ -554,14 +556,14 @@
           <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
             <tr>
               <th class="p-3">Provider / Region</th>
-              <th class="p-3">Data & Method</th>
-              <th class="p-3">Purpose & Retention</th>
+              <th class="p-3">Data &amp; Method</th>
+              <th class="p-3">Purpose &amp; Retention</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
             <tr>
-              <td class="p-3">Google LLC (US & Global · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Privacy Policy</a>)</td>
-              <td class="p-3">Ad/analytics cookies, anonymized traffic signals, Firebase counters/comments, font & on-demand translation requests (HTTPS)</td>
+              <td class="p-3">Google LLC (US &amp; Global · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Privacy Policy</a>)</td>
+              <td class="p-3">Ad/analytics cookies, anonymized traffic signals, Firebase counters/comments, font &amp; on-demand translation requests (HTTPS)</td>
               <td class="p-3">AdSense ads, GA4 analytics, Firebase RTDB, Google Fonts, primary comment translation until deletion or termination</td>
             </tr>
             <tr>
@@ -583,9 +585,9 @@
         </table>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
-        <div>• <strong>Controlling Transfers & Tracking:</strong> Click "Toggle Analytics (GA4) & Ad Consent" above to opt out of analytics/personalized ads. Comment translation is only transmitted when you click "Translate".</div>
+        <div>• <strong>Controlling Transfers &amp; Tracking:</strong> Click "Toggle Analytics (GA4) &amp; Ad Consent" above to opt out of analytics/personalized ads. Comment translation is only transmitted when you click "Translate".</div>
         <div>• <strong>Site Operator Contact:</strong> <a href="mailto:zozero94@gmail.com" class="text-[#fde68a] underline break-all">zozero94@gmail.com</a></div>
-        <div>• <strong>Comment & Data Deletion Requests:</strong> Comments can be deleted directly on the authoring device using your 4-digit PIN, or you may request removal by emailing above or visiting the <a href="/en/contact" class="text-[#fde68a] underline">Contact page</a>.</div>
+        <div>• <strong>Comment &amp; Data Deletion Requests:</strong> Comments can be deleted directly on the authoring device using your 4-digit PIN, or you may request removal by emailing above or visiting the <a href="/en/contact" class="text-[#fde68a] underline">Contact page</a>.</div>
       </div>
     </div>
   </section>
@@ -710,7 +712,7 @@
   <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
     <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
-      [Safety Disclaimer &amp; Privacy Notice] This archive is provided for emergency preparedness and educational purposes. Observe fire, toxicity, and local legal safety regulations during practice. Google AdSense third-party advertising cookies, anonymized analytics (GA4/Firebase), and browser local storage are used to maintain free access without collecting personally identifiable information.
+      [Safety Disclaimer &amp; Privacy Notice] This archive is provided for emergency preparedness and educational purposes. Observe fire, toxicity, and local legal safety regulations during practice. Google AdSense third-party advertising cookies, anonymized analytics (GA4/Firebase), and browser local storage are used to maintain free access without requiring registration or collecting direct identifiers (name, address, or phone number).
     </p>
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
       <div data-i18n="footerCopyright">
@@ -725,40 +727,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1500,6 +1468,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
     function getEffectiveAnalyticsConsent() {
       var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
@@ -1530,6 +1538,20 @@
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);
           });
         }
+        if (typeof getEffectiveAnalyticsConsent === 'function') {
+          var effectiveAfterPurge = getEffectiveAnalyticsConsent();
+          if (typeof gtag === 'function' && effectiveAfterPurge === 'denied') {
+            gtag('consent', 'update', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          }
+        }
+        if (typeof syncConsentStatusLabel === 'function') {
+          syncConsentStatusLabel();
+        }
         var statusBox = document.getElementById('purgeStatus');
         var purgeBtn = document.getElementById('purgeBtn');
         if (statusBox) {
@@ -1541,7 +1563,15 @@
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
-          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>' + "Local Data Cleared" + '</span>';
+          var doneText = "Local Data Cleared";
+          var labelEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('[data-purge-label]') : null;
+          var iconEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('.material-symbols-outlined') : null;
+          if (labelEl) {
+            labelEl.textContent = doneText;
+            if (iconEl) iconEl.textContent = 'done_all';
+          } else {
+            purgeBtn.textContent = doneText;
+          }
         }
       } catch (e) {
         console.error('Purge error:', e);

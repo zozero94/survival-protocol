@@ -21,7 +21,6 @@ export function getLocaleRuntimeScript(): string {
       var cleanPath = String(rawPath).replace(/\\/index\\.html$/i, '').replace(/\\.html$/i, '') || '/';
       if (cleanPath.length > 1) cleanPath = cleanPath.replace(/\\/+$/, '');
       cleanPath = cleanPath.replace(/^\\/(en|ja|es|de|pt|zh-tw)(?=\\/|$)/i, '') || '/';
-      if (/^\\/(about|privacy|terms|contact)$/i.test(cleanPath)) return cleanPath;
       var targetPath = slug ? (cleanPath === '/' ? '/' + slug : '/' + slug + cleanPath) : cleanPath;
       return targetPath + ((window.location && window.location.hash) || '');
     }
@@ -392,6 +391,15 @@ export function getLocaleRuntimeScript(): string {
       }
     }
 
+    ${getLangSwitcherUxScript()}
+  `.trim();
+}
+
+/**
+ * 7개국어 드롭다운(<details data-lang-switcher>) 외부 클릭 / ESC / 스크롤 닫기 및 링크 쿼리 보존 UX
+ */
+export function getLangSwitcherUxScript(): string {
+  return `
     (function bindLangSwitcherUx() {
       function closeLangDropdowns(restoreFocus) {
         if (typeof document.querySelectorAll !== 'function') return;

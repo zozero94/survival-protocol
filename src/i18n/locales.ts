@@ -58,9 +58,17 @@ export const URL_SLUG_TO_LOCALE: Record<string, SupportedLocale> = {
   'zh-tw': 'zh-TW',
 };
 
-export const NON_KO_LOCALE_SLUGS = ['en', 'ja', 'es', 'de', 'pt', 'zh-tw'] as const;
+export const LOCALE_OG_CODE: Record<SupportedLocale, string> = {
+  ko: 'ko_KR',
+  en: 'en_US',
+  ja: 'ja_JP',
+  es: 'es_ES',
+  de: 'de_DE',
+  pt: 'pt_BR',
+  'zh-TW': 'zh_TW',
+};
 
-export const POLICY_CLEAN_PATHS = new Set(['/about', '/privacy', '/terms', '/contact']);
+export const NON_KO_LOCALE_SLUGS = ['en', 'ja', 'es', 'de', 'pt', 'zh-tw'] as const;
 
 const STATIC_ASSET_EXT_RE = /\.(?:xml|webmanifest|json|svg|png|jpe?g|webp|gif|ico|js|css|txt)$/i;
 const STATIC_ASSET_PREFIX_RE = /^\/(?:images|svgs|assets|icons)\//i;

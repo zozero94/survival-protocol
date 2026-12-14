@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="Survival Protocol（生存手冊）">
   <meta property="og:title" content="關於本站與使用說明 (About) // Survival Protocol（生存手冊）">
   <meta property="og:description" content="Survival Protocol（生存手冊）介紹：網站目的、災難發生時應優先查詢的官方防災機關、離線瀏覽 (PWA) 與錯誤回報管道。">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [離線模式] 目前正在閱讀已儲存的防災生存指南
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="頁面說明" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="頁面說明" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/zh-tw" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">生存手冊</span>
-          <span class="hidden sm:inline">生存手冊・防災應變指南</span>
+          <span class="lg:hidden">生存手冊</span>
+          <span class="hidden lg:inline">生存手冊・防災應變指南</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">網站資訊</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">網站資訊</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">關於本站</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/zh-tw" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/zh-tw" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← 返回目錄
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -447,7 +449,7 @@
     </div>
 
     <div class="space-y-3">
-      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
+      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
         關於本站與使用說明
       </h1>
       <p class="font-body text-body-md text-neutral-300 leading-relaxed max-w-3xl">
@@ -476,7 +478,7 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">1. 網站目的與收錄內容</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">1. 網站目的與收錄內容</h2>
       <span class="font-mono text-[11px] text-neutral-400">日常防災・實用原理</span>
     </div>
 
@@ -507,7 +509,7 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">2. 實際危急時應優先確認的官方安全資訊</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">2. 實際危急時應優先確認的官方安全資訊</h2>
       <span class="font-mono text-[11px] text-[#fde68a]">官方指引優先</span>
     </div>
 
@@ -534,7 +536,7 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">3. 離線閱讀功能與廣告說明</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">3. 離線閱讀功能與廣告說明</h2>
       <span class="font-mono text-[11px] text-neutral-400">PWA・免費開放</span>
     </div>
 
@@ -676,7 +678,7 @@
   <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
     <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
-      [安全免責與隱私聲明] 本手冊僅供災難應變與教育目的使用，平時演練請遵守用火、防毒、安全規範與當地法規。為維持免費公開服務，本網站使用 Google AdSense 第三方廣告 Cookie、去識別化匿名統計(GA4/Firebase)與本地儲存空間，不收集個人識別資料。
+      [安全免責與隱私聲明] 本手冊僅供災難應變與教育目的使用，平時演練請遵守用火、防毒、安全規範與當地法規。為維持免費公開服務，本網站使用 Google AdSense 第三方廣告 Cookie、去識別化匿名統計(GA4/Firebase)與本地儲存空間，不要求註冊亦不收集姓名或電話等直接個人識別資料。
     </p>
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
       <div data-i18n="footerCopyright">
@@ -691,40 +693,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1466,6 +1434,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
   </script>
 </body>

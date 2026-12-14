@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Survival Protocol">
   <meta property="og:title" content="Über diese Seite &amp; Nutzungshinweise (About) // Survival Protocol">
   <meta property="og:description" content="Zweck von Survival Protocol, offizielle Notfallstellen als oberste Priorität, Offline-Nutzung (PWA) und Kontakt für Korrekturen.">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [OFFLINE] Gespeicherter Notfallratgeber im Offline-Modus
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="Seitenhinweis" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="Seitenhinweis" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/de" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">PROTOKOLL</span>
-          <span class="hidden sm:inline">ÜBERLEBENSPROTOKOLL // RATGEBER</span>
+          <span class="lg:hidden">PROTOKOLL</span>
+          <span class="hidden lg:inline">ÜBERLEBENSPROTOKOLL // RATGEBER</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">Info</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">Info</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">Über diese Seite</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/de" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/de" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← Zur Übersicht
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -447,8 +449,8 @@
     </div>
 
     <div class="space-y-3">
-      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
-        Über diese Seite & Nutzungshinweise
+      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
+        Über diese Seite &amp; Nutzungshinweise
       </h1>
       <p class="font-body text-body-md text-neutral-300 leading-relaxed max-w-3xl">
         Survival Protocol ist ein privat betriebener Bildungsratgeber für Strom-, Wasser- und Netzausfälle. Er erklärt praxisnahe Grundlagen mit Alltags- und Naturmaterialien — kostenlos, ohne Registrierung, druckbar und offline speicherbar.
@@ -464,11 +466,11 @@
       <div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
         <div class="font-mono text-[11px] text-neutral-400">Offline-Modus</div>
         <div class="font-mono text-sm font-bold text-white">Automatische Speicherung</div>
-        <p class="text-xs text-neutral-400 leading-relaxed">Einmal aufrufen, auch ohne Netz lesen & drucken</p>
+        <p class="text-xs text-neutral-400 leading-relaxed">Einmal aufrufen, auch ohne Netz lesen &amp; drucken</p>
       </div>
       <div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
         <div class="font-mono text-[11px] text-neutral-400">Korrekturen</div>
-        <div class="font-mono text-sm font-bold text-white">E-Mail & GitHub offen</div>
+        <div class="font-mono text-sm font-bold text-white">E-Mail &amp; GitHub offen</div>
         <p class="text-xs text-neutral-400 leading-relaxed">Fehler oder Sicherheitslücken jederzeit melden</p>
       </div>
     </div>
@@ -476,7 +478,7 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">1. Zweck & Inhalte</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">1. Zweck &amp; Inhalte</h2>
       <span class="font-mono text-[11px] text-neutral-400">Krisenvorsorge · Grundlagen</span>
     </div>
 
@@ -487,19 +489,19 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">Wasser, Nahrung & Vorrat (FOOD)</div>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">Wasser, Nahrung &amp; Vorrat (FOOD)</div>
         <p class="text-xs text-neutral-300 leading-relaxed">Einfache Filtration, Abkochen, Sonnendestillation und Trinkwasserhygiene.</p>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">Feuer, Schutz & Wärme (SHELTER)</div>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">Feuer, Schutz &amp; Wärme (SHELTER)</div>
         <p class="text-xs text-neutral-300 leading-relaxed">Kälteschutz-Isolierung, kleine Notkocher, CO-Belüftung und Brandschutz.</p>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">Werkzeug & Handwerk (TOOLS)</div>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">Werkzeug &amp; Handwerk (TOOLS)</div>
         <p class="text-xs text-neutral-300 leading-relaxed">Behelfsverbindungen, Notfallreparaturen sowie Hand- und Augenschutz.</p>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">Rohstoffe & Erste Hilfe (MATERIALS · MEDICINE)</div>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">Rohstoffe &amp; Erste Hilfe (MATERIALS · MEDICINE)</div>
         <p class="text-xs text-neutral-300 leading-relaxed">Basishygiene, Erstversorgung, Meiden giftiger Pflanzen/Chemikalien und sofortige Arztbehandlung bei schweren Verletzungen.</p>
       </div>
     </div>
@@ -507,7 +509,7 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">2. Offizielle Notfallstellen haben im Ernstfall Vorrang</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">2. Offizielle Notfallstellen haben im Ernstfall Vorrang</h2>
       <span class="font-mono text-[11px] text-[#fde68a]">Behördenhinweise zuerst</span>
     </div>
 
@@ -515,13 +517,13 @@
       <p>Diese Website ist ein allgemeines Bildungsangebot. Befolgen Sie in einer realen Katastrophe oder einem medizinischen Notfall stets zuerst die aktuellen Anweisungen der Behörden Ihres Landes.</p>
 
       <ul class="space-y-2.5 bg-[#141414] border border-[#2d2d2d] p-4 sm:p-5 text-xs sm:text-sm text-neutral-300 list-disc pl-8">
-        <li><strong class="text-white">Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) & regionale Portale</strong> — Offizielle Unwetter-, Stromausfall- und Evakuierungshinweise</li>
+        <li><strong class="text-white">Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK) &amp; regionale Portale</strong> — Offizielle Unwetter-, Stromausfall- und Evakuierungshinweise</li>
         <li><strong class="text-white">Feuerwehr, Forst- und Gesundheitsbehörden</strong> — Vorgaben zu Brandschutz, Kohlenmonoxid, Waldbrand und Infektionsschutz</li>
-        <li><strong class="text-white">Rotes Kreuz / IFRC & Weltgesundheitsorganisation (WHO)</strong> — Erste-Hilfe-Grundlagen und Notfall-Trinkwasserhygiene</li>
+        <li><strong class="text-white">Rotes Kreuz / IFRC &amp; Weltgesundheitsorganisation (WHO)</strong> — Erste-Hilfe-Grundlagen und Notfall-Trinkwasserhygiene</li>
       </ul>
 
       <div class="bg-[#141414] border-l-2 border-[#f59e0b] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-[#fde68a]">Korrekturen & Unabhängigkeitshinweis</h3>
+        <h3 class="font-mono text-xs font-bold text-[#fde68a]">Korrekturen &amp; Unabhängigkeitshinweis</h3>
         <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
           Sollten Sie ungenaue Angaben oder fehlende Sicherheitshinweise entdecken, melden Sie dies über <a href="/de/contact" class="text-[#fde68a] underline">Kontakt</a> oder per E-Mail an <a href="mailto:zozero94@gmail.com" class="text-[#fde68a] underline">zozero94@gmail.com</a>.
         </p>
@@ -534,25 +536,25 @@
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">3. Offline-Lesefunktion & Finanzierung</h2>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">3. Offline-Lesefunktion &amp; Finanzierung</h2>
       <span class="font-mono text-[11px] text-neutral-400">PWA · Kostenloser Zugang</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-white">Offline-Speicherung & Druck (PWA)</h3>
+        <h3 class="font-mono text-xs font-bold text-white">Offline-Speicherung &amp; Druck (PWA)</h3>
         <p class="text-neutral-400 text-xs leading-relaxed">Ein Service Worker speichert Seiten, Diagramme und Suchindex lokal für den Flugmodus sowie den A4/PDF-Druck.</p>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-white">Kostenloser Zugang & Google AdSense</h3>
+        <h3 class="font-mono text-xs font-bold text-white">Kostenloser Zugang &amp; Google AdSense</h3>
         <p class="text-neutral-400 text-xs leading-relaxed">Alle Anleitungen sind kostenlos und ohne Konto lesbar. Zur Deckung von Domain- und Hostingkosten können Google-AdSense-Anzeigen erscheinen.</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#2a2a2a] text-xs font-mono">
       <a href="/de/privacy" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">Datenschutzerklärung ansehen</a>
-      <a href="/de/terms" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">Nutzungsbedingungen & Haftung</a>
-      <a href="/de/contact" class="px-3 py-2 border border-[#4a3b1a] bg-[#221f14] hover:bg-[#302b1b] text-[#fde68a]">Kontakt & Fehler melden</a>
+      <a href="/de/terms" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">Nutzungsbedingungen &amp; Haftung</a>
+      <a href="/de/contact" class="px-3 py-2 border border-[#4a3b1a] bg-[#221f14] hover:bg-[#302b1b] text-[#fde68a]">Kontakt &amp; Fehler melden</a>
     </div>
   </section>
 
@@ -676,7 +678,7 @@
   <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
     <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
-      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne personenbezogene Daten verwendet.
+      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne Registrierung und ohne direkte Identifikationsdaten (Name, Adresse, Telefon) verwendet.
     </p>
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
       <div data-i18n="footerCopyright">
@@ -691,40 +693,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1466,6 +1434,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
   </script>
 </body>

@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="재난에서 살아남기 (SURVIVAL PROTOCOL)">
   <meta property="og:title" content="문의 및 오류 제보 (Contact) // 재난에서 살아남기 (SURVIVAL PROTOCOL)">
   <meta property="og:description" content="생존 가이드 오탈자 및 안전 주의사항 수정 제보, 이메일(zozero94@gmail.com) 및 GitHub Issues 문의 채널, 실제 응급 상황 시 119/112 신고 안내.">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [인터넷 연결 끊김] 저장된 오프라인 화면으로 보는 중입니다
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="페이지 안내" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="페이지 안내" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">생존 교범</span>
-          <span class="hidden sm:inline">생존 교범 · 재난 대비 가이드</span>
+          <span class="lg:hidden">생존 교범</span>
+          <span class="hidden lg:inline">생존 교범 · 재난 대비 가이드</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">문의 및 제보</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">문의 및 제보</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">오류 제보 및 문의</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← 목록으로
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -433,7 +435,7 @@
 
   <!-- 메인 본문 캔버스 -->
   
-<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
@@ -443,7 +445,7 @@
       <span class="font-mono text-[11px] text-neutral-400">이메일 · GitHub 상시 접수</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
       문의 및 오류·안전 제보 채널
     </h1>
     <p class="font-body text-body-md text-neutral-300 leading-relaxed">생존 가이드 본문의 오탈자, 과학적·기술적 오류 정정 요청, 안전 주의사항 보강 제안, 저작권·개인정보 관련 문의를 접수하는 창구입니다.</p>
@@ -463,7 +465,7 @@
           <span class="font-mono text-xs font-bold text-[#fde68a]">이메일 문의</span>
           <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">mail</span>
         </div>
-        <h2 class="font-headline text-headline-md text-white font-bold">전자우편 문의 및 수정 요청</h2>
+        <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">전자우편 문의 및 수정 요청</h2>
         <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">오류 수정 요청, 안전 주의사항 보강 제안, 개인정보 삭제 요청, 광고 및 운영 문의를 이메일로 직접 접수합니다.</p>
         <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
           zozero94@gmail.com
@@ -483,7 +485,7 @@
           <span class="font-mono text-xs font-bold text-emerald-400">GITHUB ISSUES</span>
           <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">terminal</span>
         </div>
-        <h2 class="font-headline text-headline-md text-white font-bold">공개 이슈 & 기술·도면 피드백</h2>
+        <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">공개 이슈 &amp; 기술·도면 피드백</h2>
         <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">프로토콜 본문 수치 검증, 도면 개선 제안, 다국어 번역 교정, PWA 오프라인 버그 제보는 GitHub Issues를 통해 제출하고 처리 현황을 확인할 수 있습니다.</p>
         <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
           https://github.com/zozero94/survival-protocol/issues
@@ -501,7 +503,7 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
       제보 접수 시 포함 권장 사항 및 처리 안내
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
@@ -652,40 +654,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1427,6 +1395,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
   </script>
 </body>

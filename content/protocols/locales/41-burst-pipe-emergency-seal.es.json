@@ -1,0 +1,295 @@
+{
+  "protocolId": "PR-41",
+  "category": "MATERIALS",
+  "title": "Cómo Sellar Temporalmente una Tubería Rota y Evitar Inundaciones",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[CIERRE DE EMERGENCIA EN TUBERÍAS ROTAS: LLAVE GENERAL, DOBLE GOMA Y TABLILLA DE PRESIÓN]",
+  "summary": "Ante cualquier fuga en una tubería doméstica, lo primero y más seguro es cerrar por completo la llave general de paso del medidor de agua en sentido horario y avisar a administración o a un fontanero profesional. Si dispone de cinta de silicona autofundente o una abrazadera metálica comercial para reparación, aplíquela de inmediato. No obstante, cuando una helada o un sismo impiden que llegue un técnico y el chorro amenaza con inundar pisos y provocar cortocircuitos eléctricos, es posible armar un sello temporal de compresión usando un guante de goma grueso o cámara de bicicleta, una tablilla plana de madera rígida y cordel resistente o alambre. Corte primero la presión, seque por completo el metal, aplique doble capa ancha de goma centrada sobre la grieta, presione con la tablilla bien atada y combine con [Barrera Contra Inundaciones](/protocol-35) y [Aislamiento de Ventanas y Salpicaduras](/protocol-38).",
+  "timeRequired": "Unos 10-15 minutos tras cerrar la llave para secar y prensar",
+  "successRate": "91% (cerrando llave general primero, limpiando óxido/agua, usando goma doble ancha, tablilla plana y prueba a 1/4 de paso)",
+  "difficulty": "Básico-Intermedio (Sin electricidad ni herramientas especiales; goma gruesa, tablilla plana y cordel o alambre)",
+  "outputPerHour": "Sello temporal de compresión que frena fugas de agua y protege suelos e instalaciones eléctricas",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Guante de Goma Grueso, Tira de Alfombrilla de Goma o Cámara de Bicicleta Vieja y Tijeras/Cuchillo",
+      "desc": "Los guantes desechables delgados se rasgan al instante bajo presión; elija goma elástica cercana al grosor de una uña para sellar fisuras."
+    },
+    {
+      "id": "mat-02",
+      "name": "1-2 Tablillas Planas y Rígidas de Madera Dura (Trozo de Tabla o Listón Firme)",
+      "desc": "Un listón recto y plano de al menos un palmo reparte la fuerza de las ataduras de manera uniforme en lugar de hundir solo líneas finas."
+    },
+    {
+      "id": "mat-03",
+      "name": "Cordel Trenzado No Elástico, Alambre Flexible o Bandas de Goma Fuerte",
+      "desc": "Reúna cuerda tensa o alambre manejable que no se estire ni rompa al apretar sobre la tablilla; sustitúyalo con [Cuerda de Fibra Silvestre](/protocol-05) si hace falta."
+    },
+    {
+      "id": "mat-04",
+      "name": "Estropajo o Cepillo Áspero, Trapo Seco de Algodón y Cubo o Olla Profunda",
+      "desc": "La humedad y el óxido suelto hacen resbalar la goma; seque por completo el metal y coloque una cubeta debajo sin descuidar el agua segura del [Filtro Natural](/protocol-01)."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Paso 1: Cerrar la Llave General en Sentido Horario y Dejar Seco y Limpio el Metal Roto",
+      "description": "1. **Girar la Llave General del Agua en Sentido Horario Hasta el Tope**: Evite que el chorro empuje el parche cerrando por completo la válvula principal hasta que **el flujo de agua se detenga del todo**.\n2. **Raspar Óxido Suelto y Suciedad un Palmo Alrededor de la Grieta**: Asegure un agarre firme frotando con estropajo áspero o cepillo toda la corrosión floja hasta ver **metal limpio y mate**.\n3. **Secar por Completo Tubo y Entorno con un Trapo Seco**: Impida que una película húmeda haga deslizar la goma secando hasta notar con las yemas **superficie seca sin nada de brillo húmedo**.",
+      "actionNote": "> ¿Por qué fracasa casi siempre envolver cinta o goma sin cerrar primero la llave de paso? Porque la presión del agua que sale sigue empujando desde abajo y abre canales de escape al instante. Solo al cortar el flujo a cero y secar por completo la superficie metálica recupera el caucho su fricción de agarre.",
+      "svgFileName": "pr41-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // CIERRE DE LLAVE + LIMPIEZA Y SECADO TOTAL",
+        "1. Cerrar a tope la llave general en sentido horario",
+        "2. Cepillar óxido suelto 1 palmo alrededor del corte",
+        "3. Secar con trapo hasta dejar metal sin humedad",
+        "[CLAVE] Presión cero y metal seco sostienen la goma"
+      ],
+      "deepDive": {
+        "badge": "VALVE SHUTOFF & SURFACE PREP",
+        "title": "Despresurización a Flujo Cero y Preparación Metálica de Alta Fricción",
+        "text": "Todo sellado provisional falla sobre tubería presurizada. Llevar primero el caudal interno a **cero** y retirar óxido suelto y película de agua con cepillo y paño seco garantiza el coeficiente de agarre necesario antes de prensar.",
+        "fieldSpecs": [
+          {
+            "name": "Llave General Cerrada Junto a Tubería Metálica Seca y Libre de Óxido",
+            "scientificName": "Shutoff Water Meter Valve With Clean Dry Burst Metal Pipe Split",
+            "categoryTag": "Cierre de Llave / Metal Seco",
+            "imageFileName": "id-burst-pipe-shutoff-rust-clean.jpg",
+            "hudCode": "FIG. MAT-41A // MACRO OPTIC",
+            "hudStatus": "VALVE SHUT: DRY CLEAN PIPE",
+            "traits": [
+              {
+                "label": "Llave/Cierre",
+                "value": "**Gire en sentido horario al tope** y confirme parada total del agua."
+              },
+              {
+                "label": "Óxido/Limpieza",
+                "value": "Raspe **un palmo más allá de la grieta** hasta dejar metal desnudo."
+              },
+              {
+                "label": "Secado/Tacto",
+                "value": "Frote con trapo seco hasta **sentir las yemas totalmente secas**."
+              }
+            ],
+            "fieldUse": "Anular el empuje hidráulico y evitar deslizamientos por agua u óxido"
+          }
+        ]
+      },
+      "imageFileName": "pr41-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // CIERRE DE LLAVE + LIMPIEZA Y SECADO TOTAL",
+        "Llave principal del agua girada en sentido horario hasta el tope",
+        "Estropajo raspando óxido suelto y agua alrededor de la fisura",
+        "Detalle en lupa de paño seco dejando el metal totalmente seco",
+        "[CLAVE] Presión cero y superficie seca evitan que el sello patine"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Paso 2: Cortar Goma Gruesa 2 Dedos Más Ancha Que la Grieta y Aplicar 2 Capas Centradas",
+      "description": "1. **Recortar Piezas de Goma Dos Dedos Más Anchas por Todos los Lados**: Bloqueé filtraciones laterales cortando el guante grueso o cámara con **margen de dos falanges fuera de cada extremo** roto.\n2. **Apilar Dos Capas Firmes de Goma Una Sobre Otra**: Evite que los bordes metálicos afilados corten una sola lámina juntando **dos planchas gruesas** como colchón resistente.\n3. **Centrar y Presionar la Doble Goma Sin Arrugas Sobre el Corte**: Mantenga contacto uniforme colocando el centro del parche sobre la rajadura y **oprimiendo con los pulgares** sin pliegues.",
+      "actionNote": "> ¿Por qué conviene cortar dos dedos más ancho y doblar en dos capas en vez de poner una sola vuelta rápida? Los bordes de un tubo reventado actúan como navajas al apretarlos y cortan gomas delgadas. Dos capas gruesas protegen la cara externa del corte mientras el margen amplio obliga a cualquier gota a cruzar un camino largo cerrado.",
+      "svgFileName": "pr41-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // PARCHE DOBLE ANCHO CENTRADO SIN ARRUGAS",
+        "1. Cortar goma 2 dedos más ancha que toda la fisura",
+        "2. Superponer 2 capas para resistir filos metálicos",
+        "3. Centrar apretando con pulgares sin dejar pliegues",
+        "[CLAVE] Margen amplio de 2 capas frena fugas laterales"
+      ],
+      "deepDive": {
+        "badge": "DOUBLE-PLY RUBBER GASKET",
+        "title": "Junta Elástica de Doble Capa y Protección Frente a Filos Metálicos",
+        "text": "Al prensar, los bordes rasgados del metal presionan con fuerza la cara interna. Un **parche doble con margen de dos dedos alrededor** permite que la capa interna selle la hendidura mientras la externa absorbe la presión sin cortarse.",
+        "fieldSpecs": [
+          {
+            "name": "Parche Grueso de Goma en Doble Capa Centrado Sobre Grieta de Tubería Seca",
+            "scientificName": "Double-Ply Thick Rubber Pipe Patch Overlapping Crack Margins",
+            "categoryTag": "Corte Amplio / Sello Doble Capa",
+            "imageFileName": "id-thick-rubber-patch-crack-cover.jpg",
+            "hudCode": "FIG. MAT-41B // MACRO OPTIC",
+            "hudStatus": "SEAL LAYER: 2-PLY RUBBER GASKET",
+            "traits": [
+              {
+                "label": "Margen/Ancho",
+                "value": "**Sobrepase la grieta dos dedos** en todo borde contra goteo lateral."
+              },
+              {
+                "label": "Grosor/Doble",
+                "value": "**Apile dos láminas gruesas** evitando que el filo rasgue el sello."
+              },
+              {
+                "label": "Asiento/Firme",
+                "value": "**Centre plano sin dobleces** directamente encima de la abertura."
+              }
+            ],
+            "fieldUse": "Crear una junta elástica primaria resistente a cortes y filtraciones"
+          }
+        ]
+      },
+      "imageFileName": "pr41-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // PARCHE DOBLE ANCHO CENTRADO SIN ARRUGAS",
+        "Parche doble de goma gruesa cortado con 2 dedos de margen extra",
+        "Presión firme con pulgares centrando las 2 capas sobre la grieta",
+        "Corte transversal mostrando doble junta sellando el borde roto",
+        "[CLAVE] Doble capa amplia cierra grietas afiladas sin deslizarse"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Paso 3: Apoyar Tablilla Plana Encima y Atar Con Cuerda Fuerte Desde los Extremos al Centro",
+      "description": "1. **Colocar una Tablilla Plana de Madera Dura Encima de la Doble Goma**: Impida que la goma se abombe entre vueltas apoyando una **pieza recta y rígida de madera** paralela a toda la fisura.\n2. **Enrollar Cordel o Alambre Medio Solapado Desde Afuera Hacia el Centro**: Fije primero los extremos del parche iniciando en **tubería sana a cada lado y avanzando al medio** vuelta sobre vuelta.\n3. **Tesar el Nudo Final Hasta Que la Tablilla No Ceda al Empujarla**: Evite que la presión mueva el cierre ajustando al máximo hasta sentir la **madera firme e inmóvil al tacto**.",
+      "actionNote": "> ¿Por qué hace falta colocar encima una tablilla de madera rígida en lugar de atar directamente el cordel o alambre sobre la goma? Una cuerda directa solo aprieta finas líneas donde apoya, dejando que el agua empuje la goma hacia afuera entre vuelta y vuelta. La madera plana reparte toda la tensión del cordel como una prensa continua de abrazadera.",
+      "svgFileName": "pr41-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // TABLILLA DE PRESIÓN + ATADO DE BORDES AL CENTRO",
+        "1. Alinear tablilla dura y plana encima de doble goma",
+        "2. Atar solapando fuerte desde tubo sano al centro",
+        "3. Rematar tenso sin juego alguno al empujar madera",
+        "[CLAVE] Tablilla rígida distribuye presión uniforme"
+      ],
+      "deepDive": {
+        "badge": "DISTRIBUTED SPLINT CLAMP",
+        "title": "Geometría de Prensa Con Tablilla Plana y Tensión Convergente",
+        "text": "Atar cuerda sola sobre caucho blando deja huecos sin carga. Una **tablilla sólida del grosor de un pulgar y un palmo de largo** convierte las vueltas de cuerda en una placa continua equivalente a una abrazadera metálica.",
+        "fieldSpecs": [
+          {
+            "name": "Tablilla Rígida Plana Sobre Doble Goma Atada Con Cordel Solapado y Alambre",
+            "scientificName": "Flat Hardwood Splint Over Rubber Patch With Tight Overlapping Cord Binding",
+            "categoryTag": "Prensa Madera / Vuelta Solapada",
+            "imageFileName": "id-wood-splint-pressure-wrap-seal.jpg",
+            "hudCode": "FIG. MAT-41C // MACRO OPTIC",
+            "hudStatus": "CLAMP WRAP: UNIFORM HIGH PRESSURE",
+            "traits": [
+              {
+                "label": "Tablilla/Rígida",
+                "value": "**Apoye madera maciza sin grietas** alineada sobre el parche."
+              },
+              {
+                "label": "Atado/Orden",
+                "value": "**Enrolle medio solapado al centro** partiendo de ambos lados sanos."
+              },
+              {
+                "label": "Firmeza/Tacto",
+                "value": "**Apriete al límite** hasta impedir cualquier balanceo de la madera."
+              }
+            ],
+            "fieldUse": "Convertir tensión de cuerda en compresión continua uniforme"
+          }
+        ]
+      },
+      "imageFileName": "pr41-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // TABLILLA DE PRESIÓN + ATADO DE BORDES AL CENTRO",
+        "Tablilla rígida de madera apoyada plana sobre la goma de 2 capas",
+        "Vueltas solapadas de cuerda y alambre desde extremos al centro",
+        "Corte transversal mostrando presión repartida sin bultos de goma",
+        "[CLAVE] La tablilla mantiene compresión plana en toda la grieta"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Paso 4: Abrir la Llave Solo 1/4 de Vuelta, Comprobar Goteo y Aislar Tomas Eléctricas",
+      "description": "1. **Abrir Despacio la Llave General Apenas un Cuarto de Vuelta**: Prevenga golpes de ariete que expulsen el parche abriendo **solo 1/4 de giro** para mantener presión mínima esencial.\n2. **Vigilar 5 Minutos Con Dedo Seco y Papel Alrededor de Bordes**: Detecte microfugas a tiempo pasando papel seco por **ambas orillas de la goma y tablilla** buscando manchas húmedas.\n3. **Colocar Cubo Recolector Abajo y Cortar Tomas Cercanas**: Prevenga electrocuciones y daños poniendo un **recipiente amplio debajo** y desconectando regletas o enchufes cercanos.",
+      "actionNote": "> ¿Qué ocurre si abre la llave del todo buscando presión normal enseguida? El aire atrapado y el golpe repentino de presión total embisten la junta provisional y abren de golpe un lateral. Mantenga la llave abierta a 1/4 de vuelta o menos y ciérrela mientras no use agua hasta que sustituyan el tramo roto.",
+      "svgFileName": "pr41-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // PASO A 1/4 VUELTA + CUBETA Y AISLAMIENTO ELÉCTRICO",
+        "1. Abrir llave general despacio máximo 1/4 de vuelta",
+        "2. Comprobar bordes 5 min con papel y dedo secos",
+        "3. Poner cubo debajo y aislar enchufes cercanos",
+        "[CLAVE] Presión baja y aviso rápido a fontanero oficial"
+      ],
+      "deepDive": {
+        "badge": "DEPRESSURIZED CHECK & INSULATION",
+        "title": "Operación a Baja Presión (1/4 Giro) y Aislamiento Ante Riesgo Eléctrico",
+        "text": "Un cierre provisional tolera **caudal restringido**, nunca plena presión de red ni golpes de ariete. Limitar la válvula a un cuarto de giro, verificar bordes en seco y proteger tomas eléctricas evita inundaciones y descargas.",
+        "fieldSpecs": [
+          {
+            "name": "Válvula Abierta a 1/4, Tubería Sellada Seca Sobre Cubeta Metálica y Enchufe Aislado",
+            "scientificName": "Quarter-Open Valve Dry Sealed Pipe Above Catch Basin Away From Electrical Outlet",
+            "categoryTag": "Baja Presión / Seguridad Eléctrica",
+            "imageFileName": "id-quarter-valve-leak-check-basin.jpg",
+            "hudCode": "FIG. MAT-41D // MACRO OPTIC",
+            "hudStatus": "CHECK: 1/4 VALVE + BASIN SHIELD",
+            "traits": [
+              {
+                "label": "Paso/Lento",
+                "value": "**Abra máximo 1/4 de vuelta** muy despacio para evitar golpes de agua."
+              },
+              {
+                "label": "Papel/Prueba",
+                "value": "Pase **papel seco por las orillas** cinco minutos buscando humedad."
+              },
+              {
+                "label": "Cubo/Luz",
+                "value": "**Coloque una cubeta debajo** y baje el disyuntor de esa zona."
+              }
+            ],
+            "fieldUse": "Mantener agua esencial segura sin inundaciones ni riesgo eléctrico"
+          }
+        ]
+      },
+      "imageFileName": "pr41-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // PASO A 1/4 VUELTA + CUBETA Y AISLAMIENTO ELÉCTRICO",
+        "Válvula general abierta solo un cuarto de giro a baja presión",
+        "Verificación manual seca encima del cubo ancho bajo el tubo",
+        "Barrera protectora manteniendo seco y aislado el enchufe mural",
+        "[CLAVE] Caudal mínimo a 1/4 y cubeta dan margen seguro de reparación"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Parchear Con Agua Corriendo Cerca de Enchufes y Prohibido Tocar Gas o Caldera Caliente",
+    "description": "Intentar envolver goma o cinta sin cerrar la llave principal lanza el parche en segundos y esparce agua hacia enchufes y regletas del suelo provocando descargas mortales. Además, las tuberías de agua caliente causan quemaduras graves si se manipulan antes de apagar la caldera y dejar que enfríen. Por encima de todo, si rompe una tubería de gas amarilla o naranja o percibe olor a gas, JAMÁS intente sellarla con goma ni accione interruptores o llamas: abra ventanas, evacue a todos fuera de inmediato y llame al 911 / 112 o emergencia de gas.",
+    "consequence": "Electrocución sobre suelo mojado, quemaduras graves por agua hirviendo o explosión mortal en tubería de gas."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué hago si la llave de paso del medidor está oxidada y trabada y no responde administración?",
+      "causeDiagnostic": "El sarro y óxido bloquearon el vástago; forzar en seco puede partir la llave y agravar la rotura.",
+      "resolution": "Nunca palanquee violentamente hasta romper el cuerpo de la válvula. Oscile la manija milímetro a milímetro adelante y atrás con llave inglesa para soltar el óxido antes de cerrarla. Si no cede, **corte enseguida el interruptor eléctrico general**, coloque cubos y arme una [Barrera Contra Inundaciones](/protocol-35) desviando agua hacia desagües mientras llama al servicio de emergencias o compañía de aguas."
+    },
+    {
+      "question": "¿La grieta está justo en un codo curvo de 90 grados donde la tablilla recta no apoya bien?",
+      "causeDiagnostic": "La unión en L carece de cara recta y deja huecos debajo de una tablilla rígida larga.",
+      "resolution": "Haga pequeños cortes en V en el borde del parche de doble goma para que abrace la curva sin arrugas. Coloque dos trozos cortos de madera en las caras rectas antes y después del codo y átelos cruzados en forma de 8 firme alrededor del ángulo. Como aguanta menos presión, abra la llave apenas 1/8 de vuelta, llene reservas para [Purificación y SODIS](/protocol-23) o [Inodoro Seco](/protocol-25) y cierre enseguida."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de Cierre de Válvula, Goma Doble Ancha, Tablilla Rígida y Control a 1/4 de Vuelta",
+    "badge": "TARGET OUTCOME // SELLADO TEMPORAL DE COMPRESIÓN EN TUBERÍA ROTA",
+    "description": "Cerrar primero el suministro, secar óxido y humedad hasta metal limpio, envolver goma doble gruesa dos dedos más ancha bajo tablilla rígida atada del exterior al centro y abrir apenas un cuarto de giro sobre cubo protege pisos y circuitos hasta la sustitución profesional.",
+    "svgFileName": "pr41-outcome.svg",
+    "svgLabels": [
+      "PR-41 SISTEMA // LLAVE CERRADA + GOMA DOBLE + TABLILLA",
+      "FASE 01: CIERRE Y SECADO TOTAL",
+      "Cerrar llave y cepillar óxido seco",
+      "FASE 02: GOMA DOBLE ANCHA",
+      "Margen 2 dedos, doble capa centrada",
+      "FASE 03: PRENSA DE TABLILLA",
+      "Madera plana y atado bordes al centro",
+      "FASE 04: PRUEBA 1/4 DE VUELTA",
+      "Paso bajo, cubeta y toma aislada",
+      "[PRINCIPIO] Metal seco + goma doble + tablilla rígida crean presión uniforme contra fugas"
+    ],
+    "imageFileName": "pr41-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-41 OUTCOME // CIERRE DE LLAVE, GOMA DOBLE Y TABLILLA DE PRESIÓN",
+      "FASE 01: Llave cerrada en sentido horario — metal limpio y seco",
+      "FASE 02: Doble parche ancho — centrado dos dedos más allá de la grieta",
+      "FASE 03: Prensa con tablilla — atado tenso desde los bordes al centro",
+      "FASE 04: Control a 1/4 vuelta — cubeta inferior y enchufes aislados",
+      "[PRINCIPIO] Metal seco con doble goma y madera plana reparte presión pareja contra fugas"
+    ]
+  },
+  "shortsScript": {
+    "hook": "¿Se reventó una tubería y sale agua por toda la casa? ¡Frena la inundación en 15 minutos con cosas de tu hogar!",
+    "body": "¡Ojo! Si huele a gas o se dañó un tubo de gas amarillo, no toques nada, abre ventanas, sal rápido y llama al 911 o 112. En tubos de agua, primero cierra la llave general en sentido horario hasta detener el agua y seca todo el óxido. Segundo, corta goma gruesa de guantes o cámara dos dedos más ancha que la grieta en doble capa centrada. Tercero, pon encima una tablilla de madera rígida y ata cuerda o alambre bien firme de afuera hacia el centro. Por último, abre apenas un cuarto de vuelta con una cubeta abajo y desconecta enchufes cercanos."
+  },
+  "createdAt": "2026-12-14T05:20:53.226Z",
+  "updatedAt": "2026-12-14T05:25:09.234Z",
+  "contentHash": "ead8e80f558666f4"
+}

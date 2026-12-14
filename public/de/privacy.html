@@ -37,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Open Graph & Social Cards -->
+  <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Survival Protocol">
   <meta property="og:title" content="Datenschutzerklärung (Privacy Policy) // Survival Protocol">
   <meta property="og:description" content="Minimale Datenerhebung, Google AdSense DART-Cookies &amp; Opt-out, anonyme GA4/Firebase-Statistik, lokaler Browserspeicher und DSGVO-Hinweise.">
@@ -128,17 +129,17 @@
           },
           fontFamily: {
             "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', "sans-serif"],
+            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
             "label-sm": ["JetBrains Mono", "monospace"],
             "label-md": ["JetBrains Mono", "monospace"],
             "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', "sans-serif"],
+            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
+            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
           },
           fontSize: {
             "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
@@ -159,6 +160,7 @@
       border-radius: 0px !important;
       -webkit-tap-highlight-color: transparent;
     }
+    summary::-webkit-details-marker { display: none; }
     #offline-banner { display: none; }
     html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
@@ -176,7 +178,7 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, div, td, th { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
+      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
       a { color: #000000 !important; text-decoration: underline !important; }
     }
@@ -188,7 +190,7 @@
     ⚡ [OFFLINE] Gespeicherter Notfallratgeber im Offline-Modus
   </div>
   <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="Seitenhinweis" class="w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
+  <aside aria-label="Seitenhinweis" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
     <div class="flex items-center space-x-3">
       <span class="text-emerald-400 font-bold flex items-center gap-1.5">
         <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -203,23 +205,23 @@
   </aside>
 
   <!-- 글로벌 네비게이션 헤더 -->
-  <header class="sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
+  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
       <div class="flex items-center space-x-2 min-w-0">
         <a href="/de" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
           <span aria-hidden="true" class="inline-block w-2 h-2 bg-white"></span>
-          <span class="sm:hidden">PROTOKOLL</span>
-          <span class="hidden sm:inline">ÜBERLEBENSPROTOKOLL // RATGEBER</span>
+          <span class="lg:hidden">PROTOKOLL</span>
+          <span class="hidden lg:inline">ÜBERLEBENSPROTOKOLL // RATGEBER</span>
         </a>
         <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
         <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="text-neutral-400 shrink-0">Richtlinien</span>
-          <span aria-hidden="true">&gt;</span>
+          <span class="hidden sm:inline text-neutral-400 shrink-0">Richtlinien</span>
+          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
           <span class="text-white font-semibold truncate">Datenschutz</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="/de" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
+        <a href="/de" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
           ← Zur Übersicht
         </a>
         <details data-lang-switcher="true" class="no-print relative group">
@@ -439,25 +441,25 @@
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-emerald-400 px-2.5 py-1">
         <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
-        <span>Datenschutz & Cookie-Hinweis</span>
+        <span>Datenschutz &amp; Cookie-Hinweis</span>
       </div>
       <span class="font-mono text-[11px] text-neutral-400">Stand: 14. Dezember 2026</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">Datenschutzerklärung</h1>
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">Datenschutzerklärung</h1>
     <p class="font-body text-body-md text-neutral-300 leading-relaxed">Survival Protocol (survival-protocol.com) erfordert keine Registrierung und erhebt oder verkauft keine direkten personenbezogenen Daten (Name, Adresse, Telefon). Für werbefinanzierten kostenlosen Betrieb, Statistik und Kommentare werden Drittanbieter-Cookies und technische Daten wie folgt verarbeitet.</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      1. Google AdSense & Drittanbieter-Werbecookies (DART)
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      1. Google AdSense &amp; Drittanbieter-Werbecookies (DART)
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
-      <p>Wir binden Anzeigen von <strong>Google LLC (Google AdSense)</strong> zur Kostendeckung ein. Drittanbieter einschließlich Google verwenden <strong>Cookies (z. B. DART-Cookies <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> zur Anzeigenschaltung anhand früherer Besuche.</p>
+      <p>Wir binden Anzeigen von <strong>Google LLC (Google AdSense)</strong> zur Kostendeckung ein. Drittanbieter einschließlich Google verwenden <strong>Cookies (z. B. DART-Cookies <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> zur Anzeigenschaltung anhand früherer Besuche auf dieser Website oder anderen Websites im Internet.</p>
       <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 text-xs sm:text-sm text-neutral-300 list-disc pl-6">
-        <li>Mithilfe dieser Cookies können Google und Partner interessenbezogene Anzeigen schalten.</li>
+        <li>Mithilfe dieser Cookies können Google und Partner interessenbezogene Anzeigen auf Basis Ihrer Besuche auf dieser Website und anderen Websites im Internet schalten.</li>
         <li><strong>Personalisierte Werbung deaktivieren (Opt-out):</strong> Über die folgenden Links können Sie dies jederzeit abschalten.</li>
-        <li><strong>Besucher aus dem EWR & Großbritannien:</strong> Nach DSGVO-Vorgaben gelten standardmäßig Consent-Kontrollen für personalisierte oder nicht-personalisierte Werbung.</li>
+        <li><strong>Besucher aus dem EWR &amp; Großbritannien:</strong> Nach DSGVO-Vorgaben gelten standardmäßig Consent-Kontrollen für personalisierte oder nicht-personalisierte Werbung.</li>
       </ul>
 
       <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
@@ -465,7 +467,7 @@
           Google-Anzeigeneinstellungen öffnen ↗
         </a>
         <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
-          Google-Werbe- & Cookie-Richtlinie ↗
+          Google-Werbe- &amp; Cookie-Richtlinie ↗
         </a>
         <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
           Drittanbieter-Cookies ablehnen (AboutAds) ↗
@@ -475,8 +477,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      2. Anonyme Statistik (GA4) & Echtzeit-Interaktionen (Firebase)
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      2. Anonyme Statistik (GA4) &amp; Echtzeit-Interaktionen (Firebase)
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
       <p>Es werden nur minimale, nicht direkt identifizierende technische Daten verarbeitet:</p>
@@ -512,8 +514,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      3. Lokaler Browserspeicher & Offline-Cache (PWA)
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      3. Lokaler Browserspeicher &amp; Offline-Cache (PWA)
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">Für Einstellungen und Offline-Seiten nutzt Ihr Browser <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>, <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code> und <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>:</p>
     <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
@@ -525,16 +527,16 @@
       <div>• <strong class="text-white">Cache Storage (survival-*)</strong> : Offline-HTML, SVG/WebP-Diagramme, Suchindex und Sprachdateien</div>
     </div>
 
-    <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
+    <div class="no-print bg-[#141414] border border-[#333333] p-4 space-y-3">
       <div class="text-xs font-mono text-neutral-300">Hier können Sie alle lokal gespeicherten Daten und den Offline-Cache sofort löschen (Ihre Ablehnung bleibt erhalten) oder Ihre Einwilligung umschalten:</div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
-          <span>Lokale Daten & Offline-Cache löschen</span>
+          <span data-purge-label>Lokale Daten &amp; Offline-Cache löschen</span>
         </button>
         <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-          <span>GA4- & Werbeeinwilligung umschalten <span data-consent-state class="text-neutral-400"></span></span>
+          <span>GA4- &amp; Werbeeinwilligung umschalten <span data-consent-state class="text-neutral-400"></span></span>
         </button>
         <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
           localStorage, sessionStorage und Offline-Cache wurden gelöscht.
@@ -544,8 +546,8 @@
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      4. Datenübermittlung, Betroffenenrechte & Verantwortlicher
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      4. Datenübermittlung, Betroffenenrechte &amp; Verantwortlicher
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed text-xs sm:text-sm">
       <p>Auslieferung, Werbung, Statistik und Übersetzung erfolgen über folgende Dienstleister (einschließlich Übermittlung in Drittländer gemäß DSGVO):</p>
@@ -554,20 +556,20 @@
           <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
             <tr>
               <th class="p-3">Anbieter</th>
-              <th class="p-3">Daten & Übermittlung</th>
+              <th class="p-3">Daten &amp; Übermittlung</th>
               <th class="p-3">Zweck</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
             <tr>
               <td class="p-3">Google LLC (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Datenschutz</a>)</td>
-              <td class="p-3">Werbe-/Analyse-Cookies, anonyme Signale, Firebase-Daten, Schriftarten & Übersetzung (HTTPS)</td>
+              <td class="p-3">Werbe-/Analyse-Cookies, anonyme Signale, Firebase-Daten, Schriftarten &amp; Übersetzung (HTTPS)</td>
               <td class="p-3">AdSense, GA4, Firebase RTDB, Google Fonts, primäre Übersetzung</td>
             </tr>
             <tr>
               <td class="p-3">Cloudflare, Inc. (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Datenschutz</a>)</td>
               <td class="p-3">HTTP-IP-Adresse und Request-Header (HTTPS)</td>
-              <td class="p-3">Statisches Hosting & DDoS-Schutz</td>
+              <td class="p-3">Statisches Hosting &amp; DDoS-Schutz</td>
             </tr>
             <tr>
               <td class="p-3">Tailwind Labs CDN (cdn.tailwindcss.com)</td>
@@ -583,7 +585,7 @@
         </table>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-1.5 text-xs text-neutral-300">
-        <div>• <strong>Kontrolle & Widerruf:</strong> Nutzen Sie oben den Einwilligungs-Schalter, um Statistik und personalisierte Werbung abzulehnen.</div>
+        <div>• <strong>Kontrolle &amp; Widerruf:</strong> Nutzen Sie oben den Einwilligungs-Schalter, um Statistik und personalisierte Werbung abzulehnen.</div>
         <div>• <strong>Kontakt des Betreibers:</strong> <a href="mailto:zozero94@gmail.com" class="text-[#fde68a] underline break-all">zozero94@gmail.com</a></div>
         <div>• <strong>Löschung von Kommentaren:</strong> Mit Ihrer 4-stelligen PIN direkt löschbar oder per E-Mail / <a href="/de/contact" class="text-[#fde68a] underline">Kontaktseite</a>.</div>
       </div>
@@ -710,7 +712,7 @@
   <!-- 하단 법적 면책 고지 및 안내 스트립 (모바일 하단 고정 바 회피용 패딩 pb-20 md:pb-4) -->
   <div class="border-t border-neutral-900 bg-[#050505] px-4 sm:px-8 pt-4 pb-20 md:pb-4 space-y-2">
     <p data-i18n="footerLegalNotice" class="max-w-5xl mx-auto text-neutral-400 text-[10px] leading-relaxed text-center sm:text-left">
-      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne personenbezogene Daten verwendet.
+      [Sicherheitshinweis &amp; Datenschutz] Dieses Archiv dient der Katastrophenvorsorge und Bildungszwecken. Vermeiden Sie bei Übungen Brände, Vergiftungen und Verletzungen und beachten Sie lokale Gesetze. Zur Finanzierung des kostenlosen Zugangs werden Google AdSense-Werbecookies, anonyme Statistiken (GA4/Firebase) und lokaler Speicher ohne Registrierung und ohne direkte Identifikationsdaten (Name, Adresse, Telefon) verwendet.
     </p>
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-neutral-400 text-center sm:text-left pt-1 border-t border-neutral-900/60">
       <div data-i18n="footerCopyright">
@@ -725,40 +727,6 @@
 
   <script src="/assets/ui-strings.js"></script>
   <script>
-    window.__THEME_CONFIG__ = {"dark":{"label":"기본 다크 모드 [다크]","icon":"◐","bodyBg":"bg-black","bodyText":"text-white"},"light":{"label":"재생지 모드 [라이트]","icon":"☼","bodyBg":"bg-[#f4f3ee]","bodyText":"text-black"}};
-
-    function applyTheme(isDark) {
-      const html = document.documentElement;
-      const cfg = window.__THEME_CONFIG__[isDark ? 'dark' : 'light'];
-      const other = window.__THEME_CONFIG__[isDark ? 'light' : 'dark'];
-      
-      if (isDark) {
-        html.classList.add('dark');
-      } else {
-        html.classList.remove('dark');
-      }
-
-      document.body.classList.remove(other.bodyBg, other.bodyText);
-      document.body.classList.add(cfg.bodyBg, cfg.bodyText);
-
-      const isKo = (document.documentElement.getAttribute('lang') || 'ko') === 'ko';
-      const label = document.getElementById('mode-label');
-      const icon = document.getElementById('mode-icon');
-      if (label) label.innerText = isKo ? cfg.label : (isDark ? 'DARK MODE' : 'LIGHT MODE');
-      if (icon) icon.innerText = cfg.icon;
-    }
-
-    function toggleTheme() {
-      const isDark = !document.documentElement.classList.contains('dark');
-      applyTheme(isDark);
-      const lang = document.documentElement.getAttribute('lang') || 'ko';
-      const uiMap = window.__UI_STRINGS__ || {};
-      const ui = uiMap[lang] || {};
-      const fallbackMsg = lang === 'ko'
-        ? (isDark ? '기본 다크 모드로 전환되었습니다.' : '고대비 라이트 모드로 전환되었습니다.')
-        : (isDark ? 'Switched to Dark Mode.' : 'Switched to Light Mode.');
-      showToast(ui.toastThemeSwitched || fallbackMsg);
-    }
     (function () {
       var root = document.documentElement;
       function syncNetwork() {
@@ -1500,6 +1468,46 @@
       });
     }
   })();
+    (function bindLangSwitcherUx() {
+      function closeLangDropdowns(restoreFocus) {
+        if (typeof document.querySelectorAll !== 'function') return;
+        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function(d) {
+          d.removeAttribute('open');
+          if (restoreFocus && typeof d.querySelector === 'function') {
+            var sum = d.querySelector('summary');
+            if (sum && typeof sum.focus === 'function') sum.focus();
+          }
+        });
+      }
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
+        if (link && typeof window.location !== 'undefined') {
+          try {
+            var targetHref = link.getAttribute('href') || '/';
+            var p = new URLSearchParams(window.location.search || '');
+            p.delete('lang');
+            var qs = p.toString();
+            var hash = window.location.hash || '';
+            if (qs || hash) {
+              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
+            }
+          } catch (err) {}
+          return;
+        }
+        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
+          closeLangDropdowns(false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLangDropdowns(true);
+      });
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function() {
+          closeLangDropdowns(false);
+        }, { passive: true });
+      }
+    })();
     
     function getEffectiveAnalyticsConsent() {
       var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
@@ -1530,6 +1538,20 @@
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);
           });
         }
+        if (typeof getEffectiveAnalyticsConsent === 'function') {
+          var effectiveAfterPurge = getEffectiveAnalyticsConsent();
+          if (typeof gtag === 'function' && effectiveAfterPurge === 'denied') {
+            gtag('consent', 'update', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          }
+        }
+        if (typeof syncConsentStatusLabel === 'function') {
+          syncConsentStatusLabel();
+        }
         var statusBox = document.getElementById('purgeStatus');
         var purgeBtn = document.getElementById('purgeBtn');
         if (statusBox) {
@@ -1541,7 +1563,15 @@
         if (purgeBtn) {
           purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
           purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
-          purgeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>' + "Lokale Daten gelöscht" + '</span>';
+          var doneText = "Lokale Daten gelöscht";
+          var labelEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('[data-purge-label]') : null;
+          var iconEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('.material-symbols-outlined') : null;
+          if (labelEl) {
+            labelEl.textContent = doneText;
+            if (iconEl) iconEl.textContent = 'done_all';
+          } else {
+            purgeBtn.textContent = doneText;
+          }
         }
       } catch (e) {
         console.error('Purge error:', e);

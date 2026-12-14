@@ -1,5 +1,6 @@
 import type { SupportedLocale } from './i18n/locales.ts';
 import { getLocalizedPath } from './i18n/locales.ts';
+import { escapeHtml } from './utils/sanitize.util.ts';
 
 export type PolicyPageKey = 'about' | 'privacy' | 'terms' | 'contact';
 
@@ -259,7 +260,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       ],
       sec3Title: '3. 브라우저 로컬 저장소 및 오프라인 캐시(PWA) 목록',
       sec3IntroHtml:
-        '본 사이트는 회원가입 정보를 수집하지 않으며, 오프라인 열람과 기본 기능 유지를 위해 브라우저의 <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>, <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>를 사용합니다(제3자 광고·통계 쿠키는 위 2항의 동의 설정을 따릅니다). 실제 저장되는 로컬 데이터 키는 아래와 같습니다.',
+        '본 사이트는 회원가입 정보를 수집하지 않으며, 오프라인 열람과 기본 기능 유지를 위해 브라우저의 <code class="px-1 bg-[#121212] border border-[#333333]">localStorage</code>, <code class="px-1 bg-[#121212] border border-[#333333]">sessionStorage</code> 및 <code class="px-1 bg-[#121212] border border-[#333333]">Cache Storage</code>를 사용합니다(제3자 광고·통계 쿠키는 위 1항 및 아래 3항의 동의 설정을 따릅니다). 실제 저장되는 로컬 데이터 키는 아래와 같습니다.',
       localKeysHtml: [
         '• <strong class="text-white">ps_feed_metrics_v1</strong> : 메인 피드 정렬 성능 향상을 위한 조회·좋아요·댓글 수 단기 캐시 (5분)',
         '• <strong class="text-white">ps_view_* / ps_liked_*</strong> : 24시간 내 조회수 중복 방지 타임스탬프 및 "생존 확인(좋아요)" 상태 기록',
@@ -402,7 +403,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       topBadge: 'Offline Reading Ready · Emergency Preparedness Guide',
       topFreeTag: 'Free Educational Guide',
       topBackAll: '← All Guides',
-      headerMobileBrand: 'SURVIVAL PROTOCOL',
+      headerMobileBrand: 'PROTOCOL',
       headerDesktopBrand: 'SURVIVAL PROTOCOL // FIELD GUIDE',
       headerBackList: '← Back to Index',
       consentDenied: '(Current: Denied)',
@@ -476,7 +477,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       sec1BulletsHtml: [
         'Google\'s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.',
         '<strong>Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising at any time using the settings links below.',
-        '<strong>EEA, UK & Regional Visitors:</strong> Where GDPR or similar consent laws apply, non-personalized defaults and Google consent controls are honored.',
+        '<strong>EEA, UK &amp; Regional Visitors:</strong> Where GDPR or similar consent laws apply, non-personalized defaults and Google consent controls are honored.',
       ],
       btnAdsSettings: 'Manage Google Ad Personalization ↗',
       btnAdsPolicy: 'Google Advertising & Cookie Policy ↗',
@@ -512,8 +513,8 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       sec4Headers: ['Provider / Region', 'Data & Method', 'Purpose & Retention'],
       sec4RowsHtml: [
         [
-          'Google LLC (US & Global · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Privacy Policy</a>)',
-          'Ad/analytics cookies, anonymized traffic signals, Firebase counters/comments, font & on-demand translation requests (HTTPS)',
+          'Google LLC (US &amp; Global · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Privacy Policy</a>)',
+          'Ad/analytics cookies, anonymized traffic signals, Firebase counters/comments, font &amp; on-demand translation requests (HTTPS)',
           'AdSense ads, GA4 analytics, Firebase RTDB, Google Fonts, primary comment translation until deletion or termination',
         ],
         [
@@ -533,9 +534,9 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         ],
       ],
       sec4FooterHtml: (contactHref) => [
-        '• <strong>Controlling Transfers & Tracking:</strong> Click "Toggle Analytics (GA4) & Ad Consent" above to opt out of analytics/personalized ads. Comment translation is only transmitted when you click "Translate".',
+        '• <strong>Controlling Transfers &amp; Tracking:</strong> Click "Toggle Analytics (GA4) &amp; Ad Consent" above to opt out of analytics/personalized ads. Comment translation is only transmitted when you click "Translate".',
         `• <strong>Site Operator Contact:</strong> <a href="mailto:${CONTACT_EMAIL}" class="text-[#fde68a] underline break-all">${CONTACT_EMAIL}</a>`,
-        `• <strong>Comment & Data Deletion Requests:</strong> Comments can be deleted directly on the authoring device using your 4-digit PIN, or you may request removal by emailing above or visiting the <a href="${contactHref}" class="text-[#fde68a] underline">Contact page</a>.`,
+        `• <strong>Comment &amp; Data Deletion Requests:</strong> Comments can be deleted directly on the authoring device using your 4-digit PIN, or you may request removal by emailing above or visiting the <a href="${contactHref}" class="text-[#fde68a] underline">Contact page</a>.`,
       ],
     },
     terms: {
@@ -554,8 +555,8 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'In real emergencies involving severe trauma, bleeding, breathing difficulty, poisoning, high fever, or infection, <strong>call 911, 112, 999, 119, or your local emergency dispatch immediately</strong> before attempting self-care.',
       sec3Title: '3. Practice Safety & Legal Compliance',
       sec3BulletsHtml: [
-        '<strong class="text-white">Fire, Burns & Carbon Monoxide:</strong> Open flames, charcoal kilns, and improvised stoves carry serious fire and suffocation risks. Practice only in permitted outdoor areas with ventilation and extinguishing gear ready.',
-        '<strong class="text-white">Wild Plants, Mushrooms & Water Safety:</strong> Misidentifying toxic plants or improperly disinfecting water can cause severe poisoning or waterborne illness.',
+        '<strong class="text-white">Fire, Burns &amp; Carbon Monoxide:</strong> Open flames, charcoal kilns, and improvised stoves carry serious fire and suffocation risks. Practice only in permitted outdoor areas with ventilation and extinguishing gear ready.',
+        '<strong class="text-white">Wild Plants, Mushrooms &amp; Water Safety:</strong> Misidentifying toxic plants or improperly disinfecting water can cause severe poisoning or waterborne illness.',
         '<strong class="text-white">Compliance with Local Laws:</strong> Users must follow all local forestry, open-fire, wildlife, fishing, and public safety statutes during any outdoor practice and bear sole legal responsibility for their actions.',
       ],
       sec4Title: '4. No Warranty & Limitation of Liability',
@@ -663,7 +664,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       sec1P1Html:
         '平時および通常の災害時には、市販の防災用品と公的機関の避難指示に従うことが最も安全で確実です。本サイトは<strong>市販の防災グッズや公的支援が利用できる場合はそれを最優先する</strong>ことを前提とし、物資や通信が一時的に途絶えた状況に備える基礎知識の参考用として作成されています。',
       sec1P2:
-        '難解な専門用語を避け、手順・図解・トラブル対応Q&amp;A・致命的なミスの注意点をセットで掲載しています。',
+        '難解な専門用語を避け、手順・図解・トラブル対応Q&A・致命的なミスの注意点をセットで掲載しています。',
       topics: [
         { title: '水・食料・保存 (FOOD)', desc: '簡易ろ過、煮沸消毒、太陽熱蒸留、飲料水の衛生管理など水系感染症予防を中心とします。' },
         { title: '火・シェルター・保温 (SHELTER)', desc: '低体温症を防ぐ断熱構造、小型炉の運用、一酸化炭素換気、火災・山林火災防止を扱います。' },
@@ -704,7 +705,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'Survival Protocol（survival-protocol.com）は会員登録やログインを必要とせず、氏名・住所・電話番号などの直接的な個人識別情報(PII)を収集・販売しません。無料公開の維持および統計・コメント機能提供のため、第三者広告Cookieと匿名技術データを取り扱う内容を以下に開示します。',
       sec1Title: '1. Google AdSense および第三者広告Cookie（DART Cookie）について',
       sec1P1Html:
-        '当サイトは運営・ホスティング費用を賄うため、第三者配信事業者である <strong>Google LLC (Google AdSense)</strong> の広告を掲載しています。Googleを含む第三者配信事業者は、利用者の過去の本サイトまたは他サイトへのアクセス履歴に基づき適切な広告を配信するため <strong>Cookie（DART Cookie等、例: <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>）</strong> を使用する場合があります。',
+        '本サイトは運営・ホスティング費用を賄うため、第三者配信事業者である <strong>Google LLC (Google AdSense)</strong> の広告を掲載しています。Googleを含む第三者配信事業者は、利用者の過去の本サイトまたは他サイトへのアクセス履歴に基づき適切な広告を配信するため <strong>Cookie（DART Cookie等、例: <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>）</strong> を使用する場合があります。',
       sec1BulletsHtml: [
         '広告Cookieの使用により、Googleおよびそのパートナーは本サイトや他のサイトへのアクセス情報に基づいたパーソナライズ広告を表示できます。',
         '<strong>パーソナライズ広告の無効化(オプトアウト):</strong> 利用者は下記リンクからいつでも広告のカスタマイズを無効にできます。',
@@ -773,15 +774,15 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
     terms: {
       badge: '利用規約・安全免責事項',
       updated: '改定日: 2026年12月14日',
-      h1: '災害対策教育および野戦安全免責事項',
+      h1: '防災教育および安全免責事項',
       intro:
         'Survival Protocol（survival-protocol.com）を閲覧またはオフライン保存して利用される場合、以下の規約および免責基準に同意したものとみなします。',
       sec1Title: '1. 教育目的および広告による無料公開方針',
       sec1BodyHtml:
-        '当サイトの全コンテンツは停電・断水・自然災害等の非常時に備える<strong>公益的教育・参考目的</strong>で作成されています。閲覧やオフライン保存に料金はかかりませんが、サーバー・ドメイン維持費を賄うためGoogle AdSense等の第三者広告が表示される場合があります。',
+        '本サイトの全コンテンツは停電・断水・自然災害等の非常時に備える<strong>公益的教育・参考目的</strong>で作成されています。閲覧やオフライン保存に料金はかかりませんが、サーバー・ドメイン維持費を賄うためGoogle AdSense等の第三者広告が表示される場合があります。',
       sec2Title: '2. 医療診断・救急機関の代替不可について',
       sec2P1Html:
-        '当サイトの医薬・衛生・応急手当に関する案内は、<strong>医師の診断・治療または119番等の専門救急医療体制を代替するものではありません。</strong>',
+        '本サイトの医薬・衛生・応急手当に関する案内は、<strong>医師の診断・治療または119番等の専門救急医療体制を代替するものではありません。</strong>',
       sec2P2Html:
         '実際の災害や事故で重傷・出血・呼吸困難・中毒・高熱などが生じた場合は、自己処置を試みる前に<strong>直ちに119（警察は110、海外は911/112）などの公的緊急機関へ通報</strong>してください。',
       sec3Title: '3. 平時の実習安全ルールおよび法令遵守義務',
@@ -792,7 +793,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       ],
       sec4Title: '4. 無保証原則および責任の制限',
       sec4Body:
-        '当サイトの情報は一般的な工学・生活原理に基づき「現状のまま」提供されます。気象条件・資材状態・技能により結果は異なるため特定の生存や成功を法的に保証するものではなく、利用により生じた損害・事故について運営者は一切の責任を負いません。',
+        '本サイトの情報は一般的な工学・生活原理に基づき「現状のまま」提供されます。気象条件・資材状態・技能により結果は異なるため特定の生存や成功を法的に保証するものではなく、利用により生じた損害・事故について運営者は一切の責任を負いません。',
       sec5Title: '5. 利用範囲および内容の改定',
       sec5Body:
         '掲載テキスト・図面は個人学習および防災準備のための閲覧・オフライン保存・家庭内印刷に自由にご利用いただけます。商用再配布については事前に下記メールへご相談ください。誤りや安全基準の変更があれば確認次第随時修正します。',
@@ -1014,7 +1015,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       sec2P1Html:
         'Estas guías de higiene o primeros auxilios <strong>no sustituyen diagnósticos médicos ni servicios profesionales de emergencia</strong>.',
       sec2P2Html:
-        'Ante traumatismos graves, hemorragias, dificultad respiratoria o intoxicación, <strong>llame de inmediato al 911 / 112 / 119</strong> o servicios locales de emergencia.',
+        'Ante traumatismos graves, hemorragias, dificultad respiratoria o intoxicación, <strong>llame de inmediato al 911 / 112</strong> o al número local de emergencia.',
       sec3Title: '3. Práctica segura y cumplimiento legal',
       sec3BulletsHtml: [
         '<strong class="text-white">Prevención de incendios y CO:</strong> Practique solo en espacios autorizados y bien ventilados con medios de extinción.',
@@ -1037,7 +1038,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'Canal para reportar erratas, correcciones técnicas, mejoras de seguridad, solicitudes de privacidad o dudas generales.',
       emergencyTitle: 'En caso de emergencia real',
       emergencyBodyHtml:
-        'Este contacto es solo para mantenimiento web, NO es un servicio de rescate. En emergencias reales llame al <strong>911 / 112 / 119</strong>.',
+        'Este contacto es solo para mantenimiento web, NO es un servicio de rescate. En emergencias reales llame al <strong>911 / 112</strong> o al número de emergencia local.',
       emailTag: 'CORREO',
       emailTitle: 'Contacto por correo electrónico',
       emailDesc: 'Envíe correcciones, sugerencias de seguridad o solicitudes de eliminación directamente por email.',
@@ -1165,11 +1166,11 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'Survival Protocol (survival-protocol.com) erfordert keine Registrierung und erhebt oder verkauft keine direkten personenbezogenen Daten (Name, Adresse, Telefon). Für werbefinanzierten kostenlosen Betrieb, Statistik und Kommentare werden Drittanbieter-Cookies und technische Daten wie folgt verarbeitet.',
       sec1Title: '1. Google AdSense & Drittanbieter-Werbecookies (DART)',
       sec1P1Html:
-        'Wir binden Anzeigen von <strong>Google LLC (Google AdSense)</strong> zur Kostendeckung ein. Drittanbieter einschließlich Google verwenden <strong>Cookies (z. B. DART-Cookies <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> zur Anzeigenschaltung anhand früherer Besuche.',
+        'Wir binden Anzeigen von <strong>Google LLC (Google AdSense)</strong> zur Kostendeckung ein. Drittanbieter einschließlich Google verwenden <strong>Cookies (z. B. DART-Cookies <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code>, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> zur Anzeigenschaltung anhand früherer Besuche auf dieser Website oder anderen Websites im Internet.',
       sec1BulletsHtml: [
-        'Mithilfe dieser Cookies können Google und Partner interessenbezogene Anzeigen schalten.',
+        'Mithilfe dieser Cookies können Google und Partner interessenbezogene Anzeigen auf Basis Ihrer Besuche auf dieser Website und anderen Websites im Internet schalten.',
         '<strong>Personalisierte Werbung deaktivieren (Opt-out):</strong> Über die folgenden Links können Sie dies jederzeit abschalten.',
-        '<strong>Besucher aus dem EWR & Großbritannien:</strong> Nach DSGVO-Vorgaben gelten standardmäßig Consent-Kontrollen für personalisierte oder nicht-personalisierte Werbung.',
+        '<strong>Besucher aus dem EWR &amp; Großbritannien:</strong> Nach DSGVO-Vorgaben gelten standardmäßig Consent-Kontrollen für personalisierte oder nicht-personalisierte Werbung.',
       ],
       btnAdsSettings: 'Google-Anzeigeneinstellungen öffnen ↗',
       btnAdsPolicy: 'Google-Werbe- & Cookie-Richtlinie ↗',
@@ -1205,13 +1206,13 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       sec4RowsHtml: [
         [
           'Google LLC (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Datenschutz</a>)',
-          'Werbe-/Analyse-Cookies, anonyme Signale, Firebase-Daten, Schriftarten & Übersetzung (HTTPS)',
+          'Werbe-/Analyse-Cookies, anonyme Signale, Firebase-Daten, Schriftarten &amp; Übersetzung (HTTPS)',
           'AdSense, GA4, Firebase RTDB, Google Fonts, primäre Übersetzung',
         ],
         [
           'Cloudflare, Inc. (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Datenschutz</a>)',
           'HTTP-IP-Adresse und Request-Header (HTTPS)',
-          'Statisches Hosting & DDoS-Schutz',
+          'Statisches Hosting &amp; DDoS-Schutz',
         ],
         [
           'Tailwind Labs CDN (cdn.tailwindcss.com)',
@@ -1225,7 +1226,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         ],
       ],
       sec4FooterHtml: (contactHref) => [
-        '• <strong>Kontrolle & Widerruf:</strong> Nutzen Sie oben den Einwilligungs-Schalter, um Statistik und personalisierte Werbung abzulehnen.',
+        '• <strong>Kontrolle &amp; Widerruf:</strong> Nutzen Sie oben den Einwilligungs-Schalter, um Statistik und personalisierte Werbung abzulehnen.',
         `• <strong>Kontakt des Betreibers:</strong> <a href="mailto:${CONTACT_EMAIL}" class="text-[#fde68a] underline break-all">${CONTACT_EMAIL}</a>`,
         `• <strong>Löschung von Kommentaren:</strong> Mit Ihrer 4-stelligen PIN direkt löschbar oder per E-Mail / <a href="${contactHref}" class="text-[#fde68a] underline">Kontaktseite</a>.`,
       ],
@@ -1246,8 +1247,8 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'Bei schweren Verletzungen, starken Blutungen, Atemnot, Vergiftung oder Infektionen <strong>wählen Sie sofort 112 / 110 / 911</strong> oder den örtlichen Notruf.',
       sec3Title: '3. Übungssicherheit & Rechtsvorschriften',
       sec3BulletsHtml: [
-        '<strong class="text-white">Brand- & CO-Schutz:</strong> Offenes Feuer und Verbrennung nur im erlaubten Freien mit ausreichender Belüftung und Löschmitteln testen.',
-        '<strong class="text-white">Wildpflanzen & Wasser:</strong> Verwechslung giftiger Pflanzen oder unzureichende Desinfektion kann lebensgefährlich sein.',
+        '<strong class="text-white">Brand- &amp; CO-Schutz:</strong> Offenes Feuer und Verbrennung nur im erlaubten Freien mit ausreichender Belüftung und Löschmitteln testen.',
+        '<strong class="text-white">Wildpflanzen &amp; Wasser:</strong> Verwechslung giftiger Pflanzen oder unzureichende Desinfektion kann lebensgefährlich sein.',
         '<strong class="text-white">Gesetzestreue:</strong> Beachten Sie stets lokale Wald-, Brand-, Naturschutz- und Fischereigesetze; die Verantwortung liegt beim Handelnden.',
       ],
       sec4Title: '4. Keine Gewährleistung & Haftungsausschluss',
@@ -1394,9 +1395,9 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'O Survival Protocol (survival-protocol.com) não exige cadastro e não coleta nem vende dados pessoais identificáveis diretos (nome, telefone ou documento). Para manter o acesso gratuito, cookies de anúncios de terceiros e métricas técnicas anônimas são tratados conforme abaixo.',
       sec1Title: '1. Google AdSense e cookies de publicidade (DART)',
       sec1P1Html:
-        'Exibimos anúncios do <strong>Google LLC (Google AdSense)</strong> para cobrir custos de hospedagem. Fornecedores terceiros, incluindo o Google, utilizam <strong>cookies (como DART, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code> e <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> com base em visitas anteriores.',
+        'Exibimos anúncios do <strong>Google LLC (Google AdSense)</strong> para cobrir custos de hospedagem. Fornecedores terceiros, incluindo o Google, utilizam <strong>cookies (como DART, <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gads</code> e <code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">_gpi</code>)</strong> com base em visitas anteriores do usuário a este site ou a outros sites na Internet.',
       sec1BulletsHtml: [
-        'Os cookies permitem que o Google e parceiros exibam anúncios baseados em visitas anteriores.',
+        'Os cookies permitem que o Google e parceiros exibam anúncios com base em visitas anteriores a este site e a outros sites na Internet.',
         '<strong>Desativar anúncios personalizados:</strong> Use os links abaixo a qualquer momento.',
         '<strong>Visitantes do EEE, Reino Unido e demais regiões:</strong> Controles de consentimento aplicáveis (GDPR / LGPD) são respeitados.',
       ],
@@ -1562,8 +1563,8 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
       purgeStatusAll:
         '已清除本瀏覽器的所有 localStorage、sessionStorage 與離線 Cache Storage 資料。',
       purgeBtnDone: '本地資料清除完成',
-      consentToastDenied: '已將訪問統計 (GA4) 與個人化廣告設為拒絕 (Denied)。',
-      consentToastGranted: '已將訪問統計 (GA4) 與廣告同意設為允許 (Granted)。',
+      consentToastDenied: '已將流量統計 (GA4) 與個人化廣告設為拒絕 (Denied)。',
+      consentToastGranted: '已將流量統計 (GA4) 與廣告同意設為允許 (Granted)。',
     },
     about: {
       badge: '防災應變生存指南介紹',
@@ -1759,9 +1760,9 @@ export function getPolicyShellText(locale: SupportedLocale = 'ko'): PolicyShellT
 
 export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
   const d = (POLICY_I18N[locale] || POLICY_I18N.ko).about;
-  const privacyHref = getLocalizedPath('/privacy', locale);
-  const termsHref = getLocalizedPath('/terms', locale);
-  const contactHref = getLocalizedPath('/contact', locale);
+  const privacyHref = escapeHtml(getLocalizedPath('/privacy', locale));
+  const termsHref = escapeHtml(getLocalizedPath('/terms', locale));
+  const contactHref = escapeHtml(getLocalizedPath('/contact', locale));
 
   return `
 <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
@@ -1770,19 +1771,19 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-[#fde68a] px-2.5 py-1">
         <span aria-hidden="true" class="w-1.5 h-1.5 bg-emerald-400"></span>
-        <span>${d.badge}</span>
+        <span>${escapeHtml(d.badge)}</span>
       </div>
       <span class="font-mono text-[11px] text-neutral-400">
-        ${d.freeTag}
+        ${escapeHtml(d.freeTag)}
       </span>
     </div>
 
     <div class="space-y-3">
-      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
-        ${d.h1}
+      <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
+        ${escapeHtml(d.h1)}
       </h1>
       <p class="font-body text-body-md text-neutral-300 leading-relaxed max-w-3xl">
-        ${d.intro}
+        ${escapeHtml(d.intro)}
       </p>
     </div>
 
@@ -1790,9 +1791,9 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
       ${d.cards
         .map(
           (c) => `<div class="bg-[#131313] border border-[#2d2d2d] p-3.5 space-y-1">
-        <div class="font-mono text-[11px] text-neutral-400">${c.label}</div>
-        <div class="font-mono text-sm font-bold text-white">${c.title}</div>
-        <p class="text-xs text-neutral-400 leading-relaxed">${c.desc}</p>
+        <div class="font-mono text-[11px] text-neutral-400">${escapeHtml(c.label)}</div>
+        <div class="font-mono text-sm font-bold text-white">${escapeHtml(c.title)}</div>
+        <p class="text-xs text-neutral-400 leading-relaxed">${escapeHtml(c.desc)}</p>
       </div>`
         )
         .join('\n      ')}
@@ -1801,21 +1802,21 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">${d.sec1Title}</h2>
-      <span class="font-mono text-[11px] text-neutral-400">${d.sec1Sub}</span>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">${escapeHtml(d.sec1Title)}</h2>
+      <span class="font-mono text-[11px] text-neutral-400">${escapeHtml(d.sec1Sub)}</span>
     </div>
 
     <div class="space-y-4 font-body text-body-sm text-neutral-300 leading-relaxed">
       <p>${d.sec1P1Html}</p>
-      <p>${d.sec1P2}</p>
+      <p>${escapeHtml(d.sec1P2)}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
       ${d.topics
         .map(
           (t) => `<div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">${t.title}</div>
-        <p class="text-xs text-neutral-300 leading-relaxed">${t.desc}</p>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">${escapeHtml(t.title)}</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">${escapeHtml(t.desc)}</p>
       </div>`
         )
         .join('\n      ')}
@@ -1824,26 +1825,26 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">${d.sec2Title}</h2>
-      <span class="font-mono text-[11px] text-[#fde68a]">${d.sec2Sub}</span>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">${escapeHtml(d.sec2Title)}</h2>
+      <span class="font-mono text-[11px] text-[#fde68a]">${escapeHtml(d.sec2Sub)}</span>
     </div>
 
     <div class="space-y-4 font-body text-body-sm text-neutral-300 leading-relaxed">
-      <p>${d.sec2Intro}</p>
+      <p>${escapeHtml(d.sec2Intro)}</p>
 
       <ul class="space-y-2.5 bg-[#141414] border border-[#2d2d2d] p-4 sm:p-5 text-xs sm:text-sm text-neutral-300 list-disc pl-8">
         ${d.officialLinks
-          .map((item) => `<li><strong class="text-white">${item.org}</strong> — ${item.desc}</li>`)
+          .map((item) => `<li><strong class="text-white">${escapeHtml(item.org)}</strong> — ${escapeHtml(item.desc)}</li>`)
           .join('\n        ')}
       </ul>
 
       <div class="bg-[#141414] border-l-2 border-[#f59e0b] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-[#fde68a]">${d.noticeTitle}</h3>
+        <h3 class="font-mono text-xs font-bold text-[#fde68a]">${escapeHtml(d.noticeTitle)}</h3>
         <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
           ${d.noticeBodyHtml(contactHref)}
         </p>
         <p class="text-xs text-neutral-400 leading-relaxed">
-          ${d.nonAffiliation}
+          ${escapeHtml(d.nonAffiliation)}
         </p>
       </div>
     </div>
@@ -1851,25 +1852,25 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-5">
     <div class="border-b border-[#2d2d2d] pb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-headline text-headline-md text-white font-bold">${d.sec3Title}</h2>
-      <span class="font-mono text-[11px] text-neutral-400">${d.sec3Sub}</span>
+      <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">${escapeHtml(d.sec3Title)}</h2>
+      <span class="font-mono text-[11px] text-neutral-400">${escapeHtml(d.sec3Sub)}</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-white">${d.pwaTitle}</h3>
-        <p class="text-neutral-400 text-xs leading-relaxed">${d.pwaBody}</p>
+        <h3 class="font-mono text-xs font-bold text-white">${escapeHtml(d.pwaTitle)}</h3>
+        <p class="text-neutral-400 text-xs leading-relaxed">${escapeHtml(d.pwaBody)}</p>
       </div>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <h3 class="font-mono text-xs font-bold text-white">${d.adsTitle}</h3>
-        <p class="text-neutral-400 text-xs leading-relaxed">${d.adsBody}</p>
+        <h3 class="font-mono text-xs font-bold text-white">${escapeHtml(d.adsTitle)}</h3>
+        <p class="text-neutral-400 text-xs leading-relaxed">${escapeHtml(d.adsBody)}</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#2a2a2a] text-xs font-mono">
-      <a href="${privacyHref}" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">${d.linkPrivacy}</a>
-      <a href="${termsHref}" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">${d.linkTerms}</a>
-      <a href="${contactHref}" class="px-3 py-2 border border-[#4a3b1a] bg-[#221f14] hover:bg-[#302b1b] text-[#fde68a]">${d.linkContact}</a>
+      <a href="${privacyHref}" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">${escapeHtml(d.linkPrivacy)}</a>
+      <a href="${termsHref}" class="px-3 py-2 border border-[#333333] bg-[#141414] hover:bg-[#222222] text-neutral-200">${escapeHtml(d.linkTerms)}</a>
+      <a href="${contactHref}" class="px-3 py-2 border border-[#4a3b1a] bg-[#221f14] hover:bg-[#302b1b] text-[#fde68a]">${escapeHtml(d.linkContact)}</a>
     </div>
   </section>
 
@@ -1879,7 +1880,7 @@ export function buildAboutMainContent(locale: SupportedLocale = 'ko'): string {
 
 export function buildPrivacyMainContent(locale: SupportedLocale = 'ko'): string {
   const d = (POLICY_I18N[locale] || POLICY_I18N.ko).privacy;
-  const contactHref = getLocalizedPath('/contact', locale);
+  const contactHref = escapeHtml(getLocalizedPath('/contact', locale));
 
   return `
 <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
@@ -1888,18 +1889,18 @@ export function buildPrivacyMainContent(locale: SupportedLocale = 'ko'): string 
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <div class="inline-flex items-center gap-2 font-mono text-[11px] bg-[#141414] border border-[#333333] text-emerald-400 px-2.5 py-1">
         <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
-        <span>${d.badge}</span>
+        <span>${escapeHtml(d.badge)}</span>
       </div>
-      <span class="font-mono text-[11px] text-neutral-400">${d.updated}</span>
+      <span class="font-mono text-[11px] text-neutral-400">${escapeHtml(d.updated)}</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">${d.h1}</h1>
-    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${d.intro}</p>
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">${escapeHtml(d.h1)}</h1>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${escapeHtml(d.intro)}</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      ${d.sec1Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      ${escapeHtml(d.sec1Title)}
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
       <p>${d.sec1P1Html}</p>
@@ -1909,40 +1910,40 @@ export function buildPrivacyMainContent(locale: SupportedLocale = 'ko'): string 
 
       <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
         <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#221f14] border border-[#4a3b1a] text-[#fde68a] hover:bg-[#302b1b]">
-          ${d.btnAdsSettings}
+          ${escapeHtml(d.btnAdsSettings)}
         </a>
         <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
-          ${d.btnAdsPolicy}
+          ${escapeHtml(d.btnAdsPolicy)}
         </a>
         <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#141414] border border-[#333333] text-neutral-200 hover:bg-[#222222]">
-          ${d.btnAboutAds}
+          ${escapeHtml(d.btnAboutAds)}
         </a>
       </div>
     </div>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      ${d.sec2Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      ${escapeHtml(d.sec2Title)}
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed">
-      <p>${d.sec2Intro}</p>
+      <p>${escapeHtml(d.sec2Intro)}</p>
       <div class="overflow-x-auto border border-[#2d2d2d]">
         <table class="w-full text-left text-xs font-mono border-collapse">
           <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
             <tr>
-              <th class="p-3">${d.sec2Headers[0]}</th>
-              <th class="p-3">${d.sec2Headers[1]}</th>
-              <th class="p-3">${d.sec2Headers[2]}</th>
+              <th class="p-3">${escapeHtml(d.sec2Headers[0])}</th>
+              <th class="p-3">${escapeHtml(d.sec2Headers[1])}</th>
+              <th class="p-3">${escapeHtml(d.sec2Headers[2])}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
             ${d.sec2Rows
               .map(
                 (r) => `<tr>
-              <td class="p-3 font-bold text-white">${r[0]}</td>
-              <td class="p-3">${r[1]}</td>
-              <td class="p-3">${r[2]}</td>
+              <td class="p-3 font-bold text-white">${escapeHtml(r[0])}</td>
+              <td class="p-3">${escapeHtml(r[1])}</td>
+              <td class="p-3">${escapeHtml(r[2])}</td>
             </tr>`
               )
               .join('\n            ')}
@@ -1953,45 +1954,45 @@ export function buildPrivacyMainContent(locale: SupportedLocale = 'ko'): string 
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      ${d.sec3Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      ${escapeHtml(d.sec3Title)}
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${d.sec3IntroHtml}</p>
     <div class="overflow-x-auto bg-[#101010] border border-[#2d2d2d] p-4 font-mono text-xs text-neutral-300 space-y-1.5">
       ${d.localKeysHtml.map((k) => `<div>${k}</div>`).join('\n      ')}
     </div>
 
-    <div class="bg-[#141414] border border-[#333333] p-4 space-y-3">
-      <div class="text-xs font-mono text-neutral-300">${d.purgePrompt}</div>
+    <div class="no-print bg-[#141414] border border-[#333333] p-4 space-y-3">
+      <div class="text-xs font-mono text-neutral-300">${escapeHtml(d.purgePrompt)}</div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="purgeBtn" type="button" onclick="executeHardPurge()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-rose-600 bg-[#1a0d0f] hover:bg-rose-950/50 text-rose-400 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
-          <span>${d.purgeBtnLabel}</span>
+          <span data-purge-label>${escapeHtml(d.purgeBtnLabel)}</span>
         </button>
         <button id="analyticsConsentBtn" type="button" onclick="toggleAnalyticsConsent()" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 border border-[#444444] bg-[#1a1a1a] hover:bg-[#242424] text-neutral-200 font-mono text-xs font-bold cursor-pointer">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-          <span>${d.consentBtnLabel} <span data-consent-state class="text-neutral-400"></span></span>
+          <span>${escapeHtml(d.consentBtnLabel)} <span data-consent-state class="text-neutral-400"></span></span>
         </button>
         <div id="purgeStatus" role="status" aria-live="polite" class="hidden font-mono text-xs text-emerald-400">
-          ${d.purgeStatusDefault}
+          ${escapeHtml(d.purgeStatusDefault)}
         </div>
       </div>
     </div>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      ${d.sec4Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      ${escapeHtml(d.sec4Title)}
     </h2>
     <div class="space-y-3 font-body text-body-sm text-neutral-300 leading-relaxed text-xs sm:text-sm">
-      <p>${d.sec4Intro}</p>
+      <p>${escapeHtml(d.sec4Intro)}</p>
       <div class="overflow-x-auto border border-[#2d2d2d]">
         <table class="w-full text-left text-xs font-mono border-collapse">
           <thead class="bg-[#141414] text-neutral-300 border-b border-[#2d2d2d]">
             <tr>
-              <th class="p-3">${d.sec4Headers[0]}</th>
-              <th class="p-3">${d.sec4Headers[1]}</th>
-              <th class="p-3">${d.sec4Headers[2]}</th>
+              <th class="p-3">${escapeHtml(d.sec4Headers[0])}</th>
+              <th class="p-3">${escapeHtml(d.sec4Headers[1])}</th>
+              <th class="p-3">${escapeHtml(d.sec4Headers[2])}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#262626] text-neutral-300 bg-[#101010]">
@@ -2019,34 +2020,35 @@ export function buildPrivacyMainContent(locale: SupportedLocale = 'ko'): string 
 
 export function buildTermsMainContent(locale: SupportedLocale = 'ko'): string {
   const d = (POLICY_I18N[locale] || POLICY_I18N.ko).terms;
+  const safeEmail = escapeHtml(CONTACT_EMAIL);
 
   return `
-<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <span class="font-mono text-[11px] text-[#fde68a] bg-[#221f14] border border-[#4a3b1a] px-2.5 py-1">
-        ${d.badge}
+        ${escapeHtml(d.badge)}
       </span>
-      <span class="font-mono text-[11px] text-neutral-400">${d.updated}</span>
+      <span class="font-mono text-[11px] text-neutral-400">${escapeHtml(d.updated)}</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
-      ${d.h1}
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
+      ${escapeHtml(d.h1)}
     </h1>
-    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${d.intro}</p>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${escapeHtml(d.intro)}</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
-      ${d.sec1Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
+      ${escapeHtml(d.sec1Title)}
     </h2>
     <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${d.sec1BodyHtml}</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
-      ${d.sec2Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
+      ${escapeHtml(d.sec2Title)}
     </h2>
     <div class="bg-[#141414] border-l-2 border-[#E02424] p-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
       <p>${d.sec2P1Html}</p>
@@ -2055,8 +2057,8 @@ export function buildTermsMainContent(locale: SupportedLocale = 'ko'): string {
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
-      ${d.sec3Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
+      ${escapeHtml(d.sec3Title)}
     </h2>
     <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-5">
       ${d.sec3BulletsHtml.map((b) => `<li>${b}</li>`).join('\n      ')}
@@ -2064,19 +2066,19 @@ export function buildTermsMainContent(locale: SupportedLocale = 'ko'): string {
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
-      ${d.sec4Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
+      ${escapeHtml(d.sec4Title)}
     </h2>
-    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${d.sec4Body}</p>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${escapeHtml(d.sec4Body)}</p>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-3">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2">
-      ${d.sec5Title}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2 break-words hyphens-auto">
+      ${escapeHtml(d.sec5Title)}
     </h2>
-    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${d.sec5Body}</p>
+    <p class="font-body text-body-sm text-neutral-300 leading-relaxed">${escapeHtml(d.sec5Body)}</p>
     <p class="font-mono text-xs text-neutral-400 pt-2">
-      ${d.sec5ContactPrefix} <a href="mailto:${CONTACT_EMAIL}" class="text-[#fde68a] underline break-all">${CONTACT_EMAIL}</a>
+      ${escapeHtml(d.sec5ContactPrefix)} <a href="mailto:${safeEmail}" class="text-[#fde68a] underline break-all">${safeEmail}</a>
     </p>
   </section>
 
@@ -2086,26 +2088,29 @@ export function buildTermsMainContent(locale: SupportedLocale = 'ko'): string {
 
 export function buildContactMainContent(locale: SupportedLocale = 'ko'): string {
   const d = (POLICY_I18N[locale] || POLICY_I18N.ko).contact;
+  const safeEmail = escapeHtml(CONTACT_EMAIL);
+  const safeGithubUrl = escapeHtml(GITHUB_ISSUES_URL);
+  const safeSubject = escapeHtml(d.emailSubjectEncoded);
 
   return `
-<main id="main-content" class="max-w-5xl mx-auto w-full px-4 md:px-margin-desktop py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
+<main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-8 sm:space-y-10">
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2d2d2d]">
       <span class="font-mono text-[11px] text-[#fde68a] bg-[#221f14] border border-[#4a3b1a] px-2.5 py-1">
-        ${d.badge}
+        ${escapeHtml(d.badge)}
       </span>
-      <span class="font-mono text-[11px] text-neutral-400">${d.slaTag}</span>
+      <span class="font-mono text-[11px] text-neutral-400">${escapeHtml(d.slaTag)}</span>
     </div>
 
-    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight">
-      ${d.h1}
+    <h1 class="font-headline text-headline-xl text-white font-bold tracking-tight break-words hyphens-auto">
+      ${escapeHtml(d.h1)}
     </h1>
-    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${d.intro}</p>
+    <p class="font-body text-body-md text-neutral-300 leading-relaxed">${escapeHtml(d.intro)}</p>
 
     <div class="bg-[#141414] border-l-2 border-[#E02424] p-4 space-y-1">
       <div class="font-mono text-xs font-bold text-[#ff8888]">
-        ${d.emergencyTitle}
+        ${escapeHtml(d.emergencyTitle)}
       </div>
       <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${d.emergencyBodyHtml}</p>
     </div>
@@ -2115,57 +2120,57 @@ export function buildContactMainContent(locale: SupportedLocale = 'ko'): string 
     <div class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-7 flex flex-col justify-between space-y-5">
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-[#2d2d2d] pb-2.5">
-          <span class="font-mono text-xs font-bold text-[#fde68a]">${d.emailTag}</span>
+          <span class="font-mono text-xs font-bold text-[#fde68a]">${escapeHtml(d.emailTag)}</span>
           <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">mail</span>
         </div>
-        <h2 class="font-headline text-headline-md text-white font-bold">${d.emailTitle}</h2>
-        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${d.emailDesc}</p>
+        <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">${escapeHtml(d.emailTitle)}</h2>
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHtml(d.emailDesc)}</p>
         <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
-          ${CONTACT_EMAIL}
+          ${safeEmail}
         </div>
       </div>
       <a
-        href="mailto:${CONTACT_EMAIL}?subject=${d.emailSubjectEncoded}"
+        href="mailto:${safeEmail}?subject=${safeSubject}"
         class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#221f14] hover:bg-[#302b1b] border border-[#4a3b1a] text-[#fde68a] font-mono text-xs font-bold text-center"
       >
-        <span>${d.emailBtn}</span>
+        <span>${escapeHtml(d.emailBtn)}</span>
       </a>
     </div>
 
     <div class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-7 flex flex-col justify-between space-y-5">
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-[#2d2d2d] pb-2.5">
-          <span class="font-mono text-xs font-bold text-emerald-400">${d.githubTag}</span>
+          <span class="font-mono text-xs font-bold text-emerald-400">${escapeHtml(d.githubTag)}</span>
           <span class="material-symbols-outlined text-neutral-400" aria-hidden="true">terminal</span>
         </div>
-        <h2 class="font-headline text-headline-md text-white font-bold">${d.githubTitle}</h2>
-        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${d.githubDesc}</p>
+        <h2 class="font-headline text-headline-md text-white font-bold break-words hyphens-auto">${escapeHtml(d.githubTitle)}</h2>
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHtml(d.githubDesc)}</p>
         <div class="bg-[#121212] border border-[#2d2d2d] p-3 font-mono text-xs text-neutral-200 break-all">
-          ${GITHUB_ISSUES_URL}
+          ${safeGithubUrl}
         </div>
       </div>
       <a
-        href="${GITHUB_ISSUES_URL}"
+        href="${safeGithubUrl}"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#141414] hover:bg-[#222222] border border-[#333333] text-white font-mono text-xs font-bold text-center"
       >
-        <span>${d.githubBtn}</span>
+        <span>${escapeHtml(d.githubBtn)}</span>
       </a>
     </div>
   </section>
 
   <section class="bg-[#1c1b1b] border border-[#333333] p-5 sm:p-8 space-y-4">
-    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5">
-      ${d.guideTitle}
+    <h2 class="font-headline text-headline-md text-white font-bold border-b border-[#2d2d2d] pb-2.5 break-words hyphens-auto">
+      ${escapeHtml(d.guideTitle)}
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
       <ul class="space-y-2 bg-[#141414] border border-[#2d2d2d] p-4 list-disc pl-6">
         ${d.guideBulletsHtml.map((b) => `<li>${b}</li>`).join('\n        ')}
       </ul>
       <div class="bg-[#141414] border border-[#2d2d2d] p-4 space-y-2">
-        <div class="font-mono text-xs font-bold text-[#fde68a]">${d.processTitle}</div>
-        <p class="text-xs text-neutral-300 leading-relaxed">${d.processBody}</p>
+        <div class="font-mono text-xs font-bold text-[#fde68a]">${escapeHtml(d.processTitle)}</div>
+        <p class="text-xs text-neutral-300 leading-relaxed">${escapeHtml(d.processBody)}</p>
       </div>
     </div>
   </section>
@@ -2173,8 +2178,3 @@ export function buildContactMainContent(locale: SupportedLocale = 'ko'): string 
 </main>
 `;
 }
-
-export const ABOUT_MAIN_CONTENT = buildAboutMainContent('ko');
-export const PRIVACY_MAIN_CONTENT = buildPrivacyMainContent('ko');
-export const TERMS_MAIN_CONTENT = buildTermsMainContent('ko');
-export const CONTACT_MAIN_CONTENT = buildContactMainContent('ko');
