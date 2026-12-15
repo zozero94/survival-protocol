@@ -9,6 +9,7 @@ import {
   validateSafePath,
   parseManifestItems,
   parseCliOptions,
+  encodeWebpWithSharp,
   writeAndOptimizeImage,
   runJobPool,
   main,
@@ -74,7 +75,7 @@ describe('🖼️ [Suite 23: gen:image CLI 입력 검증, 보안 가드, 원자�
     assert.strictEqual(validateSafePath(allowedFile, { kind: 'read', maxBytes: 1024 }), allowedFile);
 
     assert.throws(
-      () => validateSafePath('/Users/kakao/sideproject/blog/primitive-survival/.env', { kind: 'read', allowExternal: true }),
+      () => validateSafePath(path.join(tmpDir, '.env'), { kind: 'read', allowExternal: true }),
       { message: /민감한 경로/ }
     );
     assert.throws(
@@ -203,5 +204,27 @@ describe('🖼️ [Suite 23: gen:image CLI 입력 검증, 보안 가드, 원자�
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it('23-7: encodeWebpWithSharp 폴백은 cwebp 미설치 리모트 환경에서도 리사이징된 유효한 WebP 이미지를 생성해야 한다', async () => {
+    const { default: sharp } = await import('sharp');
+    const srcPng = await sharp({
+      create: { width: 64, height: 64, channels: 4, background: { r: 11, g: 13, b: 16, alpha: 1 } },
+    })
+      .png()
+      .toBuffer();
+
+    const outWebp = path.join(tmpDir, 'fallback.webp');
+    const size = await encodeWebpWithSharp(srcPng, outWebp, 84, 32);
+    assert.ok(size > 12, '출력 WebP 크기는 RIFF 헤더보다 커야 함');
+
+    const written = fs.readFileSync(outWebp);
+    assert.strictEqual(written.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.strictEqual(written.subarray(8, 12).toString('ascii'), 'WEBP');
+
+    const meta = await sharp(written).metadata();
+    assert.strictEqual(meta.format, 'webp');
+    assert.strictEqual(meta.width, 32);
+    assert.strictEqual(meta.height, 32);
   });
 });

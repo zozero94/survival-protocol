@@ -420,6 +420,25 @@ export async function preflightCwebp(): Promise<void> {
   }
 }
 
+export async function encodeWebpWithSharp(
+  buffer: Buffer,
+  outPath: string,
+  quality: number,
+  resize: number
+): Promise<number> {
+  const { default: sharp } = await import('sharp');
+  let pipeline = sharp(buffer);
+  if (resize > 0) {
+    pipeline = pipeline.resize({ width: resize, withoutEnlargement: false });
+  }
+  await pipeline.webp({ quality }).toFile(outPath);
+  const stat = await fs.promises.stat(outPath);
+  if (stat.size === 0) {
+    throw new Error(`sharp WebP 출력 파일이 0바이트입니다: ${outPath}`);
+  }
+  return stat.size;
+}
+
 export async function writeAndOptimizeImage(
   buffer: Buffer,
   mimeType: string,
@@ -476,12 +495,17 @@ export async function writeAndOptimizeImage(
         maxBuffer: CWEBP_MAX_BUFFER_BYTES,
       });
     } catch (err: unknown) {
-      const execErr = err as { stderr?: Buffer | string; signal?: string; message?: string };
-      const stderrText = execErr.stderr ? String(execErr.stderr).trim() : '';
-      const signalText = execErr.signal ? ` (signal=${execErr.signal})` : '';
-      throw new Error(
-        `cwebp 변환 실패${signalText}: ${stderrText || execErr.message || String(err)}`
-      );
+      const execErr = err as { code?: string; stderr?: Buffer | string; signal?: string; message?: string };
+      // 리모트 Linux 컨테이너 등 cwebp 바이너리가 없는 환경에서는 내장 sharp WebP 인코더로 무중단 폴백
+      if (execErr.code === 'ENOENT') {
+        await encodeWebpWithSharp(buffer, tmpOutPath, quality, resize);
+      } else {
+        const stderrText = execErr.stderr ? String(execErr.stderr).trim() : '';
+        const signalText = execErr.signal ? ` (signal=${execErr.signal})` : '';
+        throw new Error(
+          `cwebp 변환 실패${signalText}: ${stderrText || execErr.message || String(err)}`
+        );
+      }
     }
 
     const stat = await fs.promises.stat(tmpOutPath);
