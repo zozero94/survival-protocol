@@ -8,7 +8,7 @@
 
 | 항목 | 설정 값 |
 |---|---|
-| **이름** | `Daily Survival Protocol Publisher` |
+| **이름** | `매일 생존 프로토콜 자동 발행` |
 | **대상 저장소 / 프로젝트** | `survival-protocol` (`zozero94/survival-protocol`, `main` 브랜치) |
 | **실행 모델** | `Gemini Pro` |
 | **환경 셋업** | `.agents/environment.json` 기반 (`npm ci` + `cwebp` 설치 및 `sharp` 내장 WebP 폴백) |
@@ -18,46 +18,49 @@
 
 ---
 
-## 2. Automation Instructions (복사해 붙여넣을 Self-Contained 프롬프트)
+## 2. Automation Instructions (복사해 붙여넣을 Self-Contained 한국어 프롬프트)
 
 ```text
-Execute today's autonomous daily protocol publication for `zozero94/survival-protocol` and deploy cleanly to `origin/main` (which triggers Cloudflare Workers Builds).
+오늘의 `zozero94/survival-protocol` 일일 생존 프로토콜 자율 발행을 수행하고, 모든 검증을 통과하면 `origin/main`에 푸시하여 Cloudflare Workers 자동 배포를 완료하라.
 
-1. Sync cleanly with `origin/main` first:
-   - Run `git status --short` and confirm there are no stale uncommitted edits (if unexpected dirty files remain, report clearly and stop without overwriting unrelated history).
-   - Run `git fetch origin && git checkout main && git pull --ff-only origin main`.
+[응답 언어 필수 규칙]
+- 모든 진행 상황, 실행 요약, 검수 결과, 오류 안내는 반드시 자연스러운 한국어로 보고하라 (명령어·파일 경로·외국어 번역 데이터 제외).
 
-2. Read the workflow specs and next queued topic inside the repo:
+1. `origin/main` 최신 상태 동기화:
+   - 먼저 `git status --short`를 실행해 이전 실행에서 남은 예상치 못한 미커밋 변경이 없는지 확인하라 (오염된 작업 파일이 남아 있으면 임의로 덮어쓰지 말고 한국어로 원인을 보고한 뒤 즉시 중단하라).
+   - `git fetch origin && git checkout main && git pull --ff-only origin main`으로 원격 최신 상태를 반영하라.
+
+2. 저장소 내 발행 스킬·규칙·차기 주제 큐 문서 확인:
+   - `AGENTS.md`
    - `.agents/skills/publish-protocol/SKILL.md`
    - `.agents/skills/survival-multilingual-translator/SKILL.md`
    - `.agents/skills/sync/SKILL.md`
    - `NEXT_TOPIC_PROMPT.md`
 
-3. Idempotency check before generating paid images or files:
-   - Parse the target `PR-XX` number from `NEXT_TOPIC_PROMPT.md`.
-   - Check `content/protocols/` to confirm `{XX}-*.json` does NOT already exist. If it already exists (e.g., duplicate trigger on the same day), do NOT regenerate or overwrite—summarize the status and finish cleanly.
+3. 유료 이미지 생성·파일 수정 전 멱등성 확인:
+   - `NEXT_TOPIC_PROMPT.md`에서 오늘 발행할 대상 `PR-XX` 번호를 확인하라.
+   - `content/protocols/` 디렉터리에 `{XX}-*.json` 파일이 이미 존재하는지 확인하라. 이미 존재하면(같은 날 중복 실행 등) 재생성하거나 덮어쓰지 말고 현재 상태를 한국어로 요약한 뒤 정상 종료하라.
 
-4. Execute the full `publish-protocol` pipeline for that single protocol (`PR-XX`):
-   - Generate all 10 visual assets via `npm run gen:image` (`gemini-nano-banana-3`, `--yes --allow-external`):
+4. 단일 프로토콜(`PR-XX`) 전체 `publish-protocol` 파이프라인 실행:
+   - `npm run gen:image` (`gemini-nano-banana-3`, `--yes --allow-external`)로 10종 시각 에셋을 생성하라:
      - `content/images/pr{XX}-icon.webp` (`1:1`, `resize: 256`, `quality: 86`, `--ref content/images/pr41-icon.webp`)
      - `content/images/pr{XX}-step-01~0N-diagram.webp` (`1:1`, `resize: 800`, `quality: 84`, `--ref content/images/pr01-step-02-diagram.webp`)
      - `content/images/pr{XX}-outcome-diagram.webp` (`16:9`, `resize: 1024`, `quality: 84`, `--ref content/images/pr01-outcome-diagram.webp`)
-     - 4 field spec macro photos `content/images/id-*.jpg` (`4:3`, `resize: 800`, `quality: 85`)
-   - Perform mandatory `read_file` visual QA on ALL 10 generated images (Zero-Words on diagrams/icon, exact cyan badge numbering `1..N`, accurate physical/anatomical safety posture, Track A/B authenticity). Selectively overwrite only defective cuts and re-inspect with `read_file`.
-   - Create 5 fallback SVGs (`content/svgs/pr{XX}-step-01~0N.svg` + `pr{XX}-outcome.svg`) free of `FORBIDDEN_TERMS`.
-   - Write Korean master `content/protocols/{XX}-{slug}.json` (plain Korean, body scales + sensory milestones, Ready-Made Alternative first, inline clean crosslinks).
-   - Write all 6 localized JSONs (`en`, `ja`, `es`, `de`, `pt`, `zh-TW`) under `content/protocols/locales/` with 1:1 `diagramLegend`, concise `svgLabels`, identical `iconFileName`/`imageFileName`, 0 Hangul, and zero `FORBIDDEN_TERMS`.
-   - Run programmatic audits (`PlainKoreanEditorService`, `PostingReviewService.auditPostingFull`, `ContentEnrichmentService.auditProtocolEnrichment`, `SvgAuditService.auditSvgStatic` + `auditMultilingualLabels`) and fix until 100/100 across all audits.
+     - 현장 식별 실사 에셋 4종 `content/images/id-*.jpg` (`4:3`, `resize: 800`, `quality: 85`)
+   - 생성된 10장 전체에 대해 반드시 `read_file` 직접 시각 QA를 수행하라 (도면·아이콘 내 텍스트 0자, 청록 원형 번호 핀 `1..N` 1:1 일치, 물리·인체 안전 자세 고증, Track A/B 자재 진정성). 불량 컷만 선택적으로 재생성 후 다시 `read_file`로 검수하라.
+   - 폴백 SVG 5종(`content/svgs/pr{XX}-step-01~0N.svg`, `pr{XX}-outcome.svg`)을 `FORBIDDEN_TERMS` 없이 작성하라.
+   - 한국어 마스터 `content/protocols/{XX}-{slug}.json`을 작성하라 (쉬운 한국어, 신체 척도+감각 기준, 완제품 대안 우선 안내, 문맥 인라인 크로스링크 포함).
+   - `content/protocols/locales/` 아래 6개국어 번역 JSON(`en`, `ja`, `es`, `de`, `pt`, `zh-TW`)을 작성하라 (`diagramLegend` 1:1 일치, 간결한 `svgLabels`, 동일한 `iconFileName`/`imageFileName`, 한글 0자, `FORBIDDEN_TERMS` 0건).
+   - 프로그램 자동 감사(`PlainKoreanEditorService`, `PostingReviewService.auditPostingFull`, `ContentEnrichmentService.auditProtocolEnrichment`, `SvgAuditService.auditSvgStatic` + `auditMultilingualLabels`)를 실행해 모든 항목 100/100점을 달성할 때까지 교정하라.
 
-5. Update indexes, tests, and docs (`sync` skill chaining):
-   - Update `content/knowledge-tree.json`.
-   - Update count assertions and add Option A+ / SVG checks for `PR-XX` in `tests/04_html_render_integrity.test.ts`, `tests/06_feed_pagination.test.ts`, `tests/10_svg_audit_loop.test.ts`, `tests/19_policy_pages_compliance.test.ts`.
-   - Run `npm run sync:timestamps && npm run build && npm run typecheck && npm test`.
-   - Update `README.md` and `PROJECT_SPEC.md` with the exact verified build/test counts and new protocol table row, and advance `NEXT_TOPIC_PROMPT.md` cleanly to `PR-(XX+1)` following the 2:1 Track B / Track A rotation.
+5. 색인·테스트·프로젝트 문서 동기화 (`sync` 연계):
+   - `content/knowledge-tree.json`에 신규 `PR-XX`를 반영하라.
+   - `tests/04_html_render_integrity.test.ts`, `tests/06_feed_pagination.test.ts`, `tests/10_svg_audit_loop.test.ts`, `tests/19_policy_pages_compliance.test.ts`의 개수 검증과 `PR-XX` Option A+/SVG 검사를 갱신하라.
+   - `npm run sync:timestamps && npm run build && npm run typecheck && npm test`를 실행하라.
+   - 검증된 빌드·테스트 수치를 바탕으로 `README.md`와 `PROJECT_SPEC.md`의 현황표·테스트 개수를 최신화하고, Track B 2회 : Track A 1회 주기에 맞춰 `NEXT_TOPIC_PROMPT.md`를 `PR-(XX+1)`로 갱신하라.
 
-6. Final verification gate & auto-deploy push:
-   - Re-run `npm run sync:timestamps && npm run build && npm run typecheck && npm test`.
-   - ONLY IF build succeeds, `tsc --noEmit` reports 0 errors, and 100% of tests pass (`0 fail`):
-     - Stage the changed files, commit with `feat(protocol): publish PR-{XX} ... and sync docs`, and push `git push origin main`.
-   - If ANY build, audit, or test step fails, do NOT push; output the exact failing command and logs clearly in the run report so the next inspection can resume cleanly.
+6. 최종 검증 게이트 및 자동 배포 푸시:
+   - `npm run sync:timestamps && npm run build && npm run typecheck && npm test`를 최종 재실행하라.
+   - 빌드가 성공하고 `tsc --noEmit` 오류 0건이며 전체 테스트가 100% 통과(`0 fail`)한 경우에만 변경 파일을 스테이징하여 `feat(protocol): publish PR-{XX} ... and sync docs` 형식으로 커밋하고 `git push origin main`을 실행하라.
+   - 빌드·감사·테스트 중 하나라도 실패하면 절대 푸시하지 말고, 실패한 명령어와 로그를 한국어로 명확히 요약해 보고하라.
 ```

@@ -48,3 +48,4 @@ npm run gen:image -- --help      # Option A+ 도면/실사 이미지 생성 CLI
 2. **내부 링크 클린 URL 준수**: 본문 크로스링크는 반드시 `[텍스트](/protocol-XX)` 형식을 사용하고 `.html` 확장자를 붙이지 마십시오.
 3. **5대 SSOT 카테고리 강타입 준수**: `FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` 외 임의 카테고리는 허용되지 않습니다.
 4. **신규 프로토콜 발행·도면·문체·서브에이전트 절차 분리**: 포스팅 발행(매듭 제외, 초등학생 눈높이·무도구 원칙, 완제품 우선, 방안 A+ 도면/`diagramLegend`, 폴더 네이밍, 7개국어 번역)과 전문 서브에이전트(`.agents/agents/`) 호출 규칙은 [.agents/skills/publish-protocol/SKILL.md](.agents/skills/publish-protocol/SKILL.md) 및 [PROJECT_SPEC.md](PROJECT_SPEC.md)를 따릅니다.
+5. **한국어 응답 원칙**: 모든 에이전트 대화, 진행 요약, 검수 보고, 자동화 실행 결과 및 오류 안내는 반드시 자연스러운 한국어로 작성하십시오 (명령어·코드·파일 경로·다국어 번역 산출물 제외).
