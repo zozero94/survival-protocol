@@ -193,9 +193,18 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     assert.equal(first[0].id, 'PR-01');
     assert.equal(second[0].id, 'PR-01');
 
+    // 반환된 배열 변형이 캐시 원본을 오염시키지 않아야 함
+    second.pop();
+    const afterCallerPop = SearchService.search(docsCopy, '정수기');
+    assert.equal(afterCallerPop.length, first.length);
+    assert.equal(afterCallerPop[0].id, 'PR-01');
+
     const shelterOnly = SearchService.search(docsCopy, '불', 10, 'SHELTER');
     assert.ok(shelterOnly.length > 0);
     assert.ok(shelterOnly.every((item) => item.category === 'SHELTER'));
+
+    const beforeMutation = SearchService.search(docsCopy, '임시캐시무효화검증용프로토콜');
+    assert.equal(beforeMutation.length, 0, '추가 전에는 빈 결과가 캐시되어야 함');
 
     docsCopy.push({
       id: 'PR-999',

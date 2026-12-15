@@ -79,6 +79,7 @@ interface FuseCacheEntry {
   firstId: string;
   lastId: string;
   scopedCache: Map<string, Fuse<SearchDocument>>;
+  resultCache: Map<string, SearchResultItem[]>;
 }
 
 /**
@@ -86,6 +87,7 @@ interface FuseCacheEntry {
  * 클라이언트 및 서버 공용 인메모리 검색 엔진 서비스
  */
 export class SearchService {
+  private static readonly MAX_RESULT_CACHE_SIZE = 128;
   private static readonly fuseCache = new WeakMap<SearchDocument[], FuseCacheEntry>();
   /**
    * 원본 프로토콜 배열로부터 검색 전용 슬림 인덱스를 추출·구축한다.
@@ -189,13 +191,9 @@ export class SearchService {
   }
 
   /**
-   * 배열 참조별 WeakMap + 카테고리/초성 키 Map으로 Fuse 인덱스를 재사용하고 배열 길이·경계 ID 변동 시 무효화한다.
+   * 배열 참조별 WeakMap 엔트리를 조회·검증하고 길이·경계 ID 변동 시 새 엔트리로 무효화한다.
    */
-  private static getCachedFuseInstance(
-    docs: SearchDocument[],
-    isChosung: boolean,
-    categoryFilter: FeedCategoryKey = 'ALL'
-  ): Fuse<SearchDocument> {
+  private static getCacheEntry(docs: SearchDocument[]): FuseCacheEntry {
     const length = docs.length;
     const firstId = docs[0]?.id ?? '';
     const lastId = docs[docs.length - 1]?.id ?? '';
@@ -207,9 +205,23 @@ export class SearchService {
         firstId,
         lastId,
         scopedCache: new Map<string, Fuse<SearchDocument>>(),
+        resultCache: new Map<string, SearchResultItem[]>(),
       };
       this.fuseCache.set(docs, entry);
     }
+
+    return entry;
+  }
+
+  /**
+   * 배열 참조별 WeakMap + 카테고리/초성 키 Map으로 Fuse 인덱스를 재사용한다.
+   */
+  private static getCachedFuseInstance(
+    docs: SearchDocument[],
+    isChosung: boolean,
+    categoryFilter: FeedCategoryKey = 'ALL'
+  ): Fuse<SearchDocument> {
+    const entry = this.getCacheEntry(docs);
 
     const cacheKey = `${categoryFilter}:${isChosung ? '1' : '0'}`;
     const cached = entry.scopedCache.get(cacheKey);
@@ -280,11 +292,18 @@ export class SearchService {
       }));
     }
 
+    const entry = this.getCacheEntry(docs);
+    const resultKey = `${categoryFilter}:${limit}:${query}`;
+    const cachedResults = entry.resultCache.get(resultKey);
+    if (cachedResults) {
+      return [...cachedResults];
+    }
+
     const isChosung = isPureChosung(query);
     const fuse = this.getCachedFuseInstance(docs, isChosung, categoryFilter);
     const fuseResults = fuse.search(query, { limit });
 
-    return fuseResults.map((result) => {
+    const items = fuseResults.map((result) => {
       const doc = result.item;
       const score = result.score ?? 1.0;
       const matches = result.matches || [];
@@ -338,6 +357,15 @@ export class SearchService {
         score,
       };
     });
+
+    if (entry.resultCache.size >= this.MAX_RESULT_CACHE_SIZE) {
+      const oldestKey = entry.resultCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        entry.resultCache.delete(oldestKey);
+      }
+    }
+    entry.resultCache.set(resultKey, items);
+    return [...items];
   }
 
   /**
