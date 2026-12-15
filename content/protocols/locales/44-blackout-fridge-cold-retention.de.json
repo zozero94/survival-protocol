@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-44",
+  "category": "FOOD",
+  "title": "Wie man bei Stromausfall Kühlschrankkälte hält und Essen schützt",
+  "iconFileName": "pr44-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[STROMAUSFALL-KÄLTESCHUTZ: TÜRKLEBEBAND, EISKANISTER OBEN, DECKENDÄMMUNG & EISKRISTALL-SORTIERUNG]",
+  "summary": "Stehen eine tragbare Powerstation, eine Camping-Kühlbox oder gefrorene Kühlakkus bereit, lagere leicht verderbliches Fleisch, Fisch und Milchprodukte sofort in die Kühlbox um oder versorge das Gerät per Notstrom. Ohne Generator nutzt du die eigene Geräteisolierung, gefrorene Wasserkanister als Kältespeicher sowie trockene Zeitungen und dicke Decken, um Wärmeeintrag zu bremsen. Bei längeren Ausfällen kombiniere dies mit dem [Tontopf-Kühler ohne Strom](/protocol-16), [Geräuchertem Trockenfleisch](/protocol-19) und [Zugluft- & Wärmedämmung](/protocol-38).",
+  "timeRequired": "Etwa 5 bis 10 Minuten für Türsiegel, Eisumschichtung & Deckenisolation",
+  "successRate": "91% (bei zugeklebten Türen, Eis oben, dichtem Gefriergut, freiem Rückgitter & strenger Sicht-Tast-Probe)",
+  "difficulty": "Einfach (Ohne Strom oder Werkzeug; Malerkrepp, gefrorene Wasserflaschen, Zeitungspapier & Wolldecke)",
+  "outputPerHour": "Stromloser Isolierspeicher hält Kühlfach ca. einen halben Tag und volles Gefrierfach bis zu 1–2 Tage kühl",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Rolle Papier-Kreppband und Notizzettel zur Türsicherung",
+      "desc": "Klebe die Türfugen direkt zu, damit Familienmitglieder nicht aus Gewohnheit öffnen und gespeicherte Kälte verlieren."
+    },
+    {
+      "id": "mat-02",
+      "name": "Zwei bis drei vorgefrorene 1,5–2-L-Wasserflaschen oder feste Kühlakkus",
+      "desc": "Große Eisblöcke ganz oben im Kühlteil geben schwere Kaltluft nach unten an Milch, Fleisch und Speisen ab."
+    },
+    {
+      "id": "mat-03",
+      "name": "Ein bis zwei dicke Winterdecken, trockene Zeitungen, Karton & Bänder",
+      "desc": "Schütze Fronttür und sonnige Seite wie bei [Zugluft- & Wärmedämmung](/protocol-38) gegen Raumwärme ohne die Rückseite zu verdecken."
+    },
+    {
+      "id": "mat-04",
+      "name": "Reißfeste Müllbeutel für verdorbene Waren & trockene Küchentücher",
+      "desc": "Entsorge aufgetautes warmes Fleisch getrennt und wische Tauwasser sofort auf, um Keimübertragung zu verhindern."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Türen strikt geschlossen halten und Spalten mit Kreppband zukleben",
+      "description": "1. **Kühl- und Gefriertür ab Beginn des Ausfalls niemals unnötig öffnen**: Jedes Öffnen lässt über 40% der schweren Kaltluft zu Boden stürzen, also **nicht nachsehen**.\n2. **Zwei Streifen Papier-Kreppband quer über beide Türfugen kleben**: Stoppe unbedachtes Griffziehen im Haushalt durch eine **sichtbare Türsperre**.\n3. **Flache Hand außen an die Türdichtung legen statt hineinzuschauen**: Prüfe spürbare Restkühle am geschlossenen Türrahmen, ohne das Siegel zu brechen.",
+      "actionNote": "> Warum verliert schon ein Fünf-Sekunden-Blick so viel Kälte? Kalte Luft ist schwerer als warme Raumluft und strömt beim Öffnen sofort nach unten heraus.",
+      "svgFileName": "pr44-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // TÜR-KLEBESIEGEL & KÄLTECHECK",
+        "1. Kühlschranktüren mit Kreppband sichern",
+        "2. Kaltluftsturz beim Öffnen stoppen",
+        "3. Außentür per Handfläche prüfen",
+        "[KERN] Geschlossene Tür hält am längsten"
+      ],
+      "deepDive": {
+        "badge": "DOOR SEAL & COLD RETENTION",
+        "title": "Schwerkraftbedingter Kaltluftverlust und geschlossene Tastprüfung",
+        "text": "Nicht allein die Dauer, sondern gewohnheitsmäßiges Türöffnen erwärmt den Innenraum. Zugeklebte Fugen lassen die eingebaute Schaumdämmung stundenlang sicher wirken.",
+        "fieldSpecs": [
+          {
+            "name": "Zugeklebte Kühlschranktüren mit Kreppbandstreifen und prüfender Hand außen",
+            "scientificName": "Masking Tape Seal Across Closed Refrigerator Door Seam With Exterior Hand Coolness Check",
+            "categoryTag": "Türsiegel / Kälteschutz",
+            "imageFileName": "id-blackout-fridge-door-tape-seal.jpg",
+            "hudCode": "FIG. FOOD-44A // MACRO OPTIC",
+            "hudStatus": "SEALED: DOOR TAPE LOCK & COOL CHECK",
+            "traits": [
+              {
+                "label": "Klebesiegel",
+                "value": "Sofort **zwei breite Papierstreifen quer über die Türspalte** kleben."
+              },
+              {
+                "label": "Öffnungsverbot",
+                "value": "Keinerlei Kontrollblicke zwischen den Mahlzeiten zulassen."
+              },
+              {
+                "label": "Außenprüfung",
+                "value": "Außenwand nahe **Türdichtung mit der Handfläche** auf Kühle testen."
+              }
+            ],
+            "fieldUse": "Sofortmaßnahme in zehn Minuten gegen abrupten Kaltluftverlust"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Türsiegel per Kreppband, Kälteschutz & Handprobe außen",
+        "Papier-Kreppbandstreifen über den Türfugen gegen versehentliches Öffnen",
+        "Innen gehaltene Kaltluft ohne verlustreiches Ausströmen am Boden",
+        "Flache Hand prüft außen am Türblatt das Anhalten der Kühle",
+        "[KERN] Türen sofort zukleben, damit kalte Luft nicht am Boden entweicht"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Eiskanister in einem kurzen Griff nach ganz oben stellen und Gefriergut bündeln",
+      "description": "1. **Vor dem Öffnen alles genau planen und unter 15 Sekunden erledigen**: Nimm nötige Mahlzeiten und Eisbehälter in **einem einzigen schnellen Durchgang**.\n2. **Gefrorene Wasserflaschen auf das oberste Fach im Kühlteil stellen**: Kaltluft sinkt nach unten und kühlt Milch, Fleisch und Reste auf allen unteren Ablagen gleichmäßig.\n3. **Verbliebene Gefrierpackungen lückenlos wie Ziegelsteine aneinanderstapeln**: Ein kompakter Kälteblock taut wesentlich langsamer als lockere Einzelpackungen.",
+      "actionNote": "> Warum gehört das Eis ganz nach oben statt ins untere Gemüsefach? Kalte Luft fällt durch höhere Dichte nach unten; oben kühlt sie alle Etagen, unten verbleibt sie nutzlos am Boden.",
+      "svgFileName": "pr44-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // EISKANISTER OBEN & GEFRIERBLOCK",
+        "1. Eiswasserflaschen ins oberste Kühlfach",
+        "2. Absinkende Kaltluft kühlt untere Fächer",
+        "3. Gefriergut lückenlos eng schichten",
+        "[KERN] Kompakte Eismasse taut langsamer"
+      ],
+      "deepDive": {
+        "badge": "THERMAL MASS & CONVECTION",
+        "title": "Abwärtskonvektion von oben und gebündelte thermische Eismasse",
+        "text": "Halb leere Gefrierfächer verlieren durch Lufttaschen rasch Kälte, während eng gestapelte Eisblocks bis zu zwei Tage durchhalten. Stelle unter Fleisch stets einen Auffangteller gegen Tropfwasser.",
+        "fieldSpecs": [
+          {
+            "name": "Zwei fest gefrorene klare Wasserkanister auf oberstem Kühlschrankfach über Gläsern",
+            "scientificName": "Two Solidly Frozen Clear Water Jugs Placed On Top Refrigerator Fresh-Food Shelf",
+            "categoryTag": "Obere Kältequelle / Konvektion",
+            "imageFileName": "id-freezer-water-jug-thermal-mass.jpg",
+            "hudCode": "FIG. FOOD-44B // MACRO OPTIC",
+            "hudStatus": "THERMAL MASS: TOP SHELF COOLING",
+            "traits": [
+              {
+                "label": "Position",
+                "value": "Eisbehälter auf das **oberste Fach** im Kühlbereich setzen."
+              },
+              {
+                "label": "Bündelung",
+                "value": "Gefrierbeutel **ohne Luftspalte dicht aneinander** schieben."
+              },
+              {
+                "label": "Tropfschutz",
+                "value": "**Teller oder Schale darunter** legen, um Schmelzwasser aufzufangen."
+              }
+            ],
+            "fieldUse": "Schwerkraftgeführte Kälteverteilung auf alle unteren Ablagen"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Eisbehälter Oben, Fallende Kaltluft & Enges Gefrierfach",
+        "Gefrorene Wasserbehälter auf dem obersten Fach als Kältespeicher",
+        "Nach unten sinkende Kaltluftströme über untere Milch- und Vorratsfächer",
+        "Ohne Luftlücken dicht gepackter Gefriervorrat im oberen Eisfach",
+        "[KERN] Eis hoch platzieren und Gefriergut zu einem kompakten Block zusammenschieben"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Front und Sonnenseite mit Zeitung und Decke dämmen – Rückseite frei lassen",
+      "description": "1. **Trockene Zeitungen unter eine dicke Wolldecke über Front und Seite legen**: Reduziere Wärmeeinfall über Türdichtungen durch ein zusätzliches Luftpolster.\n2. **Direktes Fensterlicht an der Sonnenseite mit Karton abschirmen**: Verhindere, dass Sonnenstrahlung das Gehäuse am Tag aufheizt.\n3. **Rückseitiges Kühlgitter unbedeckt und eine Handspanne von der Wand entfernt halten**: Kehrt Strom unerwartet zurück, **drohen bei verdeckter Rückwand Überhitzung und Brandgefahr**.",
+      "actionNote": "> Warum nicht rundum bis hinten einwickeln? Springt der Strom plötzlich wieder an, staut sich unter Decken am Rückgitter extreme Abwärme bis hin zum Motorschaden oder Brand.",
+      "svgFileName": "pr44-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // DECKENDÄMMUNG & FREIE RÜCKSEITE",
+        "1. Front & Seite mit Zeitung/Decke dämmen",
+        "2. Sonnenwärme am Fenster außen blocken",
+        "3. Rückgitter & Wandabstand frei lassen",
+        "[KERN] Decke bei Stromrückkehr abnehmen"
+      ],
+      "deepDive": {
+        "badge": "INSULATION & RECOVERY SAFETY",
+        "title": "Front- und Seitendämmung bei voller Belüftung des Rückkondensators",
+        "text": "Türfugen nehmen Raumwärme schneller auf als isolierte Seitenwände. Eine Decke an Front und Sonnenseite schützt effektiv, solange hinten mindestens eine Handspanne (15–20 cm) Luft bleibt.",
+        "fieldSpecs": [
+          {
+            "name": "Front und sonnige Seite mit Zeitung und dunkler Decke umhüllt, Rückgitter komplett frei",
+            "scientificName": "Refrigerator Front And Sunny Side Insulated With Newspaper And Blanket Leaving Rear Grille Bare",
+            "categoryTag": "Außendämmung / Rückbelüftung",
+            "imageFileName": "id-fridge-blanket-cardboard-insulation-wrap.jpg",
+            "hudCode": "FIG. FOOD-44C // MACRO OPTIC",
+            "hudStatus": "INSULATED: FRONT/SIDE WRAPPED · REAR OPEN",
+            "traits": [
+              {
+                "label": "Front/Seite",
+                "value": "**Gefaltete Zeitung und dicke Decke** über Türen und Sonnenseite binden."
+              },
+              {
+                "label": "Sonnenschutz",
+                "value": "**Kartonplatte** zwischen Fensterlicht und Kühlschrankflanke stellen."
+              },
+              {
+                "label": "Rückraum",
+                "value": "**Schwarzes Rückgitter unbedeckt lassen** und Wandabstand halten."
+              }
+            ],
+            "fieldUse": "Verlängert Kälteerhalt ohne Überhitzungsrisiko beim Netzneustart"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Decken-Zeitungs-Dämmung, Sonnenschutz & Freies Rückgitter",
+        "Dicke Steppdecke über Zeitungslagen an Fronttür und sonniger Seite",
+        "Abgewehrte warme Fensterstrahlen ohne Aufheizung des Gehäuses",
+        "Frei gelassenes hinteres Metallgitter mit einer Handspanne Wandluftspalt",
+        "[KERN] Rückseite nie verdecken und Decken sofort bei Stromrückkehr entfernen"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Nach Stromrückkehr mit Eiskristall-, Tast- und Geruchsprüfung verdorbene Speisen entsorgen",
+      "description": "1. **Sofort bei Wiederkehr des Stroms Decken und Klebeband vollständig abnehmen**: Gib zuerst die Kühlung frei und prüfe danach jede Ablage.\n2. **Nur fest durchgekühlte Waren mit sichtbaren Eiskristallen behalten oder wieder einfrieren**: Drücke mit dem Finger—nur **eiskalte, steinharte Ware mit Eiskristallen** bleibt sicher.\n3. **Lauwarmes, schmieriges, verfärbtes oder säuerlich riechendes Fleisch und Milch sofort wegwerfen**: Separat eintüten und ohne Probieren entsorgen.",
+      "actionNote": "> Macht starkes Durchkochen aufgetautes warmes Fleisch wieder sicher? Nein – Staphylokokken bilden beim Verderb hitzebeständige Gifte, die auch Kochen überstehen und schweres Erbrechen auslösen.",
+      "svgFileName": "pr44-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // EISKRISTALL- & GERUCHSSORTIERUNG",
+        "1. Feste Stücke mit Eiskristallen behalten",
+        "2. Warme, schmierige, saure Ware wegwerfen",
+        "3. Sicht-, Tast- & Geruchstest anwenden",
+        "[KERN] Fragliches Fleisch nie abkochen"
+      ],
+      "deepDive": {
+        "badge": "POST-BLACKOUT FOOD TRIAGE",
+        "title": "Eiskristall-Kontrolle und Schutz vor hitzestabilen Bakterientoxinen",
+        "text": "Ohne Messgeräte prüfen drei Sinne verlässlich: **Auge** (Eiskristalle vs trübe Pfütze), **Fingerdruck** (hart kalt vs weich schmierig) und **Geruch** (neutral vs säuerlich). Im Zweifel immer entsorgen.",
+        "fieldSpecs": [
+          {
+            "name": "Festes Fleisch mit weißen Eiskristallen im Vergleich zu aufgetautem trübem Fleisch",
+            "scientificName": "Frozen Meat With Visible White Ice Crystals Compared Against Thawed Discolored Spoiled Meat",
+            "categoryTag": "Eiskristallprobe / Toxinschutz",
+            "imageFileName": "id-food-spoilage-ice-crystal-safety-sort.jpg",
+            "hudCode": "FIG. FOOD-44D // MACRO OPTIC",
+            "hudStatus": "TRIAGE: ICE CRYSTALS VS SPOILED THAW",
+            "traits": [
+              {
+                "label": "Sicher/Behalten",
+                "value": "Kühl und fest mit **deutlich sichtbaren Eiskristallen**."
+              },
+              {
+                "label": "Sofort Entsorgen",
+                "value": "**Lauwarm, glitschig, in trüber Flüssigkeit oder säuerlich riechend**."
+              },
+              {
+                "label": "Kochverbot",
+                "value": "**Hitzestabile Lebensmittelgifte** bleiben auch nach Abkochen gefährlich."
+              }
+            ],
+            "fieldUse": "Zuverlässige Sicherheitsauslese gegen Lebensmittelvergiftungen nach Blackouts"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Sicht-, Tast- und Geruchsprüfung verdorbener Lebensmittel",
+        "Hartes Stück mit klaren Eiskristallen, geeignet für Weiterkühlung oder Garung",
+        "Lauwarme verfärbte Ware in trüber Brühe mit Geruch für sofortige Entsorgung",
+        "Dreistufige Probe aus Eiskristall-Blick, hartem Fingerdruck und Geruchscheck",
+        "[KERN] Im Zweifel wegwerfen – Kochen zerstört entstandene Bakterientoxine nicht"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Verdorbenes Fleisch abkochen oder wieder einfrieren & Decken bei Stromrückkehr drauf lassen",
+    "description": "Friere niemals aufgetaute, lauwarme Fleisch-, Fisch-, Ei-, Milch- oder Tofureste ohne Eiskristalle erneut ein und koche sie nicht vermeintlich keimfrei ab, nur weil kein Schimmel sichtbar ist. Hitzestabile Giftstoffe von Staphylokokken überstehen selbst kochendes Wasser und lösen schweres Erbrechen sowie Austrocknung aus – halte [Orale Rehydratationslösung](/protocol-24) bereit und suche ärztliche Hilfe. Zudem führt eine nach Stromrückkehr auf Front und Seite belassene Deckenisolierung rasch zu Wärmestau am Kompressor und Brandgefahr.",
+    "consequence": "Schwere Lebensmittelvergiftung durch hitzestabile Toxine oder Kühlschrankbrand durch Hitzestau."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn beim Stromausfall noch gar keine vorgefrorenen Wasserflaschen im Eisfach liegen?",
+      "causeDiagnostic": "Ohne Eisreserve steigt die Temperatur im Kühlfach deutlich schneller als im Gefrierteil.",
+      "resolution": "Lege **bereits gefrorenes Fleisch oder Gemüse**, das binnen 1–2 Tagen verbraucht wird, auf einen tiefen Teller ins oberste Kühlfach, damit es beim Auftauen nach unten kühlt. Dauert der Ausfall über 24 Stunden, gare Vorräte rechtzeitig durch wie bei [Geräuchertem Trockenfleisch](/protocol-19) oder nutze einen [Tontopf-Kühler ohne Strom](/protocol-16)."
+    },
+    {
+      "question": "Warum müssen Eisflaschen nach ganz oben im Kühlteil statt unten ins Gemüsefach?",
+      "causeDiagnostic": "Unten abgelegtes Eis lässt kalte Luft am Boden liegen, während obere Fächer verderben.",
+      "resolution": "Kalte Luft hat eine höhere Dichte und sinkt nach unten. Vom **obersten Fach** fällt die Kälte gleichmäßig über Milchprodukte, Aufschnitt und Fleisch hinab; immer einen **Teller oder Lappen unterlegen**."
+    },
+    {
+      "question": "Nach langem Ausfall steht Tauwasser am Boden – muss auch Gemüse oder Kimchi weg?",
+      "causeDiagnostic": "Feuchte Eiweißträger verderben rasch, während ganze feste Knollen und Sauergut stabiler sind.",
+      "resolution": "Entsorge lauwarmes Fleisch, Fisch, Milch, Eier und Tofu ohne Eiskristalle strikt. Feste ganze Äpfel, Möhren, Zwiebeln, Kartoffeln, fermentiertes Kimchi, Essig und Öle bleiben ohne Schimmel oder Schleim oft nutzbar; wische Tauwasser sofort trocken."
+    }
+  ],
+  "outcome": {
+    "title": "4-Stufen-System aus Türsiegel, Eis oben, Deckendämmung & Eiskristall-Check",
+    "badge": "TARGET OUTCOME // Stromlose Kühlschrank-Kälteerhaltung & Lebensmittelsicherheit",
+    "description": "Vierstufiger Blackout-Schutz ohne Strom: Türen mit Kreppband sperren, gefrorene Wasserkanister nach oben setzen und Gefriergut dicht packen, Front und Sonnenseite bei freiem Rückgitter dämmen sowie nach Stromrückkehr konsequent per Eiskristall, Festigkeit und Geruch sortieren.",
+    "svgFileName": "pr44-outcome.svg",
+    "svgLabels": [
+      "PR-44 SYSTEM // KÄLTEERHALT BEI STROMAUSFALL",
+      "STAGE 01: TÜRKLEBESIEGEL",
+      "Nicht öffnen · außen fühlen",
+      "STAGE 02: EIS NACH OBEN",
+      "Oben kühlen · dicht packen",
+      "STAGE 03: DECKENDÄMMUNG",
+      "Vorn/Seite zu · hinten frei",
+      "STAGE 04: SICHER SORTIEREN",
+      "Eiskristalle & Geruch prüfen",
+      "[PRINZIP] Dichte Türen, Eis oben & freies Rückgitter schützen Vorräte"
+    ],
+    "imageFileName": "pr44-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-44 OUTCOME // Stromlose Kühlschrank-Isolierung & Sichere Lebensmittelauslese",
+      "STAGE 01: Türsiegel — Fugen mit Papierband zukleben und außen Kühle tasten",
+      "STAGE 02: Eismasse Oben — Gefrorene Wasserkanister oben aufstellen und dicht stapeln",
+      "STAGE 03: Sichere Dämmung — Front und Seite einhüllen, Rückgitter ganz frei halten",
+      "STAGE 04: Rückkehr-Check — Decke sofort abnehmen und nur Eiskristallware behalten",
+      "[PRINZIP] Türsperre, Abwärtskonvektion, freie Abwärme und Toxinentfernung sichern Vorräte"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Stromausfall? Sofort weg vom Kühlschrank! Ein einziges Mal Öffnen lässt über 40% der Kälte heraus!",
+    "body": "Wer eine Kühlbox hat, räumt Fleisch und Milch zuerst um. Ohne Notstrom gilt erstens: Türen sofort mit Kreppband zukleben und außen per Hand Kühle fühlen! Zweitens: Einmal kurz öffnen, Eiskanister ganz oben ins Kühlfach stellen und Gefrierware eng wie Ziegel packen! Drittens: Front und Sonnenseite mit Zeitung und Wolldecke abdecken – Rückseite niemals verdecken! Viertens: Sobald Strom zurückkehrt, Decken weg und lauwarmes oder sauer riechendes Fleisch sofort entsorgen, denn Abkochen zerstört Verderbgifte nicht!"
+  },
+  "createdAt": "2026-12-15T03:20:00.000Z",
+  "updatedAt": "2026-12-15T03:20:59.214Z",
+  "contentHash": "5440e855d4cb8732"
+}
