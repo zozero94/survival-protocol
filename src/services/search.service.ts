@@ -74,11 +74,19 @@ export const CHOSUNG_FUSE_OPTIONS: IFuseOptions<SearchDocument> = {
   ],
 };
 
+interface FuseCacheEntry {
+  length: number;
+  firstId: string;
+  lastId: string;
+  scopedCache: Map<string, Fuse<SearchDocument>>;
+}
+
 /**
  * [Service Layer]
  * 클라이언트 및 서버 공용 인메모리 검색 엔진 서비스
  */
 export class SearchService {
+  private static readonly fuseCache = new WeakMap<SearchDocument[], FuseCacheEntry>();
   /**
    * 원본 프로토콜 배열로부터 검색 전용 슬림 인덱스를 추출·구축한다.
    */
@@ -181,6 +189,44 @@ export class SearchService {
   }
 
   /**
+   * 배열 참조별 WeakMap + 카테고리/초성 키 Map으로 Fuse 인덱스를 재사용하고 배열 길이·경계 ID 변동 시 무효화한다.
+   */
+  private static getCachedFuseInstance(
+    docs: SearchDocument[],
+    isChosung: boolean,
+    categoryFilter: FeedCategoryKey = 'ALL'
+  ): Fuse<SearchDocument> {
+    const length = docs.length;
+    const firstId = docs[0]?.id ?? '';
+    const lastId = docs[docs.length - 1]?.id ?? '';
+
+    let entry = this.fuseCache.get(docs);
+    if (!entry || entry.length !== length || entry.firstId !== firstId || entry.lastId !== lastId) {
+      entry = {
+        length,
+        firstId,
+        lastId,
+        scopedCache: new Map<string, Fuse<SearchDocument>>(),
+      };
+      this.fuseCache.set(docs, entry);
+    }
+
+    const cacheKey = `${categoryFilter}:${isChosung ? '1' : '0'}`;
+    const cached = entry.scopedCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
+    const scopedDocs =
+      categoryFilter && categoryFilter !== 'ALL'
+        ? docs.filter((d) => d.category === categoryFilter)
+        : docs;
+    const fuse = this.createFuseInstance(scopedDocs, isChosung);
+    entry.scopedCache.set(cacheKey, fuse);
+    return fuse;
+  }
+
+  /**
    * 카테고리별 전체 또는 검색 결과 건수를 집계한다.
    */
   public static countByCategory(
@@ -194,7 +240,7 @@ export class SearchService {
 
     const query = rawQuery.trim();
     const targetDocs = query
-      ? this.createFuseInstance(docs, isPureChosung(query))
+      ? this.getCachedFuseInstance(docs, isPureChosung(query), 'ALL')
           .search(query, { limit: docs.length })
           .map((r) => r.item)
       : docs;
@@ -218,13 +264,10 @@ export class SearchService {
     categoryFilter: FeedCategoryKey = 'ALL'
   ): SearchResultItem[] {
     const query = rawQuery.trim();
-    const scopedDocs =
-      categoryFilter && categoryFilter !== 'ALL'
-        ? docs.filter((d) => d.category === categoryFilter)
-        : docs;
 
     if (!query) {
       if (!categoryFilter || categoryFilter === 'ALL') return [];
+      const scopedDocs = docs.filter((d) => d.category === categoryFilter);
       return scopedDocs.slice(0, limit).map((doc) => ({
         id: doc.id,
         url: doc.url,
@@ -238,7 +281,7 @@ export class SearchService {
     }
 
     const isChosung = isPureChosung(query);
-    const fuse = this.createFuseInstance(scopedDocs, isChosung);
+    const fuse = this.getCachedFuseInstance(docs, isChosung, categoryFilter);
     const fuseResults = fuse.search(query, { limit });
 
     return fuseResults.map((result) => {

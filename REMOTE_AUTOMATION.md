@@ -1,4 +1,4 @@
-# Antigravity Remote Automation 설정 가이드 (매일 자동 발행 · Reuse Conversation)
+# Antigravity Remote Automation 설정 가이드 (매일 자동 발행)
 
 이 문서는 로컬 맥북 전원 여부와 무관하게 **Antigravity Remote(웹/클라우드) Automation**에서 `zozero94/survival-protocol` 저장소의 일일 생존 프로토콜을 자동 발행·검수·빌드·푸시(`origin/main` ➔ Cloudflare Workers 자동 배포)하기 위한 표준 구성 명세입니다.
 
@@ -8,11 +8,13 @@
 
 | 항목 | 설정 값 |
 |---|---|
-| **대상 저장소** | `zozero94/survival-protocol` (`main` 브랜치, Push 권한 연결 필수) |
-| **환경 셋업** | `.agents/environment.json` 자동 인식 (`npm ci` + `webp` 설치 시도 + `sharp` 내장 WebP 폴백) |
-| **환경 변수 (Secret)** | `GEMINI_API_KEY` (Antigravity Remote Settings → Environment / Network Secrets에 등록) |
-| **실행 주기** | 매일 1회 — `CRON_TZ=Asia/Seoul 0 9 * * *` (원하는 한국 시각으로 변경 가능) |
-| **대화 방식** | **Reuse conversation** (`--reuse-conversation`, 같은 대화에 매일 실행 로그·이력을 누적) |
+| **이름** | `Daily Survival Protocol Publisher` |
+| **대상 저장소 / 프로젝트** | `survival-protocol` (`zozero94/survival-protocol`, `main` 브랜치) |
+| **실행 모델** | `Gemini Pro` |
+| **환경 셋업** | `.agents/environment.json` 기반 (`npm ci` + `cwebp` 설치 및 `sharp` 내장 WebP 폴백) |
+| **환경 변수 (Global Environment)** | `GEMINI_API_KEY` (`Settings → Environment → Environment variables` 등록, 프로젝트 자동 상속) |
+| **실행 주기** | `Scheduled` · `Every day` · `9:00 AM` (`GMT+9` / `Asia/Seoul`) |
+| **대화 방식** | Remote Automation 기본 실행 (회차마다 새 Remote 대화/실행 이력이 `Automations`에 생성됨; `--reuse-conversation`은 로컬 사이드카 전용) |
 
 ---
 
@@ -21,8 +23,8 @@
 ```text
 Execute today's autonomous daily protocol publication for `zozero94/survival-protocol` and deploy cleanly to `origin/main` (which triggers Cloudflare Workers Builds).
 
-1. Sync cleanly with `origin/main` first (critical because this automation uses Reuse conversation across daily runs):
-   - Run `git status --short` and confirm there are no stale uncommitted edits from an interrupted run (if unexpected dirty files remain from a failed prior run, reset/clean or report clearly and stop without overwriting unrelated history).
+1. Sync cleanly with `origin/main` first:
+   - Run `git status --short` and confirm there are no stale uncommitted edits (if unexpected dirty files remain, report clearly and stop without overwriting unrelated history).
    - Run `git fetch origin && git checkout main && git pull --ff-only origin main`.
 
 2. Read the workflow specs and next queued topic inside the repo:
@@ -57,5 +59,5 @@ Execute today's autonomous daily protocol publication for `zozero94/survival-pro
    - Re-run `npm run sync:timestamps && npm run build && npm run typecheck && npm test`.
    - ONLY IF build succeeds, `tsc --noEmit` reports 0 errors, and 100% of tests pass (`0 fail`):
      - Stage the changed files, commit with `feat(protocol): publish PR-{XX} ... and sync docs`, and push `git push origin main`.
-   - If ANY build, audit, or test step fails, do NOT push; leave details clearly in this reused conversation thread so the next inspection can resume cleanly.
+   - If ANY build, audit, or test step fails, do NOT push; output the exact failing command and logs clearly in the run report so the next inspection can resume cleanly.
 ```

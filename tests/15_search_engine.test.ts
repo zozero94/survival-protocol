@@ -184,6 +184,35 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     assert.ok(avg < 10, `평균 검색 소요시간(${avg.toFixed(2)}ms)은 10ms 미만이어야 함`);
   });
 
+  test('SearchService는 WeakMap/Map 기반으로 Fuse 인덱스를 재사용하고 배열 변경 시 안전하게 무효화해야 한다', () => {
+    const docsCopy = [...SearchService.buildSlimIndex(masterProtocols, 'ko')];
+
+    const first = SearchService.search(docsCopy, '정수기');
+    const second = SearchService.search(docsCopy, '정수기');
+    assert.ok(first.length > 0 && second.length > 0);
+    assert.equal(first[0].id, 'PR-01');
+    assert.equal(second[0].id, 'PR-01');
+
+    const shelterOnly = SearchService.search(docsCopy, '불', 10, 'SHELTER');
+    assert.ok(shelterOnly.length > 0);
+    assert.ok(shelterOnly.every((item) => item.category === 'SHELTER'));
+
+    docsCopy.push({
+      id: 'PR-999',
+      url: '/protocol-999',
+      category: 'TOOLS',
+      categoryName: '[도구·제작]',
+      title: '임시캐시무효화검증용프로토콜',
+      summary: '캐시 무효화 검증 요약',
+      materials: '테스트 자재',
+      steps: '테스트 단계',
+      deepDives: '',
+    });
+
+    const afterMutation = SearchService.search(docsCopy, '임시캐시무효화검증용프로토콜');
+    assert.ok(afterMutation.some((item) => item.id === 'PR-999'), '배열 변경 후 즉시 새 문서가 검색되어야 함');
+  });
+
   // =========================================================================
   // 7. 다국어 UI 스트링 무결성 검증
   // =========================================================================
