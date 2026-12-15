@@ -1,0 +1,296 @@
+{
+  "protocolId": "PR-43",
+  "category": "MEDICINE",
+  "title": "Wie man Türspalten bei Brandrauch abdichtet und wartet",
+  "iconFileName": "pr43-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[BRANDRÄUME: TÜRPRÜFUNG PER HANDRÜCKEN, NASSTUCH-DICHTUNG, BODENLUFT & FENSTERSIGNAL]",
+  "summary": "Löst ein Rauchmelder aus, nutze zuerst eine vorhandene Brandfluchthaube oder ein feuchtes Tuch vor Mund und Nase und verlasse das Gebäude über das Treppenhaus – niemals mit dem Aufzug. Versperren dichte Flammen und schwarzer Rauch den Flur, öffne keine heiße Tür und springe nicht aus oberen Stockwerken. Dichte stattdessen alle Türritzen mit nassen Baumwolltüchern, Laken, nassem Papier und Kreppband ab und atme flach am Boden neben [Aktivkohle-Behelfsmaske](/protocol-15) und [Zugluft-Abdichtung](/protocol-38), bis die Feuerwehr eintrifft.",
+  "timeRequired": "Etwa 3 bis 5 Minuten zum Befeuchten und Abdichten aller Ritzen",
+  "successRate": "89% (bei versperrtem Fluchtweg mit Handrücken-Prüfung, nasser Rundum-Dichtung, Bodenluft & engem Fensterspalt)",
+  "difficulty": "Einfach (Ohne Spezialwerkzeug; Leitungswasser, Baumwolltücher, Laken, Papier & weißes Tuch)",
+  "outputPerHour": "Rauchabgeschirmter Schutzraum bis zum Eintreffen der Feuerwehr",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Drei bis vier dicke Baumwollhandtücher, Bettlaken oder schwere Baumwollkleidung",
+      "desc": "Naturbaumwolle quillt feucht auf und dichtet Türspalten deutlich besser ab als dünne Kunstfaser."
+    },
+    {
+      "id": "mat-02",
+      "name": "Wasser in Eimer oder Topf und flacher Pfannenwender oder Lineal für enge Schlitze",
+      "desc": "Tücher feucht auswringen ohne Tropfpfützen und mit flacher Kante tief in Seiten- und Kopffugen drücken."
+    },
+    {
+      "id": "mat-03",
+      "name": "Toilettenpapier-Knäuel, gefaltete Zeitungsstreifen und breites Papierklebeband",
+      "desc": "Schlüssellöcher, Briefschlitze und Lüftungsgitter mit nassem Papier stopfen und mit Kreppband abkleben."
+    },
+    {
+      "id": "mat-04",
+      "name": "Leuchtend weißes Handtuch für Fenstersignale und Mobiltelefon für Notruf 112",
+      "desc": "Weißes Tuch und Taschenlampe helfen Drehleitermannschaften bei dichtem Rauch von außen."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Türblatt und Klinke mit dem Handrücken prüfen und bei Hitze abschließen",
+      "description": "1. **Oberes Türblatt und Metallklinke eine Sekunde mit dem Handrücken testen**: Vermeide Handflächen-Krämpfe, indem die **Knöchel zur heißen Tür zeigen**.\n2. **Auf Rauchgeruch oder heißen Zug an Ritzen achten**: Jede Wärme oder Rauch zeigt **offenes Feuer oder Heißgas im Flur** an.\n3. **Bei Hitze Tür sofort geschlossen lassen und verriegeln**: Sperre ab, damit **frischer Sauerstoff keine Stichflamme auslöst**.",
+      "actionNote": "> Warum darf man die Tür nicht einen Spalt zum Nachsehen öffnen? Sauerstoffarme Heißgase im Flur zünden schlagartig durch, sobald Zimmerluft einströmt.",
+      "svgFileName": "pr43-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // HANDRÜCKEN-PRÜFUNG & SCHLOSS",
+        "1. Wärme oben mit Handrücken testen",
+        "2. Rauchzug an Ritzen wahrnehmen",
+        "3. Heiße Tür sofort abschließen",
+        "[KERN] Heiße Türen nie aufreißen"
+      ],
+      "deepDive": {
+        "badge": "DOOR HEAT TOUCH TEST",
+        "title": "Handrücken-Wärmeprobe und Durchzündungsprävention",
+        "text": "Berührt die offene Handfläche heißes Metall, verkrampfen Finger unwillkürlich um den Griff; teste daher stets behutsam mit dem **Handrücken**.",
+        "fieldSpecs": [
+          {
+            "name": "Handrücken prüft obere Türfläche und Türklinke auf Strahlungshitze",
+            "scientificName": "Back-Of-Hand Radiant Heat Check Above Closed Apartment Fire Door Handle",
+            "categoryTag": "Hitzeprobe / Türsicherung",
+            "imageFileName": "id-fire-door-back-hand-heat-check.jpg",
+            "hudCode": "FIG. MED-43A // MACRO OPTIC",
+            "hudStatus": "CHECK: BACK-OF-HAND HEAT SCAN",
+            "traits": [
+              {
+                "label": "Haltung",
+                "value": "**Handrücken und Knöchel** dicht vor oberes Türblatt halten."
+              },
+              {
+                "label": "Anzeichen",
+                "value": "Schon **deutliche Wärme oder Rauchdruck** verbietet das Öffnen."
+              },
+              {
+                "label": "Verriegeln",
+                "value": "**Riegel fest absperren**, damit Zugluft das Blatt nicht aufdrückt."
+              }
+            ],
+            "fieldUse": "Fünf-Sekunden-Check gegen tödliche Stichflammen aus dem Flur"
+          }
+        ]
+      },
+      "imageFileName": "pr43-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Handrücken-Wärmeprobe + Isolationsentscheidung",
+        "Handrücken prüft oberes Türblatt und Klinke gefahrlos auf Hitze",
+        "Dichter Rauch und Flurhitze drängen von außen gegen den Türrahmen",
+        "Abgeschlossener Innenriegel hält die heiße Brandschutztür sicher zu",
+        "[KERN] Heiße Tür niemals öffnen – sofort abschließen und rundum abdichten"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Bodenspalt, Seitenfugen und Schlüsselloch mit feuchten Tüchern dicht stopfen",
+      "description": "1. **Dicke Baumwolltücher wässern und tropffrei auswringen**: Feucht und schwer halten ohne Pfützen zu bilden.\n2. **Tuchrolle unter die Tür pressen und Seiten- sowie Kopffugen stopfen**: Drücke feuchte Streifen mit **flachem Spatel** tief in alle vier Rahmenkanten.\n3. **Schlüsselloch und Lüftung mit nassem Papier und Band schließen**: Blockiere kleinste **Luftwege unter Rauchdruck**.",
+      "actionNote": "> Warum nasse statt trockene Tücher? Wasser füllt feine Gewebeporen gegen Rauch und kühlt durch Verdunstung.",
+      "svgFileName": "pr43-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // NASSTUCH-RUNDUMDICHTUNG",
+        "1. Nasse Rolle unter Tür pressen",
+        "2. Seiten- & Oberfugen zustopfen",
+        "3. Schlüsselloch nass verkleben",
+        "[KERN] Feucht ohne Tropfen dichten"
+      ],
+      "deepDive": {
+        "badge": "MULTI-SEAM SMOKE BLOCKADE",
+        "title": "Vierseitige Nassdichtung gegen thermischen Rauchdruck",
+        "text": "Nur den Boden abzudichten reicht nicht, da heißer Rauch unter Kaminzug zuerst am **oberen Türsturz** eindringt.",
+        "fieldSpecs": [
+          {
+            "name": "Gerolltes feuchtes Baumwollhandtuch dicht entlang Türschwelle und Rahmenfuge",
+            "scientificName": "Rolled Damp Cotton Towel Packed Tightly Into Bottom Door Threshold And Jamb Seam",
+            "categoryTag": "Vierseiten-Dichtung / Nässeschutz",
+            "imageFileName": "id-wet-towel-sheet-door-crack-seal.jpg",
+            "hudCode": "FIG. MED-43B // MACRO OPTIC",
+            "hudStatus": "SEALED: WET DOOR THRESHOLD & JAMB",
+            "traits": [
+              {
+                "label": "Feuchte",
+                "value": "Kräftig auswringen bis das Tuch **schwer feucht statt tropfend** ist."
+              },
+              {
+                "label": "Ritzen",
+                "value": "**Bodenspalt, Bandseite und Kopffuge** rundum nahtlos füllen."
+              },
+              {
+                "label": "Poren",
+                "value": "**Schlüssellöcher und Schlitze** mit nassem Papier plus Band schließen."
+              }
+            ],
+            "fieldUse": "Rauchbremse für längere atembare Überbrückungszeit im Raum"
+          }
+        ]
+      },
+      "imageFileName": "pr43-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Nasse Handtuchrolle, Seitenkeile & Schlüsselloch-Dichtung",
+        "Dick gerolltes feuchtes Handtuch fest in den unteren Türspalt gepresst",
+        "Feuchte Tuchstreifen tief in seitliche und obere Rahmenfugen gekeilt",
+        "Schlüsselloch mit feuchtem Papierknäuel und Kreppband versiegelt",
+        "[KERN] Boden, Seiten, Oberkante und Schlüsselloch gemeinsam abdichten"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Gefaltetes feuchtes Tuch vor Mund und Nase halten und handhoch am Boden bleiben",
+      "description": "1. **Sauberes Baumwolltuch vier- bis achtfach falten und feucht drücken**: Bedecke **Nase und Mund dicht**, ohne Wasser einzuatmen.\n2. **Flach eine Handspanne über dem Boden kriechen**: Heißer Giftqualm staut sich unter der Decke, kühlere Luft bleibt **am Boden**.\n3. **Im entferntesten Fensterzimmer flach liegend Notruf 112 wählen**: Nenne **Adresse, Etage, Wohnung und Raum** präzise.",
+      "actionNote": "> Warum nicht gebückt laufen statt am Boden zu kriechen? Thermischer Auftrieb drückt tödliche Gase von der Decke herab; nur ganz unten bleibt atembare Luft.",
+      "svgFileName": "pr43-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // NASSTUCH-ATMUNG & BODENKROCH",
+        "1. Heißrauch staut sich oben an Decke",
+        "2. Nasstuch dicht auf Mund und Nase",
+        "3. Handhoch über klarem Boden bleiben",
+        "[KERN] Nie aufstehen – flach bleiben"
+      ],
+      "deepDive": {
+        "badge": "THERMAL STRATIFICATION BREATHING",
+        "title": "Rauchschichtung im Brandraum und Filtergrenzen feuchter Baumwolle",
+        "text": "Feuchte Tücher kühlen Luft und halten Ruß zurück, **filtern aber kein Kohlenmonoxid**. Niemals für Durchbruchsversuche durch dichten Rauch nutzen.",
+        "fieldSpecs": [
+          {
+            "name": "Flache Bodenposition mit mehrlagigem feuchtem weißem Handtuch vor Mund und Nase",
+            "scientificName": "Low Floor Crouch Pressing Multi-Folded Damp Cotton Towel Over Nose And Mouth",
+            "categoryTag": "Bodenluftzone / Feuchtfilter",
+            "imageFileName": "id-low-crawl-wet-cloth-breathing.jpg",
+            "hudCode": "FIG. MED-43C // MACRO OPTIC",
+            "hudStatus": "BREATH: LOW FLOOR AIR LAYER",
+            "traits": [
+              {
+                "label": "Lagen",
+                "value": "Feuchte Baumwolle **4- bis 8-fach gefaltet** fest auf Mund und Nase legen."
+              },
+              {
+                "label": "Höhe",
+                "value": "Kopf innerhalb **einer Handspanne über dem Fußboden** halten."
+              },
+              {
+                "label": "Grenze",
+                "value": "Kein Schutz gegen Kohlenmonoxid – **nie durch Qualm stürmen**."
+              }
+            ],
+            "fieldUse": "Schützt Atemwege im Bodenluft-Polster während des Notrufs"
+          }
+        ]
+      },
+      "imageFileName": "pr43-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Obere Rauchschicht & Atmung mit Nasstuch am Boden",
+        "Heiße, giftige Rauchgase verdichten sich unter der Zimmerdecke",
+        "Mehrfach gefaltetes feuchtes Baumwolltuch fest vor Nase und Mund",
+        "Kühlere, klarere Luftschicht innerhalb einer Handspanne über dem Boden",
+        "[KERN] Auf dem Boden kriechen – Aufstehen führt direkt in Giftgase"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Rauchfreies Fenster nur handbreit spalten, weißes Tuch schwenken und tief warten",
+      "description": "1. **Rauchfreies Außenfenster höchstens eine Handbreite öffnen**: Voll geöffnete Fenster erzeugen **Sog**, der Flurfeuer ins Zimmer zieht.\n2. **Weißes Tuch oder Taschenlampe sichtbar außen schwenken**: Leite Löschkräfte wie bei [Notsignalen](/protocol-27) exakt zu deiner Wohnung.\n3. **Tief neben der massiven Innenwand kauern**: Bleibe weg von splitterndem Glas und Fenstersims.",
+      "actionNote": "> Warum kein weit geöffnetes Fenster für frische Luft? Weite Öffnungen wirken wie ein Zugkanal, der Rauch und Flammen aus dem Flur durch den Raum saugt.",
+      "svgFileName": "pr43-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // HANDBREIT-FENSTER & TUCHSIGNAL",
+        "1. Fenster nur handbreit spalten",
+        "2. Weißes Tuch deutlich schwenken",
+        "3. Tief an Innenwand auf 112 warten",
+        "[KERN] Vollöffnung zieht Flammen an"
+      ],
+      "deepDive": {
+        "badge": "CONTROLLED VENT & SIGNALING",
+        "title": "Zugfreie Spaltbelüftung und deutliche Geschossmarkierung",
+        "text": "Quillt außen schwarzer Rauch aus einem Stockwerk tiefer empor, **Fenster sofort verriegeln**, weißes Tuch nur einklemmen und ins abgewandte Zimmer wechseln.",
+        "fieldSpecs": [
+          {
+            "name": "Handbreit gespaltetes Außenfenster mit weißem Signaltuch im Außenraum",
+            "scientificName": "Palm-Width Cracked Apartment Window With Bright White Cloth Rescue Signal Outside",
+            "categoryTag": "Schmalspalt / Rettungssignal",
+            "imageFileName": "id-window-rescue-cloth-signal-cracked.jpg",
+            "hudCode": "FIG. MED-43D // MACRO OPTIC",
+            "hudStatus": "SIGNAL: CRACKED WINDOW WHITE CLOTH",
+            "traits": [
+              {
+                "label": "Spalt",
+                "value": "Fenster **maximal handbreit** öffnen, um Querzug zu stoppen."
+              },
+              {
+                "label": "Kontrast",
+                "value": "**Weißes Tuch oder Handylicht** im dunklen Rauch deutlich zeigen."
+              },
+              {
+                "label": "Deckung",
+                "value": "**Unter Brüstungshöhe an fester Wand** kauern, nie hinauslehnen."
+              }
+            ],
+            "fieldUse": "Sichere Markierung für Drehleitern ohne Brandzug-Verstärkung"
+          }
+        ]
+      },
+      "imageFileName": "pr43-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Handbreiter Fensterspalt + Weißes Rettungstuch & Deckung",
+        "Nur handbreit geöffnetes Fenster zur Vermeidung von Brand-Querzug",
+        "Weißes Baumwolltuch außen geschwenkt als klares Signal für Einsatzkräfte",
+        "Tief kauernde Schutzhaltung neben stabiler Innenwand abseits von Glas",
+        "[KERN] Fenster nie weit aufreißen – schmal spalten und tief im Raum warten"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Aufzugbenutzung, Aufreißen heißer Türen oder Sprung aus Obergeschossen",
+    "description": "Im Aufzug drohen bei Stromausfall sofortige Einschließung und tödlicher Kaminzug voller Rauchgase. Das Aufreißen einer heißen Tür entfacht schlagartige Durchzündung. Nutze Treppen solange frei; bei blockiertem Ausgang niemals vom Balkon oder Fenster springen. Wasche nach der Rettung Ruß mit sauberem Wasser ab und lass Atemwege sowie Verbrennungen ärztlich gegen Infektionen untersuchen.",
+    "consequence": "Erstickung im Aufzugsschacht, schwerste Stichflammen-Verbrennungen oder tödlicher Absturz."
+  },
+  "faqs": [
+    {
+      "question": "Woher nehme ich Wasser für Handtücher, wenn die Badezimmerhähne bereits trocken bleiben?",
+      "causeDiagnostic": "Druckpumpen fallen bei Brandstromausfall aus oder Hausanschlüsse sind abgesperrt.",
+      "resolution": "Hebe den Deckel des **WC-Spülkastens** (sauberes Frischwasser) und nutze Getränkevorräte. Befeuchte zuerst dein Atem-Tuch; fehlt Wasser, stopfe trockene Decken und Zeitung fest in Ritzen und verklebe alles mit breitem Klebeband."
+    },
+    {
+      "question": "Was tun, wenn durch das handbreit geöffnete Fenster dichter Rauch von unten aufsteigt?",
+      "causeDiagnostic": "Fassadenflammen aus darunterliegenden Geschossen ziehen in deinen Spalt.",
+      "resolution": "**Fenster sofort verriegeln**, weißes Tuch eingeklemmt draußen lassen, von innen blinken und rasch in den **abgewandten Raum oder das Bad** wechseln mit Hilfe von [Verbrennungs-Erste-Hilfe](/protocol-32)."
+    }
+  ],
+  "outcome": {
+    "title": "Handrücken-Check, vierseitige Nassdichtung, Bodenatmung & Fenstersignal",
+    "badge": "TARGET OUTCOME // Brandraum-Rauchisolierung bis zur Rettung",
+    "description": "Verhaltenssystem bei versperrtem Treppenraum: Türhitze per Handrücken prüfen und abschließen, alle Ritzen mit nassen Tüchern stopfen, flach in Bodenluft atmen und handbreit am Fenster weißes Tuch zeigen.",
+    "svgFileName": "pr43-outcome.svg",
+    "svgLabels": [
+      "PR-43 ERGEBNIS // RAUCHISOLIERUNG 4 STUFEN",
+      "STUFE 01: TÜRPROBE",
+      "Handrücken-Test · sperren",
+      "STUFE 02: NASSDICHTUNG",
+      "Schwelle, Rahmen, Schloss",
+      "STUFE 03: BODENLUFT",
+      "Nasstuch · flach kriechen",
+      "STUFE 04: SIGNAL",
+      "Spaltfenster · weißes Tuch",
+      "[PRINZIP] Nassdichtung & Bodenluft gewinnen Zeit bis Rettung"
+    ],
+    "imageFileName": "pr43-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-43 OUTCOME // Komplette Rauchabschottung & Rettungssignalisation",
+      "STUFE 01: Hitzeprobe — Handrücken-Prüfung oben an der Tür & Verriegelung",
+      "STUFE 02: Rundumdichtung — Nasse Tücher in Schwelle, Fugen & Schlüsselloch",
+      "STUFE 03: Bodenatmung — Gefaltetes Nasstuch in klarer bodennaher Luftschicht",
+      "STUFE 04: Sichtsignal — Handbreiter Fensterspalt mit geschwenktem weißen Tuch",
+      "[PRINZIP] Mehrfache Nassabdichtung & Zugkontrolle halten Giftqualm draußen"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Flur voller Brandrauch und Flammen? Reiß niemals eine heiße Wohnungstür einfach auf!",
+    "body": "Nimm immer zuerst die Treppe und nie den Aufzug! Ist der Flur blockiert: Erstens prüfe oben die Tür mit dem Handrücken – heiß heißt abschließen! Zweitens wringe Baumwolltücher feucht und stopfe Schwelle, Seiten und Schlüsselloch dicht! Drittens drücke ein nasses Tuch vor Mund und Nase, krieche handhoch über dem Boden und rufe 112! Viertens öffne ein rauchfreies Fenster nur handbreit und winke mit weißem Tuch!"
+  },
+  "createdAt": "2026-12-15T01:14:30.578Z",
+  "updatedAt": "2026-12-15T01:21:36.004Z",
+  "contentHash": "50e45fc00ec059a6"
+}
