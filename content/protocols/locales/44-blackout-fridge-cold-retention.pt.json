@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-44",
+  "category": "FOOD",
+  "title": "Como manter a geladeira fria e preservar comida no apagão",
+  "iconFileName": "pr44-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[CONSERVAÇÃO NO APAGÃO: VEDAÇÃO COM FITA, GELO NO TOPO, MANTA ISOLANTE & TRIAGEM POR CRISTAIS]",
+  "summary": "Se você possui estação portátil de energia, caixa térmica ou gelo reutilizável comercial, transfira logo carnes, peixes e laticínios para a caixa térmica ou mantenha o equipamento em energia reserva. Quando falta luz sem gerador, use as paredes isolantes da própria geladeira, garrafas de água congeladas como massa térmica e jornais secos com cobertor grosso para travar a entrada de calor e atrasar a deterioração. Em apagões longos, combine com [Geladeira Natural de Barro](/protocol-16), [Carne Defumada Durável](/protocol-19) e [Vedação Térmica de Janelas](/protocol-38).",
+  "timeRequired": "Cerca de 5 a 10 minutos para lacrar portas, subir gelo e isolar laterais",
+  "successRate": "91% (com portas lacradas, gelo na prateleira alta, congelados compactos, grade traseira livre e triagem rígida)",
+  "difficulty": "Iniciante (Sem energia ou ferramentas; fita crepe, galões congelados, jornal e cobertor grosso)",
+  "outputPerHour": "Câmara fria passiva mantendo ar seguro por cerca de meio dia na geladeira e 1 a 2 dias no freezer cheio",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Rolo de fita crepe de papel e bilhete de aviso na porta",
+      "desc": "Cruze tiras na junção das portas para impedir que alguém abra por hábito e derrame todo o ar frio acumulado."
+    },
+    {
+      "id": "mat-02",
+      "name": "Dois ou três galões de água congelada (1,5-2 L) ou bolsas térmicas rígidas",
+      "desc": "Blocos de gelo colocados na prateleira mais alta da geladeira liberam ar frio pesado sobre leite, carnes e sobras abaixo."
+    },
+    {
+      "id": "mat-03",
+      "name": "Um ou dois cobertores grossos, jornais secos, papelão e tiras de amarração",
+      "desc": "Cubra frente e lateral ao sol como em [Vedação Térmica de Janelas](/protocol-38) barrando calor externo sem tampar a traseira."
+    },
+    {
+      "id": "mat-04",
+      "name": "Sacos grossos de lixo para descarte de comida estragada e panos secos",
+      "desc": "Separe imediatamente carnes ou laticínios mornos quando a luz voltar e seque gotas sem contaminar os demais alimentos."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Não abrir as portas e lacrar a fresta com fita crepe de papel",
+      "description": "1. **Jamais abra geladeira ou freezer sem extrema necessidade após a queda de luz**: Cada abertura derrama mais de 40% do ar frio para o chão, então **não espie lá dentro**.\n2. **Cole duas faixas largas de fita de papel cruzando a junta das portas**: Trave visual e fisicamente os puxadores para ninguém **abrir no automático**.\n3. **Encoste a palma da mão por fora junto à borracha em vez de abrir**: Sinta se a carcaça próxima à vedação segue fresca sem quebrar o selo.",
+      "actionNote": "> Por que abrir só cinco segundos faz tanta diferença? O ar gelado é mais denso que o ar quente da cozinha e despenca direto para o piso assim que a porta abre.",
+      "svgFileName": "pr44-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // LACRE DE FITA & RETENÇÃO FRIA",
+        "1. Lacrar portas com fita de papel",
+        "2. Evitar fuga de ar frio ao abrir",
+        "3. Sentir frescor externo com a mão",
+        "[CHAVE] Porta fechada conserva mais"
+      ],
+      "deepDive": {
+        "badge": "DOOR SEAL & COLD RETENTION",
+        "title": "Retenção por densidade do ar frio e checagem externa sem abertura",
+        "text": "O maior inimigo no apagão não é só o tempo, mas abrir a porta por hábito. Manter frestas lacradas permite que a espuma isolante segure baixa temperatura por horas.",
+        "fieldSpecs": [
+          {
+            "name": "Portas fechadas da geladeira lacradas com fita de papel e mão sentindo frio externo",
+            "scientificName": "Masking Tape Seal Across Closed Refrigerator Door Seam With Exterior Hand Coolness Check",
+            "categoryTag": "Lacre de Porta / Retenção",
+            "imageFileName": "id-blackout-fridge-door-tape-seal.jpg",
+            "hudCode": "FIG. FOOD-44A // MACRO OPTIC",
+            "hudStatus": "SEALED: DOOR TAPE LOCK & COOL CHECK",
+            "traits": [
+              {
+                "label": "Lacre",
+                "value": "Aplique **duas tiras de fita de papel na junta** logo ao faltar luz."
+              },
+              {
+                "label": "Disciplina",
+                "value": "Evite completamente **abrir só para conferir** entre refeições."
+              },
+              {
+                "label": "Tato",
+                "value": "Apoie a **mão aberta por fora** perto da borracha para testar o frio."
+              }
+            ],
+            "fieldUse": "Bloqueio inicial nos primeiros dez minutos contra queda brusca de frio"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Lacre com Fita, Retenção do Ar Frio & Checagem Externa",
+        "Fitas de papel lacrando firme a junta das portas contra abertura",
+        "Ar gelado retido lá dentro sem escoar pelo vão inferior da porta",
+        "Palma encostada na porta fechada sentindo se o frio permanece",
+        "[CHAVE] Lacrar as portas logo no início retém o ar frio por muito mais tempo"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Subir galões congelados numa única abertura e juntar congelados sem folga",
+      "description": "1. **Planeje antes o que pegar para abrir apenas uma vez em menos de 15 segundos**: Retire alimentos do dia e **mova o gelo num só movimento**.\n2. **Coloque galões de água congelada na prateleira mais alta da geladeira**: Como o ar frio desce naturalmente, ele resfria leite, carnes e potes abaixo.\n3. **Empilhe todos os pacotes do freezer encostados como tijolos sem vãos**: Um bloco unido perde frio muito mais devagar que peças soltas.",
+      "actionNote": "> Por que colocar gelo na prateleira de cima em vez da gaveta inferior? Porque o ar frio cai por gravidade banhando todas as prateleiras de cima para baixo.",
+      "svgFileName": "pr44-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // GELO NO TOPO & FREEZER UNIDO",
+        "1. Subir galões de gelo à prateleira alta",
+        "2. Ar frio desce resfriando embaixo",
+        "3. Juntar congelados sem nenhum espaço",
+        "[CHAVE] Massa gelada unida dura mais"
+      ],
+      "deepDive": {
+        "badge": "THERMAL MASS & CONVECTION",
+        "title": "Convecção fria descendente e agrupamento de massa térmica congelada",
+        "text": "Freezer meio vazio descongelará rápido pelo ar interno, mas blocos unidos resistem até dois dias. Sempre ponha um prato fundo sob carnes e gelo para conter água do degelo.",
+        "fieldSpecs": [
+          {
+            "name": "Dois galões transparentes congelados resfriando prateleiras inferiores pelo topo",
+            "scientificName": "Two Solidly Frozen Clear Water Jugs Placed On Top Refrigerator Fresh-Food Shelf",
+            "categoryTag": "Fonte Fria Alta / Convecção",
+            "imageFileName": "id-freezer-water-jug-thermal-mass.jpg",
+            "hudCode": "FIG. FOOD-44B // MACRO OPTIC",
+            "hudStatus": "THERMAL MASS: TOP SHELF COOLING",
+            "traits": [
+              {
+                "label": "Altura",
+                "value": "Ponha os galões gelados na **prateleira superior** da parte fresca."
+              },
+              {
+                "label": "União",
+                "value": "Encoste pacotes congelados **sem espaços vazios** no freezer."
+              },
+              {
+                "label": "Aparador",
+                "value": "Use um **prato ou vasilha embaixo** para aparar a água que derrete."
+              }
+            ],
+            "fieldUse": "Transforma gelo comum em circulação fria natural de cima para baixo"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Galões Gelados no Topo, Descida Fria & Freezer Compacto",
+        "Galões de água totalmente congelados colocados na prateleira superior",
+        "Setas de ar gelado descendo sobre leite, carnes e potes embaixo",
+        "Pacotes congelados unidos sem espaços vazios no compartimento superior",
+        "[CHAVE] Posicione gelo no alto e junte congelados num só bloco térmico"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Cobrir frente e lado ao sol com jornal e cobertor deixando atrás livre",
+      "description": "1. **Aplique jornal seco sob um cobertor grosso sobre portas e lateral exposta**: Crie camada isolante sobre as borrachas frontais barrando calor da sala.\n2. **Intercepte o sol da janela com papelão encostado no lado iluminado**: Impeça que a chapa metálica esquente durante o dia.\n3. **Deixe a grade traseira descoberta e a um palmo da parede**: Quando a luz retornar de repente, o **motor precisa ventilar livremente para não superaquecer ou incendiar**.",
+      "actionNote": "> Por que não enrolar a geladeira inteira até atrás? Se a energia voltar sem aviso com a serpentina traseira abafada sob panos, o motor superaquece e pode pegar fogo.",
+      "svgFileName": "pr44-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // COBERTOR NA FRENTE & TRÁS LIVRE",
+        "1. Cobrir frente e lado com jornal/manta",
+        "2. Barrar sol da janela pelo lado fora",
+        "3. Manter grade traseira livre da parede",
+        "[CHAVE] Tirar cobertor ao voltar a luz"
+      ],
+      "deepDive": {
+        "badge": "INSULATION & RECOVERY SAFETY",
+        "title": "Isolamento frontal/lateral sem bloquear dissipação de calor traseira",
+        "text": "As frestas frontais perdem frio bem mais rápido que a parede traseira. Isolar frente e lateral ensolarada protege bem mantendo um palmo (15-20 cm) livre atrás.",
+        "fieldSpecs": [
+          {
+            "name": "Frente e lateral com jornal e cobertor escuro mantendo grade traseira descoberta",
+            "scientificName": "Refrigerator Front And Sunny Side Insulated With Newspaper And Blanket Leaving Rear Grille Bare",
+            "categoryTag": "Isolamento / Ventilação Traseira",
+            "imageFileName": "id-fridge-blanket-cardboard-insulation-wrap.jpg",
+            "hudCode": "FIG. FOOD-44C // MACRO OPTIC",
+            "hudStatus": "INSULATED: FRONT/SIDE WRAPPED · REAR OPEN",
+            "traits": [
+              {
+                "label": "Frente/Lado",
+                "value": "Amarre **jornal dobrado e cobertor grosso** nas portas e lado exposto."
+              },
+              {
+                "label": "Sombra",
+                "value": "Encoste **papelão grosso** na lateral atingida pelo sol da janela."
+              },
+              {
+                "label": "Traseira",
+                "value": "Mantenha a **grade traseira nua** e afastada um palmo da parede."
+              }
+            ],
+            "fieldUse": "Estende a conservação com segurança total contra incêndio na religação"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Cobertor Frontal, Barreira Solar & Respiro Traseiro Aberto",
+        "Camadas de jornal seco e cobertor grosso prendendo frente e lateral",
+        "Raios solares da janela barrados pelo revestimento externo isolante",
+        "Grade condensadora traseira descoberta com um palmo de folga na parede",
+        "[CHAVE] Jamais cubra a traseira e retire mantas assim que a energia voltar"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Ao voltar a luz, selecionar por cristais de gelo, firmeza e cheiro descartando estragados",
+      "description": "1. **Retire cobertores e fita imediatamente quando a energia retornar**: Libere a ventilação antes de tudo e depois inspecione cada alimento.\n2. **Guarde ou recongele apenas itens firmes com cristais visíveis de gelo**: Aperte com o dedo—só carne e comida **frias e duras com gelo visível** seguem seguras.\n3. **Descarte em saco fechado qualquer carne, peixe ou laticínio morno, pegajoso ou azedo**: Nunca prove nem tente aproveitar alimento em líquido turvo.",
+      "actionNote": "> Cozinhar ou ferver bem a carne que ficou morna não mata tudo? Não—bactérias como estafilococos liberam toxinas resistentes ao calor que sobrevivem à fervura e causam vômito grave.",
+      "svgFileName": "pr44-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // TRIAGEM POR CRISTAL DE GELO",
+        "1. Manter itens firmes com cristais gelo",
+        "2. Jogar fora itens mornos ou azedos",
+        "3. Checar com visão, tato e olfato",
+        "[CHAVE] Nunca ferver carne estragada"
+      ],
+      "deepDive": {
+        "badge": "POST-BLACKOUT FOOD TRIAGE",
+        "title": "Checagem de cristais de gelo e prevenção de toxinas termoestáveis",
+        "text": "Sem termômetro, use três sentidos confiáveis: **visão** (cristais sólidos vs poça turva), **toque** (firme gelado vs mole pegajoso) e **olfato** (cheiro neutro vs azedo). Na dúvida, jogue fora.",
+        "fieldSpecs": [
+          {
+            "name": "Carne firme com cristais brancos de gelo comparada com carne descongelada turva",
+            "scientificName": "Frozen Meat With Visible White Ice Crystals Compared Against Thawed Discolored Spoiled Meat",
+            "categoryTag": "Cristais de Gelo / Prevenção",
+            "imageFileName": "id-food-spoilage-ice-crystal-safety-sort.jpg",
+            "hudCode": "FIG. FOOD-44D // MACRO OPTIC",
+            "hudStatus": "TRIAGE: ICE CRYSTALS VS SPOILED THAW",
+            "traits": [
+              {
+                "label": "Seguro",
+                "value": "Firme ao toque com **cristais de gelo e geada visíveis** por fora."
+              },
+              {
+                "label": "Descartar",
+                "value": "Tudo que esteja **morno, viscoso, em caldo turvo ou com odor azedo**."
+              },
+              {
+                "label": "Sem Ferver",
+                "value": "**Toxinas resistentes ao calor** permanecem após cozimento—descarte logo."
+              }
+            ],
+            "fieldUse": "Triagem alimentar prática evitando intoxicações graves pós-apagão"
+          }
+        ]
+      },
+      "imageFileName": "pr44-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Triagem Sanitária por Cristais de Gelo, Firmeza e Odor",
+        "Carne firme com cristais visíveis de gelo segura para cozinhar ou recongelar",
+        "Carne morna e pegajosa em líquido turvo com mau cheiro para descarte imediato",
+        "Inspeção em três etapas: olhar cristais, pressionar firmeza e sentir cheiro",
+        "[CHAVE] Sem cristais ou estando morno, descarte logo—ferver não elimina toxinas"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Cozinhar ou recongelar carne morna estragada e deixar cobertor quando a luz voltar",
+    "description": "Nunca recongele nem ferva carnes, peixes, frutos do mar, ovos, leite ou tofu que ficaram mornos sem cristais de gelo só porque não têm mofo aparente. Toxinas produzidas por bactérias resistem à fervura e provocam vômitos intensos, diarreia e choque de desidratação—mantenha pronto o [Soro Caseiro de Reidratação](/protocol-24) e busque atendimento médico. Também nunca deixe cobertores ou papel sobre a geladeira após o retorno da luz, pois o calor retido no motor traseiro causa pane ou incêndio.",
+    "consequence": "Intoxicação aguda por toxinas termoestáveis ou incêndio por superaquecimento do compressor."
+  },
+  "faqs": [
+    {
+      "question": "O que fazer se faltar luz sem nenhum galão de água congelada pronto no freezer?",
+      "causeDiagnostic": "Sem gelo reserva, a parte inferior da geladeira esquenta muito mais rápido que o congelador.",
+      "resolution": "Transfira **carnes ou legumes já congelados** que serão cozidos em 1–2 dias sobre um prato fundo para a prateleira superior da geladeira. Se o apagão passar de 24 horas, asse ou seque sobras via [Carne Defumada Durável](/protocol-19) e guarde frescos em [Geladeira Natural de Barro](/protocol-16)."
+    },
+    {
+      "question": "Por que colocar o gelo na prateleira de cima em vez da gaveta de baixo das verduras?",
+      "causeDiagnostic": "Deixar o gelo embaixo prende o frio no piso e deixa leite e carnes superiores estragarem.",
+      "resolution": "O ar frio pesa mais e desce naturalmente. Na **prateleira mais alta**, o frio cai por igual por todas as prateleiras inferiores; coloque sempre um **prato ou pano sob os galões** para conter gotas de degelo."
+    },
+    {
+      "question": "Acabou acumulando água no fundo da geladeira após muitas horas; preciso jogar legumes e conservas fora?",
+      "causeDiagnostic": "Proteínas úmidas estragam rápido, enquanto hortaliças íntegras e fermentados resistem bem mais.",
+      "resolution": "Descarte sem hesitar carnes, peixes, laticínios, ovos e tofu mornos sem cristais de gelo. Maçãs inteiras, cenouras, cebolas, batatas, conservas ácidas, vinagre e óleos sem mofo nem limo costumam seguir próprios—seque logo o piso interno com pano limpo."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de Lacre, Gelo no Topo, Cobertor Seguro & Triagem Pós-Apagão",
+    "badge": "TARGET OUTCOME // Conservação Passiva de Geladeira & Segurança Alimentar",
+    "description": "Fluxo em 4 etapas sem gerador: lacrar portas com fita de papel, colocar galões gelados no alto e unir congelados sem folgas, isolar frente e lado mantendo traseira livre, e triar alimentos por cristais, firmeza e cheiro quando a energia retornar.",
+    "svgFileName": "pr44-outcome.svg",
+    "svgLabels": [
+      "PR-44 FINAL // CONSERVAÇÃO NO APAGÃO",
+      "STAGE 01: LACRE COM FITA",
+      "Não abrir · sentir por fora",
+      "STAGE 02: GELO NO ALTO",
+      "Topo resfria · freezer unido",
+      "STAGE 03: MANTA SEGURA",
+      "Frente/lado coberto · trás livre",
+      "STAGE 04: TRIAGEM SEGURA",
+      "Cristais de gelo & cheiro",
+      "[PRINCÍPIO] Portas fechadas, gelo alto e trás livre preservam comida"
+    ],
+    "imageFileName": "pr44-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-44 OUTCOME // Retenção Térmica Passiva & Triagem Segura de Alimentos",
+      "STAGE 01: Portas Lacradas — Fita de papel nas frestas e toque externo na porta",
+      "STAGE 02: Gelo no Alto — Galões congelados na balda superior e freezer compacto",
+      "STAGE 03: Isolamento Seguro — Frente/lado com manta; grade traseira livre",
+      "STAGE 04: Triagem na Volta — Tirar manta logo e manter só itens com gelo",
+      "[PRINCÍPIO] Evitar abertura, resfriar de cima, ventilar atrás e descartar toxinas"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Faltou luz? Não abra a geladeira nem para dar uma olhadinha! Cada abertura joga fora mais de 40% do ar frio!",
+    "body": "Se tiver caixa térmica, mude carne e leite para lá primeiro. Sem energia, passo um: lacre as portas com fita crepe para ninguém abrir e toque por fora para checar o frio. Passo dois: abra só uma vez, suba galões congelados para a prateleira de cima para o frio descer e junte os congelados feito tijolos. Passo três: cubra frente e lateral ao sol com jornal e cobertor grosso sem jamais tampar a grade traseira. Quando a luz voltar, tire o cobertor e jogue fora qualquer carne morna ou azeda porque ferver não destrói toxinas!"
+  },
+  "createdAt": "2026-12-15T03:20:00.000Z",
+  "updatedAt": "2026-12-15T03:20:59.214Z",
+  "contentHash": "5440e855d4cb8732"
+}

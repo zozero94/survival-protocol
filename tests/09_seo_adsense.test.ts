@@ -74,6 +74,12 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.ok(wranglerConfig.assets.run_worker_first.includes('/'), 'run_worker_first에 /가 포함되어야 함');
     assert.equal(wranglerConfig.assets.run_worker_first.includes('/sw.js'), false, 'run_worker_first에서 /sw.js를 제외해 무료 정적 서빙해야 함');
     assert.equal(wranglerConfig.assets.run_worker_first.includes('/manifest.webmanifest'), false, 'run_worker_first에서 /manifest.webmanifest를 제외해 무료 정적 서빙해야 함');
+    assert.ok(
+      wranglerConfig.previews !== null &&
+        typeof wranglerConfig.previews === 'object' &&
+        !Array.isArray(wranglerConfig.previews),
+      'wrangler.jsonc에 Cloudflare Workers Builds PR 프리뷰(npx wrangler preview)용 previews 블록({})이 존재해야 함'
+    );
 
     const headersFile = fs.readFileSync(path.resolve('public/_headers'), 'utf-8');
     assert.ok(headersFile.includes('X-Content-Type-Options: nosniff'), 'public/_headers에 보안 헤더가 포함되어야 함');
