@@ -1,6 +1,6 @@
 # Antigravity Remote Automation 설정 가이드 (매일 자동 발행)
 
-이 문서는 로컬 맥북 전원 여부와 무관하게 **Antigravity Remote(웹/클라우드) Automation**에서 `zozero94/survival-protocol` 저장소의 일일 생존 프로토콜을 자동 발행·검수·빌드·푸시(`origin/main` ➔ Cloudflare Workers 자동 배포)하기 위한 표준 구성 명세입니다.
+이 문서는 로컬 맥북 전원 여부와 무관하게 **Antigravity Remote(웹/클라우드) Automation**에서 `zozero94/survival-protocol` 저장소의 일일 생존 프로토콜을 자동 발행·검수·빌드·검증(`feat/publish-pr-{XX}` PR 생성 ➔ GitHub Actions 자동 검증·머지 ➔ `origin/main` ➔ Cloudflare Workers 자동 배포)하기 위한 표준 구성 명세입니다.
 
 ---
 
@@ -21,7 +21,7 @@
 ## 2. Automation Instructions (복사해 붙여넣을 Self-Contained 한국어 프롬프트)
 
 ```text
-오늘의 `zozero94/survival-protocol` 일일 생존 프로토콜 자율 발행을 수행하고, 모든 검증을 통과하면 `origin/main`에 푸시하여 Cloudflare Workers 자동 배포를 완료하라.
+오늘의 `zozero94/survival-protocol` 일일 생존 프로토콜 자율 발행을 수행하고, 모든 검증을 통과하면 `feat/publish-pr-{XX}` 브랜치에 푸시하고 PR을 생성해 GitHub Actions 자동 검증·머지 및 Cloudflare Workers 프로덕션 배포까지 무인으로 완료하라.
 
 [응답 언어 필수 규칙]
 - 모든 진행 상황, 실행 요약, 검수 결과, 오류 안내는 반드시 자연스러운 한국어로 보고하라 (명령어·파일 경로·외국어 번역 데이터 제외).
@@ -40,6 +40,7 @@
 3. 유료 이미지 생성·파일 수정 전 멱등성 확인:
    - `NEXT_TOPIC_PROMPT.md`에서 오늘 발행할 대상 `PR-XX` 번호를 확인하라.
    - `content/protocols/` 디렉터리에 `{XX}-*.json` 파일이 이미 존재하는지 확인하라. 이미 존재하면(같은 날 중복 실행 등) 재생성하거나 덮어쓰지 말고 현재 상태를 한국어로 요약한 뒤 정상 종료하라.
+   - `gh pr list --state open --head feat/publish-pr-{XX}`로 동일 프로토콜의 열린 PR이 이미 존재하는지도 확인하라. 이미 열린 PR이 있으면 새 PR을 중복 생성하지 말고 현재 PR 상태와 링크를 한국어로 요약한 뒤 정상 종료하라.
 
 4. 단일 프로토콜(`PR-XX`) 전체 `publish-protocol` 파이프라인 실행:
    - `npm run gen:image` (`gemini-nano-banana-3`, `--yes --allow-external`)로 10종 시각 에셋을 생성하라:
@@ -59,8 +60,12 @@
    - `npm run sync:timestamps && npm run build && npm run typecheck && npm test`를 실행하라.
    - 검증된 빌드·테스트 수치를 바탕으로 `README.md`와 `PROJECT_SPEC.md`의 현황표·테스트 개수를 최신화하고, Track B 2회 : Track A 1회 주기에 맞춰 `NEXT_TOPIC_PROMPT.md`를 `PR-(XX+1)`로 갱신하라.
 
-6. 최종 검증 게이트 및 자동 배포 푸시:
+6. 최종 검증 게이트 및 PR 기반 무인 자동 배포:
    - `npm run sync:timestamps && npm run build && npm run typecheck && npm test`를 최종 재실행하라.
-   - 빌드가 성공하고 `tsc --noEmit` 오류 0건이며 전체 테스트가 100% 통과(`0 fail`)한 경우에만 변경 파일을 스테이징하여 `feat(protocol): publish PR-{XX} ... and sync docs` 형식으로 커밋하고 `git push origin main`을 실행하라.
-   - 빌드·감사·테스트 중 하나라도 실패하면 절대 푸시하지 말고, 실패한 명령어와 로그를 한국어로 명확히 요약해 보고하라.
+   - 빌드가 성공하고 `tsc --noEmit` 오류 0건이며 전체 테스트가 100% 통과(`0 fail`)한 경우에만 다음을 실행하라:
+     - `.github/` 하위 파일이 수정되지 않았는지 확인하라.
+     - `git checkout -b feat/publish-pr-{XX}` 브랜치를 생성하고 변경 파일을 스테이징해 `feat(protocol): publish PR-{XX} ... and sync docs` 형식으로 커밋한 뒤 `git push -u origin feat/publish-pr-{XX}`를 실행하라.
+     - `gh pr create --base main --head feat/publish-pr-{XX} --title "feat(protocol): publish PR-{XX} ..." --body "..."`로 non-draft PR을 생성하라.
+     - PR이 생성되면 `.github/workflows/auto-merge-protocol.yml`이 독립적으로 `npm run build && npm run typecheck && npm test` 및 Cloudflare `Workers Builds: survival-protocol` 프리뷰 `SUCCESS`를 검증한 뒤 자동으로 `main`에 스쿼시 머지하고 브랜치를 삭제하며, 프로덕션(`survival-protocol.com`) 배포까지 자동 진행됨을 안내하고 생성된 PR URL과 검증 결과를 한국어로 보고하라.
+   - 빌드·감사·테스트 중 하나라도 실패하면 절대 푸시하거나 PR을 생성하지 말고, 실패한 명령어와 로그를 한국어로 명확히 요약해 보고하라.
 ```

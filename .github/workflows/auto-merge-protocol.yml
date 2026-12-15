@@ -1,0 +1,142 @@
+name: Auto-Merge Daily Protocol PR
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: auto-merge-protocol-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-auto-merge:
+    name: Verify & Auto-Merge Protocol PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Public repo defense-in-depth: only allow non-draft same-repo PRs from owner on feat/publish-pr-*
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'zozero94' &&
+      startsWith(github.event.pull_request.head.ref, 'feat/publish-pr-')
+
+    steps:
+      - name: Block workflow/config tampering under .github/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          CHANGED_FILES=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename')
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "::error::Auto-merge blocked: failed to list changed files for PR #${PR_NUMBER}."
+            exit 1
+          fi
+          if printf '%s\n' "$CHANGED_FILES" | grep -Eq '^\.github/'; then
+            echo "::error::Auto-merge blocked: PR #${PR_NUMBER} modifies files under .github/."
+            exit 1
+          fi
+          echo "Changed file guard passed."
+
+      - name: Checkout PR head commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build, typecheck, and run full test suite
+        run: |
+          npm run build
+          npm run typecheck
+          npm test
+
+      - name: Wait for Cloudflare Workers Builds preview check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CHECK_NAME="Workers Builds: survival-protocol"
+          MAX_ATTEMPTS=40
+          SLEEP_SECONDS=15
+
+          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+            RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/check-runs?per_page=100" \
+              --jq "[.check_runs[] | select(.name == \"${CHECK_NAME}\")] | sort_by(.id) | last // empty")
+
+            if [ -z "$RUN_JSON" ]; then
+              echo "[${attempt}/${MAX_ATTEMPTS}] Waiting for '${CHECK_NAME}' check-run on ${HEAD_SHA}..."
+              sleep "$SLEEP_SECONDS"
+              continue
+            fi
+
+            STATUS=$(printf '%s' "$RUN_JSON" | jq -r '.status')
+            CONCLUSION=$(printf '%s' "$RUN_JSON" | jq -r '.conclusion // ""')
+            DETAILS_URL=$(printf '%s' "$RUN_JSON" | jq -r '.details_url // ""')
+            echo "[${attempt}/${MAX_ATTEMPTS}] ${CHECK_NAME}: status=${STATUS}, conclusion=${CONCLUSION} (${DETAILS_URL})"
+
+            if [ "$STATUS" = "completed" ]; then
+              if [ "$CONCLUSION" = "success" ]; then
+                echo "Cloudflare Workers Builds preview check succeeded."
+                exit 0
+              else
+                echo "::error::Cloudflare Workers Builds preview failed (conclusion=${CONCLUSION}). Auto-merge aborted."
+                exit 1
+              fi
+            fi
+
+            sleep "$SLEEP_SECONDS"
+          done
+
+          echo "::error::Timed out waiting for '${CHECK_NAME}' check-run on ${HEAD_SHA}."
+          exit 1
+
+      - name: Squash-merge verified protocol PR into main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          PR_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")
+          PR_STATE=$(printf '%s' "$PR_JSON" | jq -r '.state')
+          PR_DRAFT=$(printf '%s' "$PR_JSON" | jq -r '.draft')
+          PR_AUTHOR=$(printf '%s' "$PR_JSON" | jq -r '.user.login')
+          PR_HEAD_REPO=$(printf '%s' "$PR_JSON" | jq -r '.head.repo.full_name')
+          PR_HEAD_REF=$(printf '%s' "$PR_JSON" | jq -r '.head.ref')
+          PR_HEAD_SHA=$(printf '%s' "$PR_JSON" | jq -r '.head.sha')
+
+          if [ "$PR_STATE" != "open" ] || [ "$PR_DRAFT" != "false" ] || \
+             [ "$PR_AUTHOR" != "zozero94" ] || [ "$PR_HEAD_REPO" != "$GITHUB_REPOSITORY" ] || \
+             [[ "$PR_HEAD_REF" != feat/publish-pr-* ]] || [ "$PR_HEAD_SHA" != "$HEAD_SHA" ]; then
+            echo "::error::Pre-merge safety invariant failed (state=${PR_STATE}, draft=${PR_DRAFT}, author=${PR_AUTHOR}, repo=${PR_HEAD_REPO}, ref=${PR_HEAD_REF}, sha=${PR_HEAD_SHA})."
+            exit 1
+          fi
+
+          gh pr merge "${PR_NUMBER}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --squash \
+            --delete-branch \
+            --match-head-commit "${HEAD_SHA}"
