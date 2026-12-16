@@ -1,0 +1,300 @@
+{
+  "protocolId": "PR-45",
+  "category": "MATERIALS",
+  "title": "Cómo hacer y cocer vasijas de barro silvestre al fuego",
+  "iconFileName": "pr45-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[ALFARERÍA SILVESTRE: BARRO Y ARENA 4:1, ROLLOS, SECADO A LA SOMBRA Y COCCIÓN EN BRASAS]",
+  "summary": "Si cuentas con ollas de campamento, recipientes metálicos térmicos o vasijas de barro comerciales sin esmaltar, úsalos primero porque calientan más rápido y no filtran agua. Cuando estés totalmente aislado sin utensilios, puedes moldear una olla apta para hervir usando solo recursos naturales: mezcla arcilla de ribera con arena gruesa de río, levanta paredes por rollos, seca por completo a la sombra y cuece bajo brasas de madera dura. Al terminarla, podrás hervir agua del [Filtro de Agua Natural](/protocol-01), usarla en el [Destilador de Agua Marina](/protocol-20) o enfriar alimentos en el [Refrigerador de Barro sin Electricidad](/protocol-16) junto con el [Fogón de Barro Refugiado](/protocol-06) más allá del [Hervido con Piedras en Madera](/protocol-33).",
+  "timeRequired": "40-60 minutos de modelado (más 2-3 días de secado a la sombra y 2-3 horas de cocción)",
+  "successRate": "88% (con mezcla 4:1 probada en anillo, juntas selladas, secado lento y precalentamiento en ceniza)",
+  "difficulty": "Intermedio (Sin herramientas; exige tacto manual para templar el barro y paciencia al secar)",
+  "outputPerHour": "Una vasija rústica de barro sin esmaltar del tamaño de dos manos capaz de hervir agua en brasas",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Dos puñados grandes de arcilla pegajosa roja o gris de ribera",
+      "desc": "Extraída de barrancos húmedos junto al río. Al apretarla en el puño debe unirse como masa suave sin deshacerse en polvo arenoso."
+    },
+    {
+      "id": "mat-02",
+      "name": "Un puñado de arena gruesa limpia de río (proporción 4:1) y poca agua",
+      "desc": "La arcilla pura encoge y se parte al secar. Mezclar una parte de arena áspera por cuatro de barro crea un esqueleto interno firme."
+    },
+    {
+      "id": "mat-03",
+      "name": "Una piedra plana de apoyo y un canto rodado liso de río",
+      "desc": "Amasa sobre la laja plana y golpea suavemente el exterior con el canto liso para sacar burbujas de aire y compactar la pared."
+    },
+    {
+      "id": "mat-04",
+      "name": "Brazada de pasto seco y ramitas más dos brazadas de leña dura pelada",
+      "desc": "El pasto seco ventila la base al secar y la leña dura pelada forma brasas calientes de poco humo en un hoyo seco tipo [Fogón de Barro](/protocol-06)."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Mezclar arcilla de río 4:1 con arena gruesa y probar el anillo sin grietas",
+      "description": "1. **Amasar dos porciones de arcilla con un puñado de arena gruesa (4:1)**: Espolvorea la arena poco a poco y amasa con fuerza **más de 10 minutos** para evitar grietas al secar.\n2. **Aplanar la masa y retirar cada piedrita, raíz o resto vegetal**: Una sola piedra atrapada estalla con el fuego y perfora la pared de la olla.\n3. **Rodar un churro del grosor del pulgar y doblarlo en U sin grietas**: Si el arco curvo resiste **liso y sin fisuras**, la mezcla tiene el punto exacto.",
+      "actionNote": "> ¿Por qué no usar solo arcilla fina para que quede más lisa? Porque la arcilla pura encoge muchísimo al perder agua y se raja al secar o estalla al fuego; la arena actúa como estructura firme.",
+      "svgFileName": "pr45-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // BARRO CON ARENA Y PRUEBA EN U",
+        "1. Mezclar arcilla 4:1 con arena gruesa",
+        "2. Sacar piedritas, raíces y palitos",
+        "3. Doblar churro en U sin grietas",
+        "[CLAVE] El anillo no debe partirse al doblar"
+      ],
+      "deepDive": {
+        "badge": "CLAY TEMPERING & RING TEST",
+        "title": "Templado Mineral 4:1 con Arena de Río y Ensayo de Elasticidad",
+        "text": "Añadir aproximadamente un **cuarto de volumen en arena gruesa** abre canales microscópicos para que escape el vapor y frena la contracción brusca. Limpiar piedritas calizas previene cráteres explosivos durante la cocción.",
+        "fieldSpecs": [
+          {
+            "name": "Masa de arcilla con arena gruesa junto al churro doblado en U sin grietas",
+            "scientificName": "Riverbank Clay Tempered With Coarse Sand Passing Crack-Free Coil Bend Ring Test",
+            "categoryTag": "Mezcla 4:1 / Prueba de Anillo",
+            "imageFileName": "id-wild-clay-sand-temper-ring-test.jpg",
+            "hudCode": "FIG. MAT-45A // MACRO OPTIC",
+            "hudStatus": "TEMPERED: 4:1 SAND MIX & ZERO CRACK",
+            "traits": [
+              {
+                "label": "Mezcla/Tacto",
+                "value": "Combina **4 partes de arcilla y 1 de arena gruesa** hasta lograr masa firme."
+              },
+              {
+                "label": "Limpieza",
+                "value": "Retira con los dedos **cada piedrita y raíz oculta** antes de modelar."
+              },
+              {
+                "label": "Anillo en U",
+                "value": "Dobla una tira del grosor del pulgar; la curva exterior debe quedar **sin grietas**."
+              }
+            ],
+            "fieldUse": "Control previo indispensable para evitar roturas al secar o quemar la pieza"
+          }
+        ]
+      },
+      "imageFileName": "pr45-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Mezcla Barro-Arena 4:1, Limpieza y Prueba del Anillo",
+        "Dos bloques de arcilla húmeda mezclados en proporción 4:1 con arena gruesa",
+        "Piedritas, palitos y raíces retirados por completo de la masa aplanada",
+        "Tira del grosor del pulgar doblada en U sin fisuras superficiales (lupa)",
+        "[CLAVE] Haz siempre la prueba en anillo: sin arena se agrieta, con exceso se quiebra"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Apilar rollos de barro sobre una base plana y alisar uniones sin aire",
+      "description": "1. **Formar disco base del tamaño de la palma y apilar rollos gruesos en espiral**: Levanta la pared vuelta a vuelta hasta alcanzar **un palmo de profundidad**.\n2. **Sostener por dentro con la palma y golpear por fuera con canto rodado liso**: Compacta el barro y deja paredes uniformes de **medio nudillo de grosor**.\n3. **Frotar con dedos mojados arriba y abajo todas las uniones internas y externas**: Usa agua de un cuenco de madera para **borrar juntas y expulsar bolsas de aire**.",
+      "actionNote": "> ¿Por qué construir con rollos en lugar de ahuecar una bola de barro? Ahuecar a mano deja fondos gruesos y bordes finos que se tuercen y rajan al secar.",
+      "svgFileName": "pr45-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // VASO DE ROLLOS Y COMPACTADO",
+        "1. Apilar churros sobre disco plano",
+        "2. Sostener dentro y golpear con piedra",
+        "3. Sellar juntas con dedos húmedos",
+        "[CLAVE] Paredes parejas sin burbujas de aire"
+      ],
+      "deepDive": {
+        "badge": "COIL BUILDING & PADDLE COMPACTION",
+        "title": "Levantamiento por Rollos Espirales y Compactación con Canto Rodado",
+        "text": "Mantener un espesor uniforme de **medio nudillo (unos 6-8 mm)** evita tensiones térmicas en la base. Alisar ambas caras borra canales por donde escaparía el agua hirviendo.",
+        "fieldSpecs": [
+          {
+            "name": "Vasija de rollos de barro apoyada con mano interna y golpeada con canto rodado",
+            "scientificName": "Hand-Coiled Clay Vessel Supported Inside By Palm While Paddled Outside With River Pebble",
+            "categoryTag": "Rollos / Compactado con Piedra",
+            "imageFileName": "id-clay-coil-pot-paddle-shaping.jpg",
+            "hudCode": "FIG. MAT-45B // MACRO OPTIC",
+            "hudStatus": "COILED: UNIFORM WALL & SEALED SEAMS",
+            "traits": [
+              {
+                "label": "Espesor",
+                "value": "Conserva fondo y paredes iguales de **medio nudillo de grosor**."
+              },
+              {
+                "label": "Golpeo",
+                "value": "Apoya una palma adentro y **palmea afuera con piedra lisa** sin deformar."
+              },
+              {
+                "label": "Sellado",
+                "value": "Alisa con **dedos mojados ambas caras** para fundir cada unión."
+              }
+            ],
+            "fieldUse": "Construcción sin torno que elimina fugas y aire atrapado en la pared"
+          }
+        ]
+      },
+      "imageFileName": "pr45-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Apilado de Rollos, Compactado con Canto y Sellado Húmedo",
+        "Base circular plana con rollos de barro del grosor de un dedo en espiral",
+        "Una mano sujeta adentro mientras el canto liso golpea suave por fuera",
+        "Dedos húmedos funden las uniones internas y externas sin aire (lupa)",
+        "[CLAVE] Iguala todo el espesor de la pared y sella cada costura por ambos lados"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Secar lento a la sombra hasta no dejar huella de uña ni tacto frío",
+      "description": "1. **Colocar la pieza cruda sobre pasto seco y ramitas bajo sombra espesa**: Gírala suavemente durante **2 o 3 días completos** lejos del sol directo para ventilar también la base.\n2. **Presionar el borde con la uña del pulgar para comprobar dureza total**: Cuando está seca como tiza pálida, la uña **no deja ninguna marca ni hendidura**.\n3. **Apoyar el dorso de la mano o mejilla en la pared para descartar humedad**: Si se siente **fría o húmeda, aún retiene agua interna** y requiere más espera.",
+      "actionNote": "> ¿Por qué no secar al sol fuerte del mediodía para terminar antes? El sol contrae rápido el borde superior y deja la base mojada por dentro; luego estalla en el fuego.",
+      "svgFileName": "pr45-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // SECADO A LA SOMBRA Y PRUEBAS",
+        "1. Secar sobre paja seca a la sombra",
+        "2. Uña no marca el borde endurecido",
+        "3. Sin frescor húmedo al tacto facial",
+        "[CLAVE] Esperar 2-3 días hasta secar total"
+      ],
+      "deepDive": {
+        "badge": "SLOW SHADE CURING & BONE-DRY TEST",
+        "title": "Curado Lento en Sombra Ventilada y Prueba Térmica Cutánea",
+        "text": "El barro crudo cambia de tono oscuro a **gris pálido mate** al evaporar el agua libre. Elevarlo sobre hierba seca permite que la base cure igual que la boca.",
+        "fieldSpecs": [
+          {
+            "name": "Vasija seca a la sombra sobre hierba seca sin marca al presionar con la uña",
+            "scientificName": "Bone-Dry Shade-Cured Raw Clay Pot Showing Zero Fingernail Indentation",
+            "categoryTag": "Secado Sombra / Prueba Uña",
+            "imageFileName": "id-greenware-shade-dry-bone-dry-test.jpg",
+            "hudCode": "FIG. MAT-45C // MACRO OPTIC",
+            "hudStatus": "BONE DRY: ZERO DENT · NO CHILL",
+            "traits": [
+              {
+                "label": "Color Seco",
+                "value": "Espera en sombra hasta ver tono **claro mate y seco como tiza**."
+              },
+              {
+                "label": "Prueba Uña",
+                "value": "Presiona el borde; la uña **no debe hundirse ni dejar surco**."
+              },
+              {
+                "label": "Calor/Tacto",
+                "value": "Toca la base con la **mejilla o dorso de la mano**: cero frescor húmedo."
+              }
+            ],
+            "fieldUse": "Garantiza ausencia de humedad oculta antes de acercar calor intenso"
+          }
+        ]
+      },
+      "imageFileName": "pr45-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Secado en Sombra sobre Pasto, Prueba de Uña y Tacto Tibio",
+        "Vasija cruda sobre colchón de hierba seca y ramas bajo techo de hojas sin sol",
+        "Uña presionando suave el borde completamente duro sin dejar marca (lupa)",
+        "Dorso de mano verificando pared seca y templada sin frialdad húmeda",
+        "[CLAVE] Jamás aceleres al sol; seca 2-3 días en sombra hasta desaparecer todo frío"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Precalentar junto a cenizas tibias y cocer bajo brasas hasta sonar claro",
+      "description": "1. **Girar la pieza junto a cenizas tibias exteriores entre 30 y 60 minutos**: Mantén un **palmo de distancia del fuego** para expulsar vapor residual sin choque térmico.\n2. **Cubrir con pirámide de leña dura pelada seca en hoyo y quemar 1 a 2 horas**: Entierra la vasija bajo **brasas rojas intensas** hasta tornar el barro color ladrillo.\n3. **Dejar enfriar en las cenizas, limpiar y golpear con el dedo para oír campaneo**: Un **sonido agudo y limpio en lugar de sordo** confirma que resiste agua hirviendo.",
+      "actionNote": "> ¿Qué pasa si se echa directo al fuego vivo? El agua microscópica atrapada hierve en milisegundos y hace explotar la vasija en fragmentos ardientes.",
+      "svgFileName": "pr45-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // PRECALENTADO Y COCCIÓN EN BRASAS",
+        "1. Templar junto a cenizas exteriores",
+        "2. Cubrir con pirámide de leña y brasas",
+        "3. Tono ladrillo y sonido claro al golpe",
+        "[CLAVE] Purgar vapor antes de brasas vivas"
+      ],
+      "deepDive": {
+        "badge": "PREHEAT & OPEN-PIT KILN FIRING",
+        "title": "Purga Gradual de Vapor y Sinterización en Hoyo de Brasas",
+        "text": "El barro solo deja de disolverse en agua cuando supera calor rojo de **brasas densas de madera dura (600-800 °C)**. Enfriar lentamente dentro de la ceniza evita grietas por contraste de aire frío.",
+        "fieldSpecs": [
+          {
+            "name": "Vasija cocida en tono terracota rodeada de brasas rojas en hoyo de piedra",
+            "scientificName": "Hand-Coiled Clay Pot Firing Terracotta Red Inside Glowing Hardwood Charcoal Pit",
+            "categoryTag": "Precalentado / Cocción Brasas",
+            "imageFileName": "id-open-pit-pottery-firing-glow.jpg",
+            "hudCode": "FIG. MAT-45D // MACRO OPTIC",
+            "hudStatus": "FIRED: TERRACOTTA RED · CLEAR RING",
+            "traits": [
+              {
+                "label": "Precalentar",
+                "value": "Gira junto a **cenizas tibias 30-60 min** antes de entrar al centro."
+              },
+              {
+                "label": "Pirámide",
+                "value": "Cubre con **palos secos pelados** hasta formar cama roja uniforme."
+              },
+              {
+                "label": "Sonido",
+                "value": "Enfría lento y da un toque con el dedo: **tono ladrillo y sonido claro**."
+              }
+            ],
+            "fieldUse": "Prueba acústica y térmica final para hervir agua con seguridad"
+          }
+        ]
+      },
+      "imageFileName": "pr45-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Precalentado en Borde, Pirámide de Brasas y Sonido de Campana",
+        "Vasija seca girando suavemente junto a ceniza exterior para sacar vapor",
+        "Cono de leña dura pelada ardiendo en brasas rojas sobre el hoyo de cocción",
+        "Vasija color terracota enfriada probada al toque con timbre claro (lupa)",
+        "[CLAVE] Precalienta siempre en el borde antes de sepultar en brasas vivas"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Cocer barro húmedo o usar piedras de río mojadas lanza esquirlas ardientes a los ojos y provoca incendios",
+    "description": "Poner una vasija aún fría y húmeda directo sobre llamas vivas o usar piedras mojadas de río en el hoyo hace que el agua atrapada estalle en vapor y proyecte astillas hirvientes de barro y roca hacia la cara y ojos. Seca siempre 2-3 días en sombra, precalienta en ceniza exterior y usa solo rocas secas de terreno alto. Lava cenizas antes de beber, barre hojarasca más de un paso alrededor, respeta prohibiciones forestales de fuego y apaga todo con agua y tierra.",
+    "consequence": "Quemaduras graves o ceguera por metralla de barro y piedra estallada, o incendio forestal."
+  },
+  "faqs": [
+    {
+      "question": "¿Cómo distingo la arcilla verdadera del lodo arenoso inservible junto al río sin herramientas?",
+      "causeDiagnostic": "Empapados parecen iguales, pero el limo arenoso se desmorona al secar o tocar agua.",
+      "resolution": "Frota una pizca entre dedos: la arcilla real se siente **suave y mantecosa** y permite enrollar un churro del grosor del pulgar **en círculo sin quebrarse**. La tierra áspera que se parte rápido solo sirve lavada como arena para templar."
+    },
+    {
+      "question": "Mi vasija cocida suda gotitas de agua por fuera al llenarla—¿cómo sello los poros?",
+      "causeDiagnostic": "La cerámica rústica sin esmalte conserva microporos si la hoguera fue moderada.",
+      "resolution": "Si solo transpira sin grietas abiertas, hierve dentro **agua con almidón de bellotas, arroz o semillas** para que la papilla tape los poros. Si gotea en chorro por una fisura, no la pongas al fuego: usa el [Hervido con Piedras en Madera](/protocol-33) o úsala fuera en un [Refrigerador de Barro](/protocol-16)."
+    },
+    {
+      "question": "¿Qué sustituye a la arena gruesa si estoy en una zona arcillosa sin arena cerca?",
+      "causeDiagnostic": "Algunas laderas de arcilla pura carecen de bancos de arena fluvial cercanos.",
+      "resolution": "Mezcla una décima parte de **ceniza blanca fina de madera**, conchas de río molidas muy fino con piedra (en cantidad mínima) o **hierba seca y pelusa vegetal picada muy corta**, verificando siempre con la prueba en anillo y secado lento como en el [Fogón de Barro](/protocol-06)."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de Vasija de Barro 4:1 Moldeada en Rollos, Secada en Sombra y Cocida en Brasas",
+    "badge": "TARGET OUTCOME // Alfarería Silvestre Sin Herramientas y Cocción en Hoyo",
+    "description": "Proceso de 4 etapas en aislamiento total: templar arcilla de río 4:1 con arena gruesa para superar el anillo sin grietas, moldear rollos parejos con canto liso y dedos mojados, curar 2-3 días en sombra hasta quedar tibia y dura, y precalentar en cenizas antes de cocer bajo brasas rojas.",
+    "svgFileName": "pr45-outcome.svg",
+    "svgLabels": [
+      "PR-45 FINAL // ALFARERÍA DE BARRO SILVESTRE",
+      "FASE 01: TEMPLADO 4:1",
+      "Arena gruesa y prueba en U",
+      "FASE 02: VASO EN ROLLOS",
+      "Apilado y sellado húmedo",
+      "FASE 03: SECADO SOMBRA",
+      "Dureza de uña y tacto tibio",
+      "FASE 04: BRASAS HOYO",
+      "Precalentar y cocción roja",
+      "[PRINCIPIO] Esqueleto de arena, secado total y calor gradual evitan estallidos"
+    ],
+    "imageFileName": "pr45-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-45 OUTCOME // Templado 4:1, Rollos, Secado en Sombra y Cocción en Brasas",
+      "STAGE 01: Templado 4:1 — Mezcla arcilla y arena gruesa para doblar anillo sin grietas",
+      "STAGE 02: Modelado en Rollos — Apila rollos parejos y sella juntas con piedra y agua",
+      "STAGE 03: Secado en Sombra — Cura 2-3 días sin sol hasta pasar uña y tacto tibio",
+      "STAGE 04: Precalentado y Brasas — Purga vapor en borde y cuece bajo leña roja",
+      "[PRINCIPIO] Arena gruesa, curado total y calor progresivo crean ollas resistentes al fuego"
+    ]
+  },
+  "shortsScript": {
+    "hook": "¡Nunca pongas barro mojado directo al fuego o estallará en pedazos ardientes! ¡Aprende a hacer ollas silvestres en 4 pasos!",
+    "body": "Si tienes olla metálica o barro comercial, úsalo primero. Sin equipo, paso uno: amasa arcilla de río cuatro partes con una de arena gruesa, quita piedritas y dobla un rollo en U sin grietas. Paso dos: apila rollos sobre disco plano, golpea afuera con canto liso sosteniendo adentro y sella juntas con agua. Paso tres: seca dos o tres días a la sombra sobre pasto hasta que la uña no marque y no se sienta fría. Paso cuatro: templa junto a cenizas tibias antes de cubrir con brasas rojas hasta que suene como campana."
+  },
+  "createdAt": "2026-12-16T00:08:00.000Z",
+  "contentHash": "b8de328283f4c781"
+}
