@@ -31,7 +31,7 @@ export function renderFooter(
 
   const categoryItemsHtml = PROTOCOL_CATEGORIES.map((cat, idx) => {
     const key = `footerCat${idx + 1}` as `footerCat${1 | 2 | 3 | 4 | 5}`;
-    return `<li><a href="${homePath}?cat=${cat}" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="${key}">${escapeHtml(ui[key])}</span></a></li>`;
+    return `<li><a href="${homePath}#cat=${cat}" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-neutral-400 hover:text-white inline-flex items-center"><span data-i18n="${key}">${escapeHtml(ui[key])}</span></a></li>`;
   }).join('\n        ');
 
   return `

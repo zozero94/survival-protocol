@@ -8,6 +8,7 @@ import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../src/i18n/locales.ts';
 import { FEED_SORT_OPTIONS } from '../src/types/protocol.types.ts';
 import { renderFeedHeader } from '../src/components/feed/FeedHeader.ts';
+import { renderFooter } from '../src/components/layout/Footer.ts';
 import { renderProtocolCard } from '../src/components/feed/ProtocolCard.ts';
 import { getFeedRuntimeScript } from '../src/state/feed.state.ts';
 
@@ -350,6 +351,16 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
   test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(44/44) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
     const headerHtml = renderFeedHeader(44, 'ko');
     assert.ok(headerHtml.includes('src="/icons/icon.svg"'), 'FeedHeader에 브랜드 아이콘이 포함되어야 함');
+    assert.ok(headerHtml.includes('<button type="button"'), 'FeedHeader 카테고리 탭은 크롤링 유발 ?cat= 링크 대신 <button>을 사용해야 함');
+    assert.equal(headerHtml.includes('?cat='), false, 'FeedHeader에는 robots.txt 차단 대상인 ?cat= 링크가 포함되지 않아야 함');
+
+    const enFooterHtml = renderFooter('index', 'en');
+    assert.ok(enFooterHtml.includes('href="/en#cat=FOOD"'), 'Footer 분과 색인은 #cat= 해시 프래그먼트를 사용해야 함');
+    assert.equal(enFooterHtml.includes('?cat='), false, 'Footer에는 ?cat= 쿼리 링크가 포함되지 않아야 함');
+
+    const runtimeScript = getFeedRuntimeScript();
+    assert.ok(runtimeScript.includes('parseHashCategory') && runtimeScript.includes('hashchange'), 'feed.state.ts는 #cat= 해시 기반 카테고리 필터링을 지원해야 함');
+
     for (const key of ['ALL', 'FOOD', 'SHELTER', 'TOOLS', 'MATERIALS', 'MEDICINE']) {
       assert.ok(
         headerHtml.includes(`data-category="${key}"`) && headerHtml.includes(`<span data-i18n="cat_${key}">`),
@@ -360,6 +371,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     }
 
     const indexHtml = fs.readFileSync(indexPath, 'utf-8');
+    assert.equal(/href="[^"]*\?cat=/.test(indexHtml), false, '빌드된 index.html에 ?cat= href 링크가 남아있지 않아야 함');
     const protocolsDir = path.resolve(__dirname, '../content/protocols');
     const masterFiles = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).sort();
     assert.equal(masterFiles.length, 44, '활성 마스터 프로토콜은 44편이어야 함');

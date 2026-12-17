@@ -3,7 +3,6 @@ import {
   FEED_SORT_OPTIONS,
 } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
-import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderSearchTriggerButton } from '../layout/SearchModal.ts';
@@ -39,21 +38,20 @@ function renderSortOptionButtons(locale: SupportedLocale = 'ko'): string {
  */
 export function renderFeedHeader(totalCount: number, locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-  const homePath = escapeHtml(getLocalizedPath('/', locale));
   const categoryTabs = FEED_CATEGORY_KEYS.map((key, idx) => {
     const defaultLabel = escapeHtml((ui as unknown as Record<string, string>)[`cat_${key}`] || `[${key}]`);
     return `
-    <a href="${key === 'ALL' ? homePath : `${homePath}?cat=${key}`}"
+    <button type="button"
       data-action="filter-category"
       data-category="${key}"
       ${idx === 0 ? 'aria-current="true"' : ''}
-      class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
+      class="cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 transition-none ${
         idx === 0
           ? 'bg-white text-black font-bold'
           : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
       }">
       ${CATEGORY_NAV_ICONS[key]}<span data-i18n="cat_${key}">${defaultLabel}</span>
-    </a>
+    </button>
   `;
   }).join('');
 

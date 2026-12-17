@@ -194,7 +194,9 @@ export function getFeedRuntimeScript(): string {
             params.delete('page');
           }
           var qs = params.toString();
-          var nextUrl = getCanonicalFeedBasePath(currentLang) + (qs ? '?' + qs : '') + (window.location.hash || '');
+          var rawHash = window.location.hash || '';
+          var cleanHash = rawHash.indexOf('#cat=') === 0 ? '' : rawHash;
+          var nextUrl = getCanonicalFeedBasePath(currentLang) + (qs ? '?' + qs : '') + cleanHash;
           window.history.replaceState(null, '', nextUrl);
         } catch (e) {}
       }
@@ -425,17 +427,7 @@ export function getFeedRuntimeScript(): string {
           if (newCat && newCat !== currentCategory) {
             currentCategory = newCat;
             currentPage = 1;
-
-            document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
-              var isSel = btn.getAttribute('data-category') === currentCategory;
-              if (isSel) {
-                btn.setAttribute('aria-current', 'true');
-                btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
-              } else {
-                btn.removeAttribute('aria-current');
-                btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
-              }
-            });
+            applyCategoryUI(currentCategory);
 
             syncFeedUrl();
             updateFeed();
@@ -563,22 +555,51 @@ export function getFeedRuntimeScript(): string {
         updateFeed();
       };
 
-      // 초기 실행 (URL ?cat=, ?sort=, ?page= 파라미터 지원)
+      function parseHashCategory() {
+        try {
+          var m = /^#cat=([a-zA-Z]+)$/.exec(window.location.hash || '');
+          if (!m) return '';
+          var candidate = m[1].toUpperCase();
+          return VALID_CATEGORIES.indexOf(candidate) !== -1 ? candidate : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function applyCategoryUI(cat) {
+        document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
+          var isSel = btn.getAttribute('data-category') === cat;
+          if (isSel) {
+            btn.setAttribute('aria-current', 'true');
+            btn.className = 'cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.className = 'cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
+          }
+        });
+      }
+
+      window.addEventListener('hashchange', function () {
+        var hashCat = parseHashCategory();
+        if (hashCat && hashCat !== currentCategory) {
+          currentCategory = hashCat;
+          currentPage = 1;
+          applyCategoryUI(currentCategory);
+          syncFeedUrl();
+          updateFeed();
+          if (typeof window.scrollTo === 'function') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      });
+
+      // 초기 실행 (URL ?cat=, #cat=, ?sort=, ?page= 파라미터 지원)
       try {
         var urlParams = new URLSearchParams(window.location.search);
-        var catParam = urlParams.get('cat');
+        var catParam = urlParams.get('cat') || parseHashCategory();
         if (catParam && VALID_CATEGORIES.indexOf(catParam) !== -1) {
           currentCategory = catParam;
-          document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
-            var isSel = btn.getAttribute('data-category') === currentCategory;
-            if (isSel) {
-              btn.setAttribute('aria-current', 'true');
-              btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
-            } else {
-              btn.removeAttribute('aria-current');
-              btn.className = 'inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
-            }
-          });
+          applyCategoryUI(currentCategory);
         }
         var sortParam = urlParams.get('sort');
         if (sortParam && VALID_SORTS.indexOf(sortParam) !== -1) {
