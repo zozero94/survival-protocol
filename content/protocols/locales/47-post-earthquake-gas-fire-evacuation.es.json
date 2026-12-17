@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-47",
+  "category": "SHELTER",
+  "title": "Cómo evitar explosiones de gas e incendios eléctricos tras un sismo y evacuar",
+  "iconFileName": "pr47-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[PROTECCIÓN CONTRA VIDRIOS · CIERRE PERPENDICULAR DE GAS · CORTE ELÉCTRICO Y EVACUACIÓN ANTE GRIETAS EN X]",
+  "summary": "Si tu vivienda ya dispone de válvulas sísmicas automáticas de gas, interruptores automáticos de corte, cascos y mochila de emergencia, comprueba el corte automático y sal rápido con una linterna hacia una zona abierta. Sin equipos automáticos tras un sismo fuerte—continuando con [Cómo frenar astillas de ventana y crear zona segura interior](/protocol-31)—ponte primero calzado de suela gruesa y guantes junto a la cama, ventila abriendo ventanas a mano sin tocar interruptores ni llamas, cierra la llave del gas en cruz perpendicular a 90° revisando uniones con agua jabonosa, baja el interruptor principal solo si no huele a gas para evitar incendios al volver la luz y fugas de [Cómo Sellar Temporalmente una Tubería Rota y Evitar Inundaciones](/protocol-41), revisa grietas diagonales en X al bajar por las escaleras y conserva comida con [Cómo mantener frío el refrigerador y conservar comida sin luz](/protocol-44).",
+  "timeRequired": "1–2 minutos para cortar gas y luz en interior (3–5 minutos en total evacuando por escaleras)",
+  "successRate": "96% (siguiendo prohibición de chispas, cierre en cruz, corte eléctrico y salida por escaleras)",
+  "difficulty": "Básico (Sin herramientas especiales: calzado firme, guantes, agua jabonosa y tablero eléctrico domésticos)",
+  "outputPerHour": "Bloquea a la vez las mayores causas mortales tras sismos: explosión de gas, fuego al volver la luz, cortes y derrumbes",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Zapatillas o botas de suela gruesa, guantes fuertes y 1 cojín grueso",
+      "desc": "Protegen pies y manos de cristales y loza rota en el suelo oscuro y cubren la cabeza de objetos que caen durante la salida."
+    },
+    {
+      "id": "mat-02",
+      "name": "Media taza de agua con detergente líquido y una esponja o paño limpio",
+      "desc": "Se aplica en codos y uniones tras cerrar la llave del gas en cruz para detectar burbujas crecientes sin luz ni llamas."
+    },
+    {
+      "id": "mat-03",
+      "name": "Toalla completamente seca y guantes secos de goma o cuero grueso",
+      "desc": "Seca manos y manijas por completo antes de bajar la palanca principal del tablero eléctrico y evitar descargas."
+    },
+    {
+      "id": "mat-04",
+      "name": "Abrigo de emergencia, botella de agua, silbato o tela de color llamativo",
+      "desc": "Conserva el calor en zona abierta durante réplicas y permite pedir auxilio mediante [Cómo pedir rescate con silbato y espejo si quedas atrapado](/protocol-27)."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Calza zapatos y guantes, prohíbe interruptores o fuego y traba la puerta abierta",
+      "description": "1. **Ponte zapatos gruesos y guantes junto a la cama antes de pisar el suelo**: Caminar descalzo a oscuras corta profundamente los pies con cristales rotos e impide huir; **calza zapatillas firmes y guantes antes de dar un paso**.\n2. **Prohibido tocar interruptores de luz, enchufes o encender llamas**: Una mínima chispa eléctrica basta para detonar gas invisible acumulado, así que **no pulses llaves de luz ni prendas velas o fuego**.\n3. **Cubre tu cabeza con un cojín grueso y traba la puerta principal entreabierta**: Las réplicas deforman marcos metálicos y dejan encerrada a la familia, por lo que **traba la puerta abierta al menos un palmo (10–15 cm) con un zapato o tope**.",
+      "actionNote": "> ¿Por qué no encender la luz para revisar si solo fue un temblor corto? Accionar un interruptor de pared produce dentro del mecanismo un pequeño arco eléctrico invisible; si una tubería fracturada llenó el cuarto de gas, esa chispa mínima hace estallar toda la vivienda al instante.",
+      "svgFileName": "pr47-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // CALZADO, CERO CHISPA, PUERTA",
+        "1. Ponte zapatos gruesos y guantes ya",
+        "2. Prohíbe llaves de luz y toda llama",
+        "3. Protege cabeza y traba puerta abierta",
+        "[CLAVE] Evita cortes y chispas al instante"
+      ],
+      "deepDive": {
+        "badge": "FLOOR SHARD & SPARK PREVENTION",
+        "title": "Defensa temprana contra astillas en suelos oscuros y supresión de chispas",
+        "text": "Los registros de rescate demuestran que **cortes profundos en las plantas de los pies por vidrios rotos** bloquean más evacuaciones iniciales que los derrumbes. Calzarse, proteger las manos y trabar la puerta evita quedar inmovilizado o encerrado antes de cerrar suministros.",
+        "fieldSpecs": [
+          {
+            "name": "Manos con guantes tomando zapatos de suela gruesa sobre cristales rotos",
+            "scientificName": "Survivor Putting On Work Gloves And Sturdy Thick-Soled Shoes Before Stepping Over Shattered Glass",
+            "categoryTag": "Defensa Inicial / Vidrios y Chispas",
+            "imageFileName": "id-quake-shoes-gloves-no-spark-switch.jpg",
+            "hudCode": "FIG. SHELTER-47A // MACRO OPTIC",
+            "hudStatus": "FOOTWEAR & GLOVES ON · ZERO SPARK",
+            "traits": [
+              {
+                "label": "Pies/Seguros",
+                "value": "Calza **zapatos firmes junto a la cama** antes de apoyar peso en la oscuridad."
+              },
+              {
+                "label": "Chispas/No",
+                "value": "Mantén las manos fuera de **interruptores de luz y chisperos de cocina**."
+              },
+              {
+                "label": "Puerta/Aire",
+                "value": "Traba la salida principal abierta **un palmo** contra deformación de marcos."
+              }
+            ],
+            "fieldUse": "Garantiza desplazamiento rápido y sin ignición en viviendas dañadas a oscuras"
+          }
+        ]
+      },
+      "imageFileName": "pr47-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Calzado y guantes primero, cero interruptores y puerta trabada",
+        "Calza zapatos de suela gruesa y guantes antes de pisar vidrios y loza rota en el suelo",
+        "Prohíbe pulsar llaves de luz o encender llamas para impedir chispas sobre gas acumulado",
+        "Cubre la cabeza con un cojín grueso y traba la puerta entreabierta frente a réplicas",
+        "[CLAVE] Protege los pies y bloquea toda chispa eléctrica antes de revisar el gas"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Ventila a mano, gira la llave de gas en cruz a 90° y prueba con jabón",
+      "description": "1. **Abre ventanas y puertas a mano sin encender extractores eléctricos**: Si notas olor a cebolla podrida o un silbido en tuberías, **jamás pulses el botón de la campana ni extractores**; abre ventanas de par en par manualmente.\n2. **Gira la manija de paso y del medidor a 90° perpendicular cruzando el tubo**: Si la palanca sigue paralela al tubo el gas circula libre; **gírala transversalmente formando una clara cruz '+'** para cerrar el paso.\n3. **Aplica agua con detergente en codos y roscas para vigilar si crecen burbujas**: Unta espuma suave con esponja sobre las uniones; **si brotan burbujas continuas, detén todo en el interior**, evacua ya y llama a emergencias.",
+      "actionNote": "> ¿Cómo distinguir sin dudar si la llave de gas quedó abierta o cerrada? Recuerda la regla de forma: paralela siguiendo el mismo sentido del tubo está ABIERTA; girada transversalmente a 90 grados formando una cruz '+' o 'T' está CERRADA por completo.",
+      "svgFileName": "pr47-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // VENTILAR Y CERRAR GAS EN CRUZ",
+        "1. Abre ventanas a mano (cero extractor)",
+        "2. Gira manija a 90° cruzando el tubo",
+        "3. Unta agua jabonosa en uniones roscadas",
+        "[CLAVE] Palanca en cruz (+) = paso cerrado"
+      ],
+      "deepDive": {
+        "badge": "NATURAL VENTILATION & GAS VALVE LOCK",
+        "title": "Ventilación cruzada manual y verificación jabonosa tras cierre perpendicular",
+        "text": "El gas natural sube hacia el techo mientras el propano pesado se acumula al ras del suelo. Como todo extractor eléctrico genera chispa al encenderse, **abrir ventanas a mano**, cruzar la llave a 90° y confirmar hermeticidad con jabón evita explosiones letales.",
+        "fieldSpecs": [
+          {
+            "name": "Llave amarilla de gas girada a 90° en cruz con prueba de burbujas de jabón",
+            "scientificName": "Residential Gas Shutoff Valve Turned 90 Degrees Perpendicular To Pipe With Soap Bubble Leak Test",
+            "categoryTag": "Corte de Gas / Cierre Cruzado y Jabón",
+            "imageFileName": "id-quake-gas-valve-perpendicular-soap-check.jpg",
+            "hudCode": "FIG. SHELTER-47B // MACRO OPTIC",
+            "hudStatus": "VALVE PERPENDICULAR (90°) · BUBBLE TEST",
+            "traits": [
+              {
+                "label": "Aire/Manual",
+                "value": "Jamás enciendas **extractores de cocina o baño**; abre las ventanas manualmente."
+              },
+              {
+                "label": "Ángulo/Cierre",
+                "value": "Gira el mando **90 grados cruzando perpendicularmente** el cuerpo del tubo."
+              },
+              {
+                "label": "Burbujas/Test",
+                "value": "Si la espuma **se infla sin parar sobre la rosca**, sal del edificio de inmediato."
+              }
+            ],
+            "fieldUse": "Confirma aislamiento mecánico del gas y detecta grietas invisibles sin electricidad"
+          }
+        ]
+      },
+      "imageFileName": "pr47-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Ventilación manual, cierre perpendicular a 90° y prueba de espuma",
+        "Empuja ventanas a mano para crear corriente natural sin tocar extractores eléctricos",
+        "Gira llaves de paso y medidor a 90° en cruz transversal sobre el tubo metálico",
+        "Detalle ampliado: aplica agua jabonosa en codos y roscas para detectar burbujas de fuga",
+        "[CLAVE] La palanca en cruz (+) garantiza corte; si nacen burbujas evacua enseguida"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Baja el interruptor principal sin olor a gas y pausa descargas sanitarias",
+      "description": "1. **Baja la llave general del tablero eléctrico SOLO si no hay olor a gas**: Aunque falte luz, los cables aplastados bajo muebles arden en cuanto vuelve el suministro eléctrico horas después; **baja el interruptor principal con guantes secos**.\n2. **Mantente a dos pasos de charcos cerca de cables doblados o enchufes húmedos**: El agua de tuberías rotas electrifica el piso si llega corriente, así que **nunca pises agua junto a aparatos caídos**.\n3. **No jales la cadena del inodoro ni abras desagües hasta revisar tuberías**: Bajantes agrietadas dentro del muro inundan pisos inferiores de aguas negras según [Cómo sellar humo bajo puertas y esperar rescate](/protocol-43) y [Cómo Sellar Temporalmente una Tubería Rota y Evitar Inundaciones](/protocol-41).",
+      "actionNote": "> ¿Por qué bajar la llave principal si el barrio entero ya está a oscuras? Más de la mitad de los incendios post-terremoto estallan cuando la compañía eléctrica restablece la tensión horas después y los cables pellizcados tras heladeras o estufas volcadas prenden fuego con la casa vacía.",
+      "svgFileName": "pr47-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // CORTE GENERAL Y PAUSA DESAGÜE",
+        "1. Baja llave principal con guantes secos",
+        "2. Aléjate de cables rotos y pisos húmedos",
+        "3. No descargues inodoro sin revisar tubos",
+        "[CLAVE] Evita incendios al volver la luz"
+      ],
+      "deepDive": {
+        "badge": "SURGE IGNITION & DRAIN HOLD",
+        "title": "Prevención de incendios por reconexión eléctrica y contención de aguas servidas",
+        "text": "Cuando vuelve la energía de la red, **cables aplastados o calefactores volcados** generan incendios veloces en viviendas evacuadas. Atención: si persiste olor fuerte a gas, ni siquiera toques el interruptor general para evitar un chispazo interno y sal directamente.",
+        "fieldSpecs": [
+          {
+            "name": "Mano con guante seco bajando el interruptor principal en el tablero de entrada",
+            "scientificName": "Dry Gloved Hand Flipping Residential Electrical Panel Main Circuit Breaker Down To Off Position",
+            "categoryTag": "Prevención Fuego / Tablero y Desagüe",
+            "imageFileName": "id-quake-main-breaker-off-drain-pipe-hold.jpg",
+            "hudCode": "FIG. SHELTER-47C // MACRO OPTIC",
+            "hudStatus": "MAIN BREAKER DOWN · DRAIN CHECK HOLD",
+            "traits": [
+              {
+                "label": "Corte/Luz",
+                "value": "Sin olor a gas, baja la **palanca principal del tablero** con manos secas."
+              },
+              {
+                "label": "Desagüe/Alto",
+                "value": "Detén el uso de **inodoros y fregaderos** hasta confirmar bajantes intactas."
+              },
+              {
+                "label": "Frío/Comida",
+                "value": "Con la luz cortada conserva víveres según [Cómo mantener frío el refrigerador y conservar comida sin luz](/protocol-44)."
+              }
+            ],
+            "fieldUse": "Frena incendios diferidos al restablecer la red y fugas negras entre pisos"
+          }
+        ]
+      },
+      "imageFileName": "pr47-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Corte eléctrico general, evasión de humedad y pausa de desagües",
+        "Baja con guantes secos la palanca principal del tablero para cortar toda la casa",
+        "Evita pisar agua estancada próxima a cables dañados y tomas eléctricas húmedas",
+        "Pausa descargas de inodoros y desagües hasta comprobar que no hay bajantes rotas",
+        "[CLAVE] Corta la luz general solo sin olor a gas para bloquear incendios al volver la red"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Vigila grietas en X en columnas, baja por escaleras y ve a campo abierto",
+      "description": "1. **Revisa columnas y muros portantes buscando grietas diagonales en X**: A diferencia de fisuras finas en pintura, **cortes profundos en aspa 'X' o desprendimientos que muestran acero** anuncian derrumbe inminente—sal ya y no reingreses.\n2. **Usa solo escaleras, prohíbe ascensores y aléjate de la fachada exterior**: Los ascensores quedan atrapados en réplicas; **baja por escaleras cubriendo tu cabeza** y sepárate de cristales o letreros que puedan caer.\n3. **Reúnete en parques amplios o patios escolares lejos de postes y muros**: Permanece lejos de cables aéreos y tapias durante las réplicas y coordina ayuda pesada con [Cómo levantar escombros pesados con seguridad tras un sismo](/protocol-37).",
+      "actionNote": "> ¿Es seguro esperar en la acera justo al salir por el portal? La mayoría de las muertes en vía pública ocurren en la acera pegada a los edificios: fachadas fracturadas, vidrios y carteles caen minutos después con las primeras réplicas, por eso aléjate más de la altura del edificio.",
+      "svgFileName": "pr47-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // GRIETAS EN X Y CAMPO ABIERTO",
+        "1. Busca grietas diagonales en X en muros",
+        "2. Baja por escaleras lejos de fachadas",
+        "3. Ve a parque amplio sin cables ni tapias",
+        "[CLAVE] Prohibido ascensor o esperar junto a muros"
+      ],
+      "deepDive": {
+        "badge": "SHEAR CRACK TRIAGE & OPEN GROUND EVAC",
+        "title": "Detección de fractura cortante en X y abandono del radio de caída exterior",
+        "text": "Las grietas rectas del revoco suelen ser superficiales, pero las **fracturas diagonales cruzadas en X sobre columnas portantes** avisan pérdida grave de rigidez lateral. Baja por el lado interior de las escaleras y cruza de inmediato a terreno abierto sin obstáculos.",
+        "fieldSpecs": [
+          {
+            "name": "Columna estructural con grietas diagonales en X frente a parque abierto plano",
+            "scientificName": "Reinforced Concrete Column With Diagonal X-Shaped Shear Cracks Facing Open Flat Evacuation Park",
+            "categoryTag": "Revisión Estructura / Escalera y Parque",
+            "imageFileName": "id-quake-x-crack-inspect-open-ground-evac.jpg",
+            "hudCode": "FIG. SHELTER-47D // MACRO OPTIC",
+            "hudStatus": "X-CRACK WARNING · STAIRS TO OPEN FIELD",
+            "traits": [
+              {
+                "label": "Grietas/Alto",
+                "value": "Edificios con **cortes profundos en X** o pérdida de recubrimiento exigen no regresar."
+              },
+              {
+                "label": "Salida/Paso",
+                "value": "Evita por completo el ascensor y **baja por las escaleras** pegado a la baranda interior."
+              },
+              {
+                "label": "Zona/Segura",
+                "value": "Aguarda en una **plaza o cancha despejada** lejos de postes eléctricos y muros."
+              }
+            ],
+            "fieldUse": "Permite reconocer riesgo de colapso y evitar caída de escombros en vía pública"
+          }
+        ]
+      },
+      "imageFileName": "pr47-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Revisión de grietas en X, salida por escaleras y zona abierta",
+        "Inspecciona columnas y muros en busca de grietas diagonales en X o trozos desprendidos",
+        "Evita ascensores, baja por las escaleras de emergencia y aléjate de vidrios exteriores",
+        "Camina hacia un parque o patio amplio libre de cables eléctricos, postes y cercos",
+        "[CLAVE] No entres de nuevo a estructuras con grietas en X y espera en campo abierto"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "ERROR FATAL // Encender luces o extractores con olor a gas o reactivar medidores sin revisión",
+    "description": "Pulsar un interruptor de pared o la campana extractora para ver o ventilar genera una chispa eléctrica interna que hace explotar el gas acumulado al instante. También es mortal forzar la reapertura de un medidor sísmico bloqueado o volver a edificios con columnas agrietadas en X.",
+    "consequence": "Explosión masiva de gas, incendio por reconexión eléctrica, intoxicación o derrumbe por réplicas."
+  },
+  "faqs": [
+    {
+      "question": "¿Debo bajar el interruptor principal si sigue oliendo fuerte a gas tras cerrar la llave a 90°?",
+      "causeDiagnostic": "La fuga proviene de la tubería principal previa a la llave interior o del medidor agrietado en la pared.",
+      "resolution": "En ese caso **tampoco toques el interruptor general del tablero**, ya que accionarlo también puede generar arco eléctrico. Deja puertas y ventanas abiertas a mano sin tocar luces ni fuego, baja por las escaleras hasta un campo abierto y llama a emergencias desde el exterior."
+    },
+    {
+      "question": "¿Qué hago si la puerta de entrada quedó trabada o vivo en piso alto con escalera obstruida?",
+      "causeDiagnostic": "Un movimiento fuerte puede torcer marcos de acero o bloquear descansillos entre pisos.",
+      "resolution": "Verifica rutas seguras por ventana o balcón vigilando caídas exteriores, o haz palanca suave en el marco como en [Cómo levantar escombros pesados con seguridad tras un sismo](/protocol-37). Si entra humo al pasillo sella las rendijas con [Cómo sellar humo bajo puertas y esperar rescate](/protocol-43) y pide auxilio en la ventana con tela clara y [Cómo pedir rescate con silbato y espejo si quedas atrapado](/protocol-27)."
+    },
+    {
+      "question": "Cuando pasen las réplicas, ¿puedo usar enseguida el agua del baño o la comida del refrigerador?",
+      "causeDiagnostic": "Las paredes sanas por fuera pueden ocultar bajantes corridas y el corte eléctrico eleva la temperatura interna.",
+      "resolution": "Confirma primero desde afuera que no hay grietas en X en muros ni columnas. Prueba el agua con descargas mínimas vigilando fugas según [Cómo Sellar Temporalmente una Tubería Rota y Evitar Inundaciones](/protocol-41) y revisa cristales de hielo en el congelador según [Cómo mantener frío el refrigerador y conservar comida sin luz](/protocol-44) antes de consumir alimentos."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema en 4 Pasos: Calzado y Cero Chispas, Gas en Cruz, Corte General y Evacuación Abierta",
+    "badge": "TARGET OUTCOME // Prevención de Explosión de Gas, Fuego Eléctrico y Derrumbe Post-Sismo",
+    "description": "Protocolo integral de 4 fases tras un sismo sin equipos automáticos: proteger pies y manos evitando toda chispa y trabando la puerta abierta, ventilar a mano antes de cerrar válvulas en cruz a 90° con prueba de jabón, bajar el interruptor general sin olor a gas pausando desagües y evacuar por escaleras lejos de muros con grietas en X hacia campo abierto.",
+    "svgFileName": "pr47-outcome.svg",
+    "svgLabels": [
+      "PR-47 RESULTADO // CORTE Y EVACUACIÓN SÍSMICA",
+      "FASE 01: CALZADO Y CERO CHISPA",
+      "Zapatos firmes · sin luces",
+      "FASE 02: VENTILAR Y GAS EN CRUZ",
+      "Ventana manual · llave 90°",
+      "FASE 03: INTERRUPTOR Y DESAGÜE",
+      "Corte general · sin descargas",
+      "FASE 04: GRIETAS X Y PARQUE",
+      "Ver grietas X · bajar escalera",
+      "[PRINCIPIO] Cero chispas, gas en cruz, corte eléctrico y salida en escaleras salvan vidas"
+    ],
+    "imageFileName": "pr47-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-47 OUTCOME // Protección con calzado, gas en cruz, corte eléctrico y salida abierta",
+      "STAGE 01: Calzado y cero chispa — Calza botas/guantes, prohíbe llaves/fuego y traba la puerta",
+      "STAGE 02: Ventilación y gas a 90° — Abre ventanas a mano, cruza la llave en '+' y prueba espuma",
+      "STAGE 03: Corte general y desagües — Baja llave principal sin olor a gas y pausa el inodoro",
+      "STAGE 04: Grietas X y campo abierto — Detecta cortes en X, usa escaleras y aléjate a parques",
+      "[PRINCIPIO] Anular chispas, fugas de gas, fuegos de retorno y derrumbes evita tragedias secundarias"
+    ]
+  },
+  "shortsScript": {
+    "hook": "¡Encender la luz apenas termina un terremoto puede hacer explotar toda tu casa! Sigue estos 4 pasos!",
+    "body": "Si tu casa no tiene corte sísmico automático: Primero, calza zapatos firmes y guantes junto a la cama sobre el vidrio roto, JAMÁS toques luces ni fuego y traba la puerta abierta! Segundo, abre ventanas a mano sin extractores, gira la llave del gas 90 grados formando una cruz sobre el tubo y revisa uniones con agua jabonosa! Tercero, si no huele a gas, baja el interruptor general para frenar incendios al volver la luz y no jales la cadena del baño! Cuarto, revisa si hay grietas en X en muros, baja por escaleras nunca en ascensor y ve a un parque abierto sin cables!"
+  },
+  "createdAt": "2026-12-17T08:20:00.000Z",
+  "updatedAt": "2026-12-17T08:23:08.970Z",
+  "contentHash": "4509ce760193861a"
+}

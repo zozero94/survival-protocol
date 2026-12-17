@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg47out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid47out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg47out)"/>
+  <rect width="800" height="450" fill="url(#grid47out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="monospace" font-size="11" font-weight="bold">PR-47 완성체 // 지진 후 가스·전기 차단 및 대피 4단계</text>
+
+  <!-- STAGE 01 -->
+  <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+  <text x="34" y="102" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="bold">STAGE 01: 신발·불꽃금지</text>
+  <path d="M 68 228 L 68 188 L 96 188 L 112 212 L 136 216 L 136 228 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="144" cy="158" r="14" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <line x1="134" y1="168" x2="154" y2="148" stroke="#ef4444" stroke-width="2"/>
+  <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="34" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">신발 착용 · 스위치 금지</text>
+
+  <!-- STAGE 02 -->
+  <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+  <text x="228" y="102" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="bold">STAGE 02: 환기·가스잠금</text>
+  <rect x="296" y="140" width="14" height="104" fill="#334155" stroke="#cbd5e1"/>
+  <rect x="272" y="186" width="62" height="12" fill="#f59e0b" stroke="#fde68a"/>
+  <circle cx="338" cy="164" r="6" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="228" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">창문 개방 · 밸브 수직 잠금</text>
+
+  <!-- STAGE 03 -->
+  <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#dc2626" stroke-width="1"/>
+  <text x="422" y="102" fill="#ef4444" font-family="monospace" font-size="8" font-weight="bold">STAGE 03: 차단기·배관</text>
+  <rect x="466" y="150" width="62" height="84" fill="#1e293b" stroke="#cbd5e1"/>
+  <rect x="482" y="200" width="30" height="14" fill="#f59e0b" stroke="#fde68a"/>
+  <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="422" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">메인 차단기 · 변기 물 정지</text>
+
+  <!-- STAGE 04 -->
+  <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+  <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+  <text x="616" y="102" fill="#10b981" font-family="monospace" font-size="8" font-weight="bold">STAGE 04: 균열·공터</text>
+  <rect x="646" y="152" width="44" height="84" fill="#1e293b" stroke="#94a3b8"/>
+  <line x1="650" y1="164" x2="686" y2="220" stroke="#ef4444" stroke-width="2"/>
+  <line x1="686" y1="164" x2="650" y2="220" stroke="#ef4444" stroke-width="2"/>
+  <polyline points="704,174 720,174 720,194 736,194 736,214 752,214" fill="none" stroke="#10b981" stroke-width="2"/>
+  <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="616" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">X자 균열 점검 · 계단 대피</text>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="monospace" font-size="9.5" font-weight="bold">[공학 원리] 스위치 금지·가스 수직 잠금·메인 차단기·X자 균열 점검으로 지진 2차 피해 차단</text>
+</svg>

@@ -79,7 +79,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       '편집부는',
     ];
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
-    assert.equal(allHtmlFiles.length, 49, '전체 HTML 49개 대상 전수 감사');
+    assert.equal(allHtmlFiles.length, 50, '전체 HTML 50개 대상 전수 감사');
     for (const fileName of allHtmlFiles) {
       const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
       for (const pat of bannedPatterns) {
