@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg46s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid46s2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg46s2)"/>
+  <rect width="400" height="400" fill="url(#grid46s2)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 02 // 머리받침대 봉 지렛대 유리 파쇄</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 머리받침대 탈착 후 금속봉 확보</text>
+
+  <!-- Detached headrest & twin steel prongs -->
+  <rect x="66" y="138" width="54" height="42" rx="8" fill="#52525b" stroke="#e4e4e7" stroke-width="1.5"/>
+  <line x1="118" y1="152" x2="210" y2="212" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="112" y1="168" x2="188" y2="218" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Side door window frame & corner fracture zoom -->
+  <polygon points="154,116 254,116 254,234 128,234" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <rect x="128" y="232" width="128" height="34" fill="#27272a" stroke="#71717a" stroke-width="1.2"/>
+  <circle cx="298" cy="176" r="46" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
+  <line x1="264" y1="154" x2="296" y2="190" stroke="#e2e8f0" stroke-width="4"/>
+  <circle cx="298" cy="190" r="8" fill="#fde68a" stroke="#f59e0b" stroke-width="1.2"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 앞유리 대신 옆 창문 구석 모서리 조준</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 문틈 고무 안쪽 꽂아 지렛대로 제쳐 깨기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 강화유리는 중앙보다 모서리가 잘 깨짐</text>
+</svg>
