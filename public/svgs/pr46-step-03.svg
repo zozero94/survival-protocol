@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg46s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid46s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg46s3)"/>
+  <rect width="400" height="400" fill="url(#grid46s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 03 // 천장 공기층 호흡 + 수압 평형 문 열기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 천장 남은 공기 주머니에 코·입 대고 호흡</text>
+
+  <!-- Flooded cabin cross-section with ceiling air pocket & equal water level -->
+  <path d="M 52 248 L 96 140 L 284 140 L 344 202 L 344 266 L 52 266 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+  <!-- Ceiling trapped air pocket -->
+  <path d="M 118 148 Q 186 144 246 154 L 246 174 L 118 174 Z" fill="#0f172a" stroke="#fde68a" stroke-width="1.2"/>
+  <!-- Equalized interior and exterior waterline -->
+  <rect x="36" y="176" width="328" height="90" fill="#1e3a5f" fill-opacity="0.72" stroke="#38bdf8" stroke-width="1.4"/>
+  <!-- Pressure equilibrium arrows -->
+  <line x1="170" y1="210" x2="202" y2="210" stroke="#22d3ee" stroke-width="2.2"/>
+  <line x1="258" y1="210" x2="226" y2="210" stroke="#22d3ee" stroke-width="2.2"/>
+  <!-- Door swinging open -->
+  <polygon points="274,154 328,136 328,256 274,244" fill="#334155" stroke="#22c55e" stroke-width="1.6"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 안팎 물 높이 같아질 때까지 침착하게 대기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 수압 사라진 순간 숨 들이쉬고 문 밀어 열기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 물 높이 같아져야 문 여는 힘 소진 안 함</text>
+</svg>

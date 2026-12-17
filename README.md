@@ -9,17 +9,17 @@
 
 * **완전 오프라인 PWA (Progressive Web App)**: 1회 방문 시 모든 교범 데이터와 스타일이 기기에 사전 캐시되어 비행기 모드 및 통신 두절 시에도 100% 작동
 * **인메모리 초고속 검색 & 초성 탐색 엔진**: `Fuse.js` 기반 0ms 반응 속도, 한글 자음 초성 분해 검색(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기), 실시간 택티컬 하이라이팅 및 35자 스니펫, `Cmd+K` / `/` 단축키 및 방향키 내비게이션 완비
-* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 336종 정적 HTML 빌드(인덱스·43편 가이드·4대 정책 페이지 × 7개국어) + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화
+* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 343종 정적 HTML 빌드(인덱스·44편 가이드·4대 정책 페이지 × 7개국어) + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화
 * **5대 핵심 생존 공학 체계 (SSOT 강타입 `PROTOCOL_CATEGORIES`)**: `[물·식량·보존] (FOOD)`, `[불·거처·보온] (SHELTER)`, `[도구·의복·공작] (TOOLS)`, `[소재·천연화학] (MATERIALS)`, `[의약·위생·방호] (MEDICINE)`
 * **완제품 우선 활용 & 비상 대체 호환 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·고체연료·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품 고갈 시 생활 폐자재/자연물 기반 DIY 대체 제작법을 함께 제시
 * **5개 단위 페이징 피드 & 최신순 정렬 토글**: 최신 등록 순서 기본 정렬, 최신순 ↔ 오래된순 1-클릭 토글 및 0.01초 무새로고침 페이징
 * **피드 & 상세 일시 정밀 표기**: 피드 카드 헤더 및 상세 히어로 제원 배지에 등록일(`YYYY.MM.DD`) 및 최종 수정 일시(`YYYY.MM.DD HH:mm`) 표기 (소요 독해 시간 문구 완전 배제)
-* **브루탈리즘 테크니컬 디자인**: 칠흑의 피치 블랙(`border-radius: 0px`), Stitch 다크 브루탈리즘 브랜드 엠블럼·5대 카테고리 SVG 아이콘(`icons.ts`), 주제별 고유 WebP 카드 아이콘(`prXX-icon.webp`, 전편 43/43 100% 전환), 방안 A+ 넘버링 다크 테크니컬 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`), 레거시 SVG 폴백, 3D 실물 이미지 에셋 및 16:9 와이드스크린 결과물 프리뷰(Target Outcome)
+* **브루탈리즘 테크니컬 디자인**: 칠흑의 피치 블랙(`border-radius: 0px`), Stitch 다크 브루탈리즘 브랜드 엠블럼·5대 카테고리 SVG 아이콘(`icons.ts`), 주제별 고유 WebP 카드 아이콘(`prXX-icon.webp`, 전편 44/44 100% 전환), 방안 A+ 넘버링 다크 테크니컬 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`), 레거시 SVG 폴백, 3D 실물 이미지 에셋 및 16:9 와이드스크린 결과물 프리뷰(Target Outcome)
 * **비번호 독립 문서 체계**: 가이드 간 읽는 순서 제약이 없도록 사용자 화면 전반에서 `PR-XX` 일련번호 전면 배제
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 43편 배포 완료 · Option A+ 전환 43/43 · 100%)
+## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 44편 배포 완료 · Option A+ 전환 44/44 · 100%)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -66,6 +66,7 @@
 | **MEDICINE** | [실내 화재 시 문틈 연기 막고 구조 기다리는 법](public/protocol-43.html) | `pr43-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 손등문열기확인·젖은수건사방밀봉·바닥한뼘낮춤호흡·최소창문흰천신호 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **FOOD** | [정전 시 냉장고 냉기 지키고 음식 보관하는 법](public/protocol-44.html) | `pr44-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 문테이프봉인·상단얼음물통·앞옆담요단열뒤쪽여유·얼음결정식중독선별 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 | **MATERIALS** | [야생에서 진흙 빚어 불에 굽는 토기 그릇 만드는 법](public/protocol-45.html) | `pr45-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 찰흙모래4:1고리시험·진흙줄강돌두드림·그늘손톱완전건조·예열숯불맑은종소리 실사 4종) | 7개국어 완비 | ✅ 라이브 |
+| **TOOLS** | [차량 침수 시 창문 깨고 물 밖으로 탈출하는 법](public/protocol-46.html) | `pr46-outcome-diagram.webp` | 4단계 (Option A+ 넘버링 도면 4종 + HTML 원형 범례 + 벨트창문우선·머리받침대모서리지렛대·천장호흡수압평형·고지대구조신호 실사 4종) | 7개국어 완비 | ✅ 라이브 |
 
 > **[주제 정책 공지: 매듭(Knot) 및 복잡 조립 덫 주제 영구 제외]**: 2D/3D 정적 도면만으로 직관적 공간·기계 조립 조작을 전달하기 어렵고 야전·시각 혼선을 초래하는 매듭법(`PR-07`)과 4자형 바위 덫(`PR-08`)은 파이프라인에서 영구 제외되었습니다 (`PR-07`은 `_archived_shells/` 격리, `PR-08`은 JSON·래스터 삭제 후 `worker/index.ts` 및 `public/_redirects` 301 리디렉션 처리 · 레거시 SVG 벡터 자산은 보존).
 
@@ -75,11 +76,11 @@
 ```text
 primitive-survival/
 ├── content/               # [Content Layer] Git 기반 순수 JSON 프로토콜 & 지식 트리
-│   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-45 중 43편, PR-07·PR-08 제외)
+│   ├── protocols/         # 개별 생존 교범 마스터 데이터 (PR-01 ~ PR-46 중 44편, PR-07·PR-08 제외)
 │   │   └── locales/       # 6개 타겟 언어 번역본 (en, ja, es, de, pt, zh-TW)
-│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~45-*-diagram.webp 215종 등 PR-01~06·09~45 전편 43/43 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~45-icon.webp 전편 43/43 100% 전환) & 3D 실물/식생 식별 에셋(총 390종, og-default.jpg 포함)
+│   ├── images/            # Option A+ 넘버링 .webp 도면(pr01~06·09~46-*-diagram.webp 220종 등 PR-01~06·09~46 전편 44/44 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~46-icon.webp 전편 44/44 100% 전환) & 3D 실물/식생 식별 에셋(총 400종, og-default.jpg 포함)
 │   ├── assets/            # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
-│   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 244종: 활성 215종[스텝 172 + 결과 43], 보존 29종)
+│   ├── svgs/              # 레거시/폴백 공용 벡터 기술 도면 (총 249종: 활성 220종[스텝 176 + 결과 44], 보존 29종)
 │   └── knowledge-tree.json# 문명 복원 지식 그래프 (도메인/티어/분과)
 ├── src/
 │   ├── types/             # [Type Layer] TypeScript 엄격 규격 (단일 진실 공급원)
@@ -131,8 +132,8 @@ primitive-survival/
 ├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
-├── public/                # [Build Artifacts] 336종 정적 HTML(7개국어 Subdirectory SSG 48×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 260개 테스트 (전수 PASS)
+├── public/                # [Build Artifacts] 343종 정적 HTML(7개국어 Subdirectory SSG 49×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 262개 테스트 (전수 PASS)
 ```
 
 ---
@@ -161,7 +162,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 / 15개 스위트 / 260개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 288페이지 한글 누수 0건 · PR-01~06·09~45 전편 43/43 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(61개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 43/43 주제 전용 아이콘 검증 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 301 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
+*(21개 테스트 파일 / 15개 스위트 / 262개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 294페이지 한글 누수 0건 · PR-01~06·09~46 전편 44/44 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(62개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 44/44 주제 전용 아이콘 검증 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 301 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash
