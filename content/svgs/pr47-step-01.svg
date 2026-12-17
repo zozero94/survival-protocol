@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg47s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid47s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg47s1)"/>
+  <rect width="400" height="400" fill="url(#grid47s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 01 // 신발·장갑 + 스위치 금지</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 머리맡 튼튼한 신발·장갑 먼저 착용</text>
+
+  <!-- Floor with shattered glass shards + sturdy boot/shoe + crossed switch & flame + ajar door -->
+  <line x1="36" y1="248" x2="364" y2="248" stroke="#64748b" stroke-width="1.8"/>
+  <!-- Shoe silhouette -->
+  <path d="M 62 246 L 62 204 L 94 204 L 108 228 L 138 232 L 138 246 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <!-- Glass shard triangles -->
+  <polygon points="154,246 164,230 174,246" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+  <polygon points="178,246 190,226 200,246" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Wall light switch with red prohibition slash -->
+  <rect x="218" y="144" width="38" height="52" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="230" y="160" width="14" height="20" rx="1" fill="#334155" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="237" cy="170" r="28" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+  <line x1="217" y1="190" x2="257" y2="150" stroke="#ef4444" stroke-width="2.4"/>
+  <!-- Door ajar frame -->
+  <rect x="292" y="122" width="54" height="126" fill="#0f172a" stroke="#64748b" stroke-width="1.4"/>
+  <polygon points="292,122 332,134 332,240 292,248" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 벽 스위치·불꽃 점화 절대 금지</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 방석으로 머리 가리고 현관문 열기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 맨발·스위치 조작 금지가 1순위</text>
+</svg>

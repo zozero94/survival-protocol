@@ -3,7 +3,7 @@
 ## 1. 프로젝트 개요
 - **목적**: 대규모 재난(정전·단수·도시가스 중단·전쟁)부터 인류 문명이 멈춘 포스트 아포칼립스 상황까지, 가정 내 완제품 비상장비 우선 활용 안내는 물론 완제품/연료 고갈 시 도시에 버려진 생활 폐자재(빈 깡통·식용유·화장지·은박지·폐전선 등)와 야생 자연물(나무·돌·흙)을 활용해 살아남는 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙하고, 이를 45초 유튜브 쇼츠 영상으로 원소스 멀티유즈(OSMU) 자동 확장
 - **글로벌 다국어 Subdirectory SSG (7대 언어)**:
-  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 인덱스·44편 가이드·4대 정책 페이지(`49 × 7 = 343`종) 언어별 독립 정적 URL, 7개국어 양방향 `hreflang` + `x-default`, 단일 언어 데이터 임베딩(페이지당 HTML 페이로드 약 17~19% 경량화) & `?lang=` ➔ `/{lang}` 단일 홉 301 정규화
+  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 인덱스·45편 가이드·4대 정책 페이지(`50 × 7 = 350`종) 언어별 독립 정적 URL, 7개국어 양방향 `hreflang` + `x-default`, 단일 언어 데이터 임베딩(페이지당 HTML 페이로드 약 17~19% 경량화) & `?lang=` ➔ `/{lang}` 단일 홉 301 정규화
 - **디자인 철학 (Utilitarian Brutalism)**: 
   - Pure Monochrome Brutalism (순수 흑백 피치 블랙, 곡선 배제, 1px/2px 그리드 선화)
   - 직관적 야전 가독성 ([최종 완성 형태 // TARGET OUTCOME] 16:9 도면 ➔ 준비물 체크리스트 ➔ 3~8단계 가변 행동 지침 ➔ 치명적 실수 반전)
@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 15개 스위트 / 262개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 15개 스위트 / 264개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -61,8 +61,8 @@ flowchart TD
         G --> I[ShortsService<br/>45초 글로벌 쇼츠 대본]
         G --> SRCH[SearchService.buildSlimIndex<br/>7개국어 슬림 인덱스 압축]
         SRCH --> SIDX[public/assets/search-index.js & fuse.basic.min.js]
-        H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 343종 정적 HTML]
-        H & SIDX --> K[public/sw.js 62개 스마트 프리캐시 & 343 URL sitemap.xml]
+        H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 350종 정적 HTML]
+        H & SIDX --> K[public/sw.js 63개 스마트 프리캐시 & 350 URL sitemap.xml]
     end
 
     subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
@@ -76,11 +76,11 @@ flowchart TD
 ```text
 primitive-survival/
 ├── content/                     # [Content Layer] 순수 데이터
-│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-46 중 44편, PR-07·PR-08 제외)
+│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-47 중 45편, PR-07·PR-08 제외)
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
-│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~46-*-diagram.webp 220종 등 PR-01~06·09~46 전편 44/44 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~46-icon.webp 전편 44/44 100% 전환) & 3D 실물/식생 식별 에셋(총 400종, og-default.jpg 포함)
+│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~47-*-diagram.webp 225종 등 PR-01~06·09~47 전편 45/45 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~47-icon.webp 전편 45/45 100% 전환) & 3D 실물/식생 식별 에셋(총 410종, og-default.jpg 포함)
 │   ├── assets/                  # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
-│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (249개 SVG 도면, 활성 감사 220종: 스텝 176 + 결과 44, 보존 29종)
+│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (254개 SVG 도면, 활성 감사 225종: 스텝 180 + 결과 45, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
 ├── src/
 │   ├── types/                   # [Type Layer] TypeScript 엄격 규격 단일 SSOT
@@ -132,8 +132,8 @@ primitive-survival/
 ├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 343종: 49페이지 × 7개국어, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 262개 테스트 (전수 PASS)
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 350종: 50페이지 × 7개국어, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
+├── tests/                       # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 264개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
@@ -142,7 +142,7 @@ primitive-survival/
 1. **Option A+ 도면 시각 QA 및 레거시 정적 에셋 검수 (`read_file` · `SvgAuditService` · `06_feed_pagination.test.ts`)**:
    - **Option A+ 시각 QA (신규/전환 표준)**: `npm run gen:image` (`gemini-nano-banana-3` + 자동 `cwebp` 800px/1024px 압축, 보조 폴백 `image-generator`)로 생성된 모든 `.jpg`/`.webp` 도면에 대해 `read_file` 직접 시각 검수 필수 (이미지 내 텍스트·단위 0자, 청록 원형 숫자 핀 `1..N` ↔ 하단 `diagramLegend` / `svgLabels` 1:1 매칭, Track A/B 고증 위반 0건).
    - **7개국어 HTML 범례 핫스왑 바인딩**: `StepCard.ts` · `OutcomePreview.ts` (`renderDiagramLegendHtml`)와 `locale.state.ts` 간 `data-svg-legend-*` 1:1 일치 및 `tests/06_feed_pagination.test.ts` 미바인딩 한글 0건 검증.
-   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(249종, 활성 감사 220종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
+   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(254종, 활성 감사 225종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
 2. **수석 기계공학 벡터 축 및 비전 감수 (SvgDesignAuditorService & `svg-design-auditor`)**:
    - 기계공학 유클리드 기하학 공차 검증: 상단 힌지 결합 이격 거리 $\le 2.0\text{px}$, 하단 걸림턱 결합 이격 거리 $\le 2.0\text{px}$, 빗장대 지지각 $45^\circ \pm 5^\circ$.
    - 고해상도(1000px) SVG-to-PNG 렌더링 기반 제미나이 멀티모달 비전 정밀 감수 및 자가 치유(Self-Healing) 좌표 교정.
@@ -160,13 +160,13 @@ primitive-survival/
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
 6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 11`)**:
-   - 한국어 기본 정적 HTML 49종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **62개 핵심 경로**를 사전 캐시하고, 방문한 외국어 페이지와 호버 프리뷰 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백 및 `opaqueredirect`(301/308) 통과·캐시 오염 차단을 수행합니다(`survival-{hash}`).
+   - 한국어 기본 정적 HTML 50종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **63개 핵심 경로**를 사전 캐시하고, 방문한 외국어 페이지와 호버 프리뷰 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백 및 `opaqueredirect`(301/308) 통과·캐시 오염 차단을 수행합니다(`survival-{hash}`).
 7. **고효율 하이브리드 경제성**:
    - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 262개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 264개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:
