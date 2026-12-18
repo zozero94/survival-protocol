@@ -1,4 +1,5 @@
 import { SUPPORTED_LOCALES, CLIENT_LOCALE_DETECTOR_BODY } from '../i18n/locales.ts';
+import { SITE_META } from '../site.config.ts';
 
 /**
  * [State / ViewModel Layer]
@@ -187,7 +188,9 @@ export function getLocaleRuntimeScript(): string {
           var field = el.getAttribute('data-proto');
           if (proto[field] !== undefined) {
             if (el.tagName === 'TITLE') {
-              el.textContent = (ui.brandShort || '[SURVIVAL PROTOCOL]') + ' // ' + proto[field];
+              var cleanBrand = String(ui.brandShort || 'SURVIVAL PROTOCOL').replace(/^\\[|\\]$/g, '').trim();
+              if (lang === 'ko') cleanBrand = '재난에서 살아남기';
+              el.textContent = proto[field] + ' | ' + cleanBrand;
             } else if (field === 'createdAt') {
               var cd = new Date(proto[field]);
               if (!isNaN(cd.getTime())) {
@@ -231,7 +234,10 @@ export function getLocaleRuntimeScript(): string {
           }
         });
         if (proto.title) {
-          document.title = (ui.brandShort || '[SURVIVAL PROTOCOL]') + ' // ' + proto.title;
+          var brandSuffix = targetLocale === 'ko'
+            ? ${JSON.stringify(SITE_META.name)}
+            : String(ui.brandShort || '[SURVIVAL PROTOCOL]').replace(/^\\[|\\]$/g, '').trim();
+          document.title = proto.title + ' | ' + brandSuffix;
         }
 
         // 3. [선언적 엔진] 배열 반복 아이템 범용 자동 매핑 (data-proto-item, data-proto-prop, data-index)

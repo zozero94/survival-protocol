@@ -11,6 +11,7 @@ import { UI_STRINGS } from './i18n/ui-strings.ts';
 import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.ts';
 import {
   renderFeedHeader,
+  renderQuickScenarioHub,
   renderProtocolCard,
   renderPagination,
   renderSearchModal,
@@ -40,7 +41,11 @@ export function renderIndexPage(
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const localizedProtocols = protocols.map((p) => localesByProtocolId[p.protocolId]?.[locale] || p);
+  const localizedById: Record<string, Protocol> = Object.fromEntries(
+    localizedProtocols.map((p) => [p.protocolId, p])
+  );
   const feedHeaderHtml = renderFeedHeader(localizedProtocols.length, locale);
+  const quickHubHtml = renderQuickScenarioHub(localizedById, locale);
   const searchModalHtml = renderSearchModal(locale);
   const cardsHtml = localizedProtocols.map((p) => renderProtocolCard(p, locale)).join('\n');
   const totalPages = Math.ceil(localizedProtocols.length / 5) || 1;
@@ -79,9 +84,9 @@ export function renderIndexPage(
     locale === 'ko'
       ? SITE_META.name
       : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
-  const pageTitle = `${brandLongClean} // ${ui.feedHeaderTitle}`;
+  const pageTitle = ui.indexPageTitle || `${brandLongClean} | ${ui.feedHeaderTitle}`;
   const metaDesc = locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc);
-  const ogTitle = `${brandLongClean} // SURVIVAL PROTOCOL`;
+  const ogTitle = pageTitle;
   const metaKeywords =
     locale === 'ko'
       ? '재난에서 살아남기, 포스트 아포칼립스, 전쟁 생존, 비상사태 생존법, 도시 재난, 단수 대처, 정전 난방, 생존 교범, 서바이벌 프로토콜, survival protocol, post-apocalypse, emergency preparedness'
@@ -93,12 +98,13 @@ export function renderIndexPage(
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-  <title data-i18n="feedHeaderTitle">${escapeHtml(pageTitle)}</title>
+  <title data-i18n="indexPageTitle">${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(metaDesc)}">
   <meta name="keywords" content="${escapeHtml(metaKeywords)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(canonicalIndex)}">
   ${SeoService.renderHreflangTags('/')}
+  ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
@@ -187,6 +193,8 @@ export function renderIndexPage(
   ${crosslinkPopoverHtml}
 
   <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-2 flex-1 pb-16">
+    ${quickHubHtml}
+
     <!-- 피드 카드 컨테이너 (한 페이지당 5개 노출) -->
     <div id="protocol-feed-container" class="flex flex-col gap-3">
       ${cardsHtml}

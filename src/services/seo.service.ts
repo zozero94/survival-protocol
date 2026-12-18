@@ -2,7 +2,7 @@ import type { Protocol, ProtocolFaqItem } from '../types/index.ts';
 import type { SupportedLocale } from '../i18n/locales.ts';
 import {
   SUPPORTED_LOCALES,
-  LOCALE_HREFLANG,
+  LOCALE_HREFLANG, LOCALE_URL_SLUG,
   getLocalizedPath,
   stripLocalePrefix,
 } from '../i18n/locales.ts';
@@ -391,16 +391,111 @@ Sitemap: ${siteUrl}/sitemap.xml
     return `${this.renderConsentModeHeadScript()}\n  <meta name="google-adsense-account" content="${safeClient}">\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}" crossorigin="anonymous"></script>`;
   }
 
+  private static escapeXml(str: string): string {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  /**
+   * 7개국어 표준 RSS 2.0 피드 생성 (네이버·다음·RSS 구독 및 검색엔진 피드 크롤링 최적화)
+   */
+  public static generateRssFeed(
+    protocols: Protocol[],
+    locale: SupportedLocale = 'ko',
+    siteUrl: string = SITE_META.siteUrl
+  ): string {
+    const cleanSiteUrl = siteUrl.replace(/\/$/, '');
+    const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+    const rssSlug = LOCALE_URL_SLUG[locale];
+    const feedPath = rssSlug ? `/${rssSlug}/rss.xml` : '/rss.xml';
+    const feedUrl = `${cleanSiteUrl}${feedPath}`;
+    const homeUrl = `${cleanSiteUrl}${getLocalizedPath('/', locale)}`;
+    const channelTitle = ui.indexPageTitle || SITE_META.name;
+    const channelDesc = locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc);
+
+    const sorted = [...protocols].sort((a, b) => {
+      const tA = a.createdAt ? Date.parse(a.createdAt) || 0 : 0;
+      const tB = b.createdAt ? Date.parse(b.createdAt) || 0 : 0;
+      if (tB !== tA) return tB - tA;
+      const nA = parseInt(a.protocolId.replace(/\D/g, '') || '0', 10);
+      const nB = parseInt(b.protocolId.replace(/\D/g, '') || '0', 10);
+      return nB - nA;
+    });
+
+    const newestIso = sorted[0]?.updatedAt || sorted[0]?.createdAt;
+    const newestDate = newestIso && !isNaN(Date.parse(newestIso)) ? new Date(newestIso) : new Date();
+    const lastBuildDate = newestDate.toUTCString();
+
+    const itemsXml = sorted
+      .map((p) => {
+        const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
+        const link = `${cleanSiteUrl}${getLocalizedPath(`/protocol-${num}`, locale)}`;
+        const pubIso = p.createdAt || p.updatedAt;
+        const pubDate = pubIso && !isNaN(Date.parse(pubIso)) ? new Date(pubIso).toUTCString() : lastBuildDate;
+        const summaryPlain = this.stripMarkdown(p.summary);
+        const catKey = `cat_${p.category}` as keyof typeof ui;
+        const catText = (ui[catKey] as string) || p.category;
+
+        return `    <item>
+      <title>${this.escapeXml(p.title)}</title>
+      <link>${this.escapeXml(link)}</link>
+      <guid isPermaLink="true">${this.escapeXml(link)}</guid>
+      <pubDate>${this.escapeXml(pubDate)}</pubDate>
+      <category>${this.escapeXml(catText)}</category>
+      <description>${this.escapeXml(summaryPlain)}</description>
+    </item>`;
+      })
+      .join('\n');
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${this.escapeXml(channelTitle)}</title>
+    <link>${this.escapeXml(homeUrl)}</link>
+    <description>${this.escapeXml(channelDesc)}</description>
+    <language>${this.escapeXml(LOCALE_HREFLANG[locale])}</language>
+    <lastBuildDate>${this.escapeXml(lastBuildDate)}</lastBuildDate>
+    <atom:link href="${this.escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>`.trim();
+  }
+
+  /**
+   * 해당 언어 RSS 2.0 자동 탐색(Autodiscovery) <link> 태그 반환
+   */
+  public static renderRssAlternateLink(
+    locale: SupportedLocale = 'ko',
+    siteUrl: string = SITE_META.siteUrl
+  ): string {
+    const cleanSiteUrl = siteUrl.replace(/\/$/, '');
+    const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
+    const rssTitle = ui.indexPageTitle || SITE_META.name;
+    const rssSlug = LOCALE_URL_SLUG[locale];
+    const rssPath = rssSlug ? `/${rssSlug}/rss.xml` : '/rss.xml';
+    const rssUrl = `${cleanSiteUrl}${rssPath}`;
+    return `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(rssTitle)}" href="${escapeHtml(rssUrl)}">`;
+  }
+
   /**
    * Google / Naver 서치콘솔 소유권 확인 메타태그 렌더링
    */
-  public static renderVerificationMetaTags(): string {
+  public static renderVerificationMetaTags(overrideConfig?: {
+    googleSiteVerification?: string;
+    naverSiteVerification?: string;
+  }): string {
+    const googleToken = overrideConfig?.googleSiteVerification ?? SEO_CONFIG.googleSiteVerification;
+    const naverToken = overrideConfig?.naverSiteVerification ?? SEO_CONFIG.naverSiteVerification;
     const tags: string[] = [];
-    if (SEO_CONFIG.googleSiteVerification) {
-      tags.push(`<meta name="google-site-verification" content="${escapeHtml(SEO_CONFIG.googleSiteVerification)}">`);
+    if (googleToken) {
+      tags.push(`<meta name="google-site-verification" content="${escapeHtml(googleToken)}">`);
     }
-    if (SEO_CONFIG.naverSiteVerification) {
-      tags.push(`<meta name="naver-site-verification" content="${escapeHtml(SEO_CONFIG.naverSiteVerification)}">`);
+    if (naverToken) {
+      tags.push(`<meta name="naver-site-verification" content="${escapeHtml(naverToken)}">`);
     }
     return tags.join('\n  ');
   }

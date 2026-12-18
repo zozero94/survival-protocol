@@ -16,6 +16,7 @@ import {
   renderFatalWarning,
   renderFaqSection,
   renderReferenceSafetySection,
+  renderRelatedProtocolsSection,
   renderCommentSection,
   renderSearchModal,
   renderCrosslinkPopover,
@@ -47,7 +48,8 @@ export function renderCanonicalProtocolPage(
   defaultLocale: SupportedLocale = 'ko',
   nextProtocolTitle?: string,
   nextProtocolHref: string = '/',
-  _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {}
+  _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {},
+  relatedProtocols: Protocol[] = []
 ): string {
   const rawMaster = protocolsMap[defaultLocale] || Object.values(protocolsMap)[0];
   if (!rawMaster) {
@@ -106,6 +108,7 @@ export function renderCanonicalProtocolPage(
   const fatalHtml = renderFatalWarning(master.fatalMistake, locale);
   const faqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
   const faqHtml = renderFaqSection(faqs, locale);
+  const relatedHtml = renderRelatedProtocolsSection(relatedProtocols, locale);
   const referenceSafetyHtml = renderReferenceSafetySection(master.category, locale);
   const commentSectionHtml = renderCommentSection(locale);
   const faqJsonLd = SeoService.generateFaqJsonLd(faqs, locale);
@@ -127,15 +130,15 @@ export function renderCanonicalProtocolPage(
   const cleanProtoUrl = `${SITE_META.siteUrl}${localizedPath}`;
   const plainDesc = SeoService.stripMarkdown(master.summary);
   const metaDesc = SeoService.truncateMetaDescription(plainDesc, 155);
-  const brandShortClean =
+  const brandTitleSuffix =
     locale === 'ko'
-      ? SITE_META.shortName
+      ? SITE_META.name
       : (ui.brandShort || SITE_META.shortName).replace(/^\[|\]$/g, '').trim();
   const brandLongClean =
     locale === 'ko'
       ? SITE_META.name
       : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
-  const safeTitleTag = `${brandShortClean} // ${master.title}`;
+  const safeTitleTag = `${master.title} | ${brandTitleSuffix}`;
   const metaKeywords =
     locale === 'ko'
       ? `${master.title}, 재난에서 살아남기, 비상대처, 비상사태, ${master.category}, survival protocol`
@@ -162,6 +165,7 @@ export function renderCanonicalProtocolPage(
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(cleanProtoUrl)}">
   ${SeoService.renderHreflangTags(basePath)}
+  ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
@@ -290,6 +294,7 @@ ${faqJsonLd}
     ${stepCardsHtml}
     ${fatalHtml}
     ${faqHtml}
+    ${relatedHtml}
     ${referenceSafetyHtml}
     ${commentSectionHtml}
   </main>

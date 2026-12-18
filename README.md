@@ -100,9 +100,9 @@ primitive-survival/
 │   │   ├── pwa.state.ts    # Service Worker 등록 및 오프라인 배너 런타임
 │   │   └── firebase.state.ts # Firebase Realtime Database 조회수/확인 텔레메트리 스크립트
 │   ├── components/        # [Presentational Layer] 순수 UI 컴포넌트 (DOM 무의존)
-│   │   ├── feed/          # FeedHeader, ProtocolCard, Pagination
+│   │   ├── feed/          # FeedHeader, QuickScenarioHub, ProtocolCard, Pagination
 │   │   ├── layout/        # Header, LanguageSwitcher, StickyActionBar, SearchModal, CrosslinkPopover, Footer
-│   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, CommentSection
+│   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, RelatedProtocols, ReferenceSafetySection, CommentSection
 │   ├── services/          # [Service Layer]
 │   │   ├── search.service.ts # Fuse.js 퍼지 검색, 슬림 인덱스 구축, 택티컬 하이라이팅 및 스니펫
 │   │   ├── posting-review.service.ts # 5대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화, 법무/AdSense 정책)
@@ -118,7 +118,7 @@ primitive-survival/
 │   │   ├── shorts.service.ts # 45초 글로벌 유튜브 쇼츠 대본 및 SRT 생성기
 │   │   ├── tts.service.ts # 쇼츠용 다국어 TTS 음성 합성 및 캐시 서비스
 │   │   ├── deploy.service.ts # Git 커밋 & 푸시 자동화
-│   │   ├── seo.service.ts # sitemap.xml, robots.txt, Schema.org
+│   │   ├── seo.service.ts # sitemap.xml, robots.txt, 7개국어 rss.xml, Schema.org, 검색엔진 소유권 메타
 │   │   └── topic-curator.service.ts # 지식 트리 연계 차기 주제 큐레이터
 │   ├── utils/
 │   │   ├── hangul.util.ts # 유니코드 초성 분해(0.0001ms) 및 한글 자음 검색 판별 유틸
@@ -131,12 +131,12 @@ primitive-survival/
 │   ├── render-index.ts    # 5개 페이징 메인 피드 인덱스 컴파일러
 │   └── pipeline.ts        # 엔드투엔드 정적 사이트 컴파일 파이프라인
 ├── database.rules.json    # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN 검증 & 1회용 토큰 소각, 스팸 차단)
-├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, serve.ts
+├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, serve.ts
 ├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
-│   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA 헤더
-├── public/                # [Build Artifacts] 364종 정적 HTML(7개국어 Subdirectory SSG 52×7), sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
-└── tests/                 # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 268개 테스트 (전수 PASS)
+│   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA/RSS 헤더
+├── public/                # [Build Artifacts] 364종 정적 HTML(7개국어 Subdirectory SSG 52×7), 7개국어 rss.xml, IndexNow 키, sw.js, _headers, _redirects, assets/{fuse.basic.min,search-index,ui-strings}.js, manifest, sitemap
+└── tests/                 # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 273개 테스트 (전수 PASS)
 ```
 
 ---
@@ -165,7 +165,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(21개 테스트 파일 / 15개 스위트 / 268개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 312페이지 한글 누수 0건 · PR-01~06·09~49 전편 47/47 Option A+ 도면/범례 검증, 5) PWA 오프라인 캐시(65개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 47/47 주제 전용 아이콘 검증 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 301 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
+*(21개 테스트 파일 / 15개 스위트 / 273개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 312페이지 한글 누수 0건 · PR-01~06·09~49 전편 47/47 Option A+ 도면/범례 · 상세 하단 연관 교범(`RelatedProtocols`) 검증, 5) PWA 오프라인 캐시(65개 스마트 프리캐시 · opaqueredirect 리디렉션 통과 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 6대 위기 바로가기(`QuickScenarioHub`) · 47/47 주제 전용 아이콘 검증 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 키워드 우선 `<title>` · 7개국어 RSS 2.0(`rss.xml`) · IndexNow 키/제출 · 301 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안·RSS 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash

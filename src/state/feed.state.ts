@@ -239,8 +239,8 @@ export function getFeedRuntimeScript(): string {
           currentLang = targetLocale;
           document.documentElement.lang = targetLocale;
 
-          if (ui.feedHeaderTitle) {
-            document.title = ui.feedHeaderTitle;
+          if (ui.indexPageTitle || ui.feedHeaderTitle) {
+            document.title = ui.indexPageTitle || ui.feedHeaderTitle;
           }
 
           // 1. UI 정적 문자열 전수 핫스왑 (헤더, 선언문, 카테고리 탭, 위험 배지, 열람 버튼, 페이징, 푸터, 오프라인 배너, 지표 라벨)

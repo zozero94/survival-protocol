@@ -116,6 +116,12 @@ export default {
       } else if (url.pathname === '/manifest.webmanifest') {
         headers.set('Content-Type', 'application/manifest+json; charset=utf-8');
         headers.set('Cache-Control', 'public, max-age=3600');
+      } else if (
+        url.pathname === '/rss.xml' ||
+        /^\/(?:en|ja|es|de|pt|zh-tw)\/rss\.xml$/i.test(url.pathname)
+      ) {
+        headers.set('Content-Type', 'application/rss+xml; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=3600');
       }
     }
 

@@ -6,10 +6,17 @@ import vm from 'node:vm';
 import { SeoService } from '../src/services/seo.service.ts';
 import { ProtocolGeneratorService } from '../src/services/protocol-generator.service.ts';
 import { PROTOCOL_FAQS } from '../src/content/protocol-faqs.ts';
-import { renderFaqSection } from '../src/components/index.ts';
+import { renderFaqSection, renderFooter } from '../src/components/index.ts';
 import { escapeJsonForScript, isSafeHref } from '../src/utils/sanitize.util.ts';
 import { getLocaleRuntimeScript } from '../src/state/locale.state.ts';
-import { LOCALE_OG_CODE } from '../src/i18n/locales.ts';
+import { LOCALE_OG_CODE, LOCALE_URL_SLUG, type SupportedLocale } from '../src/i18n/locales.ts';
+import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
+import { SEO_CONFIG } from '../src/site.config.ts';
+import {
+  validateIndexNowKey,
+  parseSitemapUrls,
+  buildIndexNowPayload,
+} from '../scripts/submit-indexnow.ts';
 import worker from '../worker/index.ts';
 
 describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드센스 규격 전수 검증', () => {
@@ -512,5 +519,100 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
       assert.ok(/"@type":\s*"FAQPage"/.test(faqLdMatch[1]));
       assert.strictEqual(/\*\*/.test(faqLdMatch[1]), false, `[${p.protocolId}] FAQPage JSON-LD에 마크다운 **가 남지 않아야 함`);
     });
+  });
+
+  it('Stage 1 SEO: 상세/인덱스 페이지와 클라이언트 핫스왑 <title>이 검색 키워드 전방 배치 포맷을 유지해야 한다', () => {
+    const koIdxHtml = fs.readFileSync(path.resolve('public/index.html'), 'utf-8');
+    const koIdxTitle = koIdxHtml.match(/<title\b[^>]*>([^<]+)<\/title>/)?.[1] || '';
+    assert.strictEqual(koIdxTitle, UI_STRINGS.ko.indexPageTitle, 'index.html <title>은 indexPageTitle과 일치해야 함');
+
+    const enIdxHtml = fs.readFileSync(path.resolve('public/en/index.html'), 'utf-8');
+    const enIdxTitle = enIdxHtml.match(/<title\b[^>]*>([^<]+)<\/title>/)?.[1] || '';
+    assert.strictEqual(enIdxTitle.replace(/&amp;/g, '&'), UI_STRINGS.en.indexPageTitle, 'en/index.html <title>은 en indexPageTitle과 일치해야 함');
+
+    const p47Html = fs.readFileSync(path.resolve('public/protocol-47.html'), 'utf-8');
+    const p47Title = p47Html.match(/<title\b[^>]*>([^<]+)<\/title>/)?.[1] || '';
+    assert.ok(p47Title.includes(' | 재난에서 살아남기'), `상세 <title> 키워드|브랜드 형식 확인 (실제: ${p47Title})`);
+    assert.ok(p47Title.indexOf('지진') < p47Title.indexOf('|'), '상세 제목 키워드가 | 기호보다 앞에 와야 함');
+
+    const enP47Html = fs.readFileSync(path.resolve('public/en/protocol-47.html'), 'utf-8');
+    const enP47Title = enP47Html.match(/<title\b[^>]*>([^<]+)<\/title>/)?.[1] || '';
+    assert.ok(enP47Title.endsWith('| SURVIVAL PROTOCOL'), `영문 상세 <title> 브랜드 접미사 확인 (실제: ${enP47Title})`);
+    assert.ok(enP47Title.indexOf('|') > 10, '영문 상세 제목 키워드가 브랜드명보다 앞에 와야 함');
+
+    const localeScript = getLocaleRuntimeScript();
+    assert.ok(localeScript.includes("el.textContent = proto[field] + ' | ' + cleanBrand;"), 'locale.state.ts 클라이언트 <title> 갱신도 키워드 전방 형식이어야 함');
+  });
+
+  it('Stage 1 RSS: 7개국어 RSS 2.0 피드 생성, HTML autodiscovery, Footer 링크 및 Worker Content-Type이 무결해야 한다', async () => {
+    const sampleProtos = [
+      {
+        ...ProtocolGeneratorService.getProtocolById('PR-01')!.data,
+        summary: '**굵은 요약** & <script>테스트</script> [흙탕물 필터](/protocol-01)',
+      },
+    ];
+    const generatedKoRss = SeoService.generateRssFeed(sampleProtos, 'ko', 'https://survival-protocol.com');
+    assert.equal(generatedKoRss.includes('<script>테스트'), false, 'RSS XML에 미이스케이프 태그가 노출되면 안 됨');
+    assert.ok(generatedKoRss.includes('&lt;script&gt;'), 'RSS XML <description> 특수문자 XML 이스케이프 검증');
+
+    for (const [localeKey, slug] of Object.entries(LOCALE_URL_SLUG) as Array<[SupportedLocale, string]>) {
+      const rssDiskPath = slug ? path.resolve('public', slug, 'rss.xml') : path.resolve('public', 'rss.xml');
+      assert.ok(fs.existsSync(rssDiskPath), `${localeKey} rss.xml 파일이 빌드되어야 함: ${rssDiskPath}`);
+      const rssXml = fs.readFileSync(rssDiskPath, 'utf-8');
+      assert.ok(rssXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), `${localeKey} rss.xml XML 헤더 필수`);
+      assert.ok(rssXml.includes('<rss version="2.0"'), `${localeKey} rss.xml RSS 2.0 선언 필수`);
+      assert.ok(rssXml.includes('<item>') && rssXml.includes('/protocol-47'), `${localeKey} rss.xml에 최신 프로토콜 포함 필수`);
+
+      const expectedRssUrl = slug ? `https://survival-protocol.com/${slug}/rss.xml` : 'https://survival-protocol.com/rss.xml';
+      assert.ok(rssXml.includes(`href="${expectedRssUrl}"`), `${localeKey} rss.xml atom:link self 참조 일치 필수`);
+
+      const htmlDiskPath = slug ? path.resolve('public', slug, 'index.html') : path.resolve('public', 'index.html');
+      const idxHtml = fs.readFileSync(htmlDiskPath, 'utf-8');
+      assert.ok(idxHtml.includes(`type="application/rss+xml"`) && idxHtml.includes(expectedRssUrl), `${localeKey} index <head> RSS alternate 링크 필수`);
+
+      const footerHtml = renderFooter('index', localeKey, '/');
+      const expectedFooterHref = slug ? `/${slug}/rss.xml` : '/rss.xml';
+      assert.ok(footerHtml.includes(`href="${expectedFooterHref}"`) && footerHtml.includes('data-i18n="footerRssLink"'), `${localeKey} Footer RSS 링크 필수`);
+    }
+
+    const mockAssets = {
+      fetch: async () => new Response('<?xml version="1.0"?><rss version="2.0"></rss>', { status: 200 }),
+    };
+    const koRssRes = await worker.fetch(new Request('https://survival-protocol.com/rss.xml'), { ASSETS: mockAssets });
+    assert.strictEqual(koRssRes.status, 200);
+    assert.strictEqual(koRssRes.headers.get('Content-Type'), 'application/rss+xml; charset=utf-8');
+
+    const enRssRes = await worker.fetch(new Request('https://survival-protocol.com/en/rss.xml'), { ASSETS: mockAssets });
+    assert.strictEqual(enRssRes.status, 200);
+    assert.strictEqual(enRssRes.headers.get('Content-Type'), 'application/rss+xml; charset=utf-8');
+  });
+
+  it('Stage 1 Verification & IndexNow: 네이버 인증 태그 렌더링, public 키 파일 및 submit-indexnow 헬퍼가 정확해야 한다', () => {
+    const tags = SeoService.renderVerificationMetaTags({
+      googleSiteVerification: 'test-google-token',
+      naverSiteVerification: 'test-naver-token',
+    });
+    assert.ok(tags.includes('<meta name="google-site-verification" content="test-google-token">'));
+    assert.ok(tags.includes('<meta name="naver-site-verification" content="test-naver-token">'));
+
+    assert.strictEqual(validateIndexNowKey(SEO_CONFIG.indexNowKey), true, '기본 IndexNow 키 형식이 유효해야 함');
+    assert.strictEqual(validateIndexNowKey('short'), false, '8자 미만 키는 거부해야 함');
+    assert.strictEqual(validateIndexNowKey('bad key!'), false, '공백/특수문자 포함 키는 거부해야 함');
+
+    const keyTxtPath = path.resolve('public', `${SEO_CONFIG.indexNowKey}.txt`);
+    assert.ok(fs.existsSync(keyTxtPath), `IndexNow 키 인증 파일이 빌드되어야 함: ${keyTxtPath}`);
+    assert.strictEqual(fs.readFileSync(keyTxtPath, 'utf-8').trim(), SEO_CONFIG.indexNowKey);
+
+    const parsedUrls = parseSitemapUrls(fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf-8'));
+    assert.ok(parsedUrls.length >= 300 && parsedUrls.includes('https://survival-protocol.com/protocol-47'));
+
+    const payload = buildIndexNowPayload({
+      host: 'https://survival-protocol.com/',
+      key: SEO_CONFIG.indexNowKey,
+      keyLocation: `https://survival-protocol.com/${SEO_CONFIG.indexNowKey}.txt`,
+      urlList: ['https://survival-protocol.com/protocol-47', 'https://survival-protocol.com/protocol-47'],
+    });
+    assert.strictEqual(payload.host, 'survival-protocol.com');
+    assert.deepStrictEqual(payload.urlList, ['https://survival-protocol.com/protocol-47']);
   });
 });
