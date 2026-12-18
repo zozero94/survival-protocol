@@ -1,0 +1,300 @@
+{
+  "protocolId": "PR-49",
+  "category": "SHELTER",
+  "title": "Im steckengebliebenen Aufzug bei Stromausfall überleben",
+  "iconFileName": "pr49-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[AUFZUG-STILLSTAND BEI STROMAUSFALL: KEIN TÜRAUFDRÜCKEN, NOTRUFKNOPF, TIEFE WANDHALTUNG & RETTUNGSSIGNALE]",
+  "summary": "Funktioniert die Notruftaste im Aufzug, besteht Mobilfunkempfang und leuchtet das Notlicht, drücken Sie sofort die Sprechtaste, nennen Leitstelle oder Notruf 112 Aufzugsnummer und Stockwerk und warten ruhig ab. Selbst wenn ein großflächiger Stromausfall oder ein Erdbeben Licht und Gegensprechanlage ausfallen lässt, stemmen Sie niemals eine angelehnte Tür auf und klettern nicht in den Schacht. Prüfen Sie Türöffner und Notruf, setzen Sie sich tief an die Rückwand, klopfen dreimal mit dem Schuhabsatz oder nutzen eine Pfeife ohne offenes Feuer und treten beim Öffnen zurück wie in [Notfallpfeife & Signalspiegel](/protocol-27), [Rauchspalten an Türen bei Zimmerbrand abdichten](/protocol-43) und [Gasabsperrung & Evakuierung nach Erdbeben](/protocol-47).",
+  "timeRequired": "Ca. 1–2 Minuten für Notruf und Schutzhaltung (Wartezeit bis Eintreffen von Feuerwehr/Technik)",
+  "successRate": "99 % (ohne gewaltsames Öffnen, in tiefer Wandhaltung, ohne offenes Feuer und mit Stufenprüfung)",
+  "difficulty": "Anfänger (keine Werkzeuge nötig; Notrufknopf, festes Schuhwerk, Schlüssel/Pfeife und Jacke genügen)",
+  "outputPerHour": "Verhindert tödliche Schachtstürze, Quetschungen bei Wiederanlauf und Hyperventilation bis zur Rettung",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Notruftaste (Glocke) im Aufzug und mitgeführtes Mobiltelefon",
+      "desc": "Meldet Kabinenkennung und Etage zuerst an Hausverwaltung oder 112; Display sofort dimmen, um Restenergie für Notrufe zu sparen."
+    },
+    {
+      "id": "mat-02",
+      "name": "Stabile Schuhe sowie schwere Schlüssel, Münzen oder Signalpfeife",
+      "desc": "Bei ausgefallener Gegensprechanlage dreimal rhythmisch mit dem Schuhabsatz gegen die Stahltür klopfen oder wie in [Notfallpfeife & Signalspiegel](/protocol-27) pfeifen."
+    },
+    {
+      "id": "mat-03",
+      "name": "Zusammengefaltete Jacke oder Rucksack als Sitzpolster",
+      "desc": "Beim tiefen Sitzen an der Rückwand unterlegen, um Auskühlung am kalten Metallboden zu verhindern und Stöße abzufedern."
+    },
+    {
+      "id": "mat-04",
+      "name": "Trinkwasserflasche und Feuchttuch oder Taschentuch",
+      "desc": "Bei längerer Wartezeit in winzigen Schlucken nach [Elektrolyt- & Kochsalzlösung](/protocol-24) trinken und bei Hitze Nacken oder Handgelenke kühlen."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Schritt 1: Notrufglocke drücken und angelehnte Türen niemals gewaltsam aufhebeln",
+      "description": "1. **Tür-Auf- und Glockentaste drücken, um Kabinennummer und Stockwerk zu melden**: Halten Sie Abstand zu Deckenklappe und Türen und drücken Sie die **Glocken-Notruftaste** für Leitstelle oder 112.\n2. **Handy-Display minimal dimmen und trotz schwachem Signal Notruf-SMS senden**: Stellen Sie **die Helligkeit auf einen schmalen Spalt**, schalten notfalls kurz in den Flugmodus und senden Gebäude sowie Etage per Text.\n3. **Leicht geöffnete Türen zwischen Etagen niemals aufstemmen oder herausklettern**: Um **tödliche Schachtstürze oder Quetschungen bei plötzlichem Wiederanlauf zu verhindern**, bleiben Türen und Dachluke zu.",
+      "actionNote": "> Was ist, wenn die Tür eine Handbreit offensteht und der Flur sichtbar ist—darf man hinausschlüpfen? Auf keinen Fall! Fast alle tödlichen Aufzugsunfälle passieren nicht durch gerissene Seile, sondern weil Eingeschlossene durch einen Türspalt klettern und beim Anfahren eingequetscht werden oder unter der Kabine in den dunklen Schacht stürzen.",
+      "svgFileName": "pr49-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // NOTRUF & TÜRVERBOT",
+        "1. Glocke & Tür-Auf für Ortung drücken",
+        "2. Handy dimmen & Not-SMS absetzen",
+        "3. Spalt niemals gewaltsam aufstemmen",
+        "[KERN] Im Fahrkorb bleiben schützt"
+      ],
+      "deepDive": {
+        "badge": "INTERCOM & DOOR-STAY RULE",
+        "title": "Notstrom-Sprechkreis und striktes Verbot von Schachtausstiegen",
+        "text": "Auch bei Ausfall der Kabinenbeleuchtung werden **Glocken-Notruftaste und Sprechanlage** meist über Notstrom gespeist. Eigenmächtiges Aufhebeln von Türen oder Dachluken führt unmittelbar an Hochspannungsleitungen, bewegte Gegengewichte und tiefe Absturzschächte.",
+        "fieldSpecs": [
+          {
+            "name": "Fahrgast drückt Notruftaste mit gedimmtem Telefon in geschlossener Kabine",
+            "scientificName": "Passenger Inside Dimly Lit Elevator Pressing Circular Alarm Intercom Button With Dimmed Phone",
+            "categoryTag": "Erstnotruf / Tür geschlossen",
+            "imageFileName": "id-elevator-intercom-door-stay.jpg",
+            "hudCode": "FIG. SHELTER-49A // MACRO OPTIC",
+            "hudStatus": "INTERCOM CALL ON · DOORS SEALED",
+            "traits": [
+              {
+                "label": "Notruf",
+                "value": "**Glocken-Sprechtaste** gedrückt halten und Standort sowie Kabinennummer nennen."
+              },
+              {
+                "label": "Stromsparen",
+                "value": "**Displayhelligkeit ganz herunterregeln** und bei Sprachabbruch SMS senden."
+              },
+              {
+                "label": "Türstopp",
+                "value": "Halboffene Türen **niemals aufdrücken** und keine Deckenluke öffnen."
+              }
+            ],
+            "fieldUse": "Vermeidung tödlicher Abstürze und gesicherte Alarmierung von Feuerwehr oder Haustechnik"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Notrufglocke drücken, Handy sparen und Türöffnen streng untersagen",
+        "Einen Schritt von der Tür entfernt bleiben und runde Glocken-Notruftaste sowie Tür-Auf-Taste für Leitstelle oder 112 drücken",
+        "Bildschirmhelligkeit des Mobiltelefons maximal herunterregeln und bei schwachem Empfang wiederholt Notruf-SMS versuchen",
+        "Lupe: Auch bei leicht geöffnetem Türspalt niemals mit Händen aufstemmen, da plötzliches Anfahren und Schachtabsturz drohen",
+        "[KERN] Fangvorrichtungen halten den Aufzug sicher—niemals Türen aufhebeln oder in den Schacht klettern"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Schritt 2: Tief an der Rückwand sitzen, ruhig atmen und auf Lüftung vertrauen",
+      "description": "1. **Langsam durch die Nase atmen, da durch Deckenschlitze und Türfugen Luft strömt**: Aufzüge sind keine luftdichten Kammern; **stetiger Luftzug durch Lüftungsgitter** verhindert Ersticken.\n2. **Mit dem Rücken flach an der Rückwand tief sitzen, Knie anziehen und Handlauf greifen**: Um bei Nachbeben oder Ruck nicht zu stürzen, **tief an die Wand lehnen, Haltestange greifen** und Kopf schützen.\n3. **Jacke oder Tasche gegen Bodenkälte unterlegen und Wasser schluckweise sparen**: Eine **handbreit gefaltete Jacke** dämmt Kälte, während kleine Schlucke gemäß [Elektrolyt- & Kochsalzlösung](/protocol-24) genügen.",
+      "actionNote": "> Geht bei mehreren Eingeschlossenen im Dunkeln bald der Sauerstoff aus? Nein—jeder Fahrkorb besitzt obere Lüftungsschlitze und umlaufende Türspalten, die mit dem gesamten Schacht verbunden sind. Panisches Hecheln durch den Mund verursacht Schwindel: Augen schließen, mit den Fingern die kühle Wand ertasten, langsam durch die Nase ein- und lange ausatmen.",
+      "svgFileName": "pr49-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // WANDSITZ & LÜFTUNG",
+        "1. Ruhig atmen; Deckenlüftung wirkt",
+        "2. Rücken an Wand, Handlauf greifen",
+        "3. Jacke unterlegen & Wasser sparen",
+        "[KERN] Kabine ist nicht luftdicht"
+      ],
+      "deepDive": {
+        "badge": "NATURAL VENT & LOW BRACE",
+        "title": "Passive Schachtbelüftung und stoßsichere tiefe Wandhaltung",
+        "text": "Auch bei ausgeschaltetem Gebläse ermöglichen **Deckengitter und Türumlaufspalten** ständigen Luftaustausch mit dem großen Schachtzug. Im Stehen droht bei Bremsrucken Verletzungsgefahr, während **tiefes Sitzen an der Rückwand mit angezogenen Knien** den Schwerpunkt stabilisiert.",
+        "fieldSpecs": [
+          {
+            "name": "Fahrgast sitzt tief auf Rucksack an der Kabinenwand und greift Handlauf",
+            "scientificName": "Survivor Sitting Low On Folded Bag Pad Against Elevator Wall Gripping Handrail Under Vent",
+            "categoryTag": "Schutzhaltung / Luftaustausch",
+            "imageFileName": "id-elevator-wall-sit-vent-breathe.jpg",
+            "hudCode": "FIG. SHELTER-49B // MACRO OPTIC",
+            "hudStatus": "LOW BRACE POSTURE · VENT AIRFLOW ACTIVE",
+            "traits": [
+              {
+                "label": "Belüftung",
+                "value": "Frischluft strömt über **Deckenschlitze und Türfugen**—ruhige Nasenatmung halten."
+              },
+              {
+                "label": "Haltung",
+                "value": "**Rücken an die Rückwand, Knie hoch** und fest am waagerechten Handlauf halten."
+              },
+              {
+                "label": "Kälteschutz",
+                "value": "Auf **gefalteter Jacke oder Tasche** sitzen, um Bodenkälte abzuschirmen."
+              }
+            ],
+            "fieldUse": "Vermeidung von Hyperventilation, Auskühlung und Sturzverletzungen während des Wartens"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Deckenlüftung, tiefe Wandhaltung und Kälteschutz am Boden",
+        "Durch Deckengitter und Türspalten strömt kontinuierlich frische Luft, sodass keine Erstickungsgefahr besteht",
+        "Tief auf dem Boden sitzen, Rücken fest an die Rückwand pressen, Knie anziehen und seitlichen Handlauf greifen",
+        "Gefaltete Jacke oder Tasche gegen kalten Stahlboden unterlegen und Trinkwasser nur schluckweise nutzen",
+        "[KERN] Tief an der Wand sitzen und ruhig durch die Nase atmen statt im Dunkeln stehen oder panisch werden"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Schritt 3: Bei totem Notruf dreimal mit dem Schuhabsatz klopfen und Feuer verbieten",
+      "description": "1. **Geschlossene Stahltür rhythmisch dreimal mit Schuhabsatz oder Schlüsselbund beklopfen**: Schützen Sie Ihre Knöchel, indem Sie **mit dem Gummabsatz oder Münzen dreimal kurz klopfen**, bis Schall in den Flur dringt.\n2. **Signalpfeife oder leere Dose nur nutzen, sobald draußen Schritte zu hören sind**: Schonen Sie Stimme und Kraft mit Signalen wie in [Notfallpfeife & Signalspiegel](/protocol-27) erst bei Geräuschen.\n3. **Niemals offene Flammen oder Kerzen zur Beleuchtung entzünden**: Feuer verbraucht kostbaren Sauerstoff, erzeugt giftigen Rauch und entzündet leicht Kleidung; nur gedimmtes Handydisplay nutzen.",
+      "actionNote": "> Muss man ununterbrochen an die Tür schlagen, wenn 112 bereits geantwortet hat? Sobald Ihre Meldung bestätigt ist, sparen Sie Kraft! Dauerhaftes Schreien trocknet den Hals aus und kostet Energie. Klopfen Sie erst dann dreimal kräftig mit dem Schuhabsatz, wenn Sie im Treppenhaus oder Flur Schritte und Stimmen der Retter hören.",
+      "svgFileName": "pr49-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // SCHUHKLOPFEN & FEUERVERBOT",
+        "1. Tür 3x mit Schuhabsatz beklopfen",
+        "2. Pfeife bei Schritten draußen blasen",
+        "3. Kerzen und offene Flammen verboten",
+        "[KERN] 3er-Klopftakt trägt am weitesten"
+      ],
+      "deepDive": {
+        "badge": "ACOUSTIC SIGNAL & NO FLAME",
+        "title": "Körperschall-Klopfsignal an Stahltüren und striktes Feuerverbot",
+        "text": "Schwere Brandschutztüren schlucken laute Rufe stark, während **drei gleichmäßige Schläge mit einem festen Schuhabsatz, Schlüsselbund oder Geldstück** sowie schrille Pfeifentöne direkt über Türblatt und Schachtrahmen in die Flure übertragen werden. Offene Flammen gefährden Luftqualität und Brandschutz massiv.",
+        "fieldSpecs": [
+          {
+            "name": "Sitzender Fahrgast klopft mit Schuhabsatz gegen geschlossene Stahltür",
+            "scientificName": "Seated Survivor Knocking Rubber Sneaker Heel Against Closed Steel Elevator Door With Whistle",
+            "categoryTag": "Schallsignal / Feuerverbot",
+            "imageFileName": "id-elevator-shoe-knock-whistle-signal.jpg",
+            "hudCode": "FIG. SHELTER-49C // MACRO OPTIC",
+            "hudStatus": "3-KNOCK ACOUSTIC SIGNAL · ZERO OPEN FLAME",
+            "traits": [
+              {
+                "label": "3er-Klopfen",
+                "value": "Stahltür **dreimal im Takt mit Schuhabsatz oder Schlüsseln** anschlagen."
+              },
+              {
+                "label": "Pfeife",
+                "value": "**Kurze scharfe Pfeifstöße** abgeben, sobald Schritte im Flur hörbar sind."
+              },
+              {
+                "label": "Feuerverbot",
+                "value": "Strengstes **Verbot offener Flammen und Kerzen** gegen Rauch und Luftmangel."
+              }
+            ],
+            "fieldUse": "Ortung bei vollständigem Notruf- und Netzausfall ohne Verletzung der Hände"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Dreifaches Schuhabsatz-Klopfen, Signalpfeife und Verbot offener Flammen",
+        "Bei ausgefallener Sprechanlage geschlossene Stahltür mit Schuhabsatz oder schwerer Münze dreimal rhythmisch beklopfen",
+        "Lupe: Bei Geräuschen draußen Signalpfeife oder leeren Dosenrand für schrille Schallwellen nutzen",
+        "Jede Art offener Flamme oder brennender Kerze in der engen Kabine streng verbieten",
+        "[KERN] Stimme und Sauerstoff sparen—Rettungskräfte durch dreimaliges Klopfen oder Pfeife auf Etage lenken"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Schritt 4: Bei Türöffnung durch Retter zurücktreten und Bodenhöhe prüfen",
+      "description": "1. **Mindestens einen vollen Schritt zur Rückwand weichen, sobald Retter außen ansetzen**: Wenn Feuerwehrleute das Schloss öffnen, **Abstand von Hebeleisen und bewegten Blättern halten**.\n2. **Höhenunterschied zwischen Kabinenboden und Flur vor dem Aussteigen prüfen**: Nach Stromausfall hängt die Kabine oft **eine Handspanne oder Kniehöhe versetzt**; Blick nach unten und Hand des Retters greifen.\n3. **Gebäude über die Nottreppe statt über einen anderen Aufzug verlassen**: Bei Beben oder Brandstromausfall gemäß [Gasabsperrung & Evakuierung nach Erdbeben](/protocol-47) und [Rauchspalten an Türen bei Zimmerbrand abdichten](/protocol-43) ins Freie gehen.",
+      "actionNote": "> Warum ist sofortiges Herausspringen beim Öffnen so gefährlich? Bei Stromausfall stehen Aufzüge selten bündig mit dem Flurboden, sondern hängen oft deutlich höher oder tiefer—unter der Kabinenkante klafft dann ein tiefer Spalt zum Schacht. Ein hastiger Schritt kann rückwärts in den Schacht führen; warten Sie, bis Retter die Lücke sichern und Ihnen die Hand reichen.",
+      "svgFileName": "pr49-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // ZURÜCKTRETEN & TREPPENFLUCHT",
+        "1. Beim Öffnen 1 Schritt zurückweichen",
+        "2. Bodenstufe prüfen & Hand greifen",
+        "3. Über Nottreppe nach draußen gehen",
+        "[KERN] Stufe prüfen vor erstem Schritt"
+      ],
+      "deepDive": {
+        "badge": "RESCUE CLEARANCE & STEP CHECK",
+        "title": "Sicherheitsabstand bei Notentriegelung und Stufenkontrolle am Ausgang",
+        "text": "Wenn Feuerwehr oder Aufzugsnotdienst Dreikantschlüssel und Spreizer ansetzen, können Metallteile nach innen schwingen. Ein **voller Schritt Abstand zur Rückwand** schützt Gesicht und Füße; nach dem Fixieren der Tür **immer zuerst den Bodenversatz und unteren Schachtspalt prüfen**, bevor man an der Hand des Retters aussteigt.",
+        "fieldSpecs": [
+          {
+            "name": "Fahrgast steht hinten in der Kabine während Retter über Stufenversatz hilft",
+            "scientificName": "Rescued Passenger Stepping Back Inside Elevator While Rescuer Extends Gloved Hand Across Uneven Floor Gap",
+            "categoryTag": "Türöffnung / Stufenkontrolle",
+            "imageFileName": "id-elevator-rescue-door-step-clear.jpg",
+            "hudCode": "FIG. SHELTER-49D // MACRO OPTIC",
+            "hudStatus": "STEP BACK · CHECK FLOOR GAP · STAIRS EXIT",
+            "traits": [
+              {
+                "label": "Abstand",
+                "value": "**Einen vollen Schritt an die Rückwand treten**, während draußen entriegelt wird."
+              },
+              {
+                "label": "Stufenblick",
+                "value": "**Höhenversatz und Spalt zum Flurboden** prüfen und feste Retterhand greifen."
+              },
+              {
+                "label": "Treppenhaus",
+                "value": "Keinen anderen Aufzug betreten, sondern **über die Nottreppe ins Freie**."
+              }
+            ],
+            "fieldUse": "Stolpern und Absturz an versetzten Schwellen beim geführten Ausstieg sicher ausschließen"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Rücktritt an die Rückwand, Bodenstufen-Check und Treppenhaus-Evakuierung",
+        "Sobald außen Rettungsgeräusche ertönen, mindestens einen Schritt zur Rückwand weichen, um Werkzeugkontakt zu meiden",
+        "Lupe: Höhenunterschied zwischen Aufzugs- und Flurboden genau ansehen und behutsam an der Retterhand hinübersteigen",
+        "Im Flur sofort alle weiteren Aufzüge meiden und über gekennzeichnete Nottreppen ins freie Gelände absteigen",
+        "[KERN] Niemals blind aus halbgeöffneten Türen stürmen—zurücktreten, Stufe prüfen und über Treppe verlassen"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Angelehnte Aufzugtüren aufhebeln oder durch die Deckenluke in den Schacht klettern",
+    "description": "Wer Hände oder Gegenstände zwischen leicht geöffnete Türen klemmt, um sich hinauszuzwängen, oder die Deckenklappe aufstemmt, setzt sich akuter Lebensgefahr aus. Kehrt der Strom zurück oder löst sich die Bremse, quetscht der anfahrende Fahrkorb Personen im Türrahmen tödlich ein; im Schacht lauern zudem Hochspannung, schwere Gegengewichte und tiefe Stürze. Beschädigte Verriegelungen behindern zudem die Feuerwehr.",
+    "consequence": "Tödliches Zerquetschen beim Wiederanlauf, mehrgeschossiger Absturz in den Schacht, Stromschlag oder Brand durch offene Flamme."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn der Aufzug bei Stromausfall ruckelt oder kurz abzusacken scheint?",
+      "causeDiagnostic": "Plötzlicher Stromverlust oder Erdstöße lösen mechanische Fangbremsen an den Führungsschienen aus, was spürbar ruckt.",
+      "resolution": "Personenaufzüge hängen an mehreren voneinander unabhängigen Stahlseilen und werden durch mechanische Fangvorrichtungen automatisch am Schienensystem blockiert. **Niemals hochspringen**; setzen Sie sich sofort tief mit dem Rücken an die Wand auf Ihre Jacke, ziehen die Knie hoch und schützen Kopf und Nacken mit den Armen."
+    },
+    {
+      "question": "Wie beruhigt man Kinder, Senioren oder übersteht Sommerhitze bei längerem Stillstand?",
+      "causeDiagnostic": "Angstweinen und fehlende Klimaanlage lassen gefühlte Wärme und Engegefühl rasch ansteigen.",
+      "resolution": "Erklären Sie Kindern mit ruhiger Stimme, dass **frische Luft durch die Decke strömt und Hilfe unterwegs ist**, öffnen enge Kragen und setzen alle tief an den kühleren Boden. Kühlen Sie Nacken und Handgelenke gemäß [Verdunstungskühlung bei Hitzschlag](/protocol-39) und teilen winzige Wasserschlucke nach [Elektrolyt- & Kochsalzlösung](/protocol-24)."
+    },
+    {
+      "question": "Darf man hinauslaufen, wenn das Notstromaggregat flackert und die Tür halb auf- und zugeht?",
+      "causeDiagnostic": "Während Umschaltungen oder Nachbeben arbeitet die Steuerung oft noch nicht im stabilen Bündig-Halt.",
+      "resolution": "Zwängen Sie sich niemals durch flackernde oder halb geöffnete Türen. Verlassen Sie die Kabine nur, wenn sie **völlig bündig zum Flur steht und mindestens zwei bis drei Sekunden ruhig geöffnet bleibt**, und steigen anschließend wie in [Gasabsperrung & Evakuierung nach Erdbeben](/protocol-47) über das Treppenhaus ab."
+    }
+  ],
+  "outcome": {
+    "title": "Vierstufiges Notfallsystem bei Aufzugs-Stromausfall: Notruf, Wandsitz, Klopfzeichen & Ausstieg",
+    "badge": "TARGET OUTCOME // Verbot riskanter Eigenbefreiung und sichere Rettung",
+    "description": "Vollständiges Vier-Stufen-Verfahren für eingeschlossene Aufzugspassagiere: Zuerst per Glockentaste und gedimmtem Handy melden und Türaufstemmen strikt meiden, tief an der Rückwand unter natürlicher Deckenlüftung sitzen, bei totem Notruf dreimal mit dem Schuhabsatz klopfen oder pfeifen ohne Feuer zu machen und beim Eintreffen der Feuerwehr zurücktreten, Bodenversatz prüfen und über die Treppe ins Freie gehen.",
+    "svgFileName": "pr49-outcome.svg",
+    "svgLabels": [
+      "PR-49 SYSTEM // AUFZUG-NOTFALL 4 STUFEN",
+      "STUFE 01: NOTRUF & BLEIBEN",
+      "Notruftaste, kein Aufhebeln",
+      "STUFE 02: WANDSITZ & LUFT",
+      "Rückwand, ruhige Deckenluft",
+      "STUFE 03: KLOPFEN OHNE FEUER",
+      "3x Schuhklopfen, keine Flamme",
+      "STUFE 04: STUFE & TREPPE",
+      "Abstand, Spaltblick & Treppe",
+      "[PRINZIP] Nicht hebeln—tief sitzen, 3x klopfen & sicher aussteigen"
+    ],
+    "imageFileName": "pr49-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-49 OUTCOME // Notrufglocke, tiefer Wandsitz, Schuhklopfen und sicherer Treppenausstieg",
+      "STUFE 01: Notruf & Drinbleiben — Glocke drücken, Handy dimmen und halboffene Türen niemals aufstemmen",
+      "STUFE 02: Luftzug & Wandsitz — Deckenlüftung vertrauen, tief auf Jacke an Rückwand sitzen und Handlauf halten",
+      "STUFE 03: Schuhklopfen & Feuerverbot — Stahltür dreimal mit Absatz beklopfen oder pfeifen; offenes Feuer verbieten",
+      "STUFE 04: Rücktritt & Bodenstufe — Bei Öffnung zurückweichen, Höhenversatz prüfen und Nottreppe nutzen",
+      "[PRINZIP] Wer nicht eigenmächtig klettert und tief an der Wand ruhig signalisiert, wird sicher gerettet"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Wer im steckengebliebenen Aufzug die Tür aufdrückt, riskiert genau die tödlichste Gefahr! Diese 4 Schritte retten Leben!",
+    "body": "Funktioniert die Notruftaste oder das Handy, melden Sie sofort Aufzugsnummer und Etage an 112 und warten drinnen! Fällt alles komplett aus: Erstens, selbst wenn ein Türspalt offensteht, drücken Sie die Tür NIEMALS auf—Anfahren oder Schachtsturz enden tödlich! Zweitens, über Deckenlüftung und Türfugen strömt Luft: Setzen Sie sich tief mit dem Rücken an die Wand und greifen den Handlauf! Drittens, niemals offenes Feuer entzünden—klopfen Sie dreimal mit dem Schuhabsatz gegen die Tür oder pfeifen bei Schritten! Viertens, treten Sie beim Öffnen zurück, prüfen die Bodenstufe und nehmen die Treppe nach draußen!"
+  },
+  "createdAt": "2026-12-18T02:42:00.000Z",
+  "contentHash": "db9d5c54bba13cd9"
+}
