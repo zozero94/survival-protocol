@@ -128,17 +128,31 @@ describe('🛒 [Suite 24: 한국어 전용 쿠팡 파트너스 자동 매칭 · 
     }
   });
 
-  test('24-3: 기본 미설정 카탈로그 상태에서는 빈 카드·미승인 고지가 빌드 HTML에 전혀 노출되지 않아야 한다', () => {
+  test('24-3: 미설정 카탈로그 방어 및 실제 빌드된 한국어·비한국어 6개 언어 페이지 격리 상태가 정확해야 한다', () => {
     const catalog = AffiliateService.loadKoreanCatalog(catalogPath);
+    const emptyCatalog: KoreanAffiliateCatalog = {
+      ...catalog,
+      dynamicBanner: { ...catalog.dynamicBanner, enabled: false, widgetId: '', trackingCode: '' },
+      items: catalog.items.map((it) => ({ ...it, coupangUrl: '' })),
+    };
     const p01 = JSON.parse(fs.readFileSync(path.join(protocolsDir, '01-water-purification.json'), 'utf-8')) as Protocol;
-    const res = AffiliateService.resolveProtocolAffiliateGear(p01, catalog, 'ko', 2, {});
-    assert.strictEqual(res.hasAffiliateContent, false);
-    assert.strictEqual(res.activeItems.length, 0);
-    assert.strictEqual(res.dynamicBanner, null);
+    const emptyRes = AffiliateService.resolveProtocolAffiliateGear(p01, emptyCatalog, 'ko', 2, {});
+    assert.strictEqual(emptyRes.hasAffiliateContent, false);
+    assert.strictEqual(emptyRes.activeItems.length, 0);
+    assert.strictEqual(emptyRes.dynamicBanner, null);
 
-    const builtP01 = fs.readFileSync(path.resolve('public/protocol-01.html'), 'utf-8');
-    assert.strictEqual(builtP01.includes('id="ko-affiliate-disclosure"'), false);
-    assert.strictEqual(builtP01.includes('id="ko-affiliate-gear-section"'), false);
+    const builtKoP01 = fs.readFileSync(path.resolve('public/protocol-01.html'), 'utf-8');
+    assert.ok(builtKoP01.includes('id="ko-affiliate-disclosure"'), '한국어 빌드 HTML에 공정위 고지 포함 필수');
+    assert.ok(builtKoP01.includes('id="ko-affiliate-gear-section"'), '한국어 빌드 HTML에 추천 완제품 섹션 포함 필수');
+    assert.ok(builtKoP01.includes('https://link.coupang.com/a/jzPG9f6OXI'), '한국어 빌드 HTML에 정수 필터 쿠팡 링크 포함 필수');
+    assert.ok(builtKoP01.includes('rel="sponsored noopener noreferrer"'));
+
+    for (const slug of ['en', 'ja', 'es', 'de', 'pt', 'zh-tw']) {
+      const builtNonKo = fs.readFileSync(path.resolve(`public/${slug}/protocol-01.html`), 'utf-8');
+      assert.strictEqual(builtNonKo.includes('id="ko-affiliate-disclosure"'), false, `${slug} 빌드 HTML에 공정위 고지 노출 금지`);
+      assert.strictEqual(builtNonKo.includes('id="ko-affiliate-gear-section"'), false, `${slug} 빌드 HTML에 쿠팡 섹션 노출 금지`);
+      assert.strictEqual(builtNonKo.includes('link.coupang.com'), false, `${slug} 빌드 HTML에 쿠팡 링크 노출 금지`);
+    }
   });
 
   test('24-4: 공정위 2024.12 단정형 문구, sponsored 속성, URL 보안 검증 및 data-proto 바인딩 무결성을 충족해야 한다', () => {
@@ -186,9 +200,13 @@ describe('🛒 [Suite 24: 한국어 전용 쿠팡 파트너스 자동 매칭 · 
 
   test('24-5: 다이나믹 배너 폴백이 유효한 설정/환경변수에서만 한국어 iframe을 생성하고 비정상 ID를 차단해야 한다', () => {
     const baseCatalog = AffiliateService.loadKoreanCatalog(catalogPath);
+    const emptyLinkCatalog: KoreanAffiliateCatalog = {
+      ...baseCatalog,
+      items: baseCatalog.items.map((it) => ({ ...it, coupangUrl: '' })),
+    };
     const p01 = JSON.parse(fs.readFileSync(path.join(protocolsDir, '01-water-purification.json'), 'utf-8')) as Protocol;
 
-    const envRes = AffiliateService.resolveProtocolAffiliateGear(p01, baseCatalog, 'ko', 2, {
+    const envRes = AffiliateService.resolveProtocolAffiliateGear(p01, emptyLinkCatalog, 'ko', 2, {
       COUPANG_DYNAMIC_BANNER_ID: '812345',
       COUPANG_TRACKING_CODE: 'AF9876543',
       COUPANG_SUB_ID: 'survival-test',
