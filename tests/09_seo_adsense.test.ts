@@ -594,6 +594,13 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     });
     assert.ok(tags.includes('<meta name="google-site-verification" content="test-google-token">'));
     assert.ok(tags.includes('<meta name="naver-site-verification" content="test-naver-token">'));
+    if (SEO_CONFIG.naverSiteVerification) {
+      const idxHtml = fs.readFileSync(path.resolve('public/index.html'), 'utf-8');
+      assert.ok(
+        idxHtml.includes(`<meta name="naver-site-verification" content="${SEO_CONFIG.naverSiteVerification}">`),
+        '빌드된 public/index.html에 naver-site-verification 메타태그가 포함되어야 함'
+      );
+    }
 
     assert.strictEqual(validateIndexNowKey(SEO_CONFIG.indexNowKey), true, '기본 IndexNow 키 형식이 유효해야 함');
     assert.strictEqual(validateIndexNowKey('short'), false, '8자 미만 키는 거부해야 함');
