@@ -32,7 +32,7 @@ export const ADSENSE_CONFIG = {
  */
 export const SEO_CONFIG = {
   googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
-  naverSiteVerification: process.env.NAVER_SITE_VERIFICATION || '',
+  naverSiteVerification: process.env.NAVER_SITE_VERIFICATION || '26f9f05ad68def4283a59d8244366e752bbe5cd6',
   indexNowKey: (process.env.INDEXNOW_KEY || 'b8f4d9e2c7a14f6e8d3b5a2c9e7f1d4a').trim(),
   defaultOgImage: '/images/og-default.jpg',
 } as const;
