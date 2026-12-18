@@ -97,6 +97,7 @@ function offlineResponse() {
 
 function cleanPrecacheResponse(response) {
   if (!response || !response.redirected) return response;
+  // opaque 리디렉션 응답(status === 0)은 new Response() 재래핑 시 RangeError가 발생하므로 원본을 유지한다
   if (response.type === 'opaque' || response.status < 200 || response.status > 599) {
     return response;
   }
@@ -202,11 +203,13 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === self.location.origin) {
     if (url.pathname === '/assets/search-index.js' || url.pathname === '/assets/ui-strings.js' || url.pathname === '/assets/tailwind.min.css') {
       event.respondWith(cachePromise.then(async (cache) => {
-        try {
-          const fresh = await fetchAndStore(cache, request.url, request, 4000);
-          if (fresh && fresh.ok) return fresh;
-        } catch (error) {}
-        return (await cache.match(request.url)) || offlineResponse();
+        const cached = await cache.match(request.url);
+        const networkPromise = fetchAndStore(cache, request.url, request, 4000).catch(() => null);
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        return (await networkPromise) || offlineResponse();
       }));
       return;
     }

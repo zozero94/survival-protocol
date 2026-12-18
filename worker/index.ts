@@ -23,12 +23,19 @@ const LOCALE_SLUG_MAP = new Map<string, string>([
 const STATIC_ROOT_PATHS = new Set(['/sw.js', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/ads.txt']);
 const ARCHIVED_PROTOCOL_RE = /^\/protocol-0?[78](?:\.html)?$/i;
 
-function buildSecurityHeaders(extraHeaders: Record<string, string> = {}): Headers {
-  const headers = new Headers(extraHeaders);
+function applySecurityHeaders(headers: Headers, isHttps: boolean = true): Headers {
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('X-Frame-Options', 'SAMEORIGIN');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (isHttps) {
+    headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   return headers;
+}
+
+function buildSecurityHeaders(extraHeaders: Record<string, string> = {}, isHttps: boolean = true): Headers {
+  return applySecurityHeaders(new Headers(extraHeaders), isHttps);
 }
 
 function normalizeBasePath(rawPath: string): string {
@@ -44,6 +51,8 @@ export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
     const isWww = url.hostname.toLowerCase() === WWW_HOST;
+    const isHttpCanonical = url.protocol === 'http:' && url.hostname.toLowerCase() === CANONICAL_HOST;
+    const isHttps = url.protocol === 'https:';
 
     const collapsedRawPath = (url.pathname || '/').replace(/\\/g, '/').replace(/\/+/g, '/');
     const prefixMatch = collapsedRawPath.match(/^\/(en|ja|es|de|pt|zh-tw)(?:(\/.*))?$/i);
@@ -57,7 +66,7 @@ export default {
     const hadLangParam = url.searchParams.has('lang');
     const isPrefixedStaticAsset = Boolean(normalizedSlug) && STATIC_ROOT_PATHS.has(basePath);
 
-    if (isWww || hasUppercaseSlug || isArchived || hadLangParam || isPrefixedStaticAsset) {
+    if (isWww || isHttpCanonical || hasUppercaseSlug || isArchived || hadLangParam || isPrefixedStaticAsset) {
       const cleanParams = new URLSearchParams(url.searchParams);
       let targetSlug = normalizedSlug;
 
@@ -82,15 +91,15 @@ export default {
       const safeFinalPath = /^\/(?:[^/\\]|$)/.test(finalPath) ? finalPath : '/';
       const qs = cleanParams.toString();
       const relativeTarget = `${safeFinalPath}${qs ? `?${qs}` : ''}`;
-      const location = isWww ? `https://${CANONICAL_HOST}${relativeTarget}` : relativeTarget;
-      const isHostOnlyRedirect = isWww && !hasUppercaseSlug && !isArchived && !hadLangParam && !isPrefixedStaticAsset;
+      const location = (isWww || isHttpCanonical) ? `https://${CANONICAL_HOST}${relativeTarget}` : relativeTarget;
+      const isHostOnlyRedirect = (isWww || isHttpCanonical) && !hasUppercaseSlug && !isArchived && !hadLangParam && !isPrefixedStaticAsset;
 
       return new Response(null, {
         status: 301,
         headers: buildSecurityHeaders({
           Location: location,
           'Cache-Control': isHostOnlyRedirect ? 'public, max-age=3600' : 'public, max-age=86400',
-        }),
+        }, isHttps),
       });
     }
 
@@ -100,14 +109,11 @@ export default {
     } catch {
       return new Response('Upstream asset fetch error', {
         status: 502,
-        headers: buildSecurityHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }),
+        headers: buildSecurityHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }, isHttps),
       });
     }
 
-    const headers = new Headers(assetRes.headers);
-    headers.set('X-Content-Type-Options', 'nosniff');
-    headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-    headers.set('X-Frame-Options', 'SAMEORIGIN');
+    const headers = applySecurityHeaders(new Headers(assetRes.headers), isHttps);
 
     if (assetRes.ok) {
       const currentCt = (headers.get('Content-Type') || '').toLowerCase();

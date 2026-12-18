@@ -28,6 +28,17 @@ function extractOutboundNums(protocol: Protocol): Set<string> {
 }
 
 /**
+ * 전체 프로토콜의 아웃바운드 크로스링크 번호 집합을 1회만 사전 계산한다 ($O(N)$).
+ */
+export function buildProtocolOutboundMap(allProtocols: Protocol[]): Map<string, Set<string>> {
+  const map = new Map<string, Set<string>>();
+  for (const proto of allProtocols) {
+    map.set(proto.protocolId, extractOutboundNums(proto));
+  }
+  return map;
+}
+
+/**
  * 현재 교범과 문맥적으로 가장 밀접한 후속·연관 교범 ID 목록을 점수 기반으로 선별한다.
  * - 직접 아웃바운드 크로스링크 (+50)
  * - 인바운드 역링크 (+35)
@@ -37,16 +48,18 @@ function extractOutboundNums(protocol: Protocol): Set<string> {
 export function selectRelatedProtocolIds(
   current: Protocol,
   allProtocols: Protocol[],
-  count: number = 4
+  count: number = 4,
+  outboundMap?: Map<string, Set<string>>
 ): string[] {
+  const resolvedOutboundMap = outboundMap || buildProtocolOutboundMap(allProtocols);
   const currentNum = current.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-  const currentOutbound = extractOutboundNums(current);
+  const currentOutbound = resolvedOutboundMap.get(current.protocolId) || extractOutboundNums(current);
 
   const scored = allProtocols
     .filter((cand) => cand.protocolId !== current.protocolId)
     .map((cand) => {
       const candNum = cand.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
-      const candOutbound = extractOutboundNums(cand);
+      const candOutbound = resolvedOutboundMap.get(cand.protocolId) || extractOutboundNums(cand);
 
       let score = 0;
       if (currentOutbound.has(candNum)) score += 50;
@@ -96,14 +109,14 @@ export function renderRelatedProtocolsSection(
             CATEGORY_CARD_FALLBACK_ICONS[p.category] || CATEGORY_CARD_FALLBACK_ICONS.FOOD
           }</div>`;
 
+      const threatBadgeMap: Record<string, string> = {
+        CRITICAL: `<span data-i18n="threat_CRITICAL" class="shrink-0 whitespace-nowrap bg-red-950/80 border border-red-700 text-red-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_CRITICAL)}</span>`,
+        HIGH: `<span data-i18n="threat_HIGH" class="shrink-0 whitespace-nowrap bg-amber-950/80 border border-amber-700 text-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_HIGH)}</span>`,
+        MODERATE: `<span data-i18n="threat_MODERATE" class="shrink-0 whitespace-nowrap bg-neutral-900 border border-neutral-700 text-neutral-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_MODERATE)}</span>`,
+      };
       const threatBadge =
-        p.threatLevel === 'CRITICAL'
-          ? `<span data-i18n="threat_CRITICAL" class="bg-red-950/80 border border-red-700 text-red-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_CRITICAL)}</span>`
-          : p.threatLevel === 'HIGH'
-          ? `<span data-i18n="threat_HIGH" class="bg-amber-950/80 border border-amber-700 text-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_HIGH)}</span>`
-          : p.threatLevel === 'MODERATE'
-          ? `<span data-i18n="threat_MODERATE" class="bg-neutral-900 border border-neutral-700 text-neutral-300 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_MODERATE)}</span>`
-          : `<span data-i18n="threat_LOW" class="bg-neutral-900 border border-neutral-700 text-neutral-400 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_LOW)}</span>`;
+        threatBadgeMap[p.threatLevel] ||
+        `<span data-i18n="threat_LOW" class="shrink-0 whitespace-nowrap bg-neutral-900 border border-neutral-700 text-neutral-400 px-1.5 py-0.5 text-[10px] uppercase tracking-wider font-bold">${escapeHtml(ui.threat_LOW)}</span>`;
 
       const plainSnippet = SeoService.truncateMetaDescription(SeoService.stripMarkdown(p.summary), 72);
 

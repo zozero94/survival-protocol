@@ -14,6 +14,8 @@ import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import { SEO_CONFIG } from '../src/site.config.ts';
 import {
   validateIndexNowKey,
+  validateIndexNowEndpoint,
+  selectLatestProtocolUrls,
   parseSitemapUrls,
   buildIndexNowPayload,
 } from '../scripts/submit-indexnow.ts';
@@ -542,6 +544,75 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
     const localeScript = getLocaleRuntimeScript();
     assert.ok(localeScript.includes("el.textContent = proto[field] + ' | ' + cleanBrand;"), 'locale.state.ts 클라이언트 <title> 갱신도 키워드 전방 형식이어야 함');
+    assert.equal(/\bif\s*\(\s*lang\s*===\s*'ko'\s*\)/.test(localeScript), false, 'switchLocale 내부에 미선언 변수 lang 참조가 남아있어선 안 됨');
+
+    // node:vm 기반 switchLocale('en') 실실행 회귀 검증 (ReferenceError, crosslink 로케일 접두사, 제휴 배너 숨김)
+    const makeEl = (tag: string, attrs: Record<string, string> = {}) => {
+      const classes = new Set<string>();
+      const el: any = {
+        tagName: tag.toUpperCase(),
+        id: attrs.id || '',
+        textContent: '',
+        innerHTML: '',
+        placeholder: '',
+        className: '',
+        classList: {
+          add: (...c: string[]) => c.forEach((x) => classes.add(x)),
+          remove: (...c: string[]) => c.forEach((x) => classes.delete(x)),
+          contains: (x: string) => classes.has(x),
+        },
+        getAttribute: (k: string) => (k in attrs ? attrs[k] : null),
+        setAttribute: (k: string, v: string) => { attrs[k] = String(v); },
+      };
+      return el;
+    };
+    const titleEl = makeEl('title', { 'data-proto': 'title' });
+    const summaryEl = makeEl('p', { 'data-proto': 'summary' });
+    const affiliateEl = makeEl('aside', { 'data-ko-only-affiliate': 'true' });
+    const bySelector: Record<string, any[]> = {
+      '[data-i18n]': [],
+      '[data-i18n-placeholder]': [],
+      '[data-proto]': [titleEl, summaryEl],
+      '[data-proto-item]': [],
+      '[data-proto-fatal]': [],
+      '[data-proto-outcome]': [],
+      '[data-proto-faq]': [],
+      'text[data-svg-step]': [],
+      'text[data-svg-outcome-label]': [],
+      '[data-svg-legend-step]': [],
+      '[data-svg-legend-outcome-idx]': [],
+      '[data-locale-btn]': [],
+      '[data-ko-only-affiliate]': [affiliateEl],
+    };
+    const vmCtx: Record<string, any> = {
+      window: {
+        __PROTOCOLS__: {
+          en: {
+            protocolId: 'PR-01',
+            title: 'Wilderness Water Filter',
+            summary: 'See [Clay Hearth](/protocol-06#step-01) next.',
+            steps: [],
+          },
+        },
+        __UI_STRINGS__: UI_STRINGS,
+        __PROTOCOL_BASE_PATH__: '/protocol-01',
+        location: { pathname: '/protocol-01', hash: '', href: 'https://survival-protocol.com/protocol-01' },
+      },
+      document: {
+        title: '',
+        documentElement: { lang: 'ko', getAttribute: () => 'ko', removeAttribute: () => {} },
+        getElementById: () => null,
+        querySelectorAll: (sel: string) => bySelector[sel] || [],
+        addEventListener: () => {},
+      },
+      showToast: () => {},
+    };
+    vmCtx.window.document = vmCtx.document;
+    vm.runInNewContext(`${localeScript}\nwindow.__switchLocaleTest = switchLocale;`, vmCtx);
+    assert.doesNotThrow(() => vmCtx.window.__switchLocaleTest('en'), 'switchLocale("en") 실행 시 ReferenceError가 없어야 함');
+    assert.strictEqual(titleEl.textContent, 'Wilderness Water Filter | SURVIVAL PROTOCOL');
+    assert.ok(summaryEl.innerHTML.includes('href="/en/protocol-06#step-01"'), '비한국어 핫스왑 크로스링크에 /en 접두사가 반영되어야 함');
+    assert.strictEqual(affiliateEl.classList.contains('hidden'), true, '비한국어 전환 시 한국어 제휴 요소는 hidden 처리되어야 함');
   });
 
   it('Stage 1 RSS: 7개국어 RSS 2.0 피드 생성, HTML autodiscovery, Footer 링크 및 Worker Content-Type이 무결해야 한다', async () => {
@@ -603,6 +674,22 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     const htmlRes = await worker.fetch(new Request('https://survival-protocol.com/protocol-01'), { ASSETS: mockAssets });
     assert.strictEqual(htmlRes.status, 200);
     assert.strictEqual(htmlRes.headers.get('Content-Type'), 'text/html; charset=utf-8');
+    assert.ok(htmlRes.headers.get('Strict-Transport-Security')?.includes('max-age='));
+
+    const httpRedirRes = await worker.fetch(new Request('http://survival-protocol.com/protocol-01'), { ASSETS: mockAssets });
+    assert.strictEqual(httpRedirRes.status, 301);
+    assert.strictEqual(httpRedirRes.headers.get('Location'), 'https://survival-protocol.com/protocol-01');
+
+    const webpAssets = {
+      fetch: async () => new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'Content-Type': 'image/webp' } }),
+    };
+    const webpRes = await worker.fetch(new Request('https://survival-protocol.com/images/pr01-icon.webp'), { ASSETS: webpAssets });
+    assert.strictEqual(webpRes.status, 200);
+    assert.strictEqual(webpRes.headers.get('Content-Type'), 'image/webp');
+
+    const failAssets = { fetch: async () => { throw new Error('upstream down'); } };
+    const errRes = await worker.fetch(new Request('https://survival-protocol.com/protocol-01'), { ASSETS: failAssets });
+    assert.strictEqual(errRes.status, 502);
   });
 
   it('Stage 1 Verification & IndexNow: 네이버 인증 태그 렌더링, public 키 파일 및 submit-indexnow 헬퍼가 정확해야 한다', () => {
@@ -630,6 +717,15 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
 
     const parsedUrls = parseSitemapUrls(fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf-8'));
     assert.ok(parsedUrls.length >= 300 && parsedUrls.includes('https://survival-protocol.com/protocol-47'));
+
+    const latest1 = selectLatestProtocolUrls(parsedUrls, 'https://survival-protocol.com', 1);
+    assert.ok(latest1.includes('https://survival-protocol.com/protocol-49'), '--latest 1에 한국어 최신 프로토콜 포함 필수');
+    assert.ok(latest1.includes('https://survival-protocol.com/en/protocol-49'), '--latest 1에 영문 최신 프로토콜 포함 필수');
+    assert.ok(latest1.includes('https://survival-protocol.com/zh-tw/protocol-49'), '--latest 1에 번체 최신 프로토콜 포함 필수');
+
+    assert.strictEqual(validateIndexNowEndpoint('https://api.indexnow.org/indexnow'), 'https://api.indexnow.org/indexnow');
+    assert.throws(() => validateIndexNowEndpoint('http://api.indexnow.org/indexnow'));
+    assert.throws(() => validateIndexNowEndpoint('https://evil.example.com/indexnow'));
 
     const payload = buildIndexNowPayload({
       host: 'https://survival-protocol.com/',

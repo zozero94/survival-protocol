@@ -40,14 +40,15 @@ export function renderKoreanAffiliateGearSection(
 
   if (resolution.activeItems.length > 0) {
     const cardsHtml = resolution.activeItems
+      .filter((item) => AffiliateService.isValidCoupangAffiliateUrl(item.coupangUrl))
       .map((item) => {
         const safeThumb =
           item.productImageUrl && AffiliateService.isValidCoupangProductImageUrl(item.productImageUrl)
-            ? `<div aria-hidden="true" class="shrink-0 w-16 h-16 bg-[#0b0d10] border border-neutral-700 overflow-hidden"><img src="${escapeHtml(item.productImageUrl)}" alt="" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-cover block" /></div>`
+            ? `<div aria-hidden="true" class="shrink-0 w-16 h-16 bg-[#0b0d10] border border-neutral-700 overflow-hidden"><img src="${escapeHtml(item.productImageUrl)}" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover block" /></div>`
             : '';
 
         const rocketBadge = item.isRocket
-          ? `<span data-proto="affiliate-rocket" class="border border-sky-700/80 bg-sky-950/60 text-sky-300 px-1.5 py-0.5 text-[10px] font-mono font-bold">로켓배송 대비</span>`
+          ? `<span data-proto="affiliate-rocket" class="shrink-0 whitespace-nowrap border border-sky-700/80 bg-sky-950/60 text-sky-300 px-1.5 py-0.5 text-[10px] font-mono font-bold">로켓배송 대비</span>`
           : '';
 
         const priceHtml =
@@ -56,7 +57,7 @@ export function renderKoreanAffiliateGearSection(
             : '';
 
         return `
-        <a href="${escapeHtml(item.coupangUrl)}" target="_blank" rel="sponsored noopener noreferrer" data-proto="affiliate-card" data-gear-id="${escapeHtml(item.id)}" class="group border border-[#262626] bg-[#141414] hover:border-[#fde68a]/70 hover:bg-[#191919] p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#fde68a]">
+        <a href="${escapeHtml(item.coupangUrl)}" target="_blank" rel="sponsored noopener noreferrer" data-proto="affiliate-card" data-gear-id="${escapeHtml(item.id)}" class="group border border-amber-500/25 bg-[#16130d] hover:border-amber-400/70 hover:bg-[#1c1810] p-4 flex flex-col justify-between gap-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#fde68a]">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 font-mono text-[10px]">
               <span class="text-neutral-400 font-bold tracking-wider uppercase truncate">${escapeHtml(item.categoryTag)}</span>
@@ -70,9 +71,9 @@ export function renderKoreanAffiliateGearSection(
               </div>
             </div>
           </div>
-          <div class="pt-2.5 border-t border-[#222222] flex items-center justify-between gap-2">
-            ${priceHtml || '<span data-proto="affiliate-ready-tag" class="font-mono text-[10px] text-neutral-500 uppercase">READY-MADE GEAR</span>'}
-            <span data-proto="affiliate-cta" class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-neutral-100 group-hover:text-[#fde68a] tracking-wider">쿠팡에서 확인 <span aria-hidden="true">↗</span></span>
+          <div class="pt-2.5 border-t border-amber-500/15 flex items-center justify-between gap-2">
+            ${priceHtml || '<span data-proto="affiliate-ready-tag" class="font-mono text-[10px] text-neutral-400 uppercase">READY-MADE GEAR</span>'}
+            <span data-proto="affiliate-cta" class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-amber-200 group-hover:text-[#fde68a] tracking-wider">쿠팡에서 확인 <span aria-hidden="true">↗</span></span>
           </div>
         </a>
         `.trim();
@@ -108,25 +109,26 @@ export function renderKoreanAffiliateGearSection(
         height="${escapeHtml(String(b.height || 140))}"
         frameborder="0"
         scrolling="no"
-        referrerpolicy="unsafe-url"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        referrerpolicy="no-referrer-when-downgrade"
         loading="lazy"
         class="w-full block border-0"
       ></iframe>
-      <p data-proto="affiliate-banner-note" class="pt-2 px-1 text-[11px] text-neutral-400">평상시 미리 구비할 비상 대비 용품 추천 배너입니다.</p>
+      <p data-proto="affiliate-banner-note" class="pt-2 px-1 text-[11px] text-neutral-400">평상시 미리 구비할 비상 대비 용품 광고·제휴 추천 배너이며, 구매 시 일정액의 수수료를 제공받습니다.</p>
     </div>
     `.trim();
   }
 
   return `
-<section id="ko-affiliate-gear-section" data-ko-only-affiliate="true" aria-labelledby="ko-affiliate-gear-heading" class="no-print border border-[#262626] bg-[#0d0d0d] p-4 sm:p-6 space-y-4">
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-3">
-    <div class="flex items-center gap-2 font-mono text-xs text-[#fde68a] font-bold">
-      <span class="inline-block w-2 h-2 bg-[#fde68a]" aria-hidden="true"></span>
-      <h2 id="ko-affiliate-gear-heading" data-proto="affiliate-heading">평소 미리 구비할 완제품 대안 (쿠팡 파트너스)</h2>
+<section id="ko-affiliate-gear-section" data-ko-only-affiliate="true" aria-labelledby="ko-affiliate-gear-heading" class="no-print border border-amber-500/35 bg-[#12100b] p-4 sm:p-6 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-3">
+    <div class="flex items-center gap-2 font-mono text-xs text-amber-300 font-bold">
+      <span class="inline-block w-2 h-2 bg-amber-400" aria-hidden="true"></span>
+      <h2 id="ko-affiliate-gear-heading" data-proto="affiliate-heading">평소 미리 구비할 완제품 대안 (쿠팡 파트너스 광고·제휴)</h2>
     </div>
-    <span data-proto="affiliate-subbadge" class="border border-[#333] bg-[#141414] px-2 py-0.5 font-mono text-[10px] text-neutral-300 font-bold">비상 대비 · 완제품 우선</span>
+    <span data-proto="affiliate-subbadge" class="border border-amber-500/40 bg-amber-950/40 px-2 py-0.5 font-mono text-[10px] text-amber-200 font-bold">제휴 광고 · 시판 대비품</span>
   </div>
-  <p data-proto="affiliate-subtext" class="text-neutral-400 text-xs leading-relaxed">위기 상황에서 손수 도구를 만들기 전, 평상시 가정이나 차량에 먼저 챙겨두면 가장 안전한 인증 완제품입니다. (${escapeHtml(resolution.disclosureNotice)})</p>
+  <p data-proto="affiliate-subtext" class="text-neutral-300 text-xs leading-relaxed">위기 상황에서 손수 도구를 만들기 전, 평상시 가정이나 차량에 먼저 챙겨두면 도움이 되는 시판 비상용품 대안입니다. (${escapeHtml(resolution.disclosureNotice)})</p>
   ${bodyHtml}
 </section>
   `.trim();

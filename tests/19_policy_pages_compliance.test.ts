@@ -112,6 +112,8 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     assert.ok(html.includes('ps_liked_*'), '좋아요 토글 키 고지 포함');
     assert.ok(html.includes('ps_comment_last_post_ts'), '실제 댓글 쿨다운 키(ps_comment_last_post_ts) 일치 확인');
     assert.ok(html.includes('Google Translate (GTX)'), '1차 댓글 번역 서비스(Google GTX) 고지 포함');
+    assert.equal(html.includes('cdn.tailwindcss.com'), false, '자체 호스팅 전환 후 Tailwind CDN 기재가 제거되어야 함');
+    assert.ok(html.includes('쿠팡 파트너스'), '한국어 개인정보처리방침에 쿠팡 파트너스 외부 이동·쿠키 고지가 포함되어야 함');
     assert.ok(html.includes('https://adssettings.google.com'), 'Google Ads 설정 옵트아웃 링크 포함');
     assert.ok(html.includes('https://www.aboutads.info/choices'), 'AboutAds 옵트아웃 링크 포함');
     assert.ok(html.includes('개인정보보호법 제28조의8'), '개인정보 국외 이전 안내 포함');

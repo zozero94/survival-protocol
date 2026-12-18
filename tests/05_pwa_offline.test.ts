@@ -162,6 +162,25 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성, PRECACHE_URLS 디스�
   mockFetchMode = 'offline';
   const enFallback = await dispatchNavigate('https://survival-protocol.com/en/protocol-01');
   assert.strictEqual(enFallback.body, 'EN_ROOT', '오프라인 미방문 /en/protocol-01 접근 시 /en 루트로 폴백되어야 함');
+
+  // opaque 리디렉션 응답 cleanPrecacheResponse 실실행 및 tailwind.min.css SWR 확인
+  cacheStore.set('https://survival-protocol.com/assets/tailwind.min.css', { ok: true, status: 200, type: 'basic', body: 'CSS_CACHED' });
+  let waitPromise: Promise<any> | null = null;
+  let swrPromise: Promise<any> | null = null;
+  swCtx.fetch = async () => ({ ok: false, status: 0, type: 'opaque', redirected: true, clone() { return this; } });
+  listeners.fetch({
+    request: { method: 'GET', mode: 'no-cors', url: 'https://survival-protocol.com/assets/tailwind.min.css' },
+    respondWith(p: Promise<any>) { swrPromise = p; },
+    waitUntil(p: Promise<any>) { waitPromise = p; },
+  });
+  const cssFast = await swrPromise;
+  assert.strictEqual(cssFast.body, 'CSS_CACHED', 'tailwind.min.css는 캐시 존재 시 SWR로 즉시 반환되어야 함');
+  if (waitPromise) await waitPromise;
+  assert.strictEqual(
+    swCtx.cleanPrecacheResponse({ ok: false, status: 0, type: 'opaque', redirected: true }).status,
+    0,
+    'cleanPrecacheResponse는 opaque status=0 응답에서 RangeError 없이 원본을 반환해야 함'
+  );
 });
 
 test('PWA Suite: buildIconSvg 및 래스터 192/512 아이콘 PNG 매직 바이트·규격을 만족해야 한다', () => {

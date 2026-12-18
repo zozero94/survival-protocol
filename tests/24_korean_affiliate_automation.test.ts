@@ -51,6 +51,19 @@ describe('🛒 [Suite 24: 한국어 전용 쿠팡 파트너스 자동 매칭 · 
     const p43Matches = AffiliateService.selectMatchedGearItems(p43, catalog, 2);
     assert.strictEqual(p43Matches[0].id, 'fire-escape-mask', 'PR-43 실내 화재 첫 번째 추천은 fire-escape-mask여야 함');
 
+    const p46 = JSON.parse(fs.readFileSync(path.join(protocolsDir, '46-flooded-car-window-escape.json'), 'utf-8')) as Protocol;
+    const p46Matches = AffiliateService.selectMatchedGearItems(p46, catalog, 2);
+    assert.strictEqual(p46Matches[0].id, 'car-escape-hammer', 'PR-46 침수 차량 탈출 1순위는 car-escape-hammer여야 함');
+
+    const p32 = JSON.parse(fs.readFileSync(path.join(protocolsDir, '32-wartime-tourniquet-chest-seal.json'), 'utf-8')) as Protocol;
+    const p32Matches = AffiliateService.selectMatchedGearItems(p32, catalog, 2);
+    assert.strictEqual(p32Matches[0].id, 'first-aid-tourniquet', 'PR-32 대량 출혈 1순위는 first-aid-tourniquet여야 함');
+    assert.equal(p32Matches.some((m) => m.id === 'car-escape-hammer'), false, 'PR-32 대량 출혈에 차량 탈출 망치가 매칭되어서는 안 됨');
+
+    const p14 = JSON.parse(fs.readFileSync(path.join(protocolsDir, '14-bone-needle-sinew-sewing.json'), 'utf-8')) as Protocol;
+    const p14Matches = AffiliateService.selectMatchedGearItems(p14, catalog, 2);
+    assert.equal(p14Matches.some((m) => m.id === 'car-escape-hammer'), false, 'PR-14 바느질 교범에 차량 탈출 망치가 매칭되어서는 안 됨');
+
     const customProto: Protocol = {
       ...p01,
       recommendedGearIds: ['emergency-toilet', 'fire-escape-mask'],
@@ -219,7 +232,8 @@ describe('🛒 [Suite 24: 한국어 전용 쿠팡 파트너스 자동 매칭 · 
     assert.ok(bannerHtml.includes('id=812345'));
     assert.ok(bannerHtml.includes('trackingCode=AF9876543'));
     assert.ok(bannerHtml.includes('subId=survival-test'));
-    assert.ok(bannerHtml.includes('referrerpolicy="unsafe-url"'));
+    assert.ok(bannerHtml.includes('sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"'));
+    assert.ok(bannerHtml.includes('referrerpolicy="no-referrer-when-downgrade"'));
     assert.strictEqual(renderKoreanAffiliateGearSection(envRes, 'en'), '', '다이나믹 배너도 비한국어에는 노출 금지');
 
     assert.strictEqual(

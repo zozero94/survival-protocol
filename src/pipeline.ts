@@ -20,7 +20,7 @@ import {
   renderTermsPage,
   renderContactPage,
 } from './render-policy.ts';
-import { selectRelatedProtocolIds } from './components/index.ts';
+import { selectRelatedProtocolIds, buildProtocolOutboundMap } from './components/index.ts';
 import { ShortsService } from './services/shorts.service.ts';
 import { TopicCuratorService } from './services/topic-curator.service.ts';
 import { PwaService } from './services/pwa.service.ts';
@@ -58,7 +58,12 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   const protocolFiles = fs
     .readdirSync(protocolsDir)
     .filter((f) => f.endsWith('.json'))
-    .sort();
+    .sort((a, b) => {
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+      return a.localeCompare(b);
+    });
 
   const allMasterProtocols: Protocol[] = [];
   for (const file of protocolFiles) {
@@ -269,6 +274,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   const koreanAffiliateCatalog = AffiliateService.loadKoreanCatalog(
     path.join(root, 'content/affiliates/coupang-ko.json')
   );
+  const protocolOutboundMap = buildProtocolOutboundMap(allMasterProtocols);
 
   for (let i = 0; i < allMasterProtocols.length; i++) {
     const proto = allMasterProtocols[i];
@@ -291,7 +297,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       }
     }
 
-    const relatedIds = selectRelatedProtocolIds(proto, allMasterProtocols, 4);
+    const relatedIds = selectRelatedProtocolIds(proto, allMasterProtocols, 4, protocolOutboundMap);
 
     for (const lang of allLocales) {
       const slug = LOCALE_URL_SLUG[lang];
@@ -368,9 +374,16 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   }
 
   // 3-3-2. Tailwind CSS 정적 컴파일 및 자체 호스팅 (/assets/tailwind.min.css)
-  const tailwindCliPath = path.join(defaultRootDir, 'node_modules/tailwindcss/lib/cli.js');
-  const tailwindConfigPath = path.join(defaultRootDir, 'tailwind.config.cjs');
-  const tailwindInputPath = path.join(defaultRootDir, 'src/styles/tailwind.input.css');
+  const tailwindCliPath = fs.existsSync(path.join(root, 'node_modules/tailwindcss/lib/cli.js'))
+    ? path.join(root, 'node_modules/tailwindcss/lib/cli.js')
+    : path.join(defaultRootDir, 'node_modules/tailwindcss/lib/cli.js');
+  const tailwindConfigPath = fs.existsSync(path.join(root, 'tailwind.config.cjs'))
+    ? path.join(root, 'tailwind.config.cjs')
+    : path.join(defaultRootDir, 'tailwind.config.cjs');
+  const tailwindInputPath = fs.existsSync(path.join(root, 'src/styles/tailwind.input.css'))
+    ? path.join(root, 'src/styles/tailwind.input.css')
+    : path.join(defaultRootDir, 'src/styles/tailwind.input.css');
+  const tailwindCwd = fs.existsSync(path.join(root, 'tailwind.config.cjs')) ? root : defaultRootDir;
   const tailwindOutputPath = path.join(fuseAssetDir, 'tailwind.min.css');
   execFileSync(
     process.execPath,
@@ -381,7 +394,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       '-o', tailwindOutputPath,
       '--minify',
     ],
-    { cwd: defaultRootDir, stdio: 'pipe' }
+    { cwd: tailwindCwd, stdio: 'pipe' }
   );
   const tailwindCssContent = fs.readFileSync(tailwindOutputPath, 'utf-8');
   precacheEntries.push({ url: '/assets/tailwind.min.css', content: tailwindCssContent });
@@ -431,6 +444,8 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  X-Frame-Options: SAMEORIGIN',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
     '',
     '/sw.js',
     '  Cache-Control: public, max-age=0, must-revalidate',

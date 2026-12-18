@@ -59,7 +59,6 @@ export const FIREBASE_CONFIG = {
  * 오프라인에서 스타일이 깨지지 않도록 서비스 워커 설치 단계에서 함께 저장한다.
  */
 export const EXTERNAL_RUNTIME_ASSETS = {
-  tailwindCdn: 'https://cdn.tailwindcss.com',
   googleFontsCss:
     'https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap',
   materialSymbolsCss:

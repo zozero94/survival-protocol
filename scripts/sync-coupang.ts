@@ -14,6 +14,8 @@ dotenv.config({ path: path.join(ROOT_DIR, '.env'), quiet: true });
 
 export const COUPANG_API_HOST = 'https://api-gateway.coupang.com';
 export const COUPANG_SEARCH_PATH = '/v2/providers/affiliate_open_api/apis/openapi/v1/products/search';
+// 쿠팡 파트너스 Open API 호출 간 최소 대기 시간(ms): 분당 요청 제한(Rate Limit) 초과 방지용
+export const COUPANG_API_RATE_LIMIT_DELAY_MS = 6500;
 
 export interface CoupangProductCandidate {
   productId?: number | string;
@@ -137,8 +139,17 @@ function formatKrwPrice(price?: number): string {
 
 function writeJsonAtomic(filePath: string, data: KoreanAffiliateCatalog): void {
   const tmpPath = `${filePath}.tmp-${process.pid}`;
-  fs.writeFileSync(tmpPath, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
-  fs.renameSync(tmpPath, filePath);
+  try {
+    fs.writeFileSync(tmpPath, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // 임시 파일 정리 실패는 원래 오류 전파를 막지 않는다
+    }
+    throw err;
+  }
 }
 
 async function searchCoupangProduct(options: {
@@ -163,17 +174,35 @@ async function searchCoupangProduct(options: {
   });
 
   const url = `${COUPANG_API_HOST}${COUPANG_SEARCH_PATH}?${query}`;
-  const res = await fetch(url, {
-    method: 'GET',
-    headers: {
-      Authorization: authHeader,
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-  });
+  const MAX_ATTEMPTS = 3;
+  let res: Response | null = null;
+  let rawText = '';
 
-  const rawText = await res.text();
-  if (!res.ok) {
-    throw new Error(`쿠팡 파트너스 API 오류 (HTTP ${res.status}): ${rawText.slice(0, 200)}`);
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      res = await fetch(url, {
+        method: 'GET',
+        headers: {
+          Authorization: authHeader,
+          'Content-Type': 'application/json; charset=utf-8',
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+      rawText = await res.text();
+      if (res.ok || (res.status !== 429 && res.status < 500)) {
+        break;
+      }
+      if (attempt < MAX_ATTEMPTS) {
+        await new Promise((r) => setTimeout(r, 1500 * 2 ** (attempt - 1)));
+      }
+    } catch (err) {
+      if (attempt === MAX_ATTEMPTS) throw err;
+      await new Promise((r) => setTimeout(r, 1500 * 2 ** (attempt - 1)));
+    }
+  }
+
+  if (!res || !res.ok) {
+    throw new Error(`쿠팡 파트너스 API 오류 (HTTP ${res?.status ?? 'ERR'}): ${rawText.slice(0, 200)}`);
   }
 
   const parsed = JSON.parse(rawText) as {
@@ -257,10 +286,11 @@ async function runCli() {
   }
 
   let updatedCount = 0;
+  let failedCount = 0;
   for (let i = 0; i < targets.length; i++) {
     const item = targets[i];
     if (i > 0) {
-      await new Promise((r) => setTimeout(r, 6500));
+      await new Promise((r) => setTimeout(r, COUPANG_API_RATE_LIMIT_DELAY_MS));
     }
     try {
       console.log(`🔎 [${i + 1}/${targets.length}] ${item.id} ("${item.searchKeyword}") 조회 중...`);
@@ -286,6 +316,7 @@ async function runCli() {
       updatedCount++;
       console.log(`   ✅ 반영: ${best.productName} (${priceStr || '가격 미상'}, Rocket=${item.isRocket})`);
     } catch (err) {
+      failedCount++;
       console.error(`   ❌ 실패 (${item.id}):`, err instanceof Error ? err.message : err);
     }
   }
@@ -293,6 +324,10 @@ async function runCli() {
   if (updatedCount > 0) {
     writeJsonAtomic(catalogPath, catalog);
     console.log(`💾 완료: ${updatedCount}개 품목이 ${catalogPath} 에 저장되었습니다. 이제 npm run build 로 반영하세요.`);
+  }
+  if (failedCount > 0 && updatedCount === 0) {
+    console.error(`❌ API 동기화 전건 실패 (${failedCount}건 오류)로 종료합니다.`);
+    process.exit(1);
   }
 }
 

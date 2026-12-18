@@ -95,7 +95,7 @@ export function renderQuickScenarioHub(
         const href = getLocalizedPath(`/protocol-${num}`, locale);
         return `
         <li>
-          <a href="${escapeHtml(href)}" data-proto="crosslink" class="flex items-start justify-between gap-2 text-[11px] text-neutral-300 hover:text-white py-1 border-b border-neutral-800/60 last:border-b-0 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+          <a href="${escapeHtml(href)}" data-proto="crosslink" class="min-h-[44px] sm:min-h-0 flex items-center justify-between gap-2 text-[11px] text-neutral-300 hover:text-white py-2 sm:py-1 border-b border-neutral-800/60 last:border-b-0 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
             <span data-card-title="${escapeHtml(p.protocolId)}" class="leading-snug line-clamp-1">${escapeHtml(p.title)}</span>
             <span aria-hidden="true" class="font-mono text-[10px] text-neutral-500 shrink-0">↗</span>
           </a>

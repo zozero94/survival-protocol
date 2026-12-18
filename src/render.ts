@@ -284,7 +284,7 @@ ${faqJsonLd}
 
   ${actionHtml}
 
-  <div class="fixed top-16 right-4 z-50 bg-white text-black font-mono text-xs font-bold px-4 py-2 border-2 border-black hidden shadow-lg" id="toast" role="status" aria-live="polite"></div>
+  <div class="no-print fixed top-16 right-4 z-50 bg-white text-black font-mono text-xs font-bold px-4 py-2 border-2 border-black hidden shadow-lg" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/ui-strings.js"></script>
   <script>

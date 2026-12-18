@@ -503,11 +503,6 @@
               <td class="p-3">静的ページ配信およびDDoS・セキュリティ保護</td>
             </tr>
             <tr>
-              <td class="p-3">Tailwind Labs CDN (cdn.tailwindcss.com)</td>
-              <td class="p-3">スタイル取得時のHTTP接続IP・ヘッダ (HTTPS)</td>
-              <td class="p-3">レイアウトスタイルの提供</td>
-            </tr>
-            <tr>
               <td class="p-3">MyMemory / Translated.net (EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">案内</a>)</td>
               <td class="p-3">「翻訳を見る」押下時のコメント本文のみ</td>
               <td class="p-3">フォールバック匿名翻訳の返却</td>
@@ -1444,7 +1439,10 @@
     })();
     
     function getEffectiveAnalyticsConsent() {
-      var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      var cur = null;
+      try {
+        cur = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      } catch (_e) {}
       var tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
       var isEea = /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe))/i.test(tz);
       if (cur === 'denied' || (isEea && cur !== 'granted')) return 'denied';
@@ -1461,12 +1459,18 @@
     }
     function executeHardPurge() {
       try {
-        var preservedConsent = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
-        localStorage.clear();
-        if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
-          localStorage.setItem('ps_analytics_consent', 'denied');
-        }
-        sessionStorage.clear();
+        try {
+          var preservedConsent = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+          localStorage.clear();
+          if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
+            localStorage.setItem('ps_analytics_consent', 'denied');
+          }
+        } catch (_lsErr) {}
+        try {
+          if (typeof sessionStorage !== 'undefined' && typeof sessionStorage.clear === 'function') {
+            sessionStorage.clear();
+          }
+        } catch (_ssErr) {}
         if ('caches' in window) {
           caches.keys().then(function(names) {
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);

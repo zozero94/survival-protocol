@@ -410,12 +410,14 @@ Sitemap: ${siteUrl}/sitemap.xml
   ): string {
     const cleanSiteUrl = siteUrl.replace(/\/$/, '');
     const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-    const rssSlug = LOCALE_URL_SLUG[locale];
-    const feedPath = rssSlug ? `/${rssSlug}/rss.xml` : '/rss.xml';
+    const feedPath = this.getRssFeedPath(locale);
     const feedUrl = `${cleanSiteUrl}${feedPath}`;
     const homeUrl = `${cleanSiteUrl}${getLocalizedPath('/', locale)}`;
     const channelTitle = ui.indexPageTitle || SITE_META.name;
-    const channelDesc = locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc);
+    const channelDesc = this.truncateMetaDescription(
+      locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc),
+      155
+    );
 
     const sorted = [...protocols].sort((a, b) => {
       const tA = a.createdAt ? Date.parse(a.createdAt) || 0 : 0;
@@ -465,6 +467,11 @@ ${itemsXml}
 </rss>`.trim();
   }
 
+  public static getRssFeedPath(locale: SupportedLocale = 'ko'): string {
+    const rssSlug = LOCALE_URL_SLUG[locale];
+    return rssSlug ? `/${rssSlug}/rss.xml` : '/rss.xml';
+  }
+
   /**
    * 해당 언어 RSS 2.0 자동 탐색(Autodiscovery) <link> 태그 반환
    */
@@ -475,8 +482,7 @@ ${itemsXml}
     const cleanSiteUrl = siteUrl.replace(/\/$/, '');
     const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
     const rssTitle = ui.indexPageTitle || SITE_META.name;
-    const rssSlug = LOCALE_URL_SLUG[locale];
-    const rssPath = rssSlug ? `/${rssSlug}/rss.xml` : '/rss.xml';
+    const rssPath = this.getRssFeedPath(locale);
     const rssUrl = `${cleanSiteUrl}${rssPath}`;
     return `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(rssTitle)}" href="${escapeHtml(rssUrl)}">`;
   }

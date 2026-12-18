@@ -85,7 +85,10 @@ export function renderIndexPage(
       ? SITE_META.name
       : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
   const pageTitle = ui.indexPageTitle || `${brandLongClean} | ${ui.feedHeaderTitle}`;
-  const metaDesc = locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc);
+  const metaDesc = SeoService.truncateMetaDescription(
+    locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc),
+    155
+  );
   const ogTitle = pageTitle;
   const metaKeywords =
     locale === 'ko'

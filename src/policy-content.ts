@@ -227,14 +227,14 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         '서비스 워커(Service Worker)를 통해 웹 페이지, 도면 이미지, 검색 데이터를 브라우저에 저장해 비행기 모드나 통신 장애 시에도 열람할 수 있으며, A4/PDF 인쇄를 지원합니다.',
       adsTitle: '무료 열람 및 광고 운영 안내',
       adsBody:
-        '본 사이트의 모든 가이드는 별도 회원가입이나 유료 결제 없이 무료로 열람할 수 있습니다. 도메인·서버 유지 등 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 광고가 표시될 수 있습니다.',
+        '본 사이트의 모든 가이드는 별도 회원가입이나 유료 결제 없이 무료로 열람할 수 있습니다. 도메인·서버 유지 등 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 광고가 표시될 수 있으며, 한국어 페이지에서는 평상시 비상용품 대비를 위한 쿠팡 파트너스 제휴 링크가 함께 제공될 수 있습니다.',
       linkPrivacy: '개인정보처리방침 보기',
       linkTerms: '이용약관 및 안전 면책 보기',
       linkContact: '문의 및 오류 제보하기',
     },
     privacy: {
       badge: '개인정보보호 규정 및 광고 쿠키 고지',
-      updated: '최종 개정일: 2026년 12월 14일',
+      updated: '최종 개정일: 2026년 12월 18일',
       h1: '개인정보처리방침 (Privacy Policy)',
       intro:
         '생존 교범(survival-protocol.com, 이하 "본 사이트")은 회원가입이나 로그인을 요구하지 않으며, 이용자의 성명·주민등록번호·연락처 등 직접적인 개인식별정보(PII)를 수집하거나 판매하지 않습니다. 다만 무료 공익 서비스 운영 및 광고·통계·댓글 기능 제공을 위해 제3자 광고 쿠키와 익명 기술 지표가 처리되므로, 그 항목과 거부 방법을 투명하게 공개합니다.',
@@ -245,6 +245,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         'Google의 광고 쿠키 사용으로 인해 Google 및 파트너는 이용자의 본 사이트 또는 인터넷상의 다른 사이트 방문 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.',
         '<strong>맞춤형 광고 해제(Opt-Out):</strong> 이용자는 아래 링크를 통해 언제든지 맞춤형 광고 게재를 비활성화할 수 있습니다.',
         '<strong>EEA(유럽경제지역) 및 영국 방문자:</strong> 현지 개인정보 법령(GDPR 등)이 적용되는 지역에서는 Google의 동의 관리 기준에 따라 맞춤형 광고 또는 비맞춤형 광고 선택권이 적용됩니다.',
+        '<strong>제휴 마케팅 고지(한국어 페이지 전용):</strong> 한국어 생존 교범에는 쿠팡 파트너스 제휴 링크(<code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">link.coupang.com</code>) 또는 추천 배너(<code class="px-1 bg-[#121212] border border-[#333333] text-neutral-200">ads-partners.coupang.com</code>)가 포함될 수 있으며, 외부 이동 후에는 쿠팡 주식회사의 쿠키 및 개인정보처리방침이 적용됩니다.',
       ],
       btnAdsSettings: 'Google 광고 설정에서 맞춤형 광고 해제 ↗',
       btnAdsPolicy: 'Google 광고 및 쿠키 기술 정책 ↗',
@@ -290,9 +291,9 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           '정적 페이지 배포 및 DDoS·보안 방어 (서버 액세스 로그 표준 보관주기)',
         ],
         [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          '정적 스타일 스크립트 요청 시 HTTP 접속 IP·요청 헤더 (HTTPS 전송)',
-          '화면 레이아웃 스타일 제공 (요청 즉시 응답, 오프라인 캐시 저장 후 재요청 최소화)',
+          '쿠팡 주식회사 (대한민국 · 쿠팡 파트너스 · 한국어 상세 페이지 외부 이동 시 · <a href="https://privacy.coupang.com/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">개인정보처리방침</a>)',
+          '제휴 링크 클릭 또는 추천 배너 열람 시 리퍼러·제휴 식별자 및 쿠키(쿠팡 도메인 기준)',
+          '쿠팡 파트너스 제휴 성과 측정 및 수수료 정산 (외부 사이트 이동 시 쿠팡 정책에 따름)',
         ],
         [
           'MyMemory / Translated.net (이탈리아 등 EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">안내</a>)',
@@ -301,7 +302,7 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
         ],
       ],
       sec4FooterHtml: (contactHref) => [
-        '• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Cloudflare·Tailwind) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.',
+        '• <strong>국외 이전 거부 방법 및 효과:</strong> 위 "통계(GA4) 및 광고 동의 전환" 버튼으로 광고·통계 전송을 거부할 수 있으며, 댓글 번역은 "번역 보기" 버튼을 누르지 않으면 외부로 전송되지 않습니다. 호스팅 CDN 접속(Cloudflare) 자체를 거부하는 경우 브라우저 접속 제한이 적용될 수 있습니다.',
         `• <strong>운영 및 개인정보 관리책임자:</strong> 사이트 운영자 (<a href="mailto:${CONTACT_EMAIL}" class="text-[#fde68a] underline break-all">${CONTACT_EMAIL}</a>)`,
         `• <strong>댓글 및 데이터 삭제 요청:</strong> 작성한 댓글은 동일한 브라우저·기기 환경(<code class="px-1 bg-[#121212] border border-[#333333]">ps_comment_device_token</code> 유지 시)에서 본인이 설정한 4자리 PIN으로 즉시 삭제할 수 있으며, 브라우저 데이터 초기화 이후나 타 기기에서의 삭제·권리 행사는 위 이메일 또는 <a href="${contactHref}" class="text-[#fde68a] underline">문의 페이지</a>로 접수하시면 확인 후 신속하게 처리합니다.`,
         '• <strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회 (1833-6972), 개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118), 대검찰청·경찰청',
@@ -309,13 +310,13 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
     },
     terms: {
       badge: '이용약관 및 안전 면책고지',
-      updated: '개정일: 2026년 12월 14일',
+      updated: '개정일: 2026년 12월 18일',
       h1: '재난 대비 생존 교육 및 야전 안전 면책 조항',
       intro:
         '생존 교범(survival-protocol.com)을 열람하거나 오프라인으로 저장하여 이용하는 경우 아래 약관과 안전 면책 기준에 동의한 것으로 간주합니다.',
       sec1Title: '1. 공익 교육 목적 및 광고 기반 무료 공개 원칙',
       sec1BodyHtml:
-        '본 사이트의 모든 콘텐츠는 정전·단수·자연재해 등 비상 상황에 대비하기 위한 <strong>공익적 재난 안전 교육 및 학술 참고 목적</strong>으로 제작되었습니다. 이용자에게 유료 구독료나 콘텐츠 열람료를 부과하지 않으며 누구나 무료로 열람하고 오프라인으로 보관할 수 있습니다. 다만 도메인·서버 등 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 등 제3자 광고가 게재될 수 있습니다.',
+        '본 사이트의 모든 콘텐츠는 정전·단수·자연재해 등 비상 상황에 대비하기 위한 <strong>공익적 재난 안전 교육 및 학술 참고 목적</strong>으로 제작되었습니다. 이용자에게 유료 구독료나 콘텐츠 열람료를 부과하지 않으며 누구나 무료로 열람하고 오프라인으로 보관할 수 있습니다. 다만 도메인·서버 등 운영 비용을 충당하기 위해 페이지 내에 Google AdSense 등 제3자 광고가 게재될 수 있으며, 한국어 페이지에는 쿠팡 파트너스 제휴 링크가 포함될 수 있습니다.',
       sec2Title: '2. 의학적 진단·전문의 진료 대체 불가 및 응급처치 한계',
       sec2P1Html:
         '본 사이트의 의약·위생·응급처치 관련 안내는 <strong>전문의의 의학적 진단·처방·수술 또는 119 전문 응급의료 체계를 대체할 수 없습니다.</strong>',
@@ -521,11 +522,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           'Cloudflare, Inc. (Global CDN · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Privacy Policy</a>)',
           'HTTP connection IP and request headers (HTTPS)',
           'Static hosting and DDoS/security mitigation per standard CDN log retention',
-        ],
-        [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          'HTTP IP and request headers when loading stylesheet runtime (HTTPS)',
-          'Styling runtime delivery (cached locally after initial visit)',
         ],
         [
           'MyMemory / Translated.net (EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Info</a>)',
@@ -755,11 +751,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           '静的ページ配信およびDDoS・セキュリティ保護',
         ],
         [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          'スタイル取得時のHTTP接続IP・ヘッダ (HTTPS)',
-          'レイアウトスタイルの提供',
-        ],
-        [
           'MyMemory / Translated.net (EU · <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">案内</a>)',
           '「翻訳を見る」押下時のコメント本文のみ',
           'フォールバック匿名翻訳の返却',
@@ -986,11 +977,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           'Distribución estática y protección DDoS',
         ],
         [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          'IP y cabeceras HTTP al cargar estilos (HTTPS)',
-          'Estilos de diseño',
-        ],
-        [
           'MyMemory / Translated.net (<a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Info</a>)',
           'Texto del comentario solo si pulsa "Traducir"',
           'Traducción secundaria de respaldo',
@@ -1213,11 +1199,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           'Cloudflare, Inc. (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Datenschutz</a>)',
           'HTTP-IP-Adresse und Request-Header (HTTPS)',
           'Statisches Hosting &amp; DDoS-Schutz',
-        ],
-        [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          'HTTP-IP und Header beim Laden der Styles (HTTPS)',
-          'Bereitstellung des Layouts',
         ],
         [
           'MyMemory / Translated.net (<a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Info</a>)',
@@ -1443,11 +1424,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           'Entrega estática e proteção DDoS',
         ],
         [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          'IP HTTP e cabeçalhos ao carregar estilos (HTTPS)',
-          'Estilos de layout',
-        ],
-        [
           'MyMemory / Translated.net (<a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">Info</a>)',
           'Texto apenas ao clicar em "Traduzir"',
           'Tradução secundária de apoio',
@@ -1669,11 +1645,6 @@ const POLICY_I18N: Record<SupportedLocale, PolicyLocaleContent> = {
           'Cloudflare, Inc. (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">隱私權政策</a>)',
           'HTTP 連線 IP 與請求標頭 (HTTPS)',
           '靜態頁面分發與 DDoS 防護',
-        ],
-        [
-          'Tailwind Labs CDN (cdn.tailwindcss.com)',
-          '載入樣式時之 HTTP IP 與標頭 (HTTPS)',
-          '版面樣式傳送',
         ],
         [
           'MyMemory / Translated.net (<a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener noreferrer" class="underline text-[#fde68a]">說明</a>)',

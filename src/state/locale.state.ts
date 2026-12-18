@@ -41,11 +41,15 @@ export function getLocaleRuntimeScript(): string {
         .replace(/'/g, '&#39;');
     }
 
-    function renderHighlightTermsClient(text) {
+    function renderHighlightTermsClient(text, loc) {
       if (!text) return '';
+      var activeLoc = loc || 'ko';
+      var slugPrefix = (activeLoc && LOCALE_SLUGS_CLIENT[activeLoc]) ? ('/' + LOCALE_SLUGS_CLIENT[activeLoc]) : '';
       var safe = escapeClientHtml(text);
       var withLinks = safe.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-        var safeUrl = (/^(?:https?:\\/\\/|\\/(?![\\/\\\\])|#)/i.test(url)) ? url : '#';
+        var isInternalRoot = /^\\/(?![\\/\\\\])/.test(url) && !/^\\/(en|ja|es|de|pt|zh-tw)(?:\\/|$)/i.test(url);
+        var normalizedUrl = (isInternalRoot && slugPrefix) ? (url === '/' ? slugPrefix : slugPrefix + url) : url;
+        var safeUrl = (/^(?:https?:\\/\\/|\\/(?![\\/\\\\])|#)/i.test(normalizedUrl)) ? normalizedUrl : '#';
         return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
       });
       return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
@@ -57,12 +61,12 @@ export function getLocaleRuntimeScript(): string {
       });
     }
 
-    function renderStepDescriptionClient(desc) {
+    function renderStepDescriptionClient(desc, loc) {
       if (!desc) return '';
       var lines = desc.split(/\\r?\\n/).map(function(l) { return l.trim(); }).filter(Boolean);
       var isNumbered = lines.some(function(l) { return /^(?:\\d+[\\.\\)]|\\(\\d+\\))\\s+/.test(l); });
       if (!isNumbered) {
-        return renderHighlightTermsClient(desc);
+        return renderHighlightTermsClient(desc, loc);
       }
       var curNum = 1;
       return lines.map(function(line) {
@@ -80,12 +84,12 @@ export function getLocaleRuntimeScript(): string {
           '<span class="text-[#fde68a] font-mono font-bold text-xs bg-[#080808] px-2 py-0.5 border border-[#383838] select-none flex-shrink-0 mt-0.5">' + numStr + '</span>' +
           '<div class="flex-1 text-xs sm:text-sm leading-relaxed space-y-0.5">' +
           (actionTitle ? '<div data-proto-item="steps" data-proto-prop="actionTitle" class="text-white font-bold tracking-tight font-sans">' + escapeClientHtml(actionTitle) + '</div>' : '') +
-          '<div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">' + renderHighlightTermsClient(actionDetail) + '</div>' +
+          '<div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">' + renderHighlightTermsClient(actionDetail, loc) + '</div>' +
           '</div></div>';
       }).join('\\n');
     }
 
-    function renderFieldSpecsClient(fieldSpecs, ui) {
+    function renderFieldSpecsClient(fieldSpecs, ui, loc) {
       if (!Array.isArray(fieldSpecs) || fieldSpecs.length === 0) return '';
       var specHeaderLabel = (ui && ui.fieldSpecHeader) ? escapeClientHtml(ui.fieldSpecHeader) : '현장 육안 식별 가이드';
       var specGridLabel = (ui && ui.fieldSpecGridTitle) ? escapeClientHtml(ui.fieldSpecGridTitle) : '주요 식별 특징';
@@ -96,7 +100,7 @@ export function getLocaleRuntimeScript(): string {
         var traitsHtml = (spec.traits || []).map(function(t) {
           return '<div class="border border-[#262626] bg-[#0f0f0f] p-2 flex items-start gap-2">' +
             '<div data-proto="fieldSpec" class="min-w-[68px] text-[10px] font-bold font-mono text-[#fde68a] bg-[#1a1a1a] px-1.5 py-0.5 border border-[#333] text-center shrink-0">' + escapeClientHtml(t.label || '') + '</div>' +
-            '<div data-proto="fieldSpec" class="text-[11px] sm:text-xs text-[#dedede] leading-snug font-sans">' + renderHighlightTermsClient(t.value || '') + '</div>' +
+            '<div data-proto="fieldSpec" class="text-[11px] sm:text-xs text-[#dedede] leading-snug font-sans">' + renderHighlightTermsClient(t.value || '', loc) + '</div>' +
             '</div>';
         }).join('\\n');
 
@@ -188,8 +192,9 @@ export function getLocaleRuntimeScript(): string {
           var field = el.getAttribute('data-proto');
           if (proto[field] !== undefined) {
             if (el.tagName === 'TITLE') {
-              var cleanBrand = String(ui.brandShort || 'SURVIVAL PROTOCOL').replace(/^\\[|\\]$/g, '').trim();
-              if (lang === 'ko') cleanBrand = '재난에서 살아남기';
+              var cleanBrand = targetLocale === 'ko'
+                ? ${JSON.stringify(SITE_META.name)}
+                : String(ui.brandShort || 'SURVIVAL PROTOCOL').replace(/^\\[|\\]$/g, '').trim();
               el.textContent = proto[field] + ' | ' + cleanBrand;
             } else if (field === 'createdAt') {
               var cd = new Date(proto[field]);
@@ -225,7 +230,7 @@ export function getLocaleRuntimeScript(): string {
                 }
               }
             } else if (field === 'summary') {
-              el.innerHTML = renderHighlightTermsClient(proto[field]);
+              el.innerHTML = renderHighlightTermsClient(proto[field], targetLocale);
             } else if (field === 'category') {
               el.textContent = ui['cat_' + proto[field]] || proto[field];
             } else {
@@ -248,19 +253,19 @@ export function getLocaleRuntimeScript(): string {
           if (proto[itemKey] && proto[itemKey][idx]) {
             var stepItem = proto[itemKey][idx];
             if (prop === 'description' && el.id && el.id.startsWith('step-desc-')) {
-              el.innerHTML = renderStepDescriptionClient(stepItem.description);
+              el.innerHTML = renderStepDescriptionClient(stepItem.description, targetLocale);
             } else if (prop === 'actionNote' && el.id && el.id.startsWith('step-note-')) {
-              el.innerHTML = renderHighlightTermsClient(stepItem.actionNote);
+              el.innerHTML = renderHighlightTermsClient(stepItem.actionNote, targetLocale);
             } else if (prop === 'deepDiveTitle' && stepItem.deepDive) {
               el.textContent = stepItem.deepDive.title || '';
             } else if (prop === 'deepDiveBadge' && stepItem.deepDive) {
               el.textContent = stepItem.deepDive.badge || ui.deepDiveFallbackBadge || 'FIELD PRINCIPLE';
             } else if (prop === 'deepDiveText' && stepItem.deepDive) {
-              el.innerHTML = renderHighlightTermsClient(stepItem.deepDive.text || '');
+              el.innerHTML = renderHighlightTermsClient(stepItem.deepDive.text || '', targetLocale);
             } else if (prop === 'fieldSpecs' && stepItem.deepDive && Array.isArray(stepItem.deepDive.fieldSpecs)) {
-              el.innerHTML = renderFieldSpecsClient(stepItem.deepDive.fieldSpecs, ui);
+              el.innerHTML = renderFieldSpecsClient(stepItem.deepDive.fieldSpecs, ui, targetLocale);
             } else if (itemKey === 'materials' && prop === 'desc') {
-              el.innerHTML = renderHighlightTermsClient(stepItem.desc || '');
+              el.innerHTML = renderHighlightTermsClient(stepItem.desc || '', targetLocale);
             } else if (stepItem[prop] !== undefined) {
               el.textContent = stepItem[prop];
             }
@@ -271,7 +276,7 @@ export function getLocaleRuntimeScript(): string {
         document.querySelectorAll('[data-proto-fatal]').forEach(function(el) {
           var prop = el.getAttribute('data-proto-fatal');
           if (proto.fatalMistake && proto.fatalMistake[prop] !== undefined) {
-            el.innerHTML = renderHighlightTermsClient(proto.fatalMistake[prop]);
+            el.innerHTML = renderHighlightTermsClient(proto.fatalMistake[prop], targetLocale);
           }
         });
 
@@ -297,7 +302,7 @@ export function getLocaleRuntimeScript(): string {
             var val = item[prop];
             if (val !== undefined) {
               if (prop === 'resolution' || prop === 'causeDiagnostic') {
-                el.innerHTML = renderHighlightTermsClient(val);
+                el.innerHTML = renderHighlightTermsClient(val, targetLocale);
               } else {
                 el.textContent = val;
               }

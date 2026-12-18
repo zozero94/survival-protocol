@@ -218,7 +218,10 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
   const shellText = getPolicyShellText(locale);
   const purgeScript = `
     function getEffectiveAnalyticsConsent() {
-      var cur = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      var cur = null;
+      try {
+        cur = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+      } catch (_e) {}
       var tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
       var isEea = ${EEA_TIMEZONE_REGEX_LITERAL}.test(tz);
       if (cur === 'denied' || (isEea && cur !== 'granted')) return 'denied';
@@ -235,12 +238,18 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
     }
     function executeHardPurge() {
       try {
-        var preservedConsent = (typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
-        localStorage.clear();
-        if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
-          localStorage.setItem('ps_analytics_consent', 'denied');
-        }
-        sessionStorage.clear();
+        try {
+          var preservedConsent = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+          localStorage.clear();
+          if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
+            localStorage.setItem('ps_analytics_consent', 'denied');
+          }
+        } catch (_lsErr) {}
+        try {
+          if (typeof sessionStorage !== 'undefined' && typeof sessionStorage.clear === 'function') {
+            sessionStorage.clear();
+          }
+        } catch (_ssErr) {}
         if ('caches' in window) {
           caches.keys().then(function(names) {
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);

@@ -169,7 +169,8 @@ export class AffiliateService {
   ): number {
     let score = 0;
     const seen = new Set<string>();
-    for (const rawKw of item.keywords || []) {
+    const kwList = Array.isArray(item.keywords) ? item.keywords : [];
+    for (const rawKw of kwList) {
       const kw = String(rawKw || '').trim().toLowerCase();
       if (!kw || seen.has(kw)) continue;
       seen.add(kw);
@@ -185,6 +186,44 @@ export class AffiliateService {
       score += 10;
     }
     return score;
+  }
+
+  private static buildProtocolCorpus(protocol: Protocol): {
+    titleLower: string;
+    summaryAndMatsLower: string;
+    detailLower: string;
+  } {
+    const titleLower = (protocol.title || '').toLowerCase();
+    const summaryAndMatsLower = [
+      protocol.summary || '',
+      ...(protocol.materials || []).map((m) => `${m.name || ''} ${m.desc || ''}`),
+      ...(Array.isArray(protocol.readyMadeKeywords) ? protocol.readyMadeKeywords : []),
+    ]
+      .join(' ')
+      .toLowerCase();
+    const detailLower = [
+      protocol.threatLevelText || '',
+      ...(protocol.steps || []).map((s) => `${s.title || ''} ${s.description || ''}`),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return { titleLower, summaryAndMatsLower, detailLower };
+  }
+
+  private static rankCatalogItems(
+    items: AffiliateGearItem[],
+    protocol: Protocol,
+    excludedIds: Set<string>
+  ): Array<{ item: AffiliateGearItem; idx: number; score: number }> {
+    const { titleLower, summaryAndMatsLower, detailLower } = this.buildProtocolCorpus(protocol);
+    return items
+      .filter((item) => item && item.id && !excludedIds.has(item.id))
+      .map((item, idx) => ({
+        item,
+        idx,
+        score: this.scoreGearForProtocol(item, titleLower, summaryAndMatsLower, detailLower, protocol.category),
+      }))
+      .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
   }
 
   /**
@@ -216,34 +255,13 @@ export class AffiliateService {
       }
     }
 
-    const titleLower = (protocol.title || '').toLowerCase();
-    const summaryAndMatsLower = [
-      protocol.summary || '',
-      ...(protocol.materials || []).map((m) => `${m.name || ''} ${m.desc || ''}`),
-      ...(protocol.readyMadeKeywords || []),
-    ]
-      .join(' ')
-      .toLowerCase();
-    const detailLower = [
-      protocol.threatLevelText || '',
-      ...(protocol.steps || []).map((s) => `${s.title || ''} ${s.description || ''}`),
-    ]
-      .join(' ')
-      .toLowerCase();
+    const ranked = this.rankCatalogItems(catalog.items, protocol, selectedIds);
+    // 키워드/제목 적합도가 충분한 항목(score >= 15) 우선 선별 후, 부족 시 카테고리·양수 점수 순으로 보충한다.
+    const highRelevance = ranked.filter((entry) => entry.score >= 15);
+    const positiveScore = ranked.filter((entry) => entry.score > 0 && entry.score < 15);
+    const fallbackPool = ranked.filter((entry) => entry.score <= 0);
 
-    const ranked = catalog.items
-      .filter((item) => item && item.id && !selectedIds.has(item.id))
-      .map((item, idx) => ({
-        item,
-        idx,
-        score: this.scoreGearForProtocol(item, titleLower, summaryAndMatsLower, detailLower, protocol.category),
-      }))
-      .sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return a.idx - b.idx;
-      });
-
-    for (const entry of ranked) {
+    for (const entry of [...highRelevance, ...positiveScore, ...fallbackPool]) {
       if (selected.length >= maxItems) break;
       selected.push(entry.item);
       selectedIds.add(entry.item.id);
@@ -285,31 +303,12 @@ export class AffiliateService {
       }
     }
 
+    // matchedItems 중 쿠팡 URL이 아직 미등록인 슬롯이 남아 있을 때만 유효 URL 보유 후보로 보충한다.
     if (activeItems.length < maxItems) {
-      const titleLower = (protocol.title || '').toLowerCase();
-      const summaryAndMatsLower = [
-        protocol.summary || '',
-        ...(protocol.materials || []).map((m) => `${m.name || ''} ${m.desc || ''}`),
-        ...(protocol.readyMadeKeywords || []),
-      ]
-        .join(' ')
-        .toLowerCase();
-      const detailLower = [
-        protocol.threatLevelText || '',
-        ...(protocol.steps || []).map((s) => `${s.title || ''} ${s.description || ''}`),
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      const additionalActive = catalog.items
-        .filter((item) => item && !seenActive.has(item.id) && this.isValidCoupangAffiliateUrl(item.coupangUrl))
-        .map((item, idx) => ({
-          item,
-          idx,
-          score: this.scoreGearForProtocol(item, titleLower, summaryAndMatsLower, detailLower, protocol.category),
-        }))
-        .filter((entry) => entry.score > 0)
-        .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
+      const validPool = catalog.items.filter((item) => item && this.isValidCoupangAffiliateUrl(item.coupangUrl));
+      const additionalActive = this.rankCatalogItems(validPool, protocol, seenActive).filter(
+        (entry) => entry.score > 0
+      );
 
       for (const entry of additionalActive) {
         if (activeItems.length >= maxItems) break;
