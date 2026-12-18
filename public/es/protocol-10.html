@@ -115,39 +115,12 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css">
   <script defer src="/assets/fuse.basic.min.js"></script>
   <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            surface: '#131313',
-            'surface-dim': '#0d0d0d',
-            'surface-card': '#1c1b1b',
-            'surface-container-high': '#262626',
-            'border-tactical': '#333333',
-            'border-light': '#444444',
-            'brand-red': '#E02424',
-            'bone-white': '#F5F5F5',
-            'ash-gray': '#9E9E9E',
-            'dim-gray': '#666666'
-          },
-          fontFamily: {
-            title: ['"Space Grotesk"', 'sans-serif'],
-            body: ['"Chivo"', '"Noto Sans KR"', '"Noto Sans JP"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
   <style>
     * { box-sizing: border-box; border-radius: 0px !important; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
     summary::-webkit-details-marker { display: none; }
@@ -171,7 +144,7 @@
     }
   </style>
 </head>
-<body class="bg-[#131313] text-[#F5F5F5] min-h-screen selection:bg-white selection:text-black antialiased flex flex-col justify-between pb-24">
+<body class="bg-[#131313] text-[#F5F5F5] min-h-screen overflow-x-clip selection:bg-white selection:text-black antialiased flex flex-col justify-between pb-24">
   <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">Ir al contenido</a>
   <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
     ⚡ [SIN CONEXIÓN] Mostrando la guía de emergencia guardada sin conexión

@@ -17,6 +17,7 @@ export const PWA_PATHS = {
   serviceWorker: '/sw.js',
   manifest: '/manifest.webmanifest',
   icon: '/icons/icon.svg',
+  tailwindCss: '/assets/tailwind.min.css',
 } as const;
 
 /**

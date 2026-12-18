@@ -62,7 +62,7 @@ flowchart TD
         G --> SRCH[SearchService.buildSlimIndex<br/>7개국어 슬림 인덱스 압축]
         SRCH --> SIDX[public/assets/search-index.js & fuse.basic.min.js]
         H --> J[public/*.html + public/en..zh-tw/*.html<br/>총 364종 정적 HTML]
-        H & SIDX --> K[public/sw.js 65개 스마트 프리캐시 & 364 URL sitemap.xml]
+        H & SIDX --> K[public/sw.js 66개 스마트 프리캐시 & 364 URL sitemap.xml]
     end
 
     subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
@@ -134,7 +134,7 @@ primitive-survival/
 ├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA/RSS 헤더
-├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 364종: 52페이지 × 7개국어, rss.xml 7종, IndexNow 키, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
+├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 364종: 52페이지 × 7개국어, rss.xml 7종, IndexNow 키, assets/{tailwind.min.css,search-index.js,ui-strings.js}, sw.js, _headers, _redirects)
 ├── tests/                       # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 279개 테스트 (전수 PASS)
 ├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, sync-coupang.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
@@ -161,8 +161,8 @@ primitive-survival/
    - 50회 연속 검색 시 평균 5ms 이내의 서브 밀리초 고속 탐색 및 0건 누락 보장.
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
-6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 11`)**:
-   - 한국어 기본 정적 HTML 52종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **65개 핵심 경로**를 사전 캐시하고, 방문한 외국어 페이지와 호버 프리뷰 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백 및 `opaqueredirect`(301/308) 통과·캐시 오염 차단을 수행합니다(`survival-{hash}`).
+6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 13`)**:
+   - 한국어 기본 정적 HTML 52종(`/`, `/protocol-XX`, 정책 4종), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 자체 호스팅 스타일시트(`tailwind.min.css`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **66개 핵심 경로**를 사전 캐시하고, 방문한 외국어 페이지와 호버 프리뷰 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존하며 언어별 루트(`/{lang}`) 오프라인 폴백 및 `opaque`/`opaqueredirect`(301/308) 안전 통과·캐시 오염 차단을 수행합니다(`survival-{hash}`).
 7. **고효율 하이브리드 경제성**:
    - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 

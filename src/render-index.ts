@@ -154,34 +154,14 @@ export function renderIndexPage(
     })();
   </script>
 
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <script src="${EXTERNAL_RUNTIME_ASSETS.tailwindCdn}"></script>
+  <link rel="stylesheet" href="${PWA_PATHS.tailwindCss}">
   <script defer src="/assets/fuse.basic.min.js"></script>
   <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            surface: '#131313',
-            'surface-low': '#1c1b1b',
-            'surface-high': '#2a2a2a',
-          },
-          fontFamily: {
-            mono: ['"JetBrains Mono"', 'monospace'],
-            headline: ['"Space Grotesk"', 'sans-serif'],
-            body: ['Chivo', '"Noto Sans KR"', '"Noto Sans JP"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
 </head>
-<body class="bg-[#131313] text-[#e5e2e1] font-body min-h-screen selection:bg-white selection:text-black flex flex-col justify-between">
+<body class="bg-[#131313] text-[#e5e2e1] font-body min-h-screen overflow-x-clip selection:bg-white selection:text-black flex flex-col justify-between">
   <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(ui.skipToContent)}</a>
   <!-- 비상 오프라인 모드 감지 배너 -->
   <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">

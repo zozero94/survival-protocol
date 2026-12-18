@@ -5,7 +5,7 @@ import { SITE_META, PWA_PATHS } from '../site.config.ts';
  * 서비스 워커 로직이 바뀌면 이 값을 올린다. 캐시 버전 해시에 포함되어
  * 콘텐츠가 그대로여도 기존 방문자의 캐시가 새 로직으로 교체된다.
  */
-export const SW_TEMPLATE_REVISION = 12;
+export const SW_TEMPLATE_REVISION = 13;
 
 export interface PrecacheEntry {
   url: string;      // 사이트 루트 기준 경로 (예: '/protocol-01')
@@ -59,7 +59,7 @@ const CACHE_PREFIX = 'survival-';
 const PRECACHE_URLS = ${JSON.stringify(precacheUrls)};
 const EXTERNAL_URLS = ${JSON.stringify(externalUrls)};
 const NAVIGATION_FALLBACK = ${JSON.stringify(navigationFallback)};
-const ALLOWED_EXTERNAL_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const ALLOWED_EXTERNAL_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 function toAbsolute(path) {
   return new URL(path, self.location.href).href;
@@ -97,6 +97,9 @@ function offlineResponse() {
 
 function cleanPrecacheResponse(response) {
   if (!response || !response.redirected) return response;
+  if (response.type === 'opaque' || response.status < 200 || response.status > 599) {
+    return response;
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -123,7 +126,7 @@ function resolveOfflineFallback(url) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_VERSION);
-    const CORE_REQUIRED_PATHS = new Set(['/', '/assets/fuse.basic.min.js', '/assets/search-index.js', '/assets/ui-strings.js']);
+    const CORE_REQUIRED_PATHS = new Set(['/', '/assets/fuse.basic.min.js', '/assets/search-index.js', '/assets/ui-strings.js', '/assets/tailwind.min.css']);
     const BATCH_SIZE = 8;
     for (let i = 0; i < PRECACHE_URLS.length; i += BATCH_SIZE) {
       const batch = PRECACHE_URLS.slice(i, i + BATCH_SIZE);
@@ -197,7 +200,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
-    if (url.pathname === '/assets/search-index.js' || url.pathname === '/assets/ui-strings.js') {
+    if (url.pathname === '/assets/search-index.js' || url.pathname === '/assets/ui-strings.js' || url.pathname === '/assets/tailwind.min.css') {
       event.respondWith(cachePromise.then(async (cache) => {
         try {
           const fresh = await fetchAndStore(cache, request.url, request, 4000);
