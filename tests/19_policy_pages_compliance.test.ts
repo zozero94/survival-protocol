@@ -57,7 +57,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       assert.ok(html.includes('<footer class="border-t border-neutral-800'), `${p.file} 통합 글로벌 푸터 탑재 검증`);
     }
 
-    // 전 51개 HTML 금지 패턴 전수 감사 (정책 4 + 인덱스 1 + 프로토콜 46편)
+    // 전 52개 HTML 금지 패턴 전수 감사 (정책 4 + 인덱스 1 + 프로토콜 47편)
     const bannedPatterns = [
       'SYSTEM STATUS:',
       'DOC-089',
@@ -79,7 +79,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       '편집부는',
     ];
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
-    assert.equal(allHtmlFiles.length, 51, '전체 HTML 51개 대상 전수 감사');
+    assert.equal(allHtmlFiles.length, 52, '전체 HTML 52개 대상 전수 감사');
     for (const fileName of allHtmlFiles) {
       const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
       for (const pat of bannedPatterns) {

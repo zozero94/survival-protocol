@@ -1,0 +1,300 @@
+{
+  "protocolId": "PR-49",
+  "category": "SHELTER",
+  "title": "Como Sobreviver Preso em Elevador Durante Apagão",
+  "iconFileName": "pr49-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[ELEVADOR PARADO NO APAGÃO: NÃO FORÇAR PORTAS, BOTÃO DE ALARME, POSTURA BAIXA NA PAREDE E RESGATE]",
+  "summary": "Se o botão de emergência (interfone) do elevador funcionar, houver sinal de celular e a luz de emergência estiver acesa, aperte o alarme imediatamente para informar à portaria ou aos bombeiros (193/192/112) o número da cabine e o andar parado, aguardando com calma. Mesmo quando um grande apagão ou terremoto corta luz e interfone e enfraquece o sinal, nunca force as portas entreabertas nem tente sair pela fresta do poço. Acione abrir e alarme, sente-se baixo na parede confiando na ventilação natural, bata três vezes com o salto do sapato ou use apito sem acender fogo e recue ao abrir o resgate como ensinam [Apito e Espelho de Sinalização](/protocol-27), [Vedação de Portas Contra Fumaça](/protocol-43) e [Corte de Gás e Saída Pós-Terremoto](/protocol-47).",
+  "timeRequired": "Cerca de 1 a 2 minutos para acionar alerta e postura segura (aguardar equipe técnica ou bombeiros)",
+  "successRate": "99% (sem forçar portas, mantendo postura baixa, zero chamas e conferindo o degrau ao sair)",
+  "difficulty": "Iniciante (sem ferramentas especiais; exige apenas botão de alarme, calçado firme, chaves/apito e casaco)",
+  "outputPerHour": "Evita quedas fatais no poço, esmagamento por religamento súbito e pânico com hiperventilação até o resgate",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Botão de Emergência do Elevador (Sino) e Celular Carregado",
+      "desc": "Usado primeiro para avisar a administração ou 193/112 com cabine e andar; reduza o brilho da tela ao mínimo para poupar energia."
+    },
+    {
+      "id": "mat-02",
+      "name": "Calçado Firme com Salto, Chaves Pesadas, Moedas ou Apito",
+      "desc": "Sem interfone, bata três vezes seguidas na porta metálica usando o salto do sapato em vez das mãos ou sopre forte como em [Apito e Espelho de Sinalização](/protocol-27)."
+    },
+    {
+      "id": "mat-03",
+      "name": "Casaco Grosso ou Mochila Dobrada para Sentar",
+      "desc": "Coloque sob o corpo ao sentar com as costas na parede dos fundos para isolar o frio do piso metálico e proteger cabeça e pescoço."
+    },
+    {
+      "id": "mat-04",
+      "name": "Garrafa de Água Potável e Lenço Umedecido ou Pano",
+      "desc": "Tome pequenos goles seguindo [Soro Caseiro e Solução Salina](/protocol-24) para hidratar a boca e refresque nuca ou pulsos durante a espera."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Passo 1: Apertar o Botão de Alarme e Proibir Abrir Portas à Força",
+      "description": "1. **Aperte o botão de abrir e o botão de sino para avisar 193/112 e a portaria**: Fique longe do teto e das portas enquanto aciona **a campainha de emergência** informando o código do elevador.\n2. **Baixe o brilho da tela ao mínimo e tente SMS mesmo com sinal fraco**: Economize carga reduzindo **a tela a um fio mínimo**, alternando o modo avião uma vez se preciso e enviando mensagem com prédio e andar.\n3. **Nunca force uma porta entreaberta nem saia pelo vão entre andares**: Para evitar **quedas mortais no poço escuro ou esmagamento se a energia voltar**, mantenha portas e alçapão fechados.",
+      "actionNote": "> E se a porta ficar aberta um palmo mostrando o corredor—posso me espremer para sair? Jamais tente! Quase todas as mortes em elevadores não ocorrem por queda da cabine, mas quando passageiros tentam sair pela fresta e o carro religa de repente, esmagando ou derrubando a vítima pelo vão inferior para o fundo do poço.",
+      "svgFileName": "pr49-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // ALARME E NÃO FORÇAR PORTA",
+        "1. Apertar sino e abrir para avisar",
+        "2. Baixar brilho do celular e avisar",
+        "3. Proibido forçar fresta das portas",
+        "[CHAVE] Ficar dentro evita quedas"
+      ],
+      "deepDive": {
+        "badge": "INTERCOM & DOOR-STAY RULE",
+        "title": "Circuito de Chamada de Emergência e Regra Zero de Saída pelo Poço",
+        "text": "Mesmo com as luzes apagadas, **o botão de sino e interfone** costuma operar por alimentação reserva dedicada. Abrir portas ou alçapões por dentro expõe o ocupante a cabos de alta tensão, contrapesos velozes e quedas de vários andares—tornando **permanecer atrás das portas fechadas** a regra principal.",
+        "fieldSpecs": [
+          {
+            "name": "Passageiro Apertando Botão de Sino com Celular Escurecido na Cabine Fechada",
+            "scientificName": "Passenger Inside Dimly Lit Elevator Pressing Circular Alarm Intercom Button With Dimmed Phone",
+            "categoryTag": "Alerta Inicial / Porta Fechada",
+            "imageFileName": "id-elevator-intercom-door-stay.jpg",
+            "hudCode": "FIG. SHELTER-49A // MACRO OPTIC",
+            "hudStatus": "INTERCOM CALL ON · DOORS SEALED",
+            "traits": [
+              {
+                "label": "Alarme",
+                "value": "Segure o **botão de sino** para informar número da cabine e andar parado."
+              },
+              {
+                "label": "Economia",
+                "value": "Deixe **o brilho do celular no mínimo** e mande SMS se a chamada cair."
+              },
+              {
+                "label": "Proibição",
+                "value": "Nunca **force portas entreabertas** nem abra a escotilha superior do teto."
+              }
+            ],
+            "fieldUse": "Impedir quedas fatais no poço e garantir registro imediato junto ao resgate"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Chamada de Emergência, Economia no Celular e Proibição de Forçar Portas",
+        "Afaste-se um passo das portas e aperte o botão circular do sino e o botão de abrir para avisar segurança ou 193/112",
+        "Deixe a tela do celular com brilho mínimo para poupar energia e tente enviar SMS ou ligar em intervalos",
+        "Ampliação: Estritamente proibido abrir com as mãos uma porta entreaberta sobre o poço escuro por risco de queda fatal",
+        "[CHAVE] Freios mecânicos seguram a cabine com firmeza—nunca force as portas nem entre no poço"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Passo 2: Sentar Baixo na Parede, Poupar Fôlego e Confiar na Ventilação",
+      "description": "1. **Respire devagar pelo nariz pois entra ar pelas frestas do teto e das portas**: A cabine não é vedada; **o fluxo natural contínuo pelas venezianas superiores** impede falta de oxigênio.\n2. **Apoie as costas na parede traseira com joelhos dobrados e segure o corrimão**: Para evitar tombos com réplicas ou trancos de energia, **sente-se baixo segurando a barra** e proteja cabeça e nuca.\n3. **Sente-se sobre casaco ou mochila para barrar o frio e tome goles mínimos de água**: Isole o chão gelado com um **casaco dobrado de um palmo** e umedeça os lábios conforme [Soro Caseiro e Solução Salina](/protocol-24).",
+      "actionNote": "> Se várias pessoas ficarem presas no escuro, o oxigênio acaba rápido? Não—elevadores possuem aberturas de ventilação no teto e folgas em todo o contorno das portas ligadas ao grande duto vertical do poço, renovando o ar sem parar. Respirar rápido pela boca por pânico causa tontura: feche os olhos, encoste na parede fria e respire devagar pelo nariz.",
+      "svgFileName": "pr49-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // POSTURA BAIXA E VENTILAÇÃO",
+        "1. Frestas circulam ar; respire devagar",
+        "2. Costas na parede, segure o corrimão",
+        "3. Sente no casaco e poupe a água",
+        "[CHAVE] Cabine ventilada, não lacrada"
+      ],
+      "deepDive": {
+        "badge": "NATURAL VENT & LOW BRACE",
+        "title": "Ventilação Passiva pelo Poço e Postura Baixa Contra Trancos",
+        "text": "Mesmo sem energia no exaustor, **as grelhas superiores e as folgas perimetrais das portas** mantêm troca constante de ar com o poço inteiro. Ficar em pé aumenta risco de queda se os freios acionarem de repente; **sentar baixo com costas firmes na parede e joelhos elevados** estabiliza o corpo.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa Sentada Baixo em Mochila Encostada na Parede Segurando Corrimão",
+            "scientificName": "Survivor Sitting Low On Folded Bag Pad Against Elevator Wall Gripping Handrail Under Vent",
+            "categoryTag": "Postura Baixa / Fluxo de Ar",
+            "imageFileName": "id-elevator-wall-sit-vent-breathe.jpg",
+            "hudCode": "FIG. SHELTER-49B // MACRO OPTIC",
+            "hudStatus": "LOW BRACE POSTURE · VENT AIRFLOW ACTIVE",
+            "traits": [
+              {
+                "label": "Ventilação",
+                "value": "O ar circula por **grelhas do teto e frestas**; mantenha respiração nasal lenta."
+              },
+              {
+                "label": "Postura",
+                "value": "**Encoste a coluna na parede com joelhos altos**, segurando bem o corrimão."
+              },
+              {
+                "label": "Isolamento",
+                "value": "Use **casaco ou mochila embaixo** contra o frio do piso metálico."
+              }
+            ],
+            "fieldUse": "Evitar hiperventilação por pânico, perda de calor corporal e quedas durante a espera"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Ventilação Natural no Teto, Postura Baixa na Parede e Proteção Térmica",
+        "Ar fresco circula continuamente pelas grelhas do teto e frestas das portas, evitando qualquer sufocamento",
+        "Sente-se baixo no chão com as costas firmes contra a parede traseira, joelhos erguidos e mão no corrimão",
+        "Coloque um casaco ou mochila dobrada por baixo contra o piso frio e deixe água por perto para pequenos goles",
+        "[CHAVE] Mantenha postura baixa na parede e respiração calma em vez de ficar em pé no escuro"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Passo 3: Bater Três Vezes com Salto do Sapato e Proibir Qualquer Chama",
+      "description": "1. **Bata na porta de aço três vezes seguidas com o salto do sapato ou chaves pesadas**: Sem interfone, evite machucar as mãos **dando três batidas firmes com a sola ou moeda** para o som ecoar no corredor.\n2. **Sopre um apito ou lata vazia apenas ao ouvir passos do lado de fora**: Poupe sua voz usando o som agudo de [Apito e Espelho de Sinalização](/protocol-27) quando perceber movimento externo.\n3. **Nunca acenda chamas nem velas para iluminar a cabine escura**: O fogo consome oxigênio escasso, gera fumaça tóxica e pode queimar roupas; use só a luz mínima da tela.",
+      "actionNote": "> Se os bombeiros ou a portaria já atenderam, devo continuar batendo na porta sem parar? Depois que seu pedido foi confirmado, guarde energia! Gritar sem pausa resseca a garganta e cansa rápido. Dê três batidas firmes com o salto do sapato somente ao escutar passos ou vozes no corredor para indicar seu andar exato.",
+      "svgFileName": "pr49-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // BATIDA COM SAPATO E SEM FOGO",
+        "1. Bata 3x na porta com salto ou moeda",
+        "2. Sopre apito agudo ao ouvir passos",
+        "3. Proibido acender velas ou chamas",
+        "[CHAVE] Série de 3 toques ecoa melhor"
+      ],
+      "deepDive": {
+        "badge": "ACOUSTIC SIGNAL & NO FLAME",
+        "title": "Percussão Metálica em Porta Corta-Fogo e Proibição Total de Chamas",
+        "text": "Gritos abafam rápido nas portas grossas de aço, enquanto **três batidas secas com o salto duro do sapato, chaves ou moeda** e o apito agudo propagam vibração pelas frestas e dutos do prédio. Em contrapartida, qualquer chama reduz ar respirável e traz risco grave de incêndio.",
+        "fieldSpecs": [
+          {
+            "name": "Ocupante Sentado Batendo na Porta de Aço com Salto de Tênis e Apito",
+            "scientificName": "Seated Survivor Knocking Rubber Sneaker Heel Against Closed Steel Elevator Door With Whistle",
+            "categoryTag": "Sinal Sonoro / Zero Chama",
+            "imageFileName": "id-elevator-shoe-knock-whistle-signal.jpg",
+            "hudCode": "FIG. SHELTER-49C // MACRO OPTIC",
+            "hudStatus": "3-KNOCK ACOUSTIC SIGNAL · ZERO OPEN FLAME",
+            "traits": [
+              {
+                "label": "3 Batidas",
+                "value": "Bata na porta fechada em **sequências de três toques com sapato ou chaves**."
+              },
+              {
+                "label": "Apito",
+                "value": "Sopre rajadas agudas **apenas ao ouvir passos ou vozes** da equipe de resgate."
+              },
+              {
+                "label": "Sem Fogo",
+                "value": "**Proíba totalmente velas ou chamas abertas** para preservar o oxigênio."
+              }
+            ],
+            "fieldUse": "Alertar socorristas externos em apagão total sem ferir as mãos nem gastar ar"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Três Batidas com Salto do Sapato, Apito de Socorro e Zero Chamas",
+        "Use o salto do sapato tirado do pé ou moeda pesada para bater três vezes rítmicas na porta de aço fechada",
+        "Ampliação: Sopre rajadas fortes no apito ou borda de lata ao ouvir passos ou socorristas no corredor",
+        "Proíba estritamente acender qualquer chama aberta ou vela dentro da cabine estreita",
+        "[CHAVE] Poupe voz e oxigênio sinalizando seu andar com três batidas rítmicas ou apito ao notar presença externa"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Passo 4: Recuar ao Abrirem a Porta e Conferir o Degrau do Piso",
+      "description": "1. **Dê pelo menos um passo atrás rumo à parede do fundo quando o resgate abrir a porta**: Ao usarem chaves ou alavancas por fora, **afaste-se da abertura** para evitar golpes de ferramentas.\n2. **Observe o desnível entre o piso da cabine e o corredor antes de pisar**: No apagão o carro costuma parar **um palmo ou mais acima ou abaixo**, então olhe o vão e segure a mão do socorrista.\n3. **Saia do prédio pelas escadas de emergência sem pegar outro elevador**: Em terremotos ou incêndios siga [Corte de Gás e Saída Pós-Terremoto](/protocol-47) e [Vedação de Portas Contra Fumaça](/protocol-43) até área aberta.",
+      "actionNote": "> Por que é tão perigoso pular para fora assim que a porta se abre? Durante quedas de energia, o piso do elevador quase nunca fica nivelado ao corredor—ele pode estar bem acima ou abaixo, deixando uma fresta aberta direto para o fundo do poço logo sob a soleira. Sair correndo pode causar um tropeço fatal; espere o bombeiro tampar o vão e segurar sua mão.",
+      "svgFileName": "pr49-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // RECUAR E SAIR PELA ESCADA",
+        "1. Ao destravar porta, recue 1 passo",
+        "2. Veja degrau do piso e dê a mão",
+        "3. Saia do prédio pela escada livre",
+        "[CHAVE] Confira degrau antes de pisar"
+      ],
+      "deepDive": {
+        "badge": "RESCUE CLEARANCE & STEP CHECK",
+        "title": "Distância Segura na Abertura e Travessia Assistida de Piso Desnivelado",
+        "text": "Quando bombeiros ou técnicos inserem chaves de emergência e alavancas na porta externa, folhas e ferramentas entram subitamente. Recuar **um passo largo até a parede traseira** protege rosto e pés, enquanto **conferir o desnível e a fresta inferior** garante saída segura com apoio firme.",
+        "fieldSpecs": [
+          {
+            "name": "Passageiro Recuado Enquanto Bombeiro Estende Mão Sobre Degrau Desnivelado",
+            "scientificName": "Rescued Passenger Stepping Back Inside Elevator While Rescuer Extends Gloved Hand Across Uneven Floor Gap",
+            "categoryTag": "Abertura / Conferência de Degrau",
+            "imageFileName": "id-elevator-rescue-door-step-clear.jpg",
+            "hudCode": "FIG. SHELTER-49D // MACRO OPTIC",
+            "hudStatus": "STEP BACK · CHECK FLOOR GAP · STAIRS EXIT",
+            "traits": [
+              {
+                "label": "Recuo",
+                "value": "Ao ouvir ferramentas fora, **recue um passo até a parede do fundo**."
+              },
+              {
+                "label": "Degrau",
+                "value": "Observe **a diferença de altura e fresta inferior** e segure a mão enluvada."
+              },
+              {
+                "label": "Escadas",
+                "value": "Já no corredor, ignore elevadores e **desça pela escada de emergência**."
+              }
+            ],
+            "fieldUse": "Evitar tropeços em soleira desnivelada e concluir a evacuação com segurança"
+          }
+        ]
+      },
+      "imageFileName": "pr49-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Recuo na Parede Traseira, Conferência de Degrau e Evacuação por Escadas",
+        "Dê pelo menos um passo atrás rumo à parede do fundo assim que ouvir os bombeiros destravando a porta externa",
+        "Ampliação: Olhe bem o degrau entre o piso do elevador e o corredor e segure firme a mão enluvada do socorrista",
+        "Ao pisar no corredor, evite outros elevadores e desça imediatamente pelas escadas de emergência para área aberta",
+        "[CHAVE] Nunca salte apressado em portas semiabertas—recue primeiro, confira o desnível e saia pela escada"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Forçar Portas Entreabertas ou Subir pelo Alçapão do Teto Rumo ao Poço",
+    "description": "Enfiar mãos ou objetos para abrir uma porta entreaberta ou arrombar a tampa do teto rumo ao poço escuro traz risco mortal imediato. Se a luz retornar ou o freio soltar durante a travessia pela fresta, o elevador esmaga o corpo contra o batente; no poço há cabos de alta tensão, contrapesos velozes e quedas de dezenas de metros, além de travar o trabalho dos bombeiros.",
+    "consequence": "Esmagamento fatal no batente se a cabine religar, queda livre no fundo do poço, choque elétrico ou incêndio por chamas."
+  },
+  "faqs": [
+    {
+      "question": "O que fazer se o elevador tremer forte ou parecer cair um pouco ao faltar energia?",
+      "causeDiagnostic": "Cortes bruscos ou tremores de terra acionam os freios mecânicos nos trilhos, causando um tranco repentino.",
+      "resolution": "Elevadores modernos são sustentados por vários cabos de aço independentes e possuem travas mecânicas que mordem os trilhos em excesso de velocidade. **Nunca pule**; sente-se baixo com as costas na parede sobre o casaco, dobre os joelhos e proteja cabeça e pescoço com os braços."
+    },
+    {
+      "question": "Como agir se houver crianças, idosos ou calor intenso no verão durante um apagão?",
+      "causeDiagnostic": "Choro por medo e falta de ventilação forçada aumentam rápido a sensação térmica e o cansaço.",
+      "resolution": "Acalme todos com voz serena explicando que **o ar entra pelo teto e o resgate já vem**, afrouxe golas ou casacos e sente-se perto do chão mais fresco. Refresque pescoço e pulsos como em [Resfriamento Rápido em Insolação](/protocol-39) e divida pequenos goles conforme [Soro Caseiro e Solução Salina](/protocol-24)."
+    },
+    {
+      "question": "Se o gerador fizer a luz piscar e a porta abrir pela metade repetidamente, posso correr para fora?",
+      "causeDiagnostic": "Durante troca de energia ou réplicas, o comando do elevador pode oscilar antes de nivelar por completo.",
+      "resolution": "Jamais tente atravessar portas piscando ou abrindo pela metade, pois podem fechar ou partir de repente. Só saia se vir a **porta totalmente aberta no nível do corredor e parada por dois a três segundos**, seguindo então pelas escadas como em [Corte de Gás e Saída Pós-Terremoto](/protocol-47)."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de Sobrevivência em Elevador no Apagão em 4 Etapas: Alarme, Postura, Sinal e Saída",
+    "badge": "TARGET OUTCOME // Bloqueio de Saída Forçada e Espera Segura até o Resgate",
+    "description": "Protocolo completo em 4 etapas para apagão ou terremoto em elevador: avisar por interfone e celular escurecido proibindo abrir portas à força, sentar baixo na parede confiando na ventilação passiva pelo teto e frestas, bater três vezes com salto do sapato ou apitar sem usar chamas e recuar para conferir o degrau antes de descer pelas escadas.",
+    "svgFileName": "pr49-outcome.svg",
+    "svgLabels": [
+      "PR-49 FINAL // SOBREVIVÊNCIA EM ELEVADOR",
+      "ETAPA 01: ALARME E FICAR",
+      "Interfone, sem forçar portas",
+      "ETAPA 02: POSTURA E AR",
+      "Parede traseira e fluxo natural",
+      "ETAPA 03: TOQUE SEM FOGO",
+      "3x sapato na porta, zero chama",
+      "ETAPA 04: DEGRAU E ESCADA",
+      "Recuar, ver vão e escadaria",
+      "[PRINCÍPIO] Sem forçar portas—sentar baixo, bater 3x e sair pela escada"
+    ],
+    "imageFileName": "pr49-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-49 OUTCOME // Alerta de Emergência, Postura Baixa, Batida com Sapato e Saída pelas Escadas",
+      "ETAPA 01: Alarme e Permanência — Aperte o sino, escureça o celular e proíba forçar portas sobre o poço",
+      "ETAPA 02: Ventilação e Parede — Confie no ar por teto e frestas, sente no casaco na parede segurando a barra",
+      "ETAPA 03: 3 Batidas e Zero Fogo — Bata na porta três vezes com sapato ou sopre apito; proíba chamas abertas",
+      "ETAPA 04: Recuo e Degrau — Afaste-se na abertura, confira o desnível do piso e evacue pelas escadas",
+      "[PRINCÍPIO] Evitar saídas forçadas mantendo postura baixa e sinais rítmicos garante resgate seguro"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Forçar a porta de um elevador parado no apagão causa os acidentes mais fatais! Siga estes 4 passos para sair vivo!",
+    "body": "Se o botão de alarme ou celular funcionar, informe logo o número da cabine e o andar e aguarde dentro! Se faltar luz e interfone: Primeiro, mesmo se a porta abrir um palmo mostrando o corredor, NUNCA force para sair—religar ou cair no poço é fatal! Segundo, o elevador tem frestas no teto e portas: sente-se baixo com as costas na parede e segure o corrimão! Terceiro, nunca acenda fogo; bata três vezes na porta de aço com o salto do sapato ou apite ao ouvir passos! Quarto, dê um passo atrás quando os bombeiros abrirem, confira o degrau do chão e desça pelas escadas!"
+  },
+  "createdAt": "2026-12-18T02:42:00.000Z",
+  "contentHash": "db9d5c54bba13cd9"
+}

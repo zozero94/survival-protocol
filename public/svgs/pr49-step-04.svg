@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg49s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid49s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg49s4)"/>
+  <rect width="400" height="400" fill="url(#grid49s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 04 // 한 걸음 물러나 계단 대피</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 구조대 문 열 때 한 걸음 물러서기</text>
+
+  <!-- Step mismatch between cabin floor and hallway floor -->
+  <rect x="38" y="232" width="128" height="24" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="166" y="196" width="110" height="60" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Stepping arrow across floor height gap -->
+  <path d="M 88 214 Q 140 166 198 184" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <!-- Survivor standing back left & emergency stairs on right -->
+  <circle cx="68" cy="176" r="11" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="68" y1="188" x2="68" y2="230" stroke="#e2e8f0" stroke-width="3.5"/>
+  <polyline points="292,256 292,232 316,232 316,208 340,208 340,184 364,184" fill="none" stroke="#10b981" stroke-width="2.2"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 바닥 높이 차이 보고 손 잡아 나오기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 나온 뒤 비상 계단으로 바깥 대피</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 단차 확인·지시 따라 천천히 이동</text>
+</svg>
