@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg48s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid48s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg48s3)"/>
+  <rect width="400" height="400" fill="url(#grid48s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 03 // 북두칠성·카시오페이아 북극성</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 국자 바깥 두 별 다섯 배 연장 북극성</text>
+
+  <!-- Polaris top center -->
+  <circle cx="200" cy="112" r="9" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+  <!-- Big Dipper lower left -->
+  <polyline points="50,214 82,212 108,224 134,234 140,262 176,256 172,226 134,234" fill="none" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="174" y1="226" x2="198" y2="122" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Cassiopeia upper right -->
+  <polyline points="268,184 294,202 316,174 338,196 356,162" fill="none" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="316" y1="174" x2="210" y2="116" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Hiker arms outstretched -->
+  <circle cx="308" cy="244" r="34" fill="#18181b" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="308" cy="230" r="6" fill="#e2e8f0"/>
+  <line x1="284" y1="242" x2="332" y2="242" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="308" y1="236" x2="308" y2="266" stroke="#e2e8f0" stroke-width="3"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. W자 카시오페이아 중앙선 연장 확인</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 북극성 정면 왼팔 서·오른팔 동</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 북극성은 밤새 움직이지 않는 기준</text>
+</svg>
