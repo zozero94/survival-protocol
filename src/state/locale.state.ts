@@ -386,7 +386,14 @@ export function getLocaleRuntimeScript(): string {
             : 'px-1.5 py-0.5 text-[11px] font-mono font-bold transition-all text-neutral-400 hover:text-white';
         });
 
-        // 7. 체크리스트 카운터 및 댓글 다국어 피드 실시간 재연산
+        // 7. 체크리스트 카운터, 한국어 전용 제휴 섹션 가시성 및 댓글 다국어 피드 실시간 재연산
+        document.querySelectorAll('[data-ko-only-affiliate]').forEach(function(el) {
+          if (targetLocale === 'ko') {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
         if (typeof updateChecklist === 'function') updateChecklist();
         if (typeof window.__refreshCommentLocale__ === 'function') window.__refreshCommentLocale__(targetLocale);
       } catch (err) {

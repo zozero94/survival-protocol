@@ -17,6 +17,8 @@ import {
   renderFaqSection,
   renderReferenceSafetySection,
   renderRelatedProtocolsSection,
+  renderKoreanAffiliateDisclosure,
+  renderKoreanAffiliateGearSection,
   renderCommentSection,
   renderSearchModal,
   renderCrosslinkPopover,
@@ -24,6 +26,7 @@ import {
 } from './components/index.ts';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService } from './services/seo.service.ts';
+import type { ProtocolAffiliateResolution } from './services/affiliate.service.ts';
 import { escapeHtml, escapeJsonForScript, isSafeAssetFileName } from './utils/sanitize.util.ts';
 import { PROTOCOL_FAQS } from './content/protocol-faqs.ts';
 import type { SearchDocument } from './services/search.service.ts';
@@ -49,7 +52,8 @@ export function renderCanonicalProtocolPage(
   nextProtocolTitle?: string,
   nextProtocolHref: string = '/',
   _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {},
-  relatedProtocols: Protocol[] = []
+  relatedProtocols: Protocol[] = [],
+  affiliateResolution?: ProtocolAffiliateResolution
 ): string {
   const rawMaster = protocolsMap[defaultLocale] || Object.values(protocolsMap)[0];
   if (!rawMaster) {
@@ -102,12 +106,14 @@ export function renderCanonicalProtocolPage(
   const searchModalHtml = renderSearchModal(locale);
   const crosslinkPopoverHtml = renderCrosslinkPopover(locale);
   const heroHtml = renderHeroSection(master, locale);
+  const affiliateDisclosureHtml = renderKoreanAffiliateDisclosure(affiliateResolution, locale);
   const outcomeHtml = master.outcome ? renderOutcomePreview(master.outcome, svgsMap, locale) : '';
   const checklistHtml = renderChecklist(master.materials, locale);
   const stepCardsHtml = renderStepCards(master.steps, svgsMap, locale);
   const fatalHtml = renderFatalWarning(master.fatalMistake, locale);
   const faqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
   const faqHtml = renderFaqSection(faqs, locale);
+  const affiliateGearHtml = renderKoreanAffiliateGearSection(affiliateResolution, locale);
   const relatedHtml = renderRelatedProtocolsSection(relatedProtocols, locale);
   const referenceSafetyHtml = renderReferenceSafetySection(master.category, locale);
   const commentSectionHtml = renderCommentSection(locale);
@@ -289,11 +295,13 @@ ${faqJsonLd}
 
   <main id="main-content" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-6 flex-1 pb-16">
     ${heroHtml}
+    ${affiliateDisclosureHtml}
     ${outcomeHtml}
     ${checklistHtml}
     ${stepCardsHtml}
     ${fatalHtml}
     ${faqHtml}
+    ${affiliateGearHtml}
     ${relatedHtml}
     ${referenceSafetyHtml}
     ${commentSectionHtml}

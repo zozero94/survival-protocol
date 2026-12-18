@@ -24,6 +24,7 @@ import { ShortsService } from './services/shorts.service.ts';
 import { TopicCuratorService } from './services/topic-curator.service.ts';
 import { PwaService } from './services/pwa.service.ts';
 import { SeoService } from './services/seo.service.ts';
+import { AffiliateService } from './services/affiliate.service.ts';
 import { SearchService, type SearchDocument } from './services/search.service.ts';
 import { EXTERNAL_RUNTIME_ASSETS, SITE_META, SEO_CONFIG } from './site.config.ts';
 import { resolveProtocolTimestamps } from './utils/protocol-timestamp.ts';
@@ -264,6 +265,10 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     }
   }
 
+  const koreanAffiliateCatalog = AffiliateService.loadKoreanCatalog(
+    path.join(root, 'content/affiliates/coupang-ko.json')
+  );
+
   for (let i = 0; i < allMasterProtocols.length; i++) {
     const proto = allMasterProtocols[i];
     const num = proto.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
@@ -295,6 +300,8 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       const localizedRelated = relatedIds
         .map((rid) => localesByProtocolId[rid]?.[lang])
         .filter((p): p is Protocol => Boolean(p));
+      const affiliateResolution =
+        lang === 'ko' ? AffiliateService.resolveProtocolAffiliateGear(proto, koreanAffiliateCatalog, 'ko') : undefined;
       const html = renderCanonicalProtocolPage(
         pMap,
         svgsMap,
@@ -302,7 +309,8 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
         nextTitle,
         localizedNextHref,
         searchDocsByLocale,
-        localizedRelated
+        localizedRelated,
+        affiliateResolution
       );
       fs.writeFileSync(path.join(langDir, fileName), html, 'utf-8');
       const relFile = slug ? `${slug}/${fileName}` : fileName;

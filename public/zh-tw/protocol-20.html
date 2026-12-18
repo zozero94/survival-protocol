@@ -530,6 +530,7 @@
     </div>
   </div>
 </section>
+    
     <section class="border border-[#333] bg-[#1c1b1b] p-5 sm:p-7 relative overflow-hidden mb-6">
   <!-- Decorative Technical Corner Markers -->
   <div class="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-white"></div>
@@ -1910,6 +1911,7 @@
     </details>
   </div>
 </section>
+    
     <section id="related-protocols-section" aria-labelledby="related-protocols-heading" class="no-print border border-[#262626] bg-[#0d0d0d] p-4 sm:p-6 mb-8 space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-3">
     <div class="flex items-center gap-2 font-mono text-xs text-[#fde68a] font-bold">
@@ -2770,7 +2772,14 @@
             : 'px-1.5 py-0.5 text-[11px] font-mono font-bold transition-all text-neutral-400 hover:text-white';
         });
 
-        // 7. 체크리스트 카운터 및 댓글 다국어 피드 실시간 재연산
+        // 7. 체크리스트 카운터, 한국어 전용 제휴 섹션 가시성 및 댓글 다국어 피드 실시간 재연산
+        document.querySelectorAll('[data-ko-only-affiliate]').forEach(function(el) {
+          if (targetLocale === 'ko') {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
         if (typeof updateChecklist === 'function') updateChecklist();
         if (typeof window.__refreshCommentLocale__ === 'function') window.__refreshCommentLocale__(targetLocale);
       } catch (err) {

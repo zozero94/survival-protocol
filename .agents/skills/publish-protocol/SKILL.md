@@ -84,6 +84,7 @@ flowchart TD
    - `fatalMistake`: 흔한 실수, 치명적 결과, 대처법 3요소 (독성 혼동, 화상/파편/유독가스/감염 경고 및 실정법·공공설비 보호 경고 포함)
    - `shortsScript`: 45초 쇼츠 대본 (`hook`, `body`, `outro`)
    - `outcome`: 16:9 마스터 도면 명세 (`imageFileName`: `"pr{XX}-outcome-diagram.webp"`, `title`, `description`, **`diagramLegend`**: `[0]` 헤더 · `[1..N-2]` 번호 `1..5` 1:1 대응 설명 · `[N-1]` 최종 검수 핵심 요약, 필요 시 레거시 `svgFileName`/`svgLabels` 폴백 보존)
+   - *(선택)* `recommendedGearIds` / `readyMadeKeywords`: 한국어 페이지(`ko`) 하단 완제품 대안 추천 카드(`content/affiliates/coupang-ko.json`) 자동 매칭용 ID·검색 키워드 (미기입 시 `AffiliateService`가 제목·본문으로 자동 매칭)
 
 ### Phase 3 & 4: 방안 A+ 넘버링 `.webp` 도면 생성 및 시각 QA 감수
 1. **생성 엔진 우선순위, 배치 운용 & 보조 서브에이전트 통제**:
