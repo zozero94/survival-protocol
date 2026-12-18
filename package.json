@@ -10,6 +10,7 @@
     "dev": "node --experimental-strip-types src/pipeline.ts",
     "generate": "node --experimental-strip-types src/pipeline.ts",
     "build": "node --experimental-strip-types src/pipeline.ts",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/styles/tailwind.input.css -o public/assets/tailwind.min.css --minify",
     "typecheck": "tsc --noEmit",
     "serve": "node --experimental-strip-types scripts/serve.ts",
     "sync:timestamps": "node --experimental-strip-types scripts/sync-timestamps.ts",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@types/node": "^26.2.0",
     "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.17",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2"
   }

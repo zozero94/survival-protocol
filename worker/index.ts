@@ -110,9 +110,13 @@ export default {
     headers.set('X-Frame-Options', 'SAMEORIGIN');
 
     if (assetRes.ok) {
+      const currentCt = (headers.get('Content-Type') || '').toLowerCase();
       if (url.pathname === '/sw.js') {
         headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
         headers.set('Service-Worker-Allowed', '/');
+      } else if (url.pathname === '/assets/tailwind.min.css') {
+        headers.set('Content-Type', 'text/css; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=3600');
       } else if (url.pathname === '/manifest.webmanifest') {
         headers.set('Content-Type', 'application/manifest+json; charset=utf-8');
         headers.set('Cache-Control', 'public, max-age=3600');
@@ -122,6 +126,8 @@ export default {
       ) {
         headers.set('Content-Type', 'application/rss+xml; charset=utf-8');
         headers.set('Cache-Control', 'public, max-age=3600');
+      } else if (currentCt.startsWith('text/html') && !currentCt.includes('charset=')) {
+        headers.set('Content-Type', 'text/html; charset=utf-8');
       }
     }
 

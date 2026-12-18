@@ -576,7 +576,16 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     }
 
     const mockAssets = {
-      fetch: async () => new Response('<?xml version="1.0"?><rss version="2.0"></rss>', { status: 200 }),
+      fetch: async (req: Request) => {
+        const u = new URL(req.url);
+        if (u.pathname === '/assets/tailwind.min.css') {
+          return new Response('body{margin:0}', { status: 200, headers: { 'Content-Type': 'text/plain' } });
+        }
+        if (u.pathname.endsWith('.xml')) {
+          return new Response('<?xml version="1.0"?><rss version="2.0"></rss>', { status: 200 });
+        }
+        return new Response('<!DOCTYPE html><html></html>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+      },
     };
     const koRssRes = await worker.fetch(new Request('https://survival-protocol.com/rss.xml'), { ASSETS: mockAssets });
     assert.strictEqual(koRssRes.status, 200);
@@ -585,6 +594,15 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     const enRssRes = await worker.fetch(new Request('https://survival-protocol.com/en/rss.xml'), { ASSETS: mockAssets });
     assert.strictEqual(enRssRes.status, 200);
     assert.strictEqual(enRssRes.headers.get('Content-Type'), 'application/rss+xml; charset=utf-8');
+
+    const cssRes = await worker.fetch(new Request('https://survival-protocol.com/assets/tailwind.min.css'), { ASSETS: mockAssets });
+    assert.strictEqual(cssRes.status, 200);
+    assert.strictEqual(cssRes.headers.get('Content-Type'), 'text/css; charset=utf-8');
+    assert.strictEqual(cssRes.headers.get('Cache-Control'), 'public, max-age=3600');
+
+    const htmlRes = await worker.fetch(new Request('https://survival-protocol.com/protocol-01'), { ASSETS: mockAssets });
+    assert.strictEqual(htmlRes.status, 200);
+    assert.strictEqual(htmlRes.headers.get('Content-Type'), 'text/html; charset=utf-8');
   });
 
   it('Stage 1 Verification & IndexNow: 네이버 인증 태그 렌더링, public 키 파일 및 submit-indexnow 헬퍼가 정확해야 한다', () => {

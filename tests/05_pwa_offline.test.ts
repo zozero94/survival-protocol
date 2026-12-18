@@ -16,7 +16,7 @@ test('PWA Suite: computeCacheVersion은 결정론적이며 변경에 민감해�
     { url: '/protocol-01.html', content: '<html>content-a</html>' },
     { url: '/index.html', content: '<html>content-index</html>' },
   ];
-  const externalUrls = [EXTERNAL_RUNTIME_ASSETS.tailwindCdn];
+  const externalUrls = [EXTERNAL_RUNTIME_ASSETS.googleFontsCss];
 
   const version1 = PwaService.computeCacheVersion(entries1, externalUrls);
   const version2 = PwaService.computeCacheVersion(entries2, externalUrls);
@@ -37,7 +37,7 @@ test('PWA Suite: buildServiceWorker는 필수 생명주기와 오프라인 캐�
   const swCode = PwaService.buildServiceWorker({
     cacheVersion: 'survival-test123456',
     precacheUrls: ['/protocol-01', '/'],
-    externalUrls: [EXTERNAL_RUNTIME_ASSETS.tailwindCdn],
+    externalUrls: [EXTERNAL_RUNTIME_ASSETS.googleFontsCss],
     navigationFallback: '/',
   });
 
@@ -87,6 +87,17 @@ test('PWA Suite: 빌드된 public/sw.js 문법 무결성, PRECACHE_URLS 디스�
   );
   for (const locRoot of ['/en', '/ja', '/es', '/de', '/pt', '/zh-tw']) {
     assert.ok(urls.includes(locRoot), `PRECACHE_URLS에 외국어 루트 ${locRoot}가 등록되어야 함`);
+  }
+  assert.ok(urls.includes('/assets/tailwind.min.css'), 'PRECACHE_URLS에 자체 호스팅 /assets/tailwind.min.css가 포함되어야 함');
+  const tailwindCssPath = path.join(publicDir, 'assets/tailwind.min.css');
+  assert.ok(fs.existsSync(tailwindCssPath), 'public/assets/tailwind.min.css 파일이 생성되어야 함');
+  assert.ok(fs.statSync(tailwindCssPath).size > 10240, '자체 호스팅 Tailwind CSS 번들이 10KB 이상이어야 함');
+  assert.ok(swCode.includes("response.type === 'opaque'"), 'cleanPrecacheResponse는 opaque 리디렉션 응답에서 RangeError를 방지해야 함');
+  assert.ok(swCode.includes("'/assets/tailwind.min.css'"), 'sw.js에 /assets/tailwind.min.css 경로가 포함되어야 함');
+  for (const htmlRel of ['index.html', 'protocol-01.html', 'about.html']) {
+    const htmlContent = fs.readFileSync(path.join(publicDir, htmlRel), 'utf-8');
+    assert.strictEqual(htmlContent.includes('cdn.tailwindcss.com'), false, `${htmlRel}에 런타임 cdn.tailwindcss.com이 남아있어서는 안 됨`);
+    assert.ok(htmlContent.includes('/assets/tailwind.min.css'), `${htmlRel}에 자체 호스팅 /assets/tailwind.min.css 링크가 포함되어야 함`);
   }
   for (const u of urls) {
     const clean = u === '/' ? '/index.html' : u;

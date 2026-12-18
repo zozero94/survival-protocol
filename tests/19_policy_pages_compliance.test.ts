@@ -186,6 +186,8 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
   });
 
   it('19-7: 전 7개국어 28개 정책 페이지의 인라인 <script> 무결성, UX/글꼴/og:locale 및 HTML 엔티티 이스케이프를 검증해야 한다', () => {
+    const compiledCss = fs.readFileSync(path.join(publicDir, 'assets/tailwind.min.css'), 'utf-8');
+    assert.ok(compiledCss.includes('Noto Sans JP'), '자체 호스팅 tailwind.min.css에 일본어 글꼴(Noto Sans JP) 폴백 필수');
     const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
     const allSlugs = ['', 'en', 'ja', 'es', 'de', 'pt', 'zh-tw'];
     for (const slug of allSlugs) {
@@ -207,7 +209,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
         assert.ok(html.includes('summary::-webkit-details-marker'), `${relFile} WebKit 마커 숨김 CSS 필수`);
         assert.ok(html.includes('bindLangSwitcherUx'), `${relFile} 언어 스위처 UX 스크립트 필수`);
         assert.ok(html.includes('<meta property="og:locale"'), `${relFile} og:locale 메타 필수`);
-        assert.ok(html.includes('"Noto Sans JP"'), `${relFile} 일본어 글꼴 폴백 필수`);
+        assert.ok(html.includes('/assets/tailwind.min.css'), `${relFile} 자체 호스팅 CSS 링크 필수`);
 
         const visibleText = html
           .replace(/<script[\s\S]*?<\/script>/gi, '')

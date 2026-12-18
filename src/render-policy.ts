@@ -91,84 +91,14 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <!-- Google AdSense Official Script -->
   ${SeoService.renderAdsenseHeadScript()}
 
-  <!-- Scripts & Fonts (Dark Brutalist) -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <script src="${EXTERNAL_RUNTIME_ASSETS.tailwindCdn}"></script>
+  <!-- Styles & Fonts (Dark Brutalist) -->
+  <link rel="stylesheet" href="${PWA_PATHS.tailwindCss}">
   <script defer src="/assets/fuse.basic.min.js"></script>
   <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
   <link rel="stylesheet" href="${EXTERNAL_RUNTIME_ASSETS.materialSymbolsCss}" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            "surface-container-lowest": "#0e0e0e",
-            "surface-container-low": "#1c1b1b",
-            "surface-container": "#201f1f",
-            "surface-container-high": "#2a2a2a",
-            "surface-container-highest": "#353534",
-            "surface": "#131313",
-            "surface-dim": "#131313",
-            "primary": "#ffffff",
-            "primary-container": "#e2e2e2",
-            "on-primary": "#2f3131",
-            "secondary": "#c7c6c6",
-            "on-surface": "#e5e2e1",
-            "on-surface-variant": "#c4c7c8",
-            "outline": "#8e9192",
-            "outline-variant": "#444748",
-            "background": "#131313",
-          },
-          borderRadius: {
-            DEFAULT: "0px",
-            lg: "0px",
-            xl: "0px",
-            full: "0px"
-          },
-          spacing: {
-            "margin-desktop": "2.5rem",
-            "gutter": "1rem",
-            "margin": "1rem",
-            "space-xs": "0.25rem",
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
-            "space-lg": "1.5rem",
-            "space-xl": "2.5rem",
-            "gutter-desktop": "1.5rem"
-          },
-          fontFamily: {
-            "mono": ['"JetBrains Mono"', "monospace"],
-            "headline": ['"Space Grotesk"', '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "body": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "label-sm": ["JetBrains Mono", "monospace"],
-            "label-md": ["JetBrains Mono", "monospace"],
-            "label-lg": ["JetBrains Mono", "monospace"],
-            "body-sm": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "body-md": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "body-lg": ["Chivo", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "headline-md": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "headline-lg": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-            "headline-xl": ["Space Grotesk", '"Noto Sans KR"', '"Noto Sans JP"', "sans-serif"],
-          },
-          fontSize: {
-            "headline-xl": ["clamp(1.5rem, 3.2vw, 2.25rem)", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
-            "headline-lg": ["clamp(1.25rem, 2.4vw, 1.75rem)", { lineHeight: "1.25", letterSpacing: "-0.015em" }],
-            "headline-md": ["clamp(1.05rem, 1.8vw, 1.35rem)", { lineHeight: "1.3" }],
-            "body-lg": ["1.0625rem", { lineHeight: "1.75" }],
-            "body-md": ["0.9375rem", { lineHeight: "1.7" }],
-            "body-sm": ["0.875rem", { lineHeight: "1.7" }],
-            "label-md": ["0.75rem", { lineHeight: "1.4" }],
-            "label-sm": ["0.6875rem", { lineHeight: "1.4" }],
-          }
-        }
-      }
-    };
-  </script>
   <style>
     * {
       border-radius: 0px !important;
@@ -198,7 +128,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
     }
   </style>
 </head>
-<body class="bg-[#050505] text-[#e5e2e1] font-body antialiased min-h-screen flex flex-col selection:bg-white selection:text-black">
+<body class="bg-[#050505] text-[#e5e2e1] font-body antialiased min-h-screen overflow-x-clip flex flex-col selection:bg-white selection:text-black">
   <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(ui.skipToContent)}</a>
   <div id="offline-banner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider font-bold relative z-50">
     ${escapeHtml(ui.offlineBanner)}

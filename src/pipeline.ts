@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'url';
 import { CONFIG } from './config.ts';
 import type { Protocol } from './types/index.ts';
@@ -366,8 +367,27 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     }
   }
 
+  // 3-3-2. Tailwind CSS 정적 컴파일 및 자체 호스팅 (/assets/tailwind.min.css)
+  const tailwindCliPath = path.join(defaultRootDir, 'node_modules/tailwindcss/lib/cli.js');
+  const tailwindConfigPath = path.join(defaultRootDir, 'tailwind.config.cjs');
+  const tailwindInputPath = path.join(defaultRootDir, 'src/styles/tailwind.input.css');
+  const tailwindOutputPath = path.join(fuseAssetDir, 'tailwind.min.css');
+  execFileSync(
+    process.execPath,
+    [
+      tailwindCliPath,
+      '-c', tailwindConfigPath,
+      '-i', tailwindInputPath,
+      '-o', tailwindOutputPath,
+      '--minify',
+    ],
+    { cwd: defaultRootDir, stdio: 'pipe' }
+  );
+  const tailwindCssContent = fs.readFileSync(tailwindOutputPath, 'utf-8');
+  precacheEntries.push({ url: '/assets/tailwind.min.css', content: tailwindCssContent });
+  log(`🎨 [Tailwind CSS] 자체 호스팅 빌드 완료: public/assets/tailwind.min.css (${(Buffer.byteLength(tailwindCssContent, 'utf-8') / 1024).toFixed(1)} KB)`);
+
   const externalUrls = [
-    EXTERNAL_RUNTIME_ASSETS.tailwindCdn,
     EXTERNAL_RUNTIME_ASSETS.googleFontsCss,
     EXTERNAL_RUNTIME_ASSETS.materialSymbolsCss,
   ];
@@ -415,6 +435,10 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '/sw.js',
     '  Cache-Control: public, max-age=0, must-revalidate',
     '  Service-Worker-Allowed: /',
+    '',
+    '/assets/tailwind.min.css',
+    '  Content-Type: text/css; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
     '',
     '/manifest.webmanifest',
     '  Content-Type: application/manifest+json; charset=utf-8',

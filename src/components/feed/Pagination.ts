@@ -44,7 +44,7 @@ export function renderPagination(
 
   return `
 <nav id="pagination-nav" aria-label="${locale === 'ko' ? '페이지 탐색' : 'Pagination'}" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
-  <div class="flex items-center gap-1" id="pagination-buttons-bar">
+  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1 max-w-full" id="pagination-buttons-bar">
     <!-- 이전 버튼 -->
     <button type="button"
       id="pagination-prev-btn"
@@ -62,7 +62,7 @@ export function renderPagination(
     </button>
 
     <!-- 페이지 번호 링크 목록 -->
-    <div id="pagination-pages-container" class="flex items-center gap-1">
+    <div id="pagination-pages-container" class="flex flex-wrap items-center justify-center sm:justify-start gap-1 max-w-full">
       ${pageButtons.join('')}
     </div>
 
