@@ -20,9 +20,9 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assert.ok(stat.size > 1000, `HTML 파일 크기가 너무 작음 (${stat.size} bytes)`);
   });
 
-  test('컴파일된 전체 HTML(50종) 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
+  test('컴파일된 전체 HTML(51종) 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
     const htmlFiles = fs.readdirSync(publicDir).filter(f => f.endsWith('.html')).sort();
-    assert.equal(htmlFiles.length, 50, `전체 HTML 파일은 50개여야 함 (실제: ${htmlFiles.length})`);
+    assert.equal(htmlFiles.length, 51, `전체 HTML 파일은 51개여야 함 (실제: ${htmlFiles.length})`);
     for (const f of htmlFiles) {
       const html = fs.readFileSync(path.join(publicDir, f), 'utf-8');
       assert.equal(/>\s*undefined\s*</.test(html), false, `${f} 본문 태그 내에 undefined가 렌더링되어선 안 됨`);
@@ -50,7 +50,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assert.ok(xssSection.includes('data-i18n="refSafetyCat_FOOD"'), '악성 입력 시 FOOD 키로 안전 폴백');
 
     const protoFiles = fs.readdirSync(publicDir).filter(f => f.startsWith('protocol-') && f.endsWith('.html'));
-    assert.equal(protoFiles.length, 45, '프로토콜 상세 HTML 45개 존재 확인');
+    assert.equal(protoFiles.length, 46, '프로토콜 상세 HTML 46개 존재 확인');
     for (const f of protoFiles) {
       const html = fs.readFileSync(path.join(publicDir, f), 'utf-8');
       assert.ok(html.includes('id="reference-safety-section"') && html.includes('data-i18n="refSafetyTitle"'), `${f} 참고 문헌 및 안전 수칙 섹션 필수`);
@@ -353,7 +353,11 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assertOptionAProtocolIntegrity('PR-47', 'protocol-47.html', '47-post-earthquake-gas-fire-evacuation', 'pr47', 4, 6);
   });
 
-  test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 300개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
+  test('Option A+ 넘버링 도면(PR-48 전체 5종: Step 01~04 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
+    assertOptionAProtocolIntegrity('PR-48', 'protocol-48.html', '48-compass-free-wilderness-navigation', 'pr48', 4, 6);
+  });
+
+  test('Subdirectory SSG 6개 글로벌 언어(/en, /ja, /es, /de, /pt, /zh-tw) 전 306개 정적 페이지가 해당 언어로 컴파일되고 본문 한글 누출이 0건이어야 한다', () => {
     const localeDirs: Array<{ slug: string; htmlLang: string; sampleTitle: string }> = [
       { slug: 'en', htmlLang: 'en', sampleTitle: 'Natural Water Filter' },
       { slug: 'ja', htmlLang: 'ja', sampleTitle: '自然浄水器' },
@@ -368,7 +372,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       const dir = path.join(publicDir, slug);
       assert.ok(fs.existsSync(dir), `public/${slug} 디렉터리가 생성되어야 함`);
       const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
-      assert.strictEqual(files.length, 50, `public/${slug} 내 HTML은 index + 45개 프로토콜 + 4개 정책 = 50개여야 함`);
+      assert.strictEqual(files.length, 51, `public/${slug} 내 HTML은 index + 46개 프로토콜 + 4개 정책 = 51개여야 함`);
       totalHtmlCount += files.length;
 
       for (const f of files) {
@@ -388,7 +392,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       assert.ok(p14Html.includes(`data-locale-link="${htmlLang}"`), `${slug}/protocol-14.html 언어 스위처 링크 탑재 확인`);
     }
 
-    assert.strictEqual(totalHtmlCount, 350, '전체 Subdirectory SSG 정적 HTML 총량은 350개(50*7)여야 함');
+    assert.strictEqual(totalHtmlCount, 357, '전체 Subdirectory SSG 정적 HTML 총량은 357개(51*7)여야 함');
   });
 
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {

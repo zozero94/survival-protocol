@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg48s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid48s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg48s1)"/>
+  <rect width="400" height="400" fill="url(#grid48s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 01 // 막대기 그림자 동서선 측정</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 첫 그림자 끝 돌멩이(서쪽)</text>
+
+  <!-- Flat ground clearing -->
+  <ellipse cx="180" cy="246" rx="140" ry="30" fill="#1c1917" stroke="#57534e" stroke-width="1.2"/>
+  <!-- Vertical shadow stick -->
+  <rect x="116" y="122" width="12" height="122" rx="3" fill="#78350f" stroke="#d97706" stroke-width="1.4"/>
+  <!-- Two shadows & pebble markers -->
+  <line x1="122" y1="244" x2="96" y2="262" stroke="#090a0d" stroke-width="6"/>
+  <line x1="122" y1="244" x2="244" y2="254" stroke="#27272a" stroke-width="5"/>
+  <circle cx="96" cy="262" r="7" fill="#94a3b8" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="244" cy="254" r="7" fill="#94a3b8" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="103" y1="262" x2="237" y2="254" stroke="#fde68a" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Zoom inset: feet facing North -->
+  <circle cx="308" cy="144" r="46" fill="#18181b" stroke="#38bdf8" stroke-width="1.5"/>
+  <ellipse cx="292" cy="154" rx="8" ry="16" fill="#78716c" stroke="#e7e5e4" stroke-width="1.2"/>
+  <ellipse cx="324" cy="154" rx="8" ry="16" fill="#78716c" stroke="#e7e5e4" stroke-width="1.2"/>
+  <line x1="308" y1="168" x2="308" y2="112" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 옮겨 간 그림자 끝 돌멩이(동쪽)</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 왼발 서·오른발 동 맞춰 정북 직시</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 그림자는 서에서 동으로 이동함</text>
+</svg>

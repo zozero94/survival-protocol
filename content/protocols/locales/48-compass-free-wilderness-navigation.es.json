@@ -1,0 +1,300 @@
+{
+  "protocolId": "PR-48",
+  "category": "TOOLS",
+  "title": "Cómo orientarse en campo abierto sin brújula ni GPS",
+  "iconFileName": "pr48-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[ORIENTACIÓN SIN BRÚJULA: PALO DE SOMBRA 15 MIN, SOL DE MEDIODÍA, ESTRELLAS Y DESCENSO POR CRESTA]",
+  "summary": "Si llevas una brújula magnética, un GPS con carga o mapas sin conexión en el teléfono, aléjate al menos un paso de objetos metálicos o cables eléctricos, sostén la brújula horizontal y sigue la señalización del sendero. Cuando un sismo o extravío te deja incomunicado y sin equipos operativos al aire libre, aún puedes hallar los cuatro puntos cardinales usando solo una vara recta, piedras pequeñas, el sol, las estrellas y el terreno. Cruzar líneas de sombra con constelaciones evita caminar en círculos; si cae la noche, refúgiate en un [Refugio térmico de hojas sin fuego](/protocol-03) sobre una [Cama elevada contra lluvia](/protocol-42) antes de pedir ayuda de día con un [Silbato y espejo de emergencia](/protocol-27).",
+  "timeRequired": "Unos 15-20 minutos para el eje de sombra (1-2 minutos de noche con estrellas; marcha aparte)",
+  "successRate": "94% (en suelo plano con espera de 15-20 min, doble verificación y marcha por puntos lejanos)",
+  "difficulty": "Básico (sin instrumentos; requiere solo una vara recta, piedritas, cielo despejado y observación)",
+  "outputPerHour": "Rumbo fiable de día y de noche para evitar caminar en círculos y salir hacia caminos o poblados",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Una vara recta de madera seca del largo de un brazo",
+      "desc": "Cuanto más recta y fina sea la punta, más nítida será la sombra sobre la tierra para marcar su desplazamiento tras 15 a 20 minutos."
+    },
+    {
+      "id": "mat-02",
+      "name": "Dos o tres piedritas visibles del tamaño de medio puño",
+      "desc": "Se colocan sobre tierra despejada para fijar la primera punta de sombra (Oeste) y la segunda punta desplazada (Este)."
+    },
+    {
+      "id": "mat-03",
+      "name": "Parche plano de tierra al sol (y reloj analógico de agujas opcional)",
+      "desc": "Limpia hierbas y piedras con la mano para obtener una base nivelada; un reloj de manecillas permite una comprobación adicional de día."
+    },
+    {
+      "id": "mat-04",
+      "name": "Prenda de abrigo, pequeño espejo de mano y silbato de madera",
+      "desc": "Fundamentales para pasar la noche protegido en un [Refugio térmico de hojas sin fuego](/protocol-03) y enviar señales de día mediante un [Silbato y espejo de emergencia](/protocol-27)."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Clava una vara recta y marca dos sombras con 15 minutos de diferencia",
+      "description": "1. **Clava una vara recta en tierra plana y pon la piedra 1 en la punta de su sombra**: El terreno inclinado deforma la lectura; alisa el suelo y marca el **primer extremo (Oeste)**.\n2. **Espera 15 a 20 minutos hasta que la sombra avance dos o tres dedos y coloca la piedra 2**: Marca el **segundo punto (Este)** y traza una línea recta entre ambas piedras.\n3. **Apoya tu pie izquierdo en la piedra 1 (Oeste) y el derecho en la piedra 2 (Este)**: Como la sombra siempre corre de oeste a este, mirar al frente fija el **Norte verdadero ante ti**.",
+      "actionNote": "> ¿Qué hacer si nubes pasajeras difuminan la sombra? Usa una vara más alta para proyectar una sombra de al menos un palmo sobre tierra limpia y lisa. Tanto en el hemisferio norte como en el hemisferio sur, el sol sale por el este y se pone por el oeste, por lo que la punta de la sombra siempre se mueve de oeste a este sin excepción.",
+      "svgFileName": "pr48-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // EJE OESTE-ESTE POR SOMBRA",
+        "1. Marca primera sombra (Oeste)",
+        "2. Marca sombra a los 15 min (Este)",
+        "3. Pie izq O, der E -> mira al Norte",
+        "[CLAVE] La sombra siempre va de O a E"
+      ],
+      "deepDive": {
+        "badge": "SHADOW-STICK EAST-WEST LINE",
+        "title": "Método universal de la punta de sombra basado en la rotación terrestre",
+        "text": "Sin importar la estación ni el hemisferio, el **movimiento aparente del sol de este a oeste** garantiza que la línea entre la primera sombra y la de 15-20 minutos después sea un eje Oeste-Este real. Cuanto mayor sea el espacio (**al menos dos o tres dedos**), menor será el error.",
+        "fieldSpecs": [
+          {
+            "name": "Vara de madera vertical en tierra lisa con dos piedras unidas de Oeste a Este",
+            "scientificName": "Vertical Wooden Shadow Stick On Bare Earth With Two Pebble Markers Scratch-Linked East-West",
+            "categoryTag": "Eje de sombra / 15-20 min",
+            "imageFileName": "id-nav-shadow-stick-pebble-ew.jpg",
+            "hudCode": "FIG. TOOLS-48A // MACRO OPTIC",
+            "hudStatus": "SHADOW TIP: WEST PEBBLE -> EAST PEBBLE",
+            "traits": [
+              {
+                "label": "Suelo liso",
+                "value": "Despeja pasto y piedras a mano para dejar un **suelo nivelado y firme**."
+              },
+              {
+                "label": "Separación",
+                "value": "Coloca la segunda piedra cuando la sombra avance **dos o tres dedos**."
+              },
+              {
+                "label": "Postura",
+                "value": "**Pie izquierdo en piedra 1 (Oeste)** y **derecho en piedra 2 (Este)** mira directo al Norte."
+              }
+            ],
+            "fieldUse": "Método diurno más preciso sin brújula para trazar el norte real en cualquier región"
+          }
+        ]
+      },
+      "imageFileName": "pr48-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Vara de sombra y dos piedras en 15 minutos para trazar el eje Oeste-Este",
+        "Vara recta vertical en suelo plano al sol con primera piedrita marcando la punta inicial (Oeste)",
+        "Segunda piedrita en la punta desplazada tras 15-20 minutos (Este) unida con una línea recta",
+        "Lupa: Pie izquierdo en piedra 1 (Oeste) y derecho en piedra 2 (Este) mirando directo al Norte verdadero",
+        "[CLAVE] En ambos hemisferios el sol viaja de este a oeste, así que toda sombra avanza siempre de Oeste a Este"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Verifica con la sombra del mediodía, un reloj de agujas y musgo aislado",
+      "description": "1. **Observa la sombra más corta al mediodía solar para confirmar el eje Norte-Sur**: Como el sol alcanza su punto más alto, esa sombra mínima apunta al **Norte en el hemisferio norte** (o al Sur en el hemisferio sur).\n2. **Sostén un reloj analógico plano y apunta la manecilla horaria hacia el sol**: Al girar la aguja al doble de velocidad que el sol, la **bisectriz entre la hora y las 12 señala el Sur** (en el hemisferio sur, apunta las 12 al sol y la bisectriz marca el Norte).\n3. **Usa el musgo húmedo en rocas y árboles solitarios solo como referencia auxiliar**: Para evitar errores graves, comprueba al tacto que la **cara sombreada y más húmeda** coincida con tu lectura solar.",
+      "actionNote": "> ¿Basta con seguir el musgo de los árboles para saber dónde está el norte? ¡Jamás confíes solo en el musgo! En quebradas húmedas o bosques cerrados el musgo crece alrededor de todo el tronco por la humedad del aire y el viento. Úsalo únicamente en rocas o robles aislados en praderas abiertas y siempre confirmado por la sombra solar.",
+      "svgFileName": "pr48-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // MEDIODÍA, RELOJ Y MUSGO",
+        "1. Sombra más corta al mediodía solar",
+        "2. Bisectriz entre aguja horaria y 12",
+        "3. Revisar musgo solo en roca aislada",
+        "[CLAVE] Confirmar con 2 o más señales"
+      ],
+      "deepDive": {
+        "badge": "NOON SHADOW & WATCH BISECTOR",
+        "title": "Sombra mínima cenital, bisectriz horaria solar y microclima en campo abierto",
+        "text": "Con horario de verano vigente, utiliza la **marca de la 1 en lugar de las 12** al dividir el ángulo del reloj. Cerca del mediodía el margen angular del reloj aumenta, por lo que conviene validar con el **método del palo de 15 minutos** del Paso 1.",
+        "fieldSpecs": [
+          {
+            "name": "Roca de granito y tronco de roble solitarios con contraste de musgo en cara sombría",
+            "scientificName": "Solitary Meadow Granite Boulder And Mature Oak Trunk Showing North Shade Moss Contrast",
+            "categoryTag": "Musgo sombrío / Corteza al sol",
+            "imageFileName": "id-nav-noon-shadow-tree-moss.jpg",
+            "hudCode": "FIG. TOOLS-48B // MACRO OPTIC",
+            "hudStatus": "CROSS-CHECK: SHADED MOSS VS SUNLIT BARK",
+            "traits": [
+              {
+                "label": "Cara sombría",
+                "value": "El lado menos soleado se siente **fresco y húmedo al tacto** y cría musgo espeso."
+              },
+              {
+                "label": "Cara soleada",
+                "value": "La cara expuesta al sol conserva **corteza más seca, clara y ramas vigorosas**."
+              },
+              {
+                "label": "Criterio",
+                "value": "Descarta el bosque cerrado; observa **solo rocas y árboles aislados en claros**."
+              }
+            ],
+            "fieldUse": "Comprobación secundaria para confirmar que el rumbo solar coincide con las pistas del paisaje"
+          }
+        ]
+      },
+      "imageFileName": "pr48-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Sombra mínima de mediodía, reloj analógico y musgo en roca aislada",
+        "Sol alto al mediodía proyectando la sombra más corta del día hacia el eje Norte-Sur verdadero",
+        "Lupa: Reloj analógico horizontal con aguja horaria al sol; bisectriz hacia las 12 señala el Sur (Norte en hemisferio sur)",
+        "Roca de granito y árbol aislado con musgo verde más denso en el lado sombrío frente al lado soleado",
+        "[CLAVE] Nunca te fíes solo del musgo; combina al menos dos referencias de sombra, reloj o cielo"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Prolonga la Osa Mayor y Casiopea para ubicar la Estrella Polar de noche",
+      "description": "1. **En el cielo nocturno despejado prolonga cinco veces las dos estrellas del cazo de la Osa Mayor**: Mide **a ojo o con un palmo cinco veces** esa distancia en línea recta hasta hallar la brillante Estrella Polar.\n2. **Si las nubes tapan la Osa Mayor, usa la W de Casiopea en el lado opuesto**: Extiende cinco veces una línea desde el **vértice central de las cinco estrellas en W** hacia esa misma estrella.\n3. **Mira de frente a la Estrella Polar y abre ambos brazos en cruz para orientarte**: Al frente está el Norte, tu **brazo izquierdo apunta al Oeste y el derecho al Este** (en el hemisferio sur, prolonga 4,5 veces el eje largo de la Cruz del Sur hacia el Sur).",
+      "actionNote": "> ¿Es la Estrella Polar la estrella más brillante de todo el cielo? Ese mito confunde a muchos excursionistas: Polaris es una estrella de brillo medio (segunda magnitud), mucho menos luminosa que Sirio o varios planetas. Sigue siempre la línea de 5 veces desde la Osa Mayor o el pico central de Casiopea en W en vez de guiarte por el astro más brillante.",
+      "svgFileName": "pr48-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // OSA MAYOR, CASIOPEA Y POLAR",
+        "1. Prolonga 5x borde de Osa Mayor",
+        "2. Cruza desde pico central de W",
+        "3. Frente Polar: izq O, der E",
+        "[CLAVE] Polaris queda fija toda la noche"
+      ],
+      "deepDive": {
+        "badge": "CELESTIAL POLARIS GEOMETRY",
+        "title": "Alineación nocturna con Polaris en el Norte y la Cruz del Sur en el hemisferio austral",
+        "text": "Situada sobre la prolongación del eje terrestre, **Polaris apenas cambia de posición** mientras el resto de las constelaciones giran a su alrededor. Si ves nubes acercándose, anota qué silueta de cumbre o árbol queda justo debajo de la estrella. Al sur del ecuador, prolonga **4,5 veces el palo largo de la Cruz del Sur** hacia el horizonte para fijar el Sur verdadero.",
+        "fieldSpecs": [
+          {
+            "name": "Cielo nocturno despejado sobre crestas de pinos mostrando la Osa Mayor y Polaris",
+            "scientificName": "Clear Mountain Night Sky Over Pine Ridge Showing Big Dipper Pointer Stars Leading To Polaris",
+            "categoryTag": "Estrellas / Prolongación 5x",
+            "imageFileName": "id-nav-big-dipper-cassiopeia-polaris.jpg",
+            "hudCode": "FIG. TOOLS-48C // MACRO OPTIC",
+            "hudStatus": "CELESTIAL FIX: 5X POINTER EXTENSION TO POLARIS",
+            "traits": [
+              {
+                "label": "Osa Mayor",
+                "value": "Extiende **cinco veces el espacio de las dos estrellas exteriores del cazo** hasta Polaris."
+              },
+              {
+                "label": "Respaldo W",
+                "value": "Si la Osa está oculta, proyecta cinco veces desde el **vértice medio de Casiopea**."
+              },
+              {
+                "label": "Chequeo",
+                "value": "Busca una estrella de **brillo medio rodeada por un sector oscuro** al final de la línea."
+              }
+            ],
+            "fieldUse": "Determinación astronómica precisa del Norte o Sur verdadero en noches despejadas"
+          }
+        ]
+      },
+      "imageFileName": "pr48-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Ubicación nocturna de la Estrella Polar mediante Osa Mayor y Casiopea",
+        "Prolongación en línea recta de 5 veces la distancia entre las dos estrellas punteras de la Osa Mayor",
+        "Verificación cruzada desde la bisectriz del pico central de la constelación en W de Casiopea",
+        "Lupa: Mirando de frente a Polaris con los brazos abiertos, la izquierda es Oeste, derecha Este y detrás Sur",
+        "[CLAVE] Polaris permanece fija sobre el Norte toda la noche (al sur del ecuador usa la Cruz del Sur 4,5x)"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Fija hitos lejanos y desciende por crestas abiertas o arroyos hacia rescate",
+      "description": "1. **Elige un pico rocoso o árbol singular lejano en tu rumbo para caminar recto**: El paso humano es asimétrico y hace girar en círculos, así que **encadena 3 o 4 referencias visuales lejanas**.\n2. **Prefiere crestas despejadas y el curso de arroyos suaves antes que barrancos cerrados**: El **sonido del agua corriente y los cordales abiertos** guían cuesta abajo hacia caminos rurales y poblaciones.\n3. **Detente antes del anochecer o tormentas, protege tu calor corporal y pide auxilio de día**: Evita caídas nocturnas descansando en un [Refugio térmico de hojas sin fuego](/protocol-03) y [Cama elevada contra lluvia](/protocol-42) para señalizar con un [Silbato y espejo de emergencia](/protocol-27).",
+      "actionNote": "> ¿Por qué las personas perdidas terminan volviendo al punto de partida? Casi nadie tiene piernas con fuerza y zancada idénticas; sin un punto fijo al frente, el cuerpo se desvía poco a poco hasta completar un círculo de varios cientos de pasos en una hora. Mantén alineados 'hito trasero – tú – hito delantero' al sortear obstáculos, y rodea por la parte alta cualquier salto o cascada del arroyo.",
+      "svgFileName": "pr48-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // HITOS Y DESCENSO SEGURO",
+        "1. Marcha recta hacia cumbre lejana",
+        "2. Baja por cresta abierta o arroyo",
+        "3. Para al caer la noche y señaliza",
+        "[CLAVE] Encadena 3-4 hitos sin girar"
+      ],
+      "deepDive": {
+        "badge": "LANDMARK SIGHTING & RIDGE-STREAM DESCENT",
+        "title": "Cadena de hitos anti-círculos y descenso seguro por divisoria o cuenca hídrica",
+        "text": "El fondo de cañones frondosos oculta cortados y piedras resbaladizas que causan fracturas graves. Caminar por **crestas despejadas con amplia visibilidad** o siguiendo **arroyos manejables aguas abajo** conduce hacia pistas forestales, puentes y zonas habitadas.",
+        "fieldSpecs": [
+          {
+            "name": "Sendero en cresta montañosa abierta mirando hacia pico rocoso y arroyo del valle",
+            "scientificName": "Open Mountain Ridge Trail Sighting Prominent Jagged Peak Landmark Above Winding Valley Stream",
+            "categoryTag": "Hito lejano / Cresta y arroyo",
+            "imageFileName": "id-nav-stream-ridge-marker-signal.jpg",
+            "hudCode": "FIG. TOOLS-48D // MACRO OPTIC",
+            "hudStatus": "DESCENT: LANDMARK SIGHTING & STREAM VALLEY",
+            "traits": [
+              {
+                "label": "Alineación",
+                "value": "Fija una **roca destacada o árbol lejano** y renuévalo antes de alcanzar el anterior."
+              },
+              {
+                "label": "Ruta",
+                "value": "Desciende por **crestas abiertas o arroyos claros** rodeando siempre cascadas y riscos."
+              },
+              {
+                "label": "Parada",
+                "value": "Al caer la tarde detén la marcha, arma **refugio seco** y pide ayuda al amanecer."
+              }
+            ],
+            "fieldUse": "Convertir el rumbo hallado en una evacuación en línea recta libre de caídas"
+          }
+        ]
+      },
+      "imageFileName": "pr48-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Alineación con hitos lejanos, descenso por cresta o arroyo y pausa nocturna",
+        "Observación continua hacia una cumbre rocosa o árbol distante para mantener línea recta sin caminar en círculos",
+        "Descenso por cresta despejada o junto al cauce suave de un arroyo de montaña hacia el valle abierto",
+        "Lupa: Pausa segura antes de oscurecer bajo refugio de hojas y señales diurnas con espejo y silbato",
+        "[CLAVE] Encadena hitos lejanos para no dar vueltas y detente antes de que anochezca para evitar caídas"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Confiar solo en el musgo y descender riscos oscuros o torrentes crecidos de noche",
+    "description": "Seguir únicamente el musgo húmedo y bajar a ciegas entre rocas resbaladizas o cañones oscuros tras el ocaso provoca fracturas incapacitantes, caídas por saltos de agua e hipotermia letal en agua fría. Respeta siempre la normativa forestal evitando cortar árboles vivos o encender fuego en maleza seca, detente antes de oscurecer para montar un [Refugio térmico de hojas sin fuego](/protocol-03) y [Cama elevada contra lluvia](/protocol-42), y controla el esfuerzo bajo calor extremo siguiendo el [Enfriamiento rápido por golpe de calor](/protocol-39).",
+    "consequence": "Fracturas graves por caída nocturna en barrancos, ahogamiento o hipotermia, y extravío prolongado."
+  },
+  "faqs": [
+    {
+      "question": "¿Cómo me oriento si las nubes densas y la niebla tapan por completo el sol y las estrellas?",
+      "causeDiagnostic": "La niebla cerrada elimina las sombras y oculta el cielo, aumentando al máximo la tendencia a caminar en círculos.",
+      "resolution": "Busca **claros ligeramente más luminosos y cálidos en el techo de nubes** o apoya una ramita vertical sobre una uña para detectar una sombra tenue. Si la niebla impide ver más allá de diez pasos, detente de inmediato, protégete en un [Refugio térmico de hojas sin fuego](/protocol-03) y emite señales acústicas con un [Silbato y espejo de emergencia](/protocol-27) hasta que despeje."
+    },
+    {
+      "question": "¿Puedo usar el método del reloj si solo llevo un reloj digital sin manecillas?",
+      "causeDiagnostic": "Una pantalla digital muestra únicamente números y carece de agujas físicas para bisectriz.",
+      "resolution": "Si conoces la hora exacta, **dibuja una esfera de reloj de 12 horas en tierra plana** trazando la aguja horaria apuntada hacia el sol y dividiendo el ángulo hasta las 12. Aun más sencillo y preciso es omitir el dibujo del reloj y aplicar directamente la **medición de dos piedritas y vara de 15 a 20 minutos** del Paso 1."
+    },
+    {
+      "question": "¿Cómo mantengo el rumbo exacto cuando troncos caídos o zarzas me obligan a desviarme?",
+      "causeDiagnostic": "Rodeos frecuentes hacia izquierda o derecha tuercen el ángulo original en pocos pasos.",
+      "resolution": "Antes de rodear un obstáculo, **fija con la vista un segundo árbol o roca alineado detrás del bloqueo**, esquívalo y vuelve a alinear 'marca trasera – tú – marca delantera'. Si encuentras un arroyo en el descenso para hidratarte, purifica el agua primero con un [Filtro natural de agua](/protocol-01)."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de 4 etapas: palo de sombra, mediodía y reloj, estrella Polar y descenso por hitos",
+    "badge": "TARGET OUTCOME // Orientación cardinal sin brújula y salida segura del terreno",
+    "description": "Sistema de navegación sin instrumentos en 4 pasos: trazar la línea Oeste-Este con vara y piedritas en 15-20 minutos, comprobar al mediodía con sombra mínima y reloj analógico, fijar el Norte nocturno con Osa Mayor y Casiopea (o Cruz del Sur en el hemisferio austral) y descender mediante hitos lejanos por crestas o arroyos.",
+    "svgFileName": "pr48-outcome.svg",
+    "svgLabels": [
+      "PR-48 FINAL // ORIENTACIÓN SIN BRÚJULA",
+      "ETAPA 01: EJE DE SOMBRA",
+      "Vara y 2 piedras Oeste-Este",
+      "ETAPA 02: SOL Y RELOJ",
+      "Sombra corta y bisectriz",
+      "ETAPA 03: ESTRELLAS",
+      "Osa Mayor y Casiopea en W",
+      "ETAPA 04: HITOS Y VALLE",
+      "Cumbres y descenso por arroyo",
+      "[PRINCIPIO] Combina sol, estrellas e hitos para salir recto sin rodeos"
+    ],
+    "imageFileName": "pr48-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-48 OUTCOME // Vara de sombra, verificación solar, estrella Polar y descenso seguro",
+      "ETAPA 01: Eje de sombra — Clavar vara recta y marcar dos piedritas en 15-20 min para fijar Oeste-Este y Norte",
+      "ETAPA 02: Mediodía y reloj — Validar con sombra mínima, bisectriz horaria solar y musgo en roca aislada",
+      "ETAPA 03: Estrellas nocturnas — Prolongar 5x la Osa Mayor o el pico de Casiopea hacia Polaris (Cruz del Sur 4,5x)",
+      "ETAPA 04: Hitos y descenso — Encadenar cumbres lejanas y bajar por crestas despejadas o arroyos hacia rescate",
+      "[PRINCIPIO] Cruzar sombras solares, estrellas e hitos evita caminar en círculos y asegura el retorno sin brújula"
+    ]
+  },
+  "shortsScript": {
+    "hook": "¿Perdido en la montaña sin brújula ni señal? ¡Seguir solo el musgo de los árboles te hará caminar en círculos! Aplica estos 4 pasos!",
+    "body": "Si tienes brújula o mapa descargado, úsalo primero. Sin ningún equipo, paso uno: clava una vara recta en tierra plana, pon una piedra en la punta de su sombra, espera quince minutos y pon otra piedra en la nueva sombra. Pie izquierdo en la primera piedra y derecho en la segunda: miras directo al Norte verdadero. Paso dos: al sol, apunta la aguja horaria de un reloj de manecillas al sol; la mitad hacia las doce marca el Sur en el norte y el Norte en el hemisferio sur. Paso tres: de noche, prolonga cinco veces las dos estrellas del borde de la Osa Mayor hasta Polaris o usa la Cruz del Sur al sur. Paso cuatro: encadena picos lejanos para no dar vueltas y baja por crestas abiertas o arroyos."
+  },
+  "createdAt": "2026-12-18T00:10:00.000Z",
+  "contentHash": "60a491dd5937cbbe"
+}
