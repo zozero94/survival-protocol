@@ -15,3 +15,4 @@ export * from './content-enrichment.service.ts';
 export * from './tts.service.ts';
 export * from './gemini-model-resolver.service.ts';
 export * from './image-generator.service.ts';
+export * from './affiliate.service.ts';

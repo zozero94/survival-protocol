@@ -124,4 +124,6 @@ export interface Protocol {
   updatedAt?: string;
   contentHash?: string;
   shortsScript?: { hook: string; body: string; outro?: string };
+  recommendedGearIds?: string[];
+  readyMadeKeywords?: string[];
 }

@@ -16,6 +16,7 @@
     "audit:svg-design": "node --experimental-strip-types scripts/audit-svg-design.ts",
     "gen:image": "node --experimental-strip-types scripts/generate-image.ts",
     "ping:indexnow": "node --experimental-strip-types scripts/submit-indexnow.ts",
+    "sync:coupang": "node --experimental-strip-types scripts/sync-coupang.ts",
     "test": "node --test --experimental-strip-types tests/**/*.test.ts"
   },
   "dependencies": {

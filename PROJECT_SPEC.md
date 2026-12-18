@@ -24,7 +24,7 @@
   - 다차원 싱글톤 인스턴스 캐싱(`fuseCache[lang + '_' + mode]`) 및 한글 IME 조합 중 Enter 방어
   - 외장 번들(`public/assets/search-index.js` 및 `public/assets/ui-strings.js`) 분리로 페이지당 HTML 페이로드 대폭 감축 및 PWA SW Network-First 프리캐시
   - 택티컬 옐로우(`#fde68a`) 하이라이팅, 35자 스니펫 및 키보드 단축키(`Cmd+K`, `/`, `ESC`, `ArrowUp/Down`) 완비
-- **아키텍처**: Content-Driven Layered Component Architecture (21개 테스트 파일 / 15개 스위트 / 273개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (22개 테스트 파일 / 16개 스위트 / 279개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -80,6 +80,7 @@ primitive-survival/
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
 │   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~49-*-diagram.webp 235종 등 PR-01~06·09~49 전편 47/47 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~49-icon.webp 전편 47/47 100% 전환) & 3D 실물/식생 식별 에셋(총 430종, og-default.jpg 포함)
 │   ├── assets/                  # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
+│   ├── affiliates/              # 한국어(`ko`) 전용 비상용품 제휴 카탈로그 (`coupang-ko.json` 16종 + 다이나믹 배너 설정)
 │   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (264개 SVG 도면, 활성 감사 235종: 스텝 188 + 결과 47, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
 ├── src/
@@ -90,7 +91,7 @@ primitive-survival/
 │   │   ├── icons.ts             # Stitch 브랜드 엠블럼 & 5대 카테고리 SVG 아이코노그래피 SSOT
 │   │   ├── layout/              # Header, LanguageSwitcher, StickyActionBar, SearchModal, CrosslinkPopover, Footer
 │   │   ├── feed/                # FeedHeader, QuickScenarioHub, ProtocolCard, Pagination
-│   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, ReferenceSafetySection, RelatedProtocols, CommentSection
+│   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, KoreanAffiliateGear, ReferenceSafetySection, RelatedProtocols, CommentSection
 │   ├── state/                   # [State Layer] SSOT 런타임 스크립트 직렬화 (0.01초 핫스왑)
 │   │   ├── search.state.ts      # Fuse.js 인스턴스 싱글톤 캐시, 카테고리 필터 칩, IME 방어, 키보드 단축키 런타임
 │   │   ├── feed.state.ts        # 동적 피드 페이징 및 정렬 상태 관리
@@ -103,6 +104,7 @@ primitive-survival/
 │   │   └── firebase.state.ts    # Firebase Realtime Database 조회수/확인 텔레메트리 점진적 향상 스크립트
 │   ├── services/                # [Service Layer] 
 │   │   ├── search.service.ts    # 슬림 인덱스 빌드, Fuse 퍼지 검색, 택티컬 하이라이팅
+│   │   ├── affiliate.service.ts # 한국어(`ko`) 전용 비상용품 자동 매칭, 제휴 URL/배너 검증 및 비한국어 격리 엔진
 │   │   ├── posting-review.service.ts # 5대 심층 포스팅 품질 감수 엔진 (안전, 무도구 재현성, SEO, 글로벌 현지화, 법무/정책)
 │   │   ├── content-enrichment.service.ts # 문맥 하이퍼텍스트 크로스링커 & 콘텐츠/벡터/실사 보강 감수 엔진
 │   │   ├── gemini-model-resolver.service.ts # Gemini 최신 텍스트·이미지(Nano Banana 3)·TTS 동적 리졸버 (pageSize=1000/nextPageToken, 키별 12h 캐시)
@@ -133,8 +135,8 @@ primitive-survival/
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA/RSS 헤더
 ├── public/                      # [Build Artifacts] 최종 배포 번들 (HTML 364종: 52페이지 × 7개국어, rss.xml 7종, IndexNow 키, assets/{search-index,ui-strings}.js, sw.js, _headers, _redirects)
-├── tests/                       # [Quality Audit] 21개 테스트 파일 / 15개 스위트 / 273개 테스트 (전수 PASS)
-├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, serve.ts
+├── tests/                       # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 279개 테스트 (전수 PASS)
+├── scripts/                     # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, sync-coupang.ts, serve.ts
 └── shorts/                      # 생성된 45초 쇼츠 대본
 ```
 
@@ -166,7 +168,7 @@ primitive-survival/
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 273개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 초등학생 눈높이 3~6단계 본문 작성 ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 279개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:
