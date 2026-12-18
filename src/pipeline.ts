@@ -19,12 +19,13 @@ import {
   renderTermsPage,
   renderContactPage,
 } from './render-policy.ts';
+import { selectRelatedProtocolIds } from './components/index.ts';
 import { ShortsService } from './services/shorts.service.ts';
 import { TopicCuratorService } from './services/topic-curator.service.ts';
 import { PwaService } from './services/pwa.service.ts';
 import { SeoService } from './services/seo.service.ts';
 import { SearchService, type SearchDocument } from './services/search.service.ts';
-import { EXTERNAL_RUNTIME_ASSETS, SITE_META } from './site.config.ts';
+import { EXTERNAL_RUNTIME_ASSETS, SITE_META, SEO_CONFIG } from './site.config.ts';
 import { resolveProtocolTimestamps } from './utils/protocol-timestamp.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -284,12 +285,25 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       }
     }
 
+    const relatedIds = selectRelatedProtocolIds(proto, allMasterProtocols, 4);
+
     for (const lang of allLocales) {
       const slug = LOCALE_URL_SLUG[lang];
       const langDir = slug ? path.join(publicDir, slug) : publicDir;
       const localizedNextHref = getLocalizedPath(nextBasePath, lang);
       const nextTitle = pMap[lang]?.nextProtocolTitle || pMap.ko?.nextProtocolTitle;
-      const html = renderCanonicalProtocolPage(pMap, svgsMap, lang, nextTitle, localizedNextHref, searchDocsByLocale);
+      const localizedRelated = relatedIds
+        .map((rid) => localesByProtocolId[rid]?.[lang])
+        .filter((p): p is Protocol => Boolean(p));
+      const html = renderCanonicalProtocolPage(
+        pMap,
+        svgsMap,
+        lang,
+        nextTitle,
+        localizedNextHref,
+        searchDocsByLocale,
+        localizedRelated
+      );
       fs.writeFileSync(path.join(langDir, fileName), html, 'utf-8');
       const relFile = slug ? `${slug}/${fileName}` : fileName;
       compiledPages.push(relFile);
@@ -362,7 +376,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   fs.writeFileSync(path.join(publicDir, 'sw.js'), swCode, 'utf-8');
   log(`📶 [4/4 PWA Service] 1회 방문 오프라인 영구 보존 캐시 구축 완료 (${cacheVersion}, ${precacheUrls.length}개 경로 사전 캐시)`);
 
-  // 5. SEO & Google AdSense 정적 파일 생성 (sitemap.xml, robots.txt, ads.txt)
+  // 5. SEO & Google AdSense 정적 파일 생성 (sitemap.xml, robots.txt, ads.txt, rss.xml, IndexNow 키)
   const sitemapXml = SeoService.generateSitemap(allMasterProtocols, SITE_META.siteUrl);
   const robotsTxt = SeoService.generateRobotsTxt(SITE_META.siteUrl);
   const adsTxt = SeoService.generateAdsTxt();
@@ -370,6 +384,18 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'ads.txt'), adsTxt, 'utf-8');
+
+  for (const lang of allLocales) {
+    const slug = LOCALE_URL_SLUG[lang];
+    const langDir = slug ? path.join(publicDir, slug) : publicDir;
+    const localizedList = allMasterProtocols.map((p) => localesByProtocolId[p.protocolId]?.[lang] || p);
+    const rssXml = SeoService.generateRssFeed(localizedList, lang, SITE_META.siteUrl);
+    fs.writeFileSync(path.join(langDir, 'rss.xml'), rssXml, 'utf-8');
+  }
+
+  if (SEO_CONFIG.indexNowKey && /^[a-zA-Z0-9-]{8,128}$/.test(SEO_CONFIG.indexNowKey)) {
+    fs.writeFileSync(path.join(publicDir, `${SEO_CONFIG.indexNowKey}.txt`), `${SEO_CONFIG.indexNowKey}\n`, 'utf-8');
+  }
 
   // 5-1. Cloudflare Workers Static Assets _headers / _redirects 생성
   const cfHeaders = [
@@ -384,6 +410,14 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '',
     '/manifest.webmanifest',
     '  Content-Type: application/manifest+json; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/rss.xml',
+    '  Content-Type: application/rss+xml; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/*/rss.xml',
+    '  Content-Type: application/rss+xml; charset=utf-8',
     '  Cache-Control: public, max-age=3600',
     '',
   ].join('\n');
@@ -410,7 +444,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   ].join('\n');
   fs.writeFileSync(path.join(publicDir, '_headers'), cfHeaders, 'utf-8');
   fs.writeFileSync(path.join(publicDir, '_redirects'), cfRedirects, 'utf-8');
-  log(`🔍 [5/5 SEO & Edge] sitemap.xml, robots.txt, ads.txt, _headers, _redirects 생성 완료`);
+  log(`🔍 [5/5 SEO & Edge] sitemap.xml, rss.xml(7개국어), IndexNow, robots.txt, ads.txt, _headers, _redirects 생성 완료`);
 
   return {
     totalProtocols: allMasterProtocols.length,

@@ -4,7 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { renderCanonicalProtocolPage } from '../src/render.ts';
-import { renderReferenceSafetySection } from '../src/components/index.ts';
+import { renderReferenceSafetySection, selectRelatedProtocolIds } from '../src/components/index.ts';
+import { ProtocolGeneratorService } from '../src/services/protocol-generator.service.ts';
 import { UI_STRINGS } from '../src/i18n/ui-strings.ts';
 import type { Protocol } from '../src/types/protocol.types.ts';
 
@@ -412,6 +413,41 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     for (const f of fs.readdirSync(localesDir).filter((x) => x.endsWith('.json'))) {
       const txt = fs.readFileSync(path.join(localesDir, f), 'utf-8');
       assert.equal(/[가-힣]/.test(txt), false, `다국어 JSON(${f})에 미번역 한글이 없어야 함`);
+    }
+  });
+
+  test('RelatedProtocols 연관 추천 섹션이 크로스링크·동일분과를 우선 선별하고 전 7개국어 상세 HTML에 무결하게 렌더링되어야 한다', () => {
+    const allProtos = ProtocolGeneratorService.listProtocols().map(
+      (p) => ProtocolGeneratorService.getProtocolById(p.protocolId)!.data
+    );
+    const pr47 = allProtos.find((p) => p.protocolId === 'PR-47')!;
+    const selected = selectRelatedProtocolIds(pr47, allProtos, 4);
+    assert.strictEqual(selected.length, 4, 'PR-47 연관 추천은 정확히 4편이어야 함');
+    assert.strictEqual(new Set(selected).size, 4, '연관 추천 ID에 중복이 없어야 함');
+    assert.equal(selected.includes('PR-47'), false, '자기 자신(PR-47)을 연관 추천에 포함하면 안 됨');
+    assert.ok(
+      selected.some((id) => ['PR-31', 'PR-41', 'PR-44', 'PR-37', 'PR-43', 'PR-27'].includes(id)),
+      `직접 크로스링크된 교범이 상위 선별되어야 함 (실제: ${selected.join(', ')})`
+    );
+
+    const localeDirs = ['', 'en', 'ja', 'es', 'de', 'pt', 'zh-tw'];
+    for (const slug of localeDirs) {
+      const filePath = slug ? path.join(publicDir, slug, 'protocol-47.html') : path.join(publicDir, 'protocol-47.html');
+      const html = fs.readFileSync(filePath, 'utf-8');
+      assert.ok(html.includes('id="related-protocols-section"'), `${slug || 'ko'}/protocol-47에 #related-protocols-section 필수`);
+      assert.ok(html.includes('data-i18n="relatedSectionTitle"'), `${slug || 'ko'}/protocol-47에 relatedSectionTitle 바인딩 필수`);
+
+      const secStart = html.indexOf('id="related-protocols-section"');
+      const secEnd = html.indexOf('</section>', secStart);
+      const secSlice = html.slice(secStart, secEnd);
+      const expectedHrefPrefix = slug ? `href="/${slug}/protocol-` : 'href="/protocol-';
+      const cardLinks = secSlice.match(/<a href="/g) || [];
+      assert.strictEqual(cardLinks.length, 4, `${slug || 'ko'}/protocol-47 연관 추천 카드 링크는 4개여야 함`);
+      assert.ok(secSlice.includes(expectedHrefPrefix), `${slug || 'ko'} 연관 추천 카드 링크는 ${expectedHrefPrefix}XX 형식이어야 함`);
+      assert.equal(/\[[^\]]+\]\([^)]+\)/.test(secSlice), false, `${slug || 'ko'} 연관 추천 요약문에 미변환 마크다운 링크 잔존 금지`);
+      if (slug) {
+        assert.equal(/[가-힣]/.test(secSlice), false, `${slug}/protocol-47 연관 추천 섹션에 한글 잔존 금지`);
+      }
     }
   });
 });

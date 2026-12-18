@@ -64,6 +64,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   ${SeoService.renderHreflangTags(options.basePath, SITE_META.siteUrl)}
+  ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">

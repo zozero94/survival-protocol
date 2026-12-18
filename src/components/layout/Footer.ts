@@ -1,6 +1,6 @@
 import { PROTOCOL_CATEGORIES } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
-import { getLocalizedPath } from '../../i18n/locales.ts';
+import { getLocalizedPath, LOCALE_URL_SLUG } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { renderLanguageRailHtml } from './LanguageSwitcher.ts';
@@ -132,6 +132,9 @@ export function renderFooter(
         <div class="pt-1 flex flex-col gap-1.5 text-[10px]">
           <a href="/sitemap.xml" data-i18n="footerSitemapLink" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center text-neutral-400 hover:text-white underline underline-offset-2">
             ${escapeHtml(ui.footerSitemapLink)}
+          </a>
+          <a href="${escapeHtml(LOCALE_URL_SLUG[locale] ? `/${LOCALE_URL_SLUG[locale]}/rss.xml` : '/rss.xml')}" data-i18n="footerRssLink" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center text-neutral-400 hover:text-white underline underline-offset-2">
+            ${escapeHtml(ui.footerRssLink)}
           </a>
           <a href="/manifest.webmanifest" data-i18n="footerManifestLink" class="min-h-[44px] sm:min-h-0 py-1 sm:py-0 inline-flex items-center text-neutral-400 hover:text-white underline underline-offset-2">
             ${escapeHtml(ui.footerManifestLink)}

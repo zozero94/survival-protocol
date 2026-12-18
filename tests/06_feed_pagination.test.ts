@@ -405,4 +405,31 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     });
     assert.equal(unsafeCardHtml.includes('../evil.webp'), false, '안전하지 않은 iconFileName은 차단하고 폴백 SVG로 전환해야 함');
   });
+
+  test('QuickScenarioHub 6대 위기 상황별 바로가기가 7개국어 인덱스 페이지에 모두 렌더링되고 페이징 카드 개수를 오염시키지 않아야 한다', () => {
+    const scenarioIds = ['quake', 'blackout', 'flood', 'fire', 'water', 'medical'];
+    for (const [locale, slug] of [
+      ['ko', ''],
+      ['en', 'en'],
+      ['ja', 'ja'],
+      ['es', 'es'],
+      ['de', 'de'],
+      ['pt', 'pt'],
+      ['zh-TW', 'zh-tw'],
+    ] as const) {
+      const idxPath = slug ? path.join(publicDir, slug, 'index.html') : indexPath;
+      const html = fs.readFileSync(idxPath, 'utf-8');
+      assert.ok(html.includes('id="quick-scenario-hub"'), `${locale} index에 #quick-scenario-hub 필수`);
+      assert.ok(html.includes('data-i18n="quickHubTitle"'), `${locale} index에 quickHubTitle 바인딩 필수`);
+      for (const sid of scenarioIds) {
+        assert.ok(html.includes(`data-i18n="hubScen_${sid}"`), `${locale} index에 ${sid} 시나리오 필수`);
+      }
+      const prefix = slug ? `/${slug}/protocol-` : '/protocol-';
+      assert.ok(html.includes(`href="${prefix}`), `${locale} QuickScenarioHub 링크는 정식 하위 경로(${prefix}XX)를 사용해야 함`);
+      assert.equal(/href="[^"]*\?cat=/.test(html), false, `${locale} index에 ?cat= 링크 금지`);
+
+      const cardMatches = html.match(/<article\b[^>]*data-protocol-card="/g) || [];
+      assert.equal(cardMatches.length, 47, `${locale} 메인 피드 data-protocol-card 개수가 47개로 유지되어야 함`);
+    }
+  });
 });
