@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-50",
+  "category": "MEDICINE",
+  "title": "Como escapar agachado da fumaça em incêndio predial",
+  "iconFileName": "pr50-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[FUGA DE FUMAÇA EM PRÉDIO: DORSO DA MÃO, PANO ÚMIDO, RASTEJAR BAIXO E ESCADA DE EMERGÊNCIA]",
+  "summary": "Se houver máscara antifumaça certificada (capuz de fuga), lanterna portátil e sinais verdes acesos no piso, vista o capuz vedando bem o pescoço sobre nariz e boca e desça imediatamente pela escada de emergência seguindo as luzes verdes. Sem equipamento e com fumaça escura tomando o corredor sem energia, nunca corra em pé. Teste a porta com o dorso da mão, proteja nariz e boca com pano de algodão úmido, rasteje a um ou dois palmos do chão (30–45 cm) deslizando uma mão na parede, feche as portas ao passar sem trancar e desça pelas escadas. Se a saída estiver bloqueada, mude para [Como vedar frestas na porta em incêndio interno](/protocol-43) e siga junto com [Corte de gás e evacuação após terremoto](/protocol-47) e [Como esperar resgate seguro preso no elevador](/protocol-49).",
+  "timeRequired": "Cerca de 30 segundos para checar a porta e umedecer o pano (2–5 minutos até área externa segura)",
+  "successRate": "94% (com teste do dorso da mão, deslocamento baixo, zero elevador, apoio no corrimão e área a favor do vento limpo)",
+  "difficulty": "Iniciante (Sem ferramentas especiais; apenas algodão, água, calçado firme e guia na parede)",
+  "outputPerHour": "Permite atravessar corredores e escadas abaixo da camada tóxica do teto, evitando asfixia e queimadura respiratória",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Toalha, lenço ou gola grossa de algodão puro",
+      "desc": "Dobre em duas camadas firmes sobre nariz e boca para barrar fuligem quente; prefira algodão natural em vez de tecidos sintéticos que derretem no calor."
+    },
+    {
+      "id": "mat-02",
+      "name": "Um pouco de água limpa para molhar o pano",
+      "desc": "Torça bem para ficar úmido sem pingar, resfriando o ar respirado sem dificultar a passagem da respiração."
+    },
+    {
+      "id": "mat-03",
+      "name": "Calçado firme e celular para acionar resgate",
+      "desc": "Protege os pés contra vidro e piso quente e permite ligar ao 193/112 assim que chegar a uma praça aberta e segura."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mãos livres (deixe bolsas e pertences para trás)",
+      "desc": "Deixe as duas mãos soltas para testar calor com o dorso, tatear a parede no escuro e segurar firme o corrimão."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Passo 1: Teste a porta com o dorso da mão e cubra nariz e boca com algodão úmido",
+      "description": "1. **Encoste levemente o dorso da mão na parte alta da porta e na maçaneta**: Evite queimaduras na palma testando **por menos de 1 segundo** se existe calor intenso.\n2. **Se estiver quente ou sair fumaça preta nas frestas, jamais abra**: Abrir alimenta o fogo com oxigênio; passe direto para [Como vedar frestas na porta em incêndio interno](/protocol-43).\n3. **Se estiver fria, dobre um pano de algodão úmido e torcido em duas camadas no rosto**: **Torça o excesso de água** para conter cinzas quentes; sem água, use algodão seco sem travar o fôlego.",
+      "actionNote": "> Se a porta parecer apenas morna, posso abrir uma fresta para olhar? Nunca! Gases superaquecidos atrás da porta irrompem no rosto assim que o ar fresco entra. Se sentir calor claro ou cheiro forte de fumaça preta, desista dessa saída, tranque a porta e vede as frestas por dentro.",
+      "svgFileName": "pr50-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // DORSO E PANO ÚMIDO",
+        "1. Teste porta e maçaneta com dorso",
+        "2. Quente ou fumaça: não abra",
+        "3. Algodão úmido duplo no rosto",
+        "[CHAVE] Evite queimadura e cinza"
+      ],
+      "deepDive": {
+        "badge": "DOOR HEAT CHECK & WET CLOTH",
+        "title": "Teste térmico pelo dorso da mão e limites do pano úmido",
+        "text": "A palma queima e fecha por reflexo ao tocar metal quente; teste sempre **no alto com o dorso da mão**. O algodão úmido reduz calor e fuligem grossa, porém **não filtra monóxido de carbono**: use-o apenas para saída rápida, diferente de uma [Máscara improvisada de carvão ativado](/protocol-15).",
+        "fieldSpecs": [
+          {
+            "name": "Teste com o dorso da mão em porta fechada segurando toalha úmida no rosto",
+            "scientificName": "Adult Testing Closed Apartment Door Heat With Back Of Hand While Holding Damp Cotton Towel Over Face",
+            "categoryTag": "Teste térmico / Pano úmido",
+            "imageFileName": "id-smoke-door-backhand-wet-cloth.jpg",
+            "hudCode": "FIG. MEDICINE-50A // MACRO OPTIC",
+            "hudStatus": "BACK-OF-HAND CHECK · DAMP CLOTH SEAL",
+            "traits": [
+              {
+                "label": "Dorso da mão",
+                "value": "Toque **no alto da porta e maçaneta** com o dorso por menos de 1 segundo."
+              },
+              {
+                "label": "Sinal de parada",
+                "value": "Calor ou **fumaça escura nas frestas**: mantenha fechada e vede o cômodo."
+              },
+              {
+                "label": "Pano úmido",
+                "value": "Segure **algodão bem torcido em duas camadas** vedando nariz e boca."
+              }
+            ],
+            "fieldUse": "Evita labaredas ao abrir portas e inalação de cinzas quentes nos primeiros 10 segundos"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Checagem com o dorso, frestas de fumaça e proteção com algodão úmido",
+        "Use o dorso da mão no alto da porta e na maçaneta para verificar calor sem queimar a palma",
+        "Detalhe: se houver fumaça preta densa ou calor forte na fresta, mantenha fechada e abrigue-se dentro",
+        "Pressione toalha de algodão úmida torcida em duas camadas sobre nariz e boca para conter cinzas quentes",
+        "[CHAVE] Nunca abra porta quente; o pano não filtra monóxido de carbono, fique baixo e saia depressa"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Passo 2: Rasteje a um ou dois palmos do chão deslizando uma mão na parede",
+      "description": "1. **Mantenha nariz e boca a um ou dois palmos do piso (30–45 cm) abaixo da fumaça**: Gases tóxicos quentes sobem ao teto primeiro; **avance baixo abaixo dos joelhos**.\n2. **Mantenha uma mão deslizando firme na parede contando batentes de porta**: Na escuridão da queda de luz e fumaça, **não perca contato com a parede** rumo à escada.\n3. **Feche atrás de você cada porta atravessada sem trancar**: Isso atrasa a entrada de oxigênio e a propagação do fogo ao **encostar todas as portas ao sair**.",
+      "actionNote": "> Por que não ir curvado na altura da cintura para correr mais? Já na cintura a fumaça concentra gás tóxico e arde os olhos a ponto de derrubar alguém em poucos passos. Rastejar parece lento, mas respirar a faixa mais limpa junto ao chão é o jeito mais seguro de chegar vivo à escada.",
+      "svgFileName": "pr50-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // RASTEJAR E PAREDE",
+        "1. Avance a 30-45 cm do chão",
+        "2. Uma mão fixa guiando na parede",
+        "3. Feche portas atrás sem trancar",
+        "[CHAVE] Fumaça enche o teto primeiro"
+      ],
+      "deepDive": {
+        "badge": "FLOOR AIR LAYER & WALL GUIDE",
+        "title": "Camadas térmicas de fumaça e navegação sem visibilidade",
+        "text": "A fumaça quente ocupa **o teto e desce aos poucos**, deixando temporariamente ar menos tóxico **a 30–45 cm do piso**. Sem visão perde-se o rumo rapidamente; **manter uma mão sempre na parede** contando portas impede andar em círculos.",
+        "fieldSpecs": [
+          {
+            "name": "Deslocamento baixo no corredor escuro cheio de fumaça com uma mão na parede",
+            "scientificName": "Adult Low-Crawling Along Smokefilled Dark Corridor Floor Sliding Hand On Lower Wall",
+            "categoryTag": "Ar baixo / Guia de parede",
+            "imageFileName": "id-smoke-floor-crawl-wall-hand-guide.jpg",
+            "hudCode": "FIG. MEDICINE-50B // MACRO OPTIC",
+            "hudStatus": "LOW CRAWL · WALL CONTACT MAINTAINED",
+            "traits": [
+              {
+                "label": "Altura baixa",
+                "value": "Fique **abaixo dos joelhos (30–45 cm)** na camada mais fria e limpa de ar."
+              },
+              {
+                "label": "Mão na parede",
+                "value": "Deslize **uma mão constante na parede** contando portas para não se perder."
+              },
+              {
+                "label": "Fechar portas",
+                "value": "Encoste cada **porta atrás (sem chave)** para atrasar fogo e fumaça."
+              }
+            ],
+            "fieldUse": "Chegar à escada consciente sem perder o rumo em corredores escuros"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Deslocamento baixo na faixa de ar, mão na parede e portas fechadas",
+        "A fumaça tóxica acumula primeiro no teto; rasteje mantendo nariz e boca na faixa limpa próxima ao chão",
+        "Deslize uma mão sem parar pela parede inferior passando pelos batentes para manter o rumo no escuro",
+        "Feche sem trancar as portas por onde passar para reduzir oxigênio às chamas e retardar o avanço da fumaça",
+        "[CHAVE] Até na cintura há gás tóxico denso; permaneça perto do chão durante todo o trajeto até a escada"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Passo 3: Evite elevadores e desça pela escada segurando firme o corrimão",
+      "description": "1. **Jamais use elevadores em incêndio ou apagão; vá sempre para a escada de emergência**: O poço vira chaminé de fumaça e a cabine para entre andares ([Como esperar resgate seguro preso no elevador](/protocol-49)); prefira sempre **escadas**.\n2. **Teste a porta da escada com o dorso e recue se subir fumaça escura**: Se subir fumaça densa dos andares de baixo, retorne a um quarto com janela e aplique [Como vedar frestas na porta em incêndio interno](/protocol-43) ou veja se o terraço está destrancado.\n3. **Segure o corrimão ou parede interna com as duas mãos descendo com o calcanhar**: Evite quedas no escuro **sentindo cada degrau com calma**.",
+      "actionNote": "> E se ao abrir a porta da escada subir fumaça preta? Posso prender o fôlego e descer correndo? Extremamente perigoso! A fumaça sobe mais depressa do que se desce; entrar nela causa queda e asfixia em segundos. Feche a porta, recue para um cômodo longe do fogo, vede as frestas e ligue 193/112.",
+      "svgFileName": "pr50-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // SEM ELEVADOR + ESCADA",
+        "1. Jamais use elevador na fumaça",
+        "2. Fumaça de baixo: recue e vede",
+        "3. Segure corrimão e desça devagar",
+        "[CHAVE] Escada escura exige apoio"
+      ],
+      "deepDive": {
+        "badge": "STAIRWELL DESCENT & NO ELEVATOR",
+        "title": "Efeito chaminé nos elevadores e decisão de recuo diante da fumaça",
+        "text": "Nos incêndios o **poço do elevador funciona como chaminé vertical** de gases mortais. Escolha **escadas de concreto fechadas**, teste a porta com o dorso, **recue se subir fumaça densa** e desça firmemente apoiado no corrimão com ambas as mãos.",
+        "fieldSpecs": [
+          {
+            "name": "Descida baixa segurando o corrimão metálico com as duas mãos na escada escura",
+            "scientificName": "Adult Crouching Low Holding Steel Handrail Carefully Descending Dim Concrete Fire Stairs",
+            "categoryTag": "Sem elevador / Corrimão",
+            "imageFileName": "id-smoke-fire-stairs-down-or-retreat.jpg",
+            "hudCode": "FIG. MEDICINE-50C // MACRO OPTIC",
+            "hudStatus": "STAIRWELL ONLY · HANDRAIL GRIP",
+            "traits": [
+              {
+                "label": "Sem elevador",
+                "value": "Evite elevadores pelo **risco de chaminé de fumaça e parada na falta de luz**."
+              },
+              {
+                "label": "Recuo seguro",
+                "value": "Cheque a porta e **recue para vedar o quarto se subir fumaça preta**."
+              },
+              {
+                "label": "Apoio nos pés",
+                "value": "Segure **corrimão ou parede com ambas as mãos**, apoiando primeiro o calcanhar."
+              }
+            ],
+            "fieldUse": "Impede quedas na escada escura e asfixia vertical até chegar à rua"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Proibido elevador, checagem da escada e descida firme no corrimão",
+        "Nunca entre em elevadores em incêndios ou apagões — o poço concentra fumaça tóxica e trava cabines",
+        "Detalhe: teste a porta da escada com o dorso e recue ao abrigo se subir fumaça preta de andares inferiores",
+        "Agachado e segurando o corrimão com as duas mãos, desça degrau a degrau com o calcanhar no escuro",
+        "[CHAVE] Jamais force passagem por fumaça ascendente densa; mantenha portas fechadas e apoio firme no corrimão"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Passo 4: Afaste-se contra o vento lá fora, enxágue a fuligem e busque socorro",
+      "description": "1. **Procure área aberta contra o vento a mais de uma altura do prédio**: Escape de cacos de vidro caindo e da **coluna de fumaça** seguindo para o lado oposto ao vento.\n2. **Se pegar fogo na roupa, não corra: pare, deite, cubra o rosto e role**: Correr espalha o fogo; **abaixe-se, proteja a face com as mãos e role de lado** para abafar as chamas.\n3. **No ar limpo enxágue e cuspa a fuligem da boca com água limpa e ligue 193/112**: Não engula a água; com **tosse, rouquidão ou fuligem no nariz** procure atendimento imediato.",
+      "actionNote": "> Já fora do prédio, voz rouca ou garganta irritada pode esperar em casa com água? Não! Gases quentes incham a garganta horas depois mesmo sem queimadura externa visível. Qualquer fuligem nasal, rouquidão ou tosse constante exige avaliação médica urgente.",
+      "svgFileName": "pr50-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // CONTRA VENTO E ENXÁGUE",
+        "1. Afaste altura do prédio do vento",
+        "2. Roupa em chamas: cubra rosto, role",
+        "3. Enxágue fuligem e chame resgate",
+        "[CHAVE] Rouquidão exige pronto-socorro"
+      ],
+      "deepDive": {
+        "badge": "UPWIND EVACUATION & AIRWAY CHECK",
+        "title": "Distância segura da fachada e triagem tardia de vias aéreas",
+        "text": "A porta do prédio sofre queda de vidro e acesso de bombeiros. Fique **pelo menos uma altura do prédio contra o vento**, apague roupa queimando **rolando**, lave fuligem e **enxágue a boca cuspindo a água** para prevenir infecções e detectar edema tardio.",
+        "fieldSpecs": [
+          {
+            "name": "Sobrevivente seguro contra o vento enxaguando fuligem e chamando socorro",
+            "scientificName": "Survivor Safely Upwind In Wide Open Plaza Far From Smoking Building Rinsing Mouth With Water",
+            "categoryTag": "Contra o vento / Vias aéreas",
+            "imageFileName": "id-smoke-outdoor-upwind-rinse-119.jpg",
+            "hudCode": "FIG. MEDICINE-50D // MACRO OPTIC",
+            "hudStatus": "UPWIND CLEAR AIR · RINSE & ALERT 193",
+            "traits": [
+              {
+                "label": "Contra o vento",
+                "value": "Fique **uma altura do prédio contra o vento**, longe de vidros e fumaça."
+              },
+              {
+                "label": "Chamas",
+                "value": "Nunca corra: **pare, deite, cubra o rosto e role** até apagar."
+              },
+              {
+                "label": "Socorro",
+                "value": "Enxágue e cuspa a fuligem; **rouquidão ou fuligem nasal** pedem atendimento."
+              }
+            ],
+            "fieldUse": "Evita fumaça secundária, ferimento por vidro, infecção e inchaço respiratório tardio"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Praça contra o vento, parar-deitar-rolar e enxágue com socorro",
+        "Mantenha ao menos uma altura do prédio contra o vento para fugir de vidros caindo e colunas de fumaça",
+        "Detalhe: se a roupa pegar fogo, não corra; deite cobrindo o rosto e role para abafar as chamas",
+        "Em ar limpo enxágue a fuligem da boca cuspindo sem engolir e avise o 193/112 diante de tosse ou rouquidão",
+        "[CHAVE] Nunca volte para buscar objetos e faça avaliação médica mesmo se os sintomas parecerem leves"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Correr de pé na fumaça, usar elevador, voltar por pertences ou pular da janela",
+    "description": "A maioria das mortes em incêndios prediais vem da inalação de fumaça tóxica em pé em poucos segundos, e não das chamas diretas. Um pano úmido não segura monóxido de carbono — nunca atravesse fumaça espessa erguido. Elevadores viram chaminés mortais, voltar por objetos arrisca desabamento e pular de andares altos é fatal. Siga também [Corte de gás e evacuação após terremoto](/protocol-47) e [Como vedar frestas na porta em incêndio interno](/protocol-43), e após sair lave pele e boca com água limpa para evitar infecção secundária e complicações respiratórias.",
+    "consequence": "Desmaio e asfixia em segundos, sufocamento no poço do elevador, desabamento ao reentrar ou queda letal."
+  },
+  "faqs": [
+    {
+      "question": "Se o corredor e a escada para baixo estão cheios de fumaça, devo subir para a cobertura?",
+      "causeDiagnostic": "Fumaça subindo de andares baixos bloqueou totalmente a descida.",
+      "resolution": "Muitas portas de terraço ficam trancadas e subir sem certeza pode prender você no topo. Só suba baixo se **souber que o acesso abre livremente** e o ar superior for leve; senão entre em um quarto com janela longe do fogo, vede conforme [Como vedar frestas na porta em incêndio interno](/protocol-43) e chame o 193/112."
+    },
+    {
+      "question": "Se não houver água no corredor, cobrir o rosto com algodão seco ajuda?",
+      "causeDiagnostic": "Falta de abastecimento ou garrafas impede molhar o pano.",
+      "resolution": "Sim, uma **toalha ou camisa seca de algodão puro dobrada em duas camadas** reduz temporariamente cinza e partículas quentes. Evite tecidos sintéticos que derretem na pele e lembre que não barra gás tóxico: fique **a 30–45 cm do chão** e saia rápido."
+    },
+    {
+      "question": "Apontar a lanterna do celular reto à frente melhora a visão na fumaça?",
+      "causeDiagnostic": "Partículas densas refletem a luz frontal criando uma parede branca ofuscante.",
+      "resolution": "Na altura dos olhos **atrapalha ainda mais**. Aponte a luz **baixa e inclinada ao piso** para ver degraus e faixas verdes, confiando principalmente em **uma mão na parede**."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema em 4 etapas: dorso na porta, rastejar baixo, escada segura e área contra o vento",
+    "badge": "TARGET OUTCOME // Evacuação sem ferramentas sob fumaça predial em postura baixa",
+    "description": "Método urbano em quatro passos: testar portas com o dorso e cobrir rosto com algodão úmido, rastejar junto ao chão seguindo a parede e fechando portas, evitar elevadores descendo pelo corrimão e afastar-se contra o vento enxaguando fuligem antes da avaliação médica.",
+    "svgFileName": "pr50-outcome.svg",
+    "svgLabels": [
+      "PR-50 FINAL // FUGA DE FUMAÇA 4 ETAPAS",
+      "ETAPA 01: DORSO E PANO",
+      "Calor · algodão úmido",
+      "ETAPA 02: RASTEJAR",
+      "Faixa chão · mão parede",
+      "ETAPA 03: ESCADAS",
+      "Sem elevador · corrimão",
+      "ETAPA 04: CONTRA VENTO",
+      "Ar limpo · enxágue",
+      "[PRINCÍPIO] Calor, chão, escada e vento evitam asfixia"
+    ],
+    "imageFileName": "pr50-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-50 OUTCOME // Checagem térmica, rastejar baixo, escada de emergência e área contra o vento",
+      "ETAPA 01: Dorso e algodão úmido — Teste a porta alta com o dorso e use duas camadas úmidas no rosto",
+      "ETAPA 02: Rastejar e parede — Fique a 30–45 cm do chão, mão na parede e portas fechadas sem trancar",
+      "ETAPA 03: Sem elevador e escada — Evite poço de elevador, cheque fumaça e desça segurando o corrimão",
+      "ETAPA 04: Contra o vento e socorro — Afaste uma altura do prédio, role se houver fogo, enxágue e peça socorro",
+      "[PRINCÍPIO] Aproveitar que a fumaça sobe ao teto com postura baixa, portas fechadas e escadas reduz muito o risco fatal"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Na maioria dos incêndios a morte vem de poucas respiradas em pé na fumaça tóxica — não das chamas! Escape em 4 passos!",
+    "body": "Se tiver capuz antifumaça, coloque e siga as luzes verdes pela escada! Sem equipamento: primeiro, teste a porta com o dorso da mão — nunca com a palma! Quente? Feche e vede! Segundo, cubra nariz e boca com algodão úmido bem torcido, rasteje a dois palmos do chão tocando a parede e feche portas sem trancar. Terceiro, nada de elevador: desça a escada firme no corrimão. Quarto, vá contra o vento uma altura do prédio, enxágue a fuligem sem engolir e procure socorro se houver rouquidão!"
+  },
+  "createdAt": "2026-12-19T00:00:00.000Z",
+  "updatedAt": "2026-12-19T00:07:51.737Z",
+  "contentHash": "6645f89b3c50dc3a"
+}

@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-50",
+  "category": "MEDICINE",
+  "title": "Cómo escapar agachado del humo en un incendio",
+  "iconFileName": "pr50-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[ESCAPE DE HUMO EN EDIFICIO: DORSO DE MANO, TELA HÚMEDA, GATEO BAJO Y ESCALERA DE EMERGENCIA]",
+  "summary": "Si hay capucha antihumo homologada, linterna portátil y luces verdes de evacuación en el suelo, colóquese la capucha sellando bien el cuello sobre nariz y boca y baje por la escalera de emergencia siguiendo las señales verdes. Cuando no tenga equipo y el humo negro invada un pasillo a oscuras, nunca corra de pie. Compruebe la puerta con el dorso de la mano, cubra nariz y boca con tela de algodón húmeda, gatee a uno o dos palmos del suelo (30–45 cm) deslizando una mano por la pared, cierre las puertas detrás sin echar llave y baje por las escaleras. Si las salidas están bloqueadas, cambie a [Cómo sellar rendijas ante incendio interior y esperar rescate](/protocol-43) y complemente con [Corte de gas y evacuación tras un sismo](/protocol-47) y [Cómo esperar rescate seguro en un ascensor detenido](/protocol-49).",
+  "timeRequired": "Unos 30 segundos para revisar la puerta y humedecer la tela (2–5 minutos hasta salir a zona abierta)",
+  "successRate": "94% (con prueba del dorso de mano, gateo bajo, cero ascensores, descenso sujeto al pasamanos y refugio a barlovento)",
+  "difficulty": "Principiante (Sin herramientas; basta tela de algodón, agua, calzado firme y contacto con la pared)",
+  "outputPerHour": "Permite cruzar pasillos y escaleras bajo la capa tóxica del techo evitando asfixia y quemaduras de vías respiratorias",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Toalla, pañuelo o cuello grueso de algodón puro",
+      "desc": "Pliéguelo al menos en dos capas sobre nariz y boca para filtrar ceniza caliente; prefiera algodón natural frente a telas sintéticas que se derriten."
+    },
+    {
+      "id": "mat-02",
+      "name": "Un poco de agua limpia para humedecer la tela",
+      "desc": "Escúrrala bien para que esté húmeda sin gotear, enfriando el aire inhalado sin dificultar la respiración."
+    },
+    {
+      "id": "mat-03",
+      "name": "Calzado resistente y teléfono para emergencias",
+      "desc": "Protege los pies de vidrios y restos calientes y permite avisar al 112/911 al alcanzar un espacio abierto seguro."
+    },
+    {
+      "id": "mat-04",
+      "name": "Manos libres (deje bolsos y pertenencias atrás)",
+      "desc": "Mantenga ambas manos libres para comprobar puertas con el dorso, seguir la pared a oscuras y sujetar firme el pasamanos."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Paso 1: Compruebe la puerta con el dorso de la mano y cubra nariz y boca con algodón húmedo",
+      "description": "1. **Toque suavemente la parte alta de la puerta y la manilla metálica con el dorso de la mano**: Evite quemaduras en la palma revisando **menos de 1 segundo con los nudillos** si hay calor intenso.\n2. **Si la puerta arde o sale humo negro por las rendijas, no la abra nunca**: Abrir aporta oxígeno al fuego; pase de inmediato a [Cómo sellar rendijas ante incendio interior y esperar rescate](/protocol-43).\n3. **Si está fría, pliegue una toalla de algodón húmeda y escurrida en dos capas sobre nariz y boca**: **Escurra el exceso de agua** para frenar ceniza caliente; si está seca, úsela firme sin impedir respirar.",
+      "actionNote": "> Si la puerta está apenas tibia, ¿puedo entreabrirla un segundo para mirar? ¡Nunca! Los gases recalentados del pasillo estallan hacia su cara en cuanto entra oxígeno fresco. Si nota calor claro o humo espeso por el marco, detenga la salida, cierre con pestillo y selle desde dentro.",
+      "svgFileName": "pr50-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // DORSO Y TELA HÚMEDA",
+        "1. Revise puerta alta con nudillos",
+        "2. Caliente o con humo: no abrir",
+        "3. Algodón húmedo doble en el rostro",
+        "[CLAVE] Evite quemaduras y ceniza"
+      ],
+      "deepDive": {
+        "badge": "DOOR HEAT CHECK & WET CLOTH",
+        "title": "Prueba térmica con el dorso y límites reales de la tela húmeda",
+        "text": "Si la palma toca metal hirviendo se cierra por reflejo y quema gravemente; use siempre **el dorso de la mano en la parte superior**. Una tela de algodón húmeda reduce calor y hollín grueso, pero **no filtra el monóxido de carbono**: úsela solo para evacuar rápido y no para cruzar humo denso como si fuera una [Máscara filtrante de carbón activado](/protocol-15).",
+        "fieldSpecs": [
+          {
+            "name": "Prueba con el dorso de la mano en puerta cerrada sosteniendo tela húmeda sobre el rostro",
+            "scientificName": "Adult Testing Closed Apartment Door Heat With Back Of Hand While Holding Damp Cotton Towel Over Face",
+            "categoryTag": "Control térmico / Tela húmeda",
+            "imageFileName": "id-smoke-door-backhand-wet-cloth.jpg",
+            "hudCode": "FIG. MEDICINE-50A // MACRO OPTIC",
+            "hudStatus": "BACK-OF-HAND CHECK · DAMP CLOTH SEAL",
+            "traits": [
+              {
+                "label": "Dorso",
+                "value": "Acerque el **dorso de la mano** a la parte alta de la puerta y manilla menos de 1 segundo."
+              },
+              {
+                "label": "Alerta humo",
+                "value": "Si está caliente o **filtra humo negro**, manténgala cerrada y selle el cuarto."
+              },
+              {
+                "label": "Tela húmeda",
+                "value": "Sujete **algodón escurrido en dos capas** ajustado sobre nariz y boca."
+              }
+            ],
+            "fieldUse": "Evitar fogonazos al abrir puertas y quemaduras iniciales por humo caliente"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Comprobación con el dorso, revisión de humo y protección con algodón húmedo",
+        "Toque suavemente la parte alta de la puerta y la manilla con el dorso de la mano sin arriesgar la palma",
+        "Detalle: si sale humo negro espeso o calor fuerte por la rendija, mantenga la puerta cerrada y resguárdese",
+        "Aplique una toalla de algodón húmeda escurrida en dos capas sobre nariz y boca para filtrar ceniza caliente",
+        "[CLAVE] Nunca abra una puerta caliente; la tela no detiene el monóxido de carbono, manténgase bajo y salga rápido"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Paso 2: Gatee a uno o dos palmos del suelo deslizando una mano por la pared",
+      "description": "1. **Mantenga nariz y boca a uno o dos palmos del suelo (30–45 cm) bajo la capa de humo**: Los gases calientes suben al techo primero; **avance agachado o a gatas bajo las rodillas**.\n2. **Deslice una mano siempre pegada a la pared contando marcos de puertas**: En la oscuridad por corte eléctrico y humo, **no se suelte del muro** para avanzar recto hacia la escalera.\n3. **Cierre las puertas que deje atrás sin echar llave**: Frena el paso de oxígeno y retrasa la expansión del fuego al **cerrar cada puerta tras cruzar**.",
+      "actionNote": "> ¿Por qué no caminar agachado de cintura para salir más rápido? A altura de la cintura ya hay gases tóxicos e irritantes capaces de desorientar o desmayar en pocos pasos. Gatear parece lento, pero respirar la franja más fría junto al suelo multiplica sus posibilidades de llegar consciente a la escalera.",
+      "svgFileName": "pr50-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // GATEO BAJO Y PARED",
+        "1. Avance bajo a 30-45 cm del suelo",
+        "2. Una mano fija guiando por la pared",
+        "3. Cierre puertas atrás sin llave",
+        "[CLAVE] El humo sube primero al techo"
+      ],
+      "deepDive": {
+        "badge": "FLOOR AIR LAYER & WALL GUIDE",
+        "title": "Estratificación térmica del humo y orientación sin visibilidad",
+        "text": "El humo caliente se acumula desde **el techo hacia abajo**, dejando temporalmente aire algo más limpio **a uno o dos palmos (30–45 cm) del piso**. Sin visión se pierde el sentido del rumbo al instante; **mantener contacto constante con la pared** contando marcos evita caminar en círculos.",
+        "fieldSpecs": [
+          {
+            "name": "Gateo pegado al suelo bajo humo de techo guiando una mano por la pared",
+            "scientificName": "Adult Low-Crawling Along Smokefilled Dark Corridor Floor Sliding Hand On Lower Wall",
+            "categoryTag": "Aire bajo / Guía mural",
+            "imageFileName": "id-smoke-floor-crawl-wall-hand-guide.jpg",
+            "hudCode": "FIG. MEDICINE-50B // MACRO OPTIC",
+            "hudStatus": "LOW CRAWL · WALL CONTACT MAINTAINED",
+            "traits": [
+              {
+                "label": "Altura baja",
+                "value": "Permanezca **por debajo de las rodillas (30–45 cm)** en la franja de aire más fresco."
+              },
+              {
+                "label": "Pared guía",
+                "value": "Mantenga **una mano pegada a la pared** contando puertas sin desviarse."
+              },
+              {
+                "label": "Cerrar paso",
+                "value": "Deje cada **puerta cerrada (sin llave)** atrás para frenar aire y humo."
+              }
+            ],
+            "fieldUse": "Alcanzar la escalera sin desmayarse ni perder el rumbo en pasillos a oscuras"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Gateo en capa baja de aire, mano guía en pared y cierre de puertas",
+        "El humo tóxico llena primero el techo; gatee muy bajo manteniendo nariz y boca en la capa limpia del suelo",
+        "Deslice una mano continua sobre la pared inferior contando marcos para no desorientarse en la oscuridad",
+        "Cierre detrás las puertas de cuartos y pasillos sin llave para frenar la entrada de oxígeno y avance del humo",
+        "[CLAVE] Incluso a media altura abunda el gas tóxico; conserve la postura pegada al suelo hasta la escalera"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Paso 3: Evite ascensores y baje por la escalera sujeto al pasamanos",
+      "description": "1. **Jamás use ascensores en incendio o apagón; busque siempre la escalera de emergencia**: El hueco aspira humo como chimenea y bloquea la cabina ([Cómo esperar rescate seguro en un ascensor detenido](/protocol-49)); use solo **escaleras**.\n2. **Pruebe la puerta de la escalera con el dorso y retroceda si sube humo negro**: Si asciende humo denso desde abajo, regrese a un cuarto con ventana y aplique [Cómo sellar rendijas ante incendio interior y esperar rescate](/protocol-43) o evalúe azotea abierta.\n3. **Sujete el pasamanos o muro interior con ambas manos bajando con el talón primero**: Evite caídas en escalones oscuros **tanteando cada peldaño despacio**.",
+      "actionNote": "> Si abre la puerta de la escalera y sube humo espeso, ¿debo aguantar la respiración y bajar corriendo? ¡No! El humo caliente sube más rápido de lo que usted puede bajar; internarse provoca tropiezos y asfixia en segundos. Cierre la puerta, vuelva a un cuarto opuesto al incendio, selle rendijas y llame al 112/911.",
+      "svgFileName": "pr50-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // NO ASCENSOR + ESCALERA",
+        "1. Jamás tome ascensores en humo",
+        "2. Humo desde abajo: vuelva y selle",
+        "3. Sujete baranda y baje con talón",
+        "[CLAVE] Escalera oscura exige control"
+      ],
+      "deepDive": {
+        "badge": "STAIRWELL DESCENT & NO ELEVATOR",
+        "title": "Riesgo chimenea en ascensores y retirada ante reflujo de humo",
+        "text": "En incendios los **huecos de ascensor actúan como chimeneas verticales** cargadas de gases mortales. Elija siempre **escaleras cerradas de hormigón**, pruebe la puerta con el dorso, **retrocédase si sube humo espeso** y baje sujetando firme la baranda con ambas manos.",
+        "fieldSpecs": [
+          {
+            "name": "Descenso agachado sujetando ambos lados del pasamanos en escalera con humo",
+            "scientificName": "Adult Crouching Low Holding Steel Handrail Carefully Descending Dim Concrete Fire Stairs",
+            "categoryTag": "Sin ascensor / Pasamanos",
+            "imageFileName": "id-smoke-fire-stairs-down-or-retreat.jpg",
+            "hudCode": "FIG. MEDICINE-50C // MACRO OPTIC",
+            "hudStatus": "STAIRWELL ONLY · HANDRAIL GRIP",
+            "traits": [
+              {
+                "label": "Sin ascensor",
+                "value": "Descarte ascensores por **riesgo de chimenea de humo y parada entre pisos**."
+              },
+              {
+                "label": "Retirada",
+                "value": "Revise la puerta con el dorso y **vuelva a aislarse si sube humo negro**."
+              },
+              {
+                "label": "Apoyo firme",
+                "value": "Sujete **baranda o muro con ambas manos**, pisando primero con el talón."
+              }
+            ],
+            "fieldUse": "Evitar caídas en escalones oscuros y asfixia vertical hasta alcanzar la calle"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Prohibido ascensor, revisión de humo en escalera y descenso con pasamanos",
+        "Nunca use ascensores en incendio o apagón porque el hueco concentra humo mortal y puede detenerse",
+        "Detalle: compruebe la puerta de escalera con el dorso y retroceda si asciende humo espeso desde abajo",
+        "Agachado y con ambas manos en el pasamanos, baje peldaño a peldaño apoyando primero el talón en la penumbra",
+        "[CLAVE] Nunca atraviese humo ascendente espeso; proteja con puerta cortafuegos y mantenga agarre seguro"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Paso 4: Aléjese a barlovento afuera, enjuague hollín y pida atención médica",
+      "description": "1. **Salga a una plaza abierta a barlovento a más de la altura del edificio**: Aléjese de cristales que caen y del **penacho de humo** caminando en contra del viento.\n2. **Si arde su ropa, no corra: tírese al suelo, cubra la cara y ruede**: Correr aviva las llamas; **deténgase, échese, proteja el rostro y ruede** para ahogar el fuego.\n3. **Al aire libre enjuague y escupa el hollín bucal con agua limpia y llame al 112/911**: No trague esa agua; ante **tos, voz ronca u hollín nasal** acuda urgente por riesgo de quemadura aérea.",
+      "actionNote": "> Si ya estoy afuera con la voz algo ronca o la garganta seca, ¿basta con descansar en casa? ¡No se confíe! El gas caliente inflama la tráquea horas después incluso sin quemaduras externas visibles. Ante cualquier hollín nasal, ronquera o tos persistente solicite evaluación médica de inmediato.",
+      "svgFileName": "pr50-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // BARLOVENTO Y ENJUAGUE",
+        "1. Aléjese altura de edificio contra viento",
+        "2. Ropa en llamas: cubra cara y ruede",
+        "3. Enjuague hollín y pida atención",
+        "[CLAVE] Ronquera o hollín: urgencias"
+      ],
+      "deepDive": {
+        "badge": "UPWIND EVACUATION & AIRWAY CHECK",
+        "title": "Distancia segura frente a fachadas y detección tardía de lesión aérea",
+        "text": "Justo frente a la salida caen vidrios y llegan camiones de bomberos. Apártese **al menos la altura del edificio contra el viento**, apague ropa encendida **rodando**, lave hollín externo y **enjuague la boca escupiendo el agua** para reducir infecciones y descartar edema laríngeo tardío.",
+        "fieldSpecs": [
+          {
+            "name": "Superviviente en plaza abierta contra el viento enjuagando hollín y llamando emergencias",
+            "scientificName": "Survivor Safely Upwind In Wide Open Plaza Far From Smoking Building Rinsing Mouth With Water",
+            "categoryTag": "Barlovento / Revisión aérea",
+            "imageFileName": "id-smoke-outdoor-upwind-rinse-119.jpg",
+            "hudCode": "FIG. MEDICINE-50D // MACRO OPTIC",
+            "hudStatus": "UPWIND CLEAR AIR · RINSE & ALERT 112",
+            "traits": [
+              {
+                "label": "Barlovento",
+                "value": "Aléjese **una altura completa de edificio contra el viento** lejos de cristales y humo."
+              },
+              {
+                "label": "Fuego en ropa",
+                "value": "No corra: **deténgase, échese, cubra la cara con las manos y ruede**."
+              },
+              {
+                "label": "Triaje médico",
+                "value": "Enjuague y escupa hollín; **ronquera u hollín nasal** exigen revisión urgente."
+              }
+            ],
+            "fieldUse": "Evitar humo secundario, heridas por vidrio, infección y edema respiratorio tardío"
+          }
+        ]
+      },
+      "imageFileName": "pr50-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Zona segura a barlovento, rodar si arde ropa y enjuague con aviso médico",
+        "Aléjese al menos la altura del edificio contra el viento para evitar cristales que caen y columnas de humo",
+        "Detalle: si su ropa prende fuego, no corra; échese al suelo cubriendo la cara y ruede para sofocarlo",
+        "En aire limpio enjuague la boca escupiendo hollín sin tragar y avise al 112/911 si hay tos o ronquera",
+        "[CLAVE] Jamás vuelva a entrar por pertenencias y solicite chequeo médico aunque el malestar parezca leve"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Correr de pie en el humo, usar ascensores, volver por objetos o saltar por ventanas",
+    "description": "La mayoría de las muertes en incendios ocurren por inhalar humo tóxico de pie y perder el conocimiento en segundos, no por las llamas directas. Un trapo húmedo no detiene el monóxido de carbono: nunca cruce humo espeso erguido. Usar ascensores atrapa en una chimenea mortal, regresar por pertenencias expone a derrumbes y saltar desde pisos altos causa trauma letal. Aplique también [Corte de gas y evacuación tras un sismo](/protocol-47) y [Cómo sellar rendijas ante incendio interior y esperar rescate](/protocol-43), y tras salir lave piel y boca con agua limpia para evitar infecciones secundarias y quemaduras de vías respiratorias.",
+    "consequence": "Desmayo y asfixia letal en segundos, atrapamiento mortal en el hueco del ascensor, reingreso bajo derrumbe o caída fatal."
+  },
+  "faqs": [
+    {
+      "question": "Si el pasillo y la escalera hacia abajo tienen humo negro, ¿conviene subir a la azotea?",
+      "causeDiagnostic": "El humo que asciende desde plantas bajas bloquea por completo el descenso seguro.",
+      "resolution": "Muchas puertas de azotea permanecen cerradas con llave y subir sin certeza puede atraparlo en un callejón de humo. Suba agachado solo si **sabe con seguridad que la salida está abierta** y el humo superior es ligero; si no, entre a un cuarto opuesto al fuego con ventana, selle según [Cómo sellar rendijas ante incendio interior y esperar rescate](/protocol-43) y avise al 112/911."
+    },
+    {
+      "question": "Si no hay nada de agua en el pasillo, ¿sirve taparse con una prenda seca de algodón?",
+      "causeDiagnostic": "La falta de suministro impide mojar una toalla o camisa.",
+      "resolution": "Sí, doblar una **toalla o camisa seca de algodón puro en dos capas** filtra temporalmente ceniza y partículas calientes. Evite fibras sintéticas que se derriten sobre la piel, y recuerde que no frena gases tóxicos: manténgase **a uno o dos palmos (30–45 cm) del suelo** y salga cuanto antes."
+    },
+    {
+      "question": "¿Apuntar la linterna del teléfono hacia adelante ayuda a ver entre el humo espeso?",
+      "causeDiagnostic": "Las partículas densas rebotan la luz frontal creando un resplandor blanco cegador.",
+      "resolution": "A la altura de los ojos **empeora la visibilidad** como una pared blanca. Si usa luz, apúntela **muy baja e inclinada al suelo** para detectar peldaños y señales inferiores, confiando sobre todo en **una mano pegada a la pared** y las guías verdes a ras de piso."
+    }
+  ],
+  "outcome": {
+    "title": "Sistema de 4 etapas: dorso en puerta, gateo bajo, escalera segura y salida a barlovento",
+    "badge": "TARGET OUTCOME // Evacuación sin herramientas bajo humo de edificio en postura baja",
+    "description": "Protocolo urbano de cuatro pasos: revisar calor con el dorso y proteger con algodón húmedo, gatear bajo en la capa de aire del suelo siguiendo la pared y cerrando puertas, descartar ascensores bajando escaleras con pasamanos, y alejarse a barlovento enjuagando hollín antes de revisión médica.",
+    "svgFileName": "pr50-outcome.svg",
+    "svgLabels": [
+      "PR-50 FINAL // ESCAPE DE HUMO 4 ETAPAS",
+      "ETAPA 01: DORSO Y TELA",
+      "Calor · algodón húmedo",
+      "ETAPA 02: GATEO BAJO",
+      "Capa suelo · mano pared",
+      "ETAPA 03: ESCALERAS",
+      "Sin ascensor · baranda",
+      "ETAPA 04: BARLOVENTO",
+      "Aire limpio · enjuague",
+      "[PRINCIPIO] Calor, aire bajo, escalera y barlovento evitan asfixia"
+    ],
+    "imageFileName": "pr50-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-50 OUTCOME // Revisión térmica, gateo bajo, escalera de emergencia y zona a barlovento",
+      "ETAPA 01: Dorso y algodón húmedo — Pruebe la puerta alta con el dorso y cubra nariz y boca con dos capas húmedas",
+      "ETAPA 02: Gateo bajo y pared — Mantenga 30–45 cm del suelo, mano en pared y cierre puertas atrás sin llave",
+      "ETAPA 03: Sin ascensor y escaleras — Evite chimeneas de ascensor, revise humo y baje con ambas manos en baranda",
+      "ETAPA 04: Barlovento y auxilio — Aléjese una altura de edificio, ruede si arde ropa, enjuague hollín y pida auxilio",
+      "[PRINCIPIO] Aprovechar que el humo sube al techo con gateo bajo, puertas cerradas y escalera reduce mucho el riesgo mortal"
+    ]
+  },
+  "shortsScript": {
+    "hook": "En un incendio casi nadie muere por llamas directas, sino por unas bocanadas de humo respiradas de pie. Salve su vida en 4 pasos.",
+    "body": "Si tiene capucha antihumo, póntela y siga las luces verdes hacia las escaleras. Sin equipo en medio del humo: primero, revise la puerta con el dorso de la mano, ¡nunca con la palma! Si quema, quédese y selle rendijas. Segundo, cubra nariz y boca con algodón húmedo bien escurrido, gatee a dos palmos del suelo tocando la pared y cierre puertas atrás sin llave. Tercero, nada de ascensores: baje por escaleras sujetando la baranda paso a paso. Cuarto, aléjese a barlovento la altura del edificio, enjuague el hollín sin tragar y pida atención médica si tiene tos o voz ronca."
+  },
+  "createdAt": "2026-12-19T00:00:00.000Z",
+  "updatedAt": "2026-12-19T00:07:51.737Z",
+  "contentHash": "6645f89b3c50dc3a"
+}
