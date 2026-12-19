@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg50s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid50s2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg50s2)"/>
+  <rect width="400" height="400" fill="url(#grid50s2)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 02 // 바닥 포복 + 한 손 벽 짚기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 바닥 한두 뼘 맑은 공기층 낮게 포복</text>
+
+  <!-- Corridor cutaway -->
+  <rect x="34" y="92" width="332" height="176" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Upper toxic smoke cloud -->
+  <rect x="36" y="94" width="328" height="108" fill="#1f2937"/>
+  <path d="M 38 156 Q 90 132 145 156 Q 200 180 260 152 Q 315 128 362 152" fill="none" stroke="#475569" stroke-width="2.2"/>
+  <path d="M 38 184 Q 100 164 168 184 Q 238 202 362 180" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <!-- Breathable low air layer divider -->
+  <line x1="36" y1="208" x2="364" y2="208" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <!-- Closed room door behind crawler -->
+  <rect x="46" y="138" width="38" height="128" fill="#334155" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="77" cy="206" r="2.5" fill="#fde68a"/>
+  <!-- Low crawling silhouette -->
+  <circle cx="242" cy="232" r="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+  <path d="M 164 256 L 194 240 L 232 238 L 266 254" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="252" y1="234" x2="294" y2="218" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Forward arrow -->
+  <polyline points="296,244 336,244" fill="none" stroke="#10b981" stroke-width="2.4"/>
+  <polyline points="326,236 336,244 326,252" fill="none" stroke="#10b981" stroke-width="2.4"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 한 손으로 벽 짚고 문틀 세며 이동</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 나온 문은 잠그지 말고 반드시 닫기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 뜨거운 연기는 천장에 먼저 쌓임</text>
+</svg>
