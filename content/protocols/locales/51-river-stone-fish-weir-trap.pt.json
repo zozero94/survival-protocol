@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-51",
+  "category": "FOOD",
+  "title": "Como montar uma armadilha de pedras no rio raso",
+  "iconFileName": "pr51-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[PESCA SEM FERRAMENTAS: BARRAGEM EM V, CURRAL ESTREITO, VEDAÇÃO COM CASCALHO E MANEJO SEGURO]",
+  "summary": "Se houver equipamento comercial como vara, tarrafa ou covo, use-o em locais permitidos e seguros e cozinhe o peixe imediatamente. Sem nenhum equipamento em situação de isolamento junto a um rio raso, você pode montar um curral tradicional em V com pedras achatadas em uma corredeira leve na altura da canela ou do joelho, guiando os peixes rio abaixo para dentro de um cercado redondo. Fora de emergências reais, nunca construa barreiras sem autorização onde a legislação proíba e sempre desmonte tudo ao partir. Combine com [Tecer um covo de salgueiro para pescar](/protocol-11), [Defumar e secar carne e peixe sem geladeira](/protocol-19) e [Filtro natural de água barrenta](/protocol-01).",
+  "timeRequired": "1–2 horas para escolher o local e empilhar o V (10 minutos para checar ao entardecer e amanhecer)",
+  "successRate": "88% (com corredeira leve, V rio abaixo, vedação de cascalho a montante e cozimento completo)",
+  "difficulty": "Iniciante–Intermediário (Sem ferramentas; apenas pedras e ramos de salgueiro; cuidado com escorregões)",
+  "outputPerHour": "A correnteza guia os peixes naturalmente para o cercado, economizando energia para obter proteína",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "25–40 pedras achatadas grandes de rio (maiores que dois punhos)",
+      "desc": "Escolha pedras naturais largas e pesadas que resistam à correnteza e empilhem bem em 2 a 3 camadas alternadas."
+    },
+    {
+      "id": "mat-02",
+      "name": "Dois a três baldes de cascalho fino e areia grossa de rio",
+      "desc": "Compacte no lado de cima (a montante) para que a corrente empurre as pedrinhas para as frestas e impeça escapes."
+    },
+    {
+      "id": "mat-03",
+      "name": "6–8 gravetos curtos e flexíveis de salgueiro natural",
+      "desc": "Encaixados inclinados para dentro na boca estreita para facilitar a entrada e dificultar a saída dos peixes."
+    },
+    {
+      "id": "mat-04",
+      "name": "Uma pedra achatada larga como tampa e lenha seca",
+      "desc": "A pedra fecha a boca durante a checagem e a lenha serve para assar bem o peixe de água doce contra parasitas."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Passo 1: Escolha um trecho raso e trace o V apontando rio abaixo",
+      "description": "1. **Escolha uma corredeira rasa na altura da canela ou joelho (30–45 cm)**: Fuja de águas fundas e escorregadias; prefira onde **o fundo de cascalho apareça claro e o pé fique firme**.\n2. **Aponte a ponta fina do V rio abaixo com pedras guia**: Posicione pedras saindo das margens **em direção ao centro acompanhando a correnteza**.\n3. **Cubra apenas dois terços da largura e deixe uma passagem lateral**: Nunca bloqueie o rio todo; deixe **um canal aberto na lateral** para aliviar a pressão e proteger a fauna.",
+      "actionNote": "> Corredeiras fortes não pegam mais peixes? Muito perigoso! Água acima da canela empurrando as pernas pode derrubar e afogar ou esmagar mãos sob pedras pesadas. Trechos calmos e rasos dão firmeza e mantêm a barragem intacta.",
+      "svgFileName": "pr51-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // TRECHO RASO E TRAÇADO EM V",
+        "1. Escolha raso até canela/joelho",
+        "2. Aponte a ponta V rio abaixo",
+        "3. Cubra 2/3 deixando passagem",
+        "[CHAVE] Evite fortes corredeiras"
+      ],
+      "deepDive": {
+        "badge": "RIFFLE SELECTION & V-ANGLE",
+        "title": "Critério de trecho seguro e condução pela corrente em V",
+        "text": "Peixes descem naturalmente **seguindo a correnteza**. Duas asas de pedra cobrindo **dois terços da largura** direcionam o fluxo para a ponta sem sobrecarregar a estrutura, enquanto **o canal lateral aberto** evita rompimentos.",
+        "fieldSpecs": [
+          {
+            "name": "Pedras guia em V apontando rio abaixo em um trecho claro e raso",
+            "scientificName": "Shallow Clear Gravel Riffle Stream With Initial V-Shaped River Stone Guide Markers",
+            "categoryTag": "Escolha do local / Traçado V",
+            "imageFileName": "id-weir-shallow-riffle-flow-site.jpg",
+            "hudCode": "FIG. FOOD-51A // MACRO OPTIC",
+            "hudStatus": "SHIN-DEPTH RIFFLE · DOWNSTREAM V-LAYOUT",
+            "traits": [
+              {
+                "label": "Profundidade",
+                "value": "Água até a **canela ou joelho (30–45 cm)** com som calmo e cascalho visível."
+              },
+              {
+                "label": "Direção V",
+                "value": "A boca larga encara **a montante** e a ponta aponta **rio abaixo**."
+              },
+              {
+                "label": "Canal livre",
+                "value": "Feche apenas **2/3 do rio**, preservando sempre uma passagem lateral aberta."
+              }
+            ],
+            "fieldUse": "Evitar afogamentos e quedas enquanto conduz os peixes até um único ponto"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Trecho raso, V rio abaixo e passagem lateral aberta",
+        "Apoie bem os pés no cascalho plano em água calma na altura da canela ou joelho",
+        "Alinhe pedras guia em formato de V com a ponta voltada para a corrente rio abaixo",
+        "Cubra apenas dois terços da largura deixando um canal lateral natural desobstruído",
+        "[CHAVE] Nunca feche o rio inteiro: a passagem aberta evita colapsos e protege a vida aquática"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Passo 2: Empilhe pedras achatadas alternadas e vede com cascalho acima",
+      "description": "1. **Trave pedras achatadas (maiores que dois punhos) em 2–3 camadas**: Apoie **cada pedra de cima sobre duas de baixo** como tijolos bem assentados no fundo.\n2. **Erga o muro um palmo (15–20 cm) acima da linha d'água**: Isso impede que **peixes saltem por cima** se o nível subir um pouco à noite.\n3. **Compacte cascalho miúdo e areia na face a montante**: A própria água **empurra as pedrinhas para as frestas**, selando fugas naturalmente.",
+      "actionNote": "> Por que as pedras tombam na água? Seixos redondos escorregam fácil. Enterre primeiro as maiores pedras planas no leito, intercale as juntas acima e empurre com as duas mãos para testar firmeza antes de vedar.",
+      "svgFileName": "pr51-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // PEDRAS PLANAS E CASCALHO",
+        "1. Empilhe 2-3 camadas alternadas",
+        "2. Um palmo acima da superfície",
+        "3. Vede lado alto com cascalho",
+        "[CHAVE] A água trava o cascalho"
+      ],
+      "deepDive": {
+        "badge": "INTERLOCKING STONES & GRAVEL SEAL",
+        "title": "Estabilidade alternada e cunha natural de cascalho",
+        "text": "Empilhar pedras planas em **2–3 fiadas alternadas** distribui o empurrão da água. Preencher **a face a montante com cascalho e areia** usa a própria corrente como **cunha natural** para vedar brechas.",
+        "fieldSpecs": [
+          {
+            "name": "Muro de pedras planas travadas com cascalho vedando a face a montante",
+            "scientificName": "Interlocked Flat River Stone Weir Wall With Upstream Gravel And Sand Crevice Packing",
+            "categoryTag": "Empilhamento / Vedação cascalho",
+            "imageFileName": "id-weir-interlocking-flat-river-stones.jpg",
+            "hudCode": "FIG. FOOD-51B // MACRO OPTIC",
+            "hudStatus": "STAGGERED COURSES · UPSTREAM GRAVEL SEAL",
+            "traits": [
+              {
+                "label": "Pedras planas",
+                "value": "Use rochas **maiores que dois punhos**, alternadas em 2–3 camadas."
+              },
+              {
+                "label": "Altura livre",
+                "value": "Deixe **um palmo (15–20 cm) acima d'água** para impedir saltos."
+              },
+              {
+                "label": "Vedação alta",
+                "value": "Aplique **cascalho e areia a montante** para a corrente fechar as brechas."
+              }
+            ],
+            "fieldUse": "Criar paredes firmes contra a correnteza sem frestas para peixes escaparem"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Camadas alternadas, crista acima d'água e vedação a montante",
+        "Empilhe pedras achatadas pesadas em 2–3 camadas alternadas apoiadas no cascalho",
+        "Mantenha o topo da parede um palmo inteiro acima da superfície da água",
+        "Zoom: Compacte cascalho e areia úmida nas frestas do lado a montante para a corrente vedar",
+        "[CHAVE] Pedras planas alternadas com cascalho transformam a força da água em firmeza"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Passo 3: Estreite a ponta a um palmo e cerque um curral redondo abaixo",
+      "description": "1. **Afine a garganta do V para um palmo adulto (15–20 cm)**: Uma **boca estreita** facilita a entrada e dificulta dar meia-volta.\n2. **Logo abaixo faça um cercado redondo (80–120 cm) com frestas atrás**: Deixe **aberturas do tamanho de um punho** para a água sair enquanto os peixes ficam retidos.\n3. **Fixe 6–8 ramos de salgueiro inclinados para dentro**: Seguindo a lógica de [Tecer um covo de salgueiro para pescar](/protocol-11), os **ramos flexíveis** dificultam o retorno.",
+      "actionNote": "> Devo vedar o cercado redondo também com cascalho? Nunca! Se fechar tudo, a água acumula e derruba as pedras. As frestas traseiras aliviam pressão e renovam o oxigênio dos peixes capturados.",
+      "svgFileName": "pr51-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // BOCA E CURRAL REDONDO",
+        "1. Estreite ponta para um palmo",
+        "2. Curral redondo com drenagem",
+        "3. Ramos de salgueiro p/ dentro",
+        "[CHAVE] Água sai, peixe fica"
+      ],
+      "deepDive": {
+        "badge": "FUNNEL THROAT & CATCH POOL",
+        "title": "Funil unidirecional e curral drenado",
+        "text": "Uma boca de **um palmo (15–20 cm)** levando a um **curral circular de 80–120 cm** segue o fluxo natural. **Ramos de salgueiro apontando para dentro** bloqueiam recuos enquanto **brechas traseiras** escoam a água.",
+        "fieldSpecs": [
+          {
+            "name": "Garganta estreita com ramos de salgueiro e curral circular de pedras",
+            "scientificName": "Narrow Stone Weir Funnel Throat With Inward Willow Twigs Opening Into Circular Catch Pool",
+            "categoryTag": "Garganta estreita / Curral",
+            "imageFileName": "id-weir-narrow-funnel-catch-pool.jpg",
+            "hudCode": "FIG. FOOD-51C // MACRO OPTIC",
+            "hudStatus": "ONE-WAY THROAT · DRAINING CATCH POOL",
+            "traits": [
+              {
+                "label": "Abertura",
+                "value": "Ajuste a ponta do V para **um palmo adulto (15–20 cm)**."
+              },
+              {
+                "label": "Curral circular",
+                "value": "Erga um anel abaixo da boca deixando **frestas do tamanho de um punho** atrás."
+              },
+              {
+                "label": "Ramos internos",
+                "value": "Incline **ramos verdes de salgueiro para dentro** impedindo a saída."
+              }
+            ],
+            "fieldUse": "Escoar pressão hidráulica com segurança mantendo os peixes vivos no cercado"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Boca de um palmo, curral drenado e ramos de salgueiro",
+        "Reduza a ponta das asas em V para um palmo adulto guiando o peixe rio abaixo",
+        "Cerque um anel redondo de pedras com pequenas brechas traseiras para a água escoar",
+        "Zoom: Encaixe gravetos de salgueiro inclinados para dentro bloqueando a saída",
+        "[CHAVE] Mantenha frestas traseiras de drenagem para não estourar e garantir oxigênio"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Passo 4: Cheque ao amanhecer e anoitecer, asse bem e desmonte ao sair",
+      "description": "1. **Feche a boca com uma pedra chata ao entardecer e amanhecer**: São as horas mais ativas; **tampe primeiro a entrada** e verifique com as mãos ou cesta de salgueiro.\n2. **Nunca coma peixe de rio cru: asse por completo na brasa**: Faça fogo ([Fogo por fricção com arco](/protocol-02)) e asse o peixe limpo até **a carne ficar branca opaca e soltar da espinha**.\n3. **Conserve sobras e sempre desmonte as pedras ao partir**: Seque ou defume com [Defumar e secar carne e peixe sem geladeira](/protocol-19) e **espalhe todas as pedras devolvendo o leito natural**.",
+      "actionNote": "> Peixe de riacho bem claro pode ser comido cru ou mal passado? Jamais! Mesmo águas limpas abrigam parasitas perigosos. Cozinhe até ficar totalmente branco perto da espinha e lave as mãos com água fervida ([Filtro natural de água barrenta](/protocol-01)).",
+      "svgFileName": "pr51-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // CHECAR, ASSAR E DESMONTAR",
+        "1. Tampe boca ao amanhecer",
+        "2. Asse bem contra parasitas",
+        "3. Desmonte e restaure o rio",
+        "[CHAVE] Não comer cru; restaurar"
+      ],
+      "deepDive": {
+        "badge": "HARVEST, COOKING & RESTORATION",
+        "title": "Prevenção de parasitas e restauração obrigatória do rio",
+        "text": "Os peixes se movem mais ao **anoitecer e amanhecer**. Independentemente da clareza da água, **limpe e asse até soltar fácil das espinhas** contra parasitas, e **desfaça completamente a barreira** ao deixar o local.",
+        "fieldSpecs": [
+          {
+            "name": "Peixes de água doce assando no espeto de madeira junto ao riacho restaurado",
+            "scientificName": "Freshwater Fish Skewered Over Natural River-Stone Campfire Embers Beside Restored Flat Creekbed",
+            "categoryTag": "Cozimento total / Restauração",
+            "imageFileName": "id-weir-dusk-check-cook-dismantle.jpg",
+            "hudCode": "FIG. FOOD-51D // MACRO OPTIC",
+            "hudStatus": "COOK FULLY · DISMANTLE ON DEPARTURE",
+            "traits": [
+              {
+                "label": "Horários",
+                "value": "Confira ao **entardecer e amanhecer**, fechando a boca antes com uma pedra larga."
+              },
+              {
+                "label": "Ponto seguro",
+                "value": "Proibido cru; asse até **a carne branca soltar facilmente da espinha**."
+              },
+              {
+                "label": "Restauração",
+                "value": "Antes de sair, **desmonte todas as pedras** para o rio voltar a correr livre."
+              }
+            ],
+            "fieldUse": "Evitar parasitas e devolver o leito do rio intacto ao ecossistema"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Checagem com tampa, brasa completa e restauração do rio",
+        "Ao amanhecer ou entardecer tampe a boca com pedra plana e retire os peixes com cesta de salgueiro",
+        "Asse o peixe limpo em espetos verdes sobre brasas até cozinhar totalmente contra parasitas",
+        "Ao deixar a área espalhe todas as pedras de volta no fundo para restaurar o fluxo natural",
+        "[CHAVE] Sempre cozinhe bem peixes de água doce e desmonte o muro antes de ir embora"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Trabalhar em correnteza forte, fechar o rio inteiro, comer peixe cru ou abandonar o muro",
+    "description": "Carregar pedras pesadas em águas fundas ou rápidas causa escorregões fatais, afogamento e fraturas. Se chover a montante e a água ficar barrenta ou arrastar folhas depressa, abandone a estrutura e suba para local alto imediatamente. Fechar o rio inteiro explode a barreira, agride a fauna e viola leis de pesca fora de emergência. Peixe cru ou mal cozido transmite parasitas graves: asse sempre por inteiro e desmonte ao sair.",
+    "consequence": "Afogamento ou fratura por pedras, arrastamento por cabeça d'água, parasitose grave, multas legais e dano ambiental."
+  },
+  "faqs": [
+    {
+      "question": "Passou um dia inteiro e não peguei nada: o que ajusto primeiro?",
+      "causeDiagnostic": "Frestas largas deixam peixes fugirem, o V pode apontar contra a corrente ou o trecho está parado demais.",
+      "resolution": "Confirme que a ponta do V aponta **rio abaixo**. Depois adicione **mais cascalho e areia a montante**, reduza a boca para **um palmo (15–20 cm)** e troque para um trecho raso um pouco mais corrente."
+    },
+    {
+      "question": "O que fazer se o céu escurecer ou começar a chover?",
+      "causeDiagnostic": "Riachos juntam chuva de cabeceira rápido e formam cabeças d'água em poucos minutos.",
+      "resolution": "Se o barulho aumentar ou **a água ficar barrenta**, não entre para desmontar: **corra logo para terreno alto**. Só volte quando baixar abaixo da canela e ficar clara de novo."
+    },
+    {
+      "question": "Posso combinar a armadilha de pedras com um covo de salgueiro?",
+      "causeDiagnostic": "Ajuda a reter peixes pequenos sem precisar pegá-los na mão.",
+      "resolution": "Sim. Prenda um covo feito via [Tecer um covo de salgueiro para pescar](/protocol-11) logo **abaixo da ponta estreita do V** apoiado com algumas pedras. Mantenha oxigênio circulando e recolha tudo ao partir."
+    }
+  ],
+  "outcome": {
+    "title": "Armadilha de pedras em 4 etapas: V raso, muro alternado, curral e restauração",
+    "badge": "TARGET OUTCOME // Sistema natural sem ferramentas e restauração ecológica",
+    "description": "Técnica natural em quatro passos: marcar V rio abaixo em 2/3 de trecho raso, empilhar pedras planas 2–3 camadas acima da água vedando a montante com cascalho, formar boca de um palmo com ramos de salgueiro até um curral drenado, checar ao amanhecer e anoitecer, assar bem e desmontar tudo ao sair.",
+    "svgFileName": "pr51-outcome.svg",
+    "svgLabels": [
+      "PR-51 RESULTADO // ARMADILHA DE PEDRAS",
+      "STAGE 01: RASO E V",
+      "Canela · 2/3 largura",
+      "STAGE 02: PEDRA E AREIA",
+      "2-3 camadas · vedado",
+      "STAGE 03: BOCA E CURRAL",
+      "Um palmo · drenado",
+      "STAGE 04: ASSAR E ABRIR",
+      "Assado · desmontado",
+      "[PRINCÍPIO] Funil, vedação de cascalho, drenagem e restauração"
+    ],
+    "imageFileName": "pr51-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-51 OUTCOME // V raso, muro alternado, curral drenado e restauração",
+      "STAGE 01: Trecho raso e V — Até a canela, V rio abaixo em 2/3 do rio com passagem livre",
+      "STAGE 02: Pedras e cascalho — 2–3 camadas alternadas um palmo acima d'água e vedação acima",
+      "STAGE 03: Boca e curral — Abertura de um palmo com salgueiro e cercado circular drenado",
+      "STAGE 04: Assar e desmontar — Checar ao amanhecer/anoitecer, assar inteiro e nivelar o rio",
+      "[PRINCÍPIO] Concentrar o fluxo e drenar atrás retém peixes sem equipamento e protege o rio"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Dá para pegar peixe no rio sem vara nem rede? Veja o método em 4 passos usando só pedras!",
+    "body": "Use sempre equipamento legal primeiro e nunca monte barreiras sem permissão fora de emergências. No aperto: primeiro, escolha um trecho raso até o joelho e trace um V rio abaixo em dois terços do rio deixando passagem livre. Segundo, empilhe pedras planas 2 ou 3 camadas um palmo acima da água e vede a montante com cascalho e areia. Terceiro, afine a ponta para um palmo com ramos de salgueiro para dentro e cerque um curral redondo com frestas. Quarto, confira ao amanhecer e anoitecer, asse tudo muito bem contra parasitas e desmonte as pedras ao partir."
+  },
+  "createdAt": "2026-12-20T00:00:00.000Z",
+  "updatedAt": "2026-12-20T00:03:41.258Z",
+  "contentHash": "fb12259f9c5f4abc"
+}

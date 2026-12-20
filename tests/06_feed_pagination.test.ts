@@ -348,8 +348,8 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.strictEqual(recordedUrl, '/en?sort=oldest&page=2', 'syncFeedUrl은 정규 /en 인덱스 경로를 유지해야 함');
   });
 
-  test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(48/48) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
-    const headerHtml = renderFeedHeader(48, 'ko');
+  test('Stitch 브랜드/카테고리 아이콘, 전 프로토콜(49/49) 주제 전용 아이콘 및 경로 탐색 방어가 index.html에 적용되어야 한다', () => {
+    const headerHtml = renderFeedHeader(49, 'ko');
     assert.ok(headerHtml.includes('src="/icons/icon.svg"'), 'FeedHeader에 브랜드 아이콘이 포함되어야 함');
     assert.ok(headerHtml.includes('<button type="button"'), 'FeedHeader 카테고리 탭은 크롤링 유발 ?cat= 링크 대신 <button>을 사용해야 함');
     assert.equal(headerHtml.includes('?cat='), false, 'FeedHeader에는 robots.txt 차단 대상인 ?cat= 링크가 포함되지 않아야 함');
@@ -374,7 +374,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
     assert.equal(/href="[^"]*\?cat=/.test(indexHtml), false, '빌드된 index.html에 ?cat= href 링크가 남아있지 않아야 함');
     const protocolsDir = path.resolve(__dirname, '../content/protocols');
     const masterFiles = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).sort();
-    assert.equal(masterFiles.length, 48, '활성 마스터 프로토콜은 48편이어야 함');
+    assert.equal(masterFiles.length, 49, '활성 마스터 프로토콜은 49편이어야 함');
     for (const file of masterFiles) {
       const proto = JSON.parse(fs.readFileSync(path.join(protocolsDir, file), 'utf-8'));
       assert.ok(proto.iconFileName, `${file}: iconFileName이 정의되어야 함`);
@@ -429,7 +429,7 @@ describe('📑 [Suite 5: 메인 인덱스 & 페이징] 5개 카드 피드 및 �
       assert.equal(/href="[^"]*\?cat=/.test(html), false, `${locale} index에 ?cat= 링크 금지`);
 
       const cardMatches = html.match(/<article\b[^>]*data-protocol-card="/g) || [];
-      assert.equal(cardMatches.length, 48, `${locale} 메인 피드 data-protocol-card 개수가 48개로 유지되어야 함`);
+      assert.equal(cardMatches.length, 49, `${locale} 메인 피드 data-protocol-card 개수가 49개로 유지되어야 함`);
     }
   });
 });

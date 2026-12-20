@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-51",
+  "category": "FOOD",
+  "title": "Cómo construir una trampa de piedras en el río",
+  "iconFileName": "pr51-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[PESCA EN RÍO SIN HERRAMIENTAS: PRESA EN V, CORRAL ESTRECHO, SELLADO CON GRAVA Y MANEJO SEGURO]",
+  "summary": "Si dispones de equipo comercial como caña, atarraya o nasa, úsalo en zonas permitidas y seguras y cocina el pescado de inmediato. Cuando te encuentras aislado junto a un río poco profundo sin herramientas, puedes levantar un azud o trampa tradicional en forma de V con piedras planas en un rápido suave hasta la pantorrilla o la rodilla para guiar a los peces río abajo hacia un corral estrecho. Fuera de una emergencia real, nunca construyas presas no autorizadas donde lo prohíban las leyes de pesca o fauna silvestre, y desármala siempre al partir. Combínala con [Tejer una nasa de sauce para pescar](/protocol-11), [Secar y ahumar carne y pescado sin nevera](/protocol-19) y [Filtro natural de agua turbia](/protocol-01) para asegurar alimento y agua.",
+  "timeRequired": "1–2 horas para elegir el vado y apilar la presa en V (10 minutos por revisión al amanecer y atardecer)",
+  "successRate": "88% (con vado tranquilo, V río abajo, sellado de grava aguas arriba y cocción completa)",
+  "difficulty": "Principiante–Intermedio (Sin herramientas; solo piedras de río y ramas de sauce; cuidado al pisar)",
+  "outputPerHour": "La corriente dirige naturalmente a los peces al corral, ahorrando energía para obtener proteína de emergencia",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "25–40 piedras planas grandes de río (mayores que dos puños)",
+      "desc": "Elige rocas naturales anchas, pesadas y planas que resistan la corriente y puedan apilarse en 2 o 3 hileras escalonadas."
+    },
+    {
+      "id": "mat-02",
+      "name": "Dos o tres cubos de grava menuda y arena gruesa de río",
+      "desc": "Se colocan en la cara aguas arriba para que la corriente empuje la grava dentro de las rendijas y bloquee escapes."
+    },
+    {
+      "id": "mat-03",
+      "name": "6–8 ramitas cortas y flexibles de sauce natural",
+      "desc": "Se encajan inclinadas hacia dentro en la boca estrecha para permitir la entrada y dificultar el retroceso de los peces."
+    },
+    {
+      "id": "mat-04",
+      "name": "Una piedra plana ancha como compuerta y leña seca",
+      "desc": "La roca cierra la boca al revisar el corral, y la leña sirve para cocinar bien el pescado de agua dulce contra parásitos."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Paso 1: Elige un rápido bajo y traza la forma en V río abajo",
+      "description": "1. **Selecciona un tramo plano hasta la pantorrilla o rodilla**: Evita corrientes rápidas y resbaladizas; busca agua clara donde **el lecho de grava sea visible y el pie se apoye firme**.\n2. **Orientar la punta de la V río abajo con piedras guía**: Coloca varias piedras desde las orillas **convergiendo hacia el centro en sentido de la corriente**.\n3. **Cubre solo dos tercios del ancho y deja un canal libre**: No bloquees el río entero; deja **un paso lateral abierto** para aliviar presión y cuidar el ecosistema.",
+      "actionNote": "> ¿No entran más peces en rápidos profundos y fuertes? ¡Es muy peligroso! El agua que pasa de la pantorrilla y empuja tus piernas puede arrastrarte o aplastar tus manos bajo rocas móviles. Un vado suave con grava visible te mantiene seguro y hace durar la estructura.",
+      "svgFileName": "pr51-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // VADO Y TRAZADO EN V",
+        "1. Elige vado plano hasta rodilla",
+        "2. Apunta la punta V río abajo",
+        "3. Cubre 2/3 dejando canal libre",
+        "[CLAVE] Evita rápidos y deja paso"
+      ],
+      "deepDive": {
+        "badge": "RIFFLE SELECTION & V-ANGLE",
+        "title": "Criterio de vado seguro y conducción por flujo en V",
+        "text": "Los peces suelen moverse **río abajo siguiendo la corriente natural**. Disponer dos alas de piedra sobre **dos tercios del ancho** acelera suavemente el flujo hacia la punta sin desbordar el muro, mientras el **canal lateral libre** alivia presión y permite el paso de fauna.",
+        "fieldSpecs": [
+          {
+            "name": "Piedras guía dispuestas en V río abajo en un vado claro y somero",
+            "scientificName": "Shallow Clear Gravel Riffle Stream With Initial V-Shaped River Stone Guide Markers",
+            "categoryTag": "Elección de vado / Trazado V",
+            "imageFileName": "id-weir-shallow-riffle-flow-site.jpg",
+            "hudCode": "FIG. FOOD-51A // MACRO OPTIC",
+            "hudStatus": "SHIN-DEPTH RIFFLE · DOWNSTREAM V-LAYOUT",
+            "traits": [
+              {
+                "label": "Profundidad",
+                "value": "Agua hasta la **pantorrilla o rodilla** con murmullo suave y grava plana visible."
+              },
+              {
+                "label": "Dirección V",
+                "value": "La boca ancha mira **aguas arriba** y la punta estrecha apunta **río abajo**."
+              },
+              {
+                "label": "Canal libre",
+                "value": "Cubre solo **2/3 del cauce**, dejando siempre un paso lateral abierto."
+              }
+            ],
+            "fieldUse": "Evitar accidentes en corrientes fuertes mientras guías a los peces hacia un solo punto"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Vado somero, orientación en V río abajo y canal lateral libre",
+        "Afirma los pies en un vado plano de grava hasta la pantorrilla o rodilla evitando rápidos peligrosos",
+        "Coloca piedras guía en forma de V con la punta mirando río abajo en dirección a la corriente",
+        "Extiende las alas solo sobre dos tercios del cauce dejando un canal abierto junto a la orilla opuesta",
+        "[CLAVE] Nunca cierres el río completo: el paso libre evita colapsos por presión y protege el río"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Paso 2: Apila piedras planas trabadas y sella con grava aguas arriba",
+      "description": "1. **Traba piedras planas (mayores que dos puños) en 2 o 3 hileras**: Acomódalas como ladrillos para que **cada piedra superior descanse sobre dos inferiores** y firme bien la base.\n2. **Eleva la cresta un palmo de mano (15–20 cm) sobre el agua**: Sube lo suficiente para que **los peces no puedan saltar la pared** si sube algo el caudal.\n3. **Empaca grava menuda y arena en la cara aguas arriba**: La propia corriente **empujará la grava dentro de las juntas**, sellando grietas de forma natural.",
+      "actionNote": "> ¿Por qué las piedras se mueven y caen con la corriente? Las rocas redondas resbalan bajo el agua. Asienta primero las más planas y pesadas en la grava, traba las juntas en la siguiente hilera y empújalas con ambas manos para verificar que no se tambaleen.",
+      "svgFileName": "pr51-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // MURO PLANO Y GRAVA",
+        "1. Apila piedras planas 2-3 hileras",
+        "2. Sube un palmo sobre el agua",
+        "3. Sella cara alta con grava y arena",
+        "[CLAVE] El agua acuña la grava"
+      ],
+      "deepDive": {
+        "badge": "INTERLOCKING STONES & GRAVEL SEAL",
+        "title": "Estabilidad trabada y sellado hidráulico con grava",
+        "text": "Apilar rocas planas en **2 o 3 hileras alternadas** reparte el empuje del río y evita derrumbes. Colocar **grava y arena en la cara aguas arriba** aprovecha la presión del agua como **cuña natural** que aprieta los granos en cada fisura.",
+        "fieldSpecs": [
+          {
+            "name": "Muro de piedras planas trabadas con grava sellando la cara aguas arriba",
+            "scientificName": "Interlocked Flat River Stone Weir Wall With Upstream Gravel And Sand Crevice Packing",
+            "categoryTag": "Apilado trabado / Sellado grava",
+            "imageFileName": "id-weir-interlocking-flat-river-stones.jpg",
+            "hudCode": "FIG. FOOD-51B // MACRO OPTIC",
+            "hudStatus": "STAGGERED COURSES · UPSTREAM GRAVEL SEAL",
+            "traits": [
+              {
+                "label": "Rocas planas",
+                "value": "Usa piedras **mayores que dos puños**, trabadas en 2 o 3 capas escalonadas."
+              },
+              {
+                "label": "Altura útil",
+                "value": "Sobresale **un palmo (15–20 cm)** sobre la superficie para impedir saltos."
+              },
+              {
+                "label": "Cara superior",
+                "value": "Añade **grava fina y arena aguas arriba** para que el río cierre los huecos."
+              }
+            ],
+            "fieldUse": "Construir muros firmes que resistan el flujo sin dejar escapar peces pequeños por rendijas"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Hileras planas trabadas, altura sobre el agua y sellado con grava",
+        "Apila piedras planas pesadas en 2–3 hileras escalonadas firmemente apoyadas en la grava",
+        "Mantén la parte superior del muro un palmo sobre la superficie del agua para evitar saltos",
+        "Zoom: Empaca grava pequeña y arena húmeda en las grietas aguas arriba para que la corriente las selle",
+        "[CLAVE] Las piedras planas trabadas más grava convierten la fuerza del agua en estabilidad"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Paso 3: Estrecha la punta a un palmo y crea un corral redondo abajo",
+      "description": "1. **Reduce la garganta de la V al ancho de un palmo (15–20 cm)**: Deja un **paso angosto** que facilite entrar y dificulte darse la vuelta.\n2. **Rodea abajo un corral circular de dos muslos de ancho (80–120 cm)**: Deja **pequeños huecos del tamaño de un puño** atrás para que salga el agua sin soltar los peces.\n3. **Encaja 6–8 ramitas de sauce apuntando hacia dentro**: Aplica el mismo principio de [Tejer una nasa de sauce para pescar](/protocol-11) inclinando **ramas verdes flexibles** para frenar el retroceso.",
+      "actionNote": "> ¿Conviene tapar con grava también el corral trasero? ¡No! Si lo cierras por completo el agua se acumulará y derrumbará las piedras. Los pequeños huecos de drenaje alivian presión y mantienen agua oxigenada para conservar vivos a los peces.",
+      "svgFileName": "pr51-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // BOCA Y CORRAL REDONDO",
+        "1. Estrecha la punta a un palmo",
+        "2. Crea corral con huecos atrás",
+        "3. Ramas de sauce hacia dentro",
+        "[CLAVE] Sale el agua, queda el pez"
+      ],
+      "deepDive": {
+        "badge": "FUNNEL THROAT & CATCH POOL",
+        "title": "Garganta de sentido único y corral drenado",
+        "text": "Una abertura de **un palmo (15–20 cm)** hacia un **corral circular de 80–120 cm** acompaña el avance natural río abajo. Las **ramas de sauce hacia dentro** desalientan el regreso y los **huecos traseros** mantienen el caudal y el oxígeno.",
+        "fieldSpecs": [
+          {
+            "name": "Garganta estrecha con ramas de sauce hacia dentro y corral redondo de piedras",
+            "scientificName": "Narrow Stone Weir Funnel Throat With Inward Willow Twigs Opening Into Circular Catch Pool",
+            "categoryTag": "Garganta estrecha / Corral",
+            "imageFileName": "id-weir-narrow-funnel-catch-pool.jpg",
+            "hudCode": "FIG. FOOD-51C // MACRO OPTIC",
+            "hudStatus": "ONE-WAY THROAT · DRAINING CATCH POOL",
+            "traits": [
+              {
+                "label": "Abertura",
+                "value": "Ajusta la punta de la V a **un palmo adulto (15–20 cm)**."
+              },
+              {
+                "label": "Corral circular",
+                "value": "Cerca un anillo bajo el paso dejando **huecos del tamaño de un puño** atrás."
+              },
+              {
+                "label": "Ramitas guía",
+                "value": "Inclina **ramas frescas de sauce hacia dentro** para bloquear la salida."
+              }
+            ],
+            "fieldUse": "Descargar la presión del agua mientras retiene vivos a los peces que ingresan"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Boca de un palmo, corral circular con drenaje y ramas de sauce",
+        "Estrecha la abertura donde convergen las alas a un palmo adulto para guiar el ingreso río abajo",
+        "Construye un corral redondo de piedras dejando pequeños huecos traseros para evacuar agua y retener peces",
+        "Zoom: Inserta ramas cortas de sauce inclinadas hacia dentro para impedir que los peces retrocedan",
+        "[CLAVE] Deja siempre rendijas de drenaje atrás para evitar desbordes y conservar el oxígeno del agua"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Paso 4: Revisa al atardecer y alba, cocina bien y desarma al salir",
+      "description": "1. **Cierra la entrada con una piedra plana al atardecer y amanecer**: Son las horas de mayor movimiento; **bloquea primero la boca** y revisa el corral con las manos o cesta de sauce.\n2. **Nunca comas pescado de río crudo: cocínalo bien en brasas**: Enciende fuego ([Fuego por fricción con arco](/protocol-02)) y asa el pescado eviscerado hasta que **la carne esté blanca opaca y se separe fácil de la espina**.\n3. **Conserva sobras y desmonta siempre el muro al irte**: Seca o ahúma lo extra según [Secar y ahumar carne y pescado sin nevera](/protocol-19) y **extiende las piedras planas devolviendo el cauce natural**.",
+      "actionNote": "> Si el río de montaña luce cristalino, ¿es seguro comer el pescado poco cocido o crudo? ¡Nunca! Aun el pescado de aguas claras puede albergar parásitos peligrosos. Cocina toda la carne hasta que quede bien opaca junto a la espina y lava tus manos con agua filtrada y hervida ([Filtro natural de agua turbia](/protocol-01)).",
+      "svgFileName": "pr51-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // REVISAR, COCINAR Y QUITAR",
+        "1. Cierra boca y revisa al alba",
+        "2. Cocina bien contra parásitos",
+        "3. Desarma rocas y restaura río",
+        "[CLAVE] No comer crudo; restaurar"
+      ],
+      "deepDive": {
+        "badge": "HARVEST, COOKING & RESTORATION",
+        "title": "Prevención de parásitos y restauración obligatoria del río",
+        "text": "Los peces se desplazan más al **atardecer y amanecer**. Sin importar lo clara que se vea el agua, **evíscera y cocina completamente** cada captura para eliminar parásitos, y **desarma por completo la trampa** antes de retirarte para cuidar el cauce.",
+        "fieldSpecs": [
+          {
+            "name": "Pescado de agua dulce en brochetas sobre brasas junto al arroyo restaurado",
+            "scientificName": "Freshwater Fish Skewered Over Natural River-Stone Campfire Embers Beside Restored Flat Creekbed",
+            "categoryTag": "Cocción total / Restauración",
+            "imageFileName": "id-weir-dusk-check-cook-dismantle.jpg",
+            "hudCode": "FIG. FOOD-51D // MACRO OPTIC",
+            "hudStatus": "COOK FULLY · DISMANTLE ON DEPARTURE",
+            "traits": [
+              {
+                "label": "Revisión",
+                "value": "Revisa al **atardecer y amanecer** cerrando antes la boca con una piedra ancha."
+              },
+              {
+                "label": "Cocción segura",
+                "value": "Prohibido comer crudo; asa hasta que **la carne se ponga blanca y suelte la espina**."
+              },
+              {
+                "label": "Desmontaje",
+                "value": "Al marcharte, **aplana y retira las piedras** para restablecer el flujo natural."
+              }
+            ],
+            "fieldUse": "Evitar infecciones parasitarias y devolver el lecho del río a su estado original"
+          }
+        ]
+      },
+      "imageFileName": "pr51-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Revisión con compuerta, asado completo y restauración del lecho",
+        "Al alba o atardecer cierra la boca con una roca plana y retira los peces con cesta tejida de sauce",
+        "Asa el pescado eviscerado en varas verdes sobre brasas hasta que quede bien cocido y sin riesgo parasitario",
+        "Al dejar el lugar extiende de nuevo todas las piedras planas para restaurar el cauce natural",
+        "[CLAVE] Cocina siempre completamente el pescado de río y desarma la presa antes de irte"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Trabajar en crecidas, cerrar todo el río, comer pescado crudo o abandonar la presa",
+    "description": "Mover piedras pesadas en corrientes fuertes que pasan de la pantorrilla provoca resbalones mortales, ahogamiento y fracturas. Si llueve río arriba y el agua se vuelve turbia o trae hojas rápidas, abandona la trampa y sube a terreno alto de inmediato. Cerrar el río de orilla a orilla hace estallar el muro y daña la fauna, además de infringir leyes de pesca fuera de emergencia. Comer pescado de agua dulce crudo o poco hecho transmite parásitos peligrosos; cocínalo siempre por completo y desarma las piedras al salir.",
+    "consequence": "Ahogamiento o golpes con rocas, arrastre por riadas súbitas, infección parasitaria grave, sanciones legales y daño ecológico."
+  },
+  "faqs": [
+    {
+      "question": "Pasó un día entero y no atrapé ningún pez: ¿qué reviso primero?",
+      "causeDiagnostic": "Huecos grandes dejan escapar los peces, la punta V puede estar mirando aguas arriba o la corriente es demasiado quieta.",
+      "resolution": "Confirma que la punta V apunte **río abajo**. Luego añade **más grava y arena aguas arriba** para sellar fugas, revisa que la boca no supere **un palmo (15–20 cm)** y muévete a un vado algo más vivo si el agua casi no corre."
+    },
+    {
+      "question": "¿Qué hago si oscurece el cielo o empieza a llover?",
+      "causeDiagnostic": "Los ríos de montaña concentran agua rápido y generan crecidas turbias en pocos minutos.",
+      "resolution": "Si el murmullo se vuelve grave o **el agua se enturbia**, jamás entres a recoger las rocas: **sube enseguida a terreno alto**. Espera a que baje por debajo de la pantorrilla y recupere claridad antes de revisar o desmontar."
+    },
+    {
+      "question": "¿Puedo combinar esta trampa de piedra con una nasa de sauce?",
+      "causeDiagnostic": "Facilita capturar peces pequeños en aguas suaves sin perseguirlos con la mano.",
+      "resolution": "Sí. Fija una cesta tejida siguiendo [Tejer una nasa de sauce para pescar](/protocol-11) justo **al borde inferior de la garganta en V** sujeta con algunas piedras. Mantén flujo de agua oxigenada y retira todo al marcharte."
+    }
+  ],
+  "outcome": {
+    "title": "Presa de piedras en 4 etapas: vado en V, muro trabado, corral redondo y restauración",
+    "badge": "TARGET OUTCOME // Sistema natural sin herramientas de presa de río y restauración ecológica",
+    "description": "Técnica natural en cuatro pasos: trazar una V río abajo en dos tercios de un vado somero, apilar rocas planas 2–3 hileras sobre el agua sellando aguas arriba con grava, formar una boca de un palmo con ramas de sauce hacia un corral drenado, revisar al alba o atardecer, cocinar bien y desarmar todo al irte.",
+    "svgFileName": "pr51-outcome.svg",
+    "svgLabels": [
+      "PR-51 RESULTADO // PRESA DE PIEDRAS",
+      "STAGE 01: VADO Y V",
+      "Bajo · 2/3 del ancho",
+      "STAGE 02: MURO Y GRAVA",
+      "2-3 hileras · sellado",
+      "STAGE 03: BOCA Y CORRAL",
+      "Un palmo · drenaje",
+      "STAGE 04: ASAR Y QUITAR",
+      "Cocción · restauración",
+      "[PRINCIPIO] Embudo río abajo, sello de grava, drenaje y restauración"
+    ],
+    "imageFileName": "pr51-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-51 OUTCOME // Vado en V, muro de piedra plana, corral drenado y restauración",
+      "STAGE 01: Vado y trazado en V — Agua hasta pantorrilla, V río abajo en 2/3 del cauce con paso libre",
+      "STAGE 02: Piedra plana y grava — 2–3 hileras trabadas un palmo sobre el agua y sellado aguas arriba",
+      "STAGE 03: Boca y corral — Abertura de un palmo con ramas de sauce y corral circular drenado",
+      "STAGE 04: Cocinar y desarmar — Revisar al alba o atardecer, asar por completo y restaurar el cauce",
+      "[PRINCIPIO] Concentrar la corriente y liberar presión atrás retiene peces sin equipo y cuida el río"
+    ]
+  },
+  "shortsScript": {
+    "hook": "¿Puedes pescar en el río sin caña ni red? ¡Aprende la trampa tradicional en 4 pasos solo con piedras!",
+    "body": "Primero usa equipo comercial en zonas permitidas y nunca instales presas sin permiso fuera de emergencias. En aislamiento: primero, elige un vado plano hasta la rodilla y marca una V río abajo en dos tercios del cauce dejando paso libre. Segundo, apila piedras planas 2 o 3 hileras un palmo sobre el agua y sella aguas arriba con grava y arena. Tercero, estrecha la punta a un palmo con ramas de sauce hacia dentro y haz un corral redondo con huecos de drenaje. Cuarto, revisa al alba y atardecer, cocina muy bien contra parásitos y desarma todas las piedras al irte."
+  },
+  "createdAt": "2026-12-20T00:00:00.000Z",
+  "updatedAt": "2026-12-20T00:03:41.258Z",
+  "contentHash": "fb12259f9c5f4abc"
+}
