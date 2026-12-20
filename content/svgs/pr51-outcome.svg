@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg51out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid51out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg51out)"/>
+  <rect width="800" height="450" fill="url(#grid51out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="monospace" font-size="11" font-weight="bold">PR-51 완성체 // 강가 V자 돌살 어로 4단계</text>
+
+  <!-- STAGE 01 -->
+  <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+  <text x="34" y="102" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="bold">STAGE 01: 여울·V자 구도</text>
+  <rect x="44" y="146" width="130" height="114" fill="#0c2233" stroke="#1e3a5f"/>
+  <polyline points="56,162 96,228 136,162" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 154 156 L 154 248" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="34" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">얕은 여울 · 2/3 폭 배치</text>
+
+  <!-- STAGE 02 -->
+  <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+  <text x="228" y="102" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="bold">STAGE 02: 돌담·자갈 밀봉</text>
+  <line x1="234" y1="202" x2="372" y2="202" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="266" y="218" width="76" height="20" rx="5" fill="#52525b" stroke="#e4e4e7"/>
+  <rect x="274" y="196" width="60" height="20" rx="5" fill="#71717a" stroke="#e4e4e7"/>
+  <rect x="282" y="174" width="44" height="20" rx="5" fill="#a1a1aa" stroke="#f4f4f5"/>
+  <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="228" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">2~3단 적층 · 잔자갈 채움</text>
+
+  <!-- STAGE 03 -->
+  <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#dc2626" stroke-width="1"/>
+  <text x="422" y="102" fill="#ef4444" font-family="monospace" font-size="8" font-weight="bold">STAGE 03: 목·가둠터</text>
+  <line x1="444" y1="146" x2="484" y2="180" stroke="#94a3b8" stroke-width="6"/>
+  <line x1="550" y1="146" x2="510" y2="180" stroke="#94a3b8" stroke-width="6"/>
+  <circle cx="497" cy="222" r="34" fill="#0c2233" stroke="#94a3b8" stroke-width="6" stroke-dasharray="16,5"/>
+  <ellipse cx="497" cy="224" rx="12" ry="5" fill="#cbd5e1"/>
+  <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="422" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">손뼘 입구 · 배수 틈 유지</text>
+
+  <!-- STAGE 04 -->
+  <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+  <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+  <text x="616" y="102" fill="#10b981" font-family="monospace" font-size="8" font-weight="bold">STAGE 04: 가열·원상 복구</text>
+  <polygon points="650,224 666,184 682,224" fill="#ef4444"/>
+  <ellipse cx="666" cy="176" rx="14" ry="5" fill="#fde68a"/>
+  <path d="M 724 162 L 724 234" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="719,228 724,240 729,228" fill="#38bdf8"/>
+  <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="616" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">완전 익힘 · 돌담 해체</text>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="monospace" font-size="9.5" font-weight="bold">[공학 원리] 하류 V자 유속 유도·자갈 밀봉·둥근 가둠터·복구 수칙</text>
+</svg>

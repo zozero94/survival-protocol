@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg51s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid51s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg51s4)"/>
+  <rect width="400" height="400" fill="url(#grid51s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 04 // 확인·완전 가열·돌담 복구</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 해 질 녘·새벽 입구 막고 물고기 확인</text>
+
+  <!-- Panel 1: Seal entrance -->
+  <circle cx="88" cy="182" r="46" fill="#0c2233" stroke="#94a3b8" stroke-width="7"/>
+  <rect x="68" y="128" width="40" height="16" rx="4" fill="#f59e0b" stroke="#fde68a" stroke-width="1.4"/>
+  <ellipse cx="88" cy="188" rx="14" ry="6" fill="#cbd5e1"/>
+  <!-- Panel 2: Fire cooking -->
+  <circle cx="206" cy="216" r="32" fill="none" stroke="#78716c" stroke-width="7" stroke-dasharray="16,6"/>
+  <polygon points="190,214 206,174 222,214" fill="#ef4444"/>
+  <polygon points="196,214 206,188 216,214" fill="#f59e0b"/>
+  <line x1="168" y1="184" x2="242" y2="152" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="206" cy="168" rx="16" ry="6" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+  <!-- Panel 3: Dismantle restore -->
+  <rect x="278" y="150" width="90" height="92" rx="4" fill="#0c2233" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <path d="M 304 164 L 304 224" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="299,218 304,230 309,218" fill="#38bdf8"/>
+  <path d="M 338 164 L 338 224" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="333,218 338,230 343,218" fill="#38bdf8"/>
+  <circle cx="294" cy="232" r="5" fill="#78716c"/>
+  <circle cx="322" cy="230" r="5" fill="#78716c"/>
+  <circle cx="352" cy="232" r="5" fill="#78716c"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 기생충 예방 위해 속까지 완전히 익힘</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 철수 시 돌담 허물어 물길 원상 복구</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 민물고기 생식 금지 및 생태계 보호</text>
+</svg>
