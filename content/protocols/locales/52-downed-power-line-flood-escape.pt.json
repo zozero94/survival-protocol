@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-52",
+  "category": "SHELTER",
+  "title": "Como escapar de fios elétricos caídos em ruas alagadas",
+  "iconFileName": "pr52-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "[Proteção elétrica em enchentes · 10 passos de distância · Arraste com pés juntos · Evitar postes e acionar emergência]",
+  "summary": "Se houver alertas oficiais, faixas de isolamento, desvios da polícia/bombeiros ou equipamento isolante certificado, contorne bem longe a área bloqueada e vá para um abrigo oficial. Porém, ao encontrar de surpresa um fio partido em poça d'água na chuva forte, considere-o energizado mesmo sem faíscas nem barulho. Fique a pelo menos 10 passos de adulto (comprimento de um ônibus, ~10 m), deslize com os dois pés juntos sem tirar os calcanhares do chão se já estiver perto, impeça outras pessoas de se aproximar e ligue 193/112 e para a concessionária de energia, e nunca toque em vítimas nem saia de um carro atingido pelo fio até a confirmação oficial de desligamento. Combine com [evacuação por gás e curto-circuito pós-terremoto](/protocol-47), [bloqueio de retorno de esgoto](/protocol-35) e [saída de veículo submerso](/protocol-46).",
+  "timeRequired": "30 s a 2 min para se afastar e alertar (aguardar confirmação oficial de desligamento)",
+  "successRate": "96% (mantendo 10+ passos, pés juntos, sem objetos e aguardando corte de energia)",
+  "difficulty": "Básico (sem ferramentas — apenas postura dos pés, voz e ligação de emergência)",
+  "outputPerHour": "Evita choque mortal por água energizada, tensão de passo e vítimas secundárias",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Calçado firme com sola de borracha (1 par)",
+      "desc": "Protege de detritos e ajuda a deslizar com firmeza, mas sapatos comuns NÃO isolam alta tensão."
+    },
+    {
+      "id": "mat-02",
+      "name": "Celular para ligar 193/112 e concessionária elétrica",
+      "desc": "Usado de local seco e seguro para informar endereço, referências, número do poste visto de longe e feridos."
+    },
+    {
+      "id": "mat-03",
+      "name": "Voz alta e mãos erguidas (sinal de pare)",
+      "desc": "Avisa pedestres e carros sem voltar a pisar na região perigosa."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mãos livres sem guarda-chuva, varas ou bolsas",
+      "desc": "Guarda-chuvas e cabos molhados conduzem eletricidade; use as mãos apenas para equilibrar o corpo."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Fique a pelo menos um ônibus de distância do fio e da poça",
+      "description": "1. **Considere todo fio caído energizado mesmo sem faíscas ou chiado**: O isolamento intacto ainda pode carregar tensão mortal; trate **qualquer cabo no chão** como vivo.\n2. **Afaste-se pelo menos 10 passos de adulto (um ônibus, ~10 m) da ponta do fio e das poças ligadas**: A eletricidade se espalha muito mais longe em asfalto molhado do que em chão seco; garanta **distância ampla**.\n3. **Evite postes, luminárias, grades metálicas e troncos molhados**: A corrente se propaga por metal e árvores encharcadas; **jamais encoste mãos ou guarda-chuva**.",
+      "actionNote": "> Sem faíscas nem barulho, posso passar com cuidado por cima? Nunca! Cabos energizados eletrificam o asfalto molhado e as poças em silêncio absoluto. Contorne qualquer fio caído mantendo ao menos 10 passos largos (~10 m).",
+      "svgFileName": "pr52-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // Fio na poça + Distância",
+        "1. Fio mudo segue sendo risco vivo",
+        "2. 10 passos longe da poça molhada",
+        "3. Evitar postes, grades e árvores",
+        "[CHAVE] Piso molhado espalha corrente"
+      ],
+      "deepDive": {
+        "badge": "HAZARD RADIUS & WET CONDUCTORS",
+        "title": "Propagação elétrica no chão molhado e risco em postes",
+        "text": "Asfalto molhado e poças conectadas formam anéis condutores amplos ao redor do fio. Mesmo sem tocar no cabo, entrar a menos de **10 passos (~10 m)** é perigoso, e **postes, grades metálicas e árvores molhadas** podem receber corrente lateral. Havendo risco elétrico interno simultâneo, siga [segurança contra gás e curto pós-terremoto](/protocol-47).",
+        "fieldSpecs": [
+          {
+            "name": "Cabo elétrico caído em poça com pedestre parado a mais de 10 passos",
+            "scientificName": "Downed Overhead Power Cable In Rainwater Puddle With Pedestrian Safely Ten Meters Back",
+            "categoryTag": "Raio de perigo / Distância segura",
+            "imageFileName": "id-powerline-hazard-zone-distance.jpg",
+            "hudCode": "FIG. SHELTER-52A // MACRO OPTIC",
+            "hudStatus": "LIVE ASSUMED · TEN-STEP SETBACK",
+            "traits": [
+              {
+                "label": "Risco/Mudo",
+                "value": "Mesmo sem faíscas, **todo fio caído e sua poça** são tratados como energizados."
+              },
+              {
+                "label": "Distância/10m",
+                "value": "Mantenha **10+ passos largos (um ônibus)** longe da borda da poça."
+              },
+              {
+                "label": "Evitar/Metal",
+                "value": "Não chegue perto de **postes, grades metálicas nem árvores molhadas**."
+              }
+            ],
+            "fieldUse": "Evita choque mortal imediato ao encontrar fios caídos na tempestade"
+          }
+        ]
+      },
+      "imageFileName": "pr52-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Poça energizada · 10 passos de distância · Evitar postes metálicos",
+        "Assuma que todo fio caído e poça conectada estão energizados mesmo sem faíscas nem barulho",
+        "Afaste-se pelo menos 10 passos de adulto (comprimento de um ônibus) da ponta do cabo e da poça",
+        "Não toque postes, luminárias, grades metálicas nem árvores molhadas que podem conduzir corrente",
+        "[CHAVE] No piso molhado a eletricidade vai muito além do visível — sempre dê uma volta bem larga"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Se já estiver perto, saia arrastando os dois pés juntos",
+      "description": "1. **Não dê passos largos nem corra**: Separar os pés coloca cada perna em voltagem diferente e faz a corrente atravessar o corpo; **nunca abra a passada**.\n2. **Mantenha os dois pés colados e deslize sem levantar os calcanhares em trechos curtos (um palmo)**: Cair encosta mãos e tronco no chão; **flexione levemente os joelhos e equilibre com os braços**.\n3. **Avance direto para local seco e mais alto**: Continue deslizando até chegar a uma **calçada seca elevada ou prédio seguro** longe da poça.",
+      "actionNote": "> Dar um pulo grande para longe não seria mais rápido? Não! Ao separar os pés no pouso ou escorregar e apoiar as mãos no chão, a corrente atravessa direto o tórax e o coração. Deslizar ambos os pés colados é o jeito mais seguro.",
+      "svgFileName": "pr52-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // Arraste com pés juntos",
+        "1. Proibido correr ou passo largo",
+        "2. Pés colados em deslize curto",
+        "3. Ir para calçada seca e alta",
+        "[CHAVE] Passo largo leva corrente"
+      ],
+      "deepDive": {
+        "badge": "FEET-TOGETHER SHUFFLE ESCAPE",
+        "title": "Evitando tensão de passo ao manter os pés unidos",
+        "text": "A tensão no chão diminui em círculos para fora do fio. Um passo largo põe **cada pé numa tensão distinta**, fazendo a corrente subir por uma perna e descer pela outra (tensão de passo). **Manter os dois pés colados deslizando curtos trechos planos** iguala a tensão nas solas. Em local seco, cuide dos pés molhados conforme [palmilha térmica impermeável](/protocol-28).",
+        "fieldSpecs": [
+          {
+            "name": "Pedestre com joelhos dobrados e pés juntos deslizando para a calçada seca",
+            "scientificName": "Pedestrian Keeping Both Feet Pressed Together Shuffling Across Wet Asphalt Toward Dry Curb",
+            "categoryTag": "Pés juntos / Equilíbrio",
+            "imageFileName": "id-powerline-feet-together-shuffle.jpg",
+            "hudCode": "FIG. SHELTER-52B // MACRO OPTIC",
+            "hudStatus": "FEET TOGETHER · NO WIDE STRIDE",
+            "traits": [
+              {
+                "label": "Sem/Corrida",
+                "value": "Evite passos largos ou correr para impedir **corrente entre as pernas**."
+              },
+              {
+                "label": "Postura/Solas",
+                "value": "Dobre os joelhos e **deslize os dois pés juntos sem tirar do chão**."
+              },
+              {
+                "label": "Rumo/Seco",
+                "value": "Siga direto para **calçada seca elevada ou abrigo seguro**."
+              }
+            ],
+            "fieldUse": "Permite sair da área crítica evitando quedas e choque por tensão de passo"
+          }
+        ]
+      },
+      "imageFileName": "pr52-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Ondas de tensão · Arraste com pés juntos · Saída para piso seco",
+        "A tensão cai ao se afastar do fio; passos largos ou corridas forçam a corrente a passar entre os pés",
+        "Detalhe: mantenha os dois sapatos unidos lado a lado planos no chão, deslizando curto com joelhos dobrados",
+        "Afaste-se da poça até uma calçada seca elevada ou entrada de prédio segura",
+        "[CHAVE] Cair e tocar o asfalto molhado com as mãos leva corrente ao coração — mantenha os pés sempre juntos"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Impeça a aproximação de outros e acione 193/112 e a elétrica",
+      "description": "1. **Pare pedestres e carros fora da distância segura com voz alta e sinais**: Não volte para a área perigosa; alerte **apenas com gritos e gestos**.\n2. **Nunca empurre o fio com bolsas, varas, vassouras nem guarda-chuva**: A chuva cobre até madeira e cabos com uma película condutora; **proibido tocar com objetos**.\n3. **Ligue 193/112 e para a concessionária informando endereço exato**: Passe ruas, fachadas e o **número do poste visto de longe** para agilizar o corte de energia.",
+      "actionNote": "> Posso empurrar o fio para o canto usando vassoura seca ou guarda-chuva? Extremamente perigoso! Na chuva, um filme de água cobre madeira e guarda-chuva levando alta tensão direto para sua mão. Alerte de longe e chame ajuda.",
+      "svgFileName": "pr52-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // Bloqueio e chamada",
+        "1. Parar pessoas de local seguro",
+        "2. Não usar vara ou guarda-chuva",
+        "3. Ligar 193/112 e concessionária",
+        "[CHAVE] Vara e guarda-chuva conduzem"
+      ],
+      "deepDive": {
+        "badge": "PERIMETER WARNING & UTILITY ALERT",
+        "title": "Condução superficial pela chuva e reporte preciso do poste",
+        "text": "Chuva forte cria uma película condutora sobre **varas de madeira, vassouras, guarda-chuvas e alças**. Fique **a mais de 10 passos na calçada seca** sem tocar o poste, faça sinais claros (como em [apito e espelho de socorro](/protocol-27)) e acione **193/112 e a concessionária** com endereço e identificação do poste vista de longe.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa na calçada seca erguendo a mão em sinal de pare enquanto telefona",
+            "scientificName": "Adult In Raincoat On Dry Sidewalk Safely Waving Stop Gesture While Calling Emergency Services",
+            "categoryTag": "Controle de área / Emergência",
+            "imageFileName": "id-powerline-block-warn-call-utility.jpg",
+            "hudCode": "FIG. SHELTER-52C // MACRO OPTIC",
+            "hudStatus": "BLOCK APPROACH · NO POLE/WIRE CONTACT",
+            "traits": [
+              {
+                "label": "Aviso/Gesto",
+                "value": "Fique fora do risco e use **voz alta e mão aberta** para deter pessoas."
+              },
+              {
+                "label": "Sem/Objetos",
+                "value": "Jamais afaste cabos com **guarda-chuvas, varas, vassouras ou bolsas**."
+              },
+              {
+                "label": "Alerta/Poste",
+                "value": "Ligue **emergência e elétrica** informando rua e poste visto à distância."
+              }
+            ],
+            "fieldUse": "Evita vítimas secundárias e acelera o desligamento pela equipe técnica"
+          }
+        ]
+      },
+      "imageFileName": "pr52-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Sinal de pare à distância · Proibido tocar com objetos · Chamada",
+        "Da calçada seca fora da zona marcada, pare pedestres e carros com gritos e palma erguida",
+        "Detalhe: nunca cutuque nem afaste cabos usando varas de madeira ou guarda-chuvas molhados pela chuva",
+        "Longe do poste, ligue para emergência e concessionária informando endereço exato",
+        "[CHAVE] Tentar mover o fio coloca o socorrista em risco mortal — isole a área e aguarde o corte oficial"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Não toque na vítima; aguarde o desligamento oficial",
+      "description": "1. **Não puxe nem toque em pessoa caída perto do fio com mãos nuas ou guarda-chuva**: O corpo energizado transfere corrente e derruba quem tenta salvar; **contato zero**.\n2. **Avise 193/112 e a elétrica sobre o ferido e aguarde confirmação de corte**: Mantenha a distância até os técnicos **confirmarem oficialmente que a energia foi cortada**.\n3. **Só preste socorro após o corte — se o fio cair sobre seu carro, fique dentro**: Portas e janelas fechadas, longe de metais, aguardando resgate. Só em caso de **incêndio imediato**, salte com **os dois pés juntos** sem tocar metal e chão ao mesmo tempo e arraste os pés para longe.",
+      "actionNote": "> A pessoa está desacordada — posso puxar só pela roupa? Nunca! Roupas molhadas conduzem choque mortal para seus braços e coração, fazendo duas vítimas. Informe o ferido primeiro e espere confirmação oficial de desligamento.",
+      "svgFileName": "pr52-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // Não tocar + Aguardar",
+        "1. Não segurar vítima perto do fio",
+        "2. Aguardar corte oficial de energia",
+        "3. Ficar dentro do carro atingido",
+        "[CHAVE] Tocar também eletrocuta socorro"
+      ],
+      "deepDive": {
+        "badge": "NO-TOUCH RESCUE & CAR SHELTER RULE",
+        "title": "Prevenção de choque secundário e permanência no veículo",
+        "text": "Tocar numa vítima energizada equivale a agarrar o fio desencapado. Espere **confirmação oficial de energia desligada** antes de checar consciência e respiração. Se **um fio cair sobre o carro**, a lataria protege o interior: **feche janelas e portas sem tocar metais** e aguarde resgate. Apenas se houver fogo salte com **pés juntos** sem contato duplo. Para alagamento sem fios veja [escape de carro submerso](/protocol-46).",
+        "fieldSpecs": [
+          {
+            "name": "Rua isolada com cones, cabo junto ao carro e caminhão elétrico ao fundo",
+            "scientificName": "Cordoned Wet Road With Downed Power Cable Near Parked Sedan And Distant Utility Bucket Truck",
+            "categoryTag": "Sem contato / Espera no carro",
+            "imageFileName": "id-powerline-no-touch-rescue-safe-aid.jpg",
+            "hudCode": "FIG. SHELTER-52D // MACRO OPTIC",
+            "hudStatus": "WAIT FOR SHUTOFF · STAY IN VEHICLE",
+            "traits": [
+              {
+                "label": "Sem/Toque",
+                "value": "A vítima pode estar energizada — **nunca a puxe com mãos nem guarda-chuva**."
+              },
+              {
+                "label": "Confirmar/Corte",
+                "value": "Avise **emergência e concessionária** e espere desligamento confirmado."
+              },
+              {
+                "label": "Carro/Abrigo",
+                "value": "Fique no **carro com fio por cima**; pule com pés juntos apenas em incêndio."
+              }
+            ],
+            "fieldUse": "Evita eletrocussão de socorristas até o corte elétrico seguro e atendimento"
+          }
+        ]
+      },
+      "imageFileName": "pr52-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Proibido toque manual · Espera do corte oficial · Ficar dentro do carro",
+        "Fique fora do limite tracejado e nunca toque nem arraste uma vítima caída perto do cabo",
+        "Informe vítimas à emergência e à concessionária e espere confirmação oficial do corte",
+        "Detalhe: se o fio cair sobre o carro, mantenha portas e janelas fechadas sem tocar maçanetas metálicas",
+        "[CHAVE] Tentar resgatar antes do corte mata ambos; pule com pés juntos apenas se houver incêndio"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Entrar na poça, correr dando passos largos, usar varas molhadas e resgatar com as mãos",
+    "description": "Fios partidos na chuva eletrificam silenciosamente poças, postes e grades metálicas. Entrar na água, correr abrindo as pernas e cair apoiando as mãos, empurrar o cabo com guarda-chuva ou vassoura molhada, puxar um ferido antes do corte ou descer de um carro atingido tocando metal e chão geram choque mortal imediato. Em tempestades fortes combine com [bloqueio de esgoto e porta](/protocol-35) e [segurança pós-terremoto](/protocol-47).",
+    "consequence": "Parada cardíaca instantânea na água, tensão de passo fatal, choque secundário do socorrista e morte ao descer do carro."
+  },
+  "faqs": [
+    {
+      "question": "Botas de borracha ou tênis protegem ao passar perto de uma poça com fio?",
+      "causeDiagnostic": "Calçados comuns molhados conduzem pela superfície externa e NÃO são isolantes certificados de alta tensão.",
+      "resolution": "Botas e tênis domésticos **não bloqueiam alta tensão**. Água e umidade conduzem corrente. Independente do calçado, contorne sempre **pelo menos 10 passos largos (um ônibus, ~10 m)**."
+    },
+    {
+      "question": "Um fio caiu no teto do meu carro: posso sair porque os pneus são de borracha?",
+      "causeDiagnostic": "A lataria pode ficar energizada; tocar carro e chão ao mesmo tempo desvia corrente mortal pelo corpo.",
+      "resolution": "**Um pé no chão tocando o carro** mata. Sem fogo nem alagamento rápido, **fique dentro com janelas fechadas e ligue 193/112 e para a elétrica**. Só se houver incêndio salte com **dois pés juntos** sem tocar metal e arraste-se para longe."
+    },
+    {
+      "question": "Não toquei no fio mas meus pés formigam perto da poça. O que faço?",
+      "causeDiagnostic": "Sinal grave de que você já está dentro da zona ativa de tensão de passo.",
+      "resolution": "Não corra nem dê passos largos atrás. **Junte ambos os pés planos sem tirar os calcanhares**, flexione um pouco os joelhos e **deslize curtos trechos** até local seco elevado. Persistindo dormência ou tontura, busque socorro médico imediato."
+    }
+  ],
+  "outcome": {
+    "title": "10 passos · Pés juntos · Alerta e ligação · Espera do corte",
+    "badge": "TARGET OUTCOME // Sistema de 4 etapas contra fios caídos em enchentes",
+    "description": "Protocolo urbano de quatro fases: ficar a 10 passos de poças e postes metálicos; deslizar com pés juntos até chão seco se estiver perto; impedir acesso de longe sem objetos molhados e ligar 193/112 e concessionária; aguardar desligamento oficial antes de socorrer ou sair de carro atingido.",
+    "svgFileName": "pr52-outcome.svg",
+    "svgLabels": [
+      "PR-52 RESULTADO // Fio caído na chuva",
+      "STAGE 01: Distância",
+      "10 passos · Sem postes",
+      "STAGE 02: Pés juntos",
+      "Unidos · Deslize curto",
+      "STAGE 03: Alerta",
+      "Parar · Ligar 193/112",
+      "STAGE 04: Espera",
+      "Sem toque · No carro",
+      "[PRINCÍPIO] Distância, pés juntos, alerta e corte evitam choque"
+    ],
+    "imageFileName": "pr52-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-52 OUTCOME // 10 passos · Pés juntos · Alerta e ligação · Espera do corte",
+      "STAGE 01: Risco e distância — Fio mudo segue vivo; 10 passos longe evitando postes, grades e árvores",
+      "STAGE 02: Pés juntos — Sem correr; deslize ambos os pés unidos até a calçada seca elevada",
+      "STAGE 03: Alerta e chamada — Pare pessoas de longe, sem objetos molhados e avise emergência/elétrica",
+      "STAGE 04: Espera e carro — Sem toque pré-corte; aguarde desligamento e fique dentro do carro atingido",
+      "[PRINCÍPIO] Distância ampla, pés unidos, aviso perimetral e espera do corte reduzem drasticamente choques mortais"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Um fio partido na chuva deixa toda uma poça mortal mesmo sem faíscas! 4 passos para escapar vivo!",
+    "body": "Siga primeiro bloqueios e desvios oficiais! Deu de cara com fio caído? Um, considere energizado mesmo sem barulho e fique 10 passos largos (~10 m) longe da poça, postes e árvores! Dois, já perto? Não corra: junte os dois pés planos e deslize devagar até a calçada seca! Três, alerte de longe, nunca use guarda-chuva ou vara molhada e ligue 193/112 e concessionária! Quatro, não toque em feridos antes do corte oficial e se o fio cair no carro fique lá dentro!"
+  },
+  "createdAt": "2026-12-20T00:00:00.000Z",
+  "updatedAt": "2026-12-21T00:04:34.569Z",
+  "contentHash": "ee480250168da871"
+}
