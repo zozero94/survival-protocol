@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg53s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid53s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg53s3)"/>
+  <rect width="400" height="400" fill="url(#grid53s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 03 // 종이 메모 + 체온 보온</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 가족 번호·주소 종이에 기록</text>
+
+  <!-- Paper notepad -->
+  <rect x="44" y="114" width="84" height="114" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="58" y1="138" x2="112" y2="138" stroke="#334155" stroke-width="2.5"/>
+  <line x1="58" y1="158" x2="108" y2="158" stroke="#334155" stroke-width="2.5"/>
+  <line x1="58" y1="178" x2="102" y2="178" stroke="#334155" stroke-width="2.5"/>
+  <line x1="58" y1="198" x2="114" y2="198" stroke="#64748b" stroke-width="2"/>
+
+  <!-- Coat inner pocket with warm phone -->
+  <path d="M 164 102 L 244 102 L 256 264 L 152 264 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="180" y="148" width="46" height="72" rx="5" fill="#0b0d10" stroke="#fde68a" stroke-width="2"/>
+  <path d="M 172 184 Q 166 168 172 152" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+  <path d="M 234 184 Q 240 168 234 152" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+
+  <!-- Slashed water/heater icon -->
+  <circle cx="322" cy="184" r="30" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+  <path d="M 322 162 C 312 178 308 186 308 192 A 14 14 0 0 0 336 192 C 336 186 332 178 322 162 Z" fill="#38bdf8"/>
+  <line x1="300" y1="162" x2="344" y2="206" stroke="#ef4444" stroke-width="2.6"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 마른 천 감싸 안주머니 보관</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 물기·뜨거운 난로 옆 피하기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 추위 방전·과열 동시 차단</text>
+</svg>

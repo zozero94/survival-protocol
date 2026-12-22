@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg53s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid53s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg53s1)"/>
+  <rect width="400" height="400" fill="url(#grid53s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 01 // 밝기 최저 + 초절전</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 화면 밝기 최저·자동 꺼짐 최소</text>
+
+  <!-- Phone silhouette -->
+  <rect x="108" y="96" width="96" height="176" rx="10" fill="#18181b" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="118" y="112" width="76" height="140" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <!-- Dim brightness slider -->
+  <line x1="128" y1="224" x2="184" y2="224" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <line x1="128" y1="224" x2="140" y2="224" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="140" cy="224" r="6" fill="#fde68a" stroke="#0b0d10" stroke-width="1.5"/>
+  <!-- Minimal power icon bar -->
+  <rect x="142" y="136" width="28" height="54" rx="3" fill="none" stroke="#22d3ee" stroke-width="1.8"/>
+  <rect x="149" y="131" width="14" height="5" fill="#22d3ee"/>
+  <rect x="147" y="172" width="18" height="13" fill="#fde68a"/>
+  <!-- Slashed wireless / vibration badges -->
+  <circle cx="272" cy="144" r="24" fill="#0f172a" stroke="#ef4444" stroke-width="1.8"/>
+  <path d="M 258 148 Q 272 130 286 148" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 264 152 Q 272 142 280 152" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="255" y1="127" x2="289" y2="161" stroke="#ef4444" stroke-width="2.4"/>
+
+  <circle cx="272" cy="214" r="24" fill="#0f172a" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="264" y="200" width="16" height="28" rx="2" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="255" y1="197" x2="289" y2="231" stroke="#ef4444" stroke-width="2.4"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 초절전 켜고 배경 앱 닫기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 진동·블루투스·GPS 모두 끄기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 화면·신호 탐색이 전력 소모 주범</text>
+</svg>

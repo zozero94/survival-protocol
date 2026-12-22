@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-53",
+  "category": "TOOLS",
+  "title": "How to Save Phone Battery During a Blackout",
+  "iconFileName": "pr53-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[Extended Blackout Comms · Lowest Brightness & Ultra Power Save · Airplane Mode & No Vibration · Cold-Weather Protection]",
+  "summary": "Whenever charged power banks, hand-crank flashlight radios, AA/AAA battery radios, or a car charger parked outdoors in open air are available, monitor official emergency broadcasts first and keep your smartphone switched off or saved in reserve. When backups run dry or restoration time is unknown, follow these four steps — minimum brightness and ultra power-save mode, airplane mode with brief scheduled text checks, paper contact backups plus body-warmth storage, and powering off at one bar with a separate flashlight — to keep emergency calling alive for days. Combine with [surviving a stalled elevator during a blackout](/protocol-49), [emergency whistle and mirror signaling](/protocol-27), and [building an indoor thermal tent without heat](/protocol-22).",
+  "timeRequired": "1–2 min for initial power-save setup (plus 1–2 min scheduled checks every 2–3 hours)",
+  "successRate": "95% (when holding minimum brightness, airplane mode, body-warmth storage, and standalone lighting)",
+  "difficulty": "Beginner (no extra tools required — settings changes, paper notes, and inner-pocket warmth)",
+  "outputPerHour": "Cuts screen, weak-signal hunting, and cold-weather drain so 911 calls and emergency alerts stay reachable for days",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Smartphone reserved strictly for emergency comms (1 unit)",
+      "desc": "Your normal calling and SMS handset, turned down to minimal draw and used only when necessary to preserve reserve power."
+    },
+    {
+      "id": "mat-02",
+      "name": "Small paper notepad and wooden pencil (1 each)",
+      "desc": "Copies down family numbers, shelter addresses, medications, and conditions so you can still call from a landline or borrowed phone if the screen dies."
+    },
+    {
+      "id": "mat-03",
+      "name": "Dry cotton cloth and winter coat inner chest pocket",
+      "desc": "Shields the handset from cold indoor air that triggers sudden shutoffs while keeping dampness and sweat away from ports."
+    },
+    {
+      "id": "mat-04",
+      "name": "Standalone LED flashlight (or emergency radio)",
+      "desc": "Separates lighting and official broadcast listening from your phone so the camera flash never drains critical emergency reserve."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Drop Screen Brightness to Minimum and Enable Ultra Power Save",
+      "description": "1. **Pull brightness down until text is barely readable and set screen timeout to minimum**: The glowing display burns the most energy, so in a dark room **drag the slider all the way left with one finger** for a dim glare-free tint.\n2. **Switch on ultra (emergency) power-save mode and close all background apps**: Maps, social media, news feeds, and video apps quietly drain reserve power, so **clear them all at once to keep only phone and text**.\n3. **Disable vibration, Bluetooth, Wi-Fi, GPS location, and auto-sync**: Hunting for dead networks and spinning the vibration motor waste constant energy, so **shut off every unused radio and auto-rotate**.",
+      "actionNote": "> Isn't the lowest brightness too dim to read? During a blackout your eyes adapt to darkness quickly, so **minimum brightness** stays perfectly legible. Leaving brightness at even half drains power several times faster — pull it all the way down and shorten auto-lock to 15–30 seconds.",
+      "svgFileName": "pr53-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // Min Dim + Ultra Save",
+        "1. Dim screen & min timeout",
+        "2. Ultra save & close apps",
+        "3. Cut vibrate, Wi-Fi & GPS",
+        "[KEY] Screen & radios drain power"
+      ],
+      "deepDive": {
+        "badge": "DISPLAY & RADIO DRAIN CONTROL",
+        "title": "Why Screen Glow and Background Radio Hunting Drain Phones Fast",
+        "text": "Scrolling news, checking maps, or keeping bright screens on after lights go out empties a handset in hours. The top three power drains are **high brightness in dark rooms, constant Wi-Fi/Bluetooth/GPS scanning, and the vibration motor**. Within the first two minutes drop brightness to minimum, engage **ultra power-save mode**, and if indoor heat fails too, follow [building an indoor thermal tent without heat](/protocol-22) to preserve body warmth.",
+        "fieldSpecs": [
+          {
+            "name": "Dimmed matte-black smartphone in a dark blackout apartment with brightness dragged lowest",
+            "scientificName": "Dimmed Matte-Black Smartphone Held In Dark Power-Outage Apartment With Brightness Slider Lowest",
+            "categoryTag": "Initial Save / Screen & Radios Off",
+            "imageFileName": "id-phone-battery-dim-powersave-mode.jpg",
+            "hudCode": "FIG. TOOLS-53A // MACRO OPTIC",
+            "hudStatus": "LOWEST BRIGHTNESS · POWER SAVE ON",
+            "traits": [
+              {
+                "label": "Screen/Dim",
+                "value": "Drag brightness **all the way left until barely readable** and shorten screen timeout."
+              },
+              {
+                "label": "Save/Apps",
+                "value": "Turn on **ultra power-save mode** and close maps, news, social, and video apps."
+              },
+              {
+                "label": "Off/Radios",
+                "value": "Disable **vibration, Bluetooth, Wi-Fi, and GPS** to halt wasted scanning."
+              }
+            ],
+            "fieldUse": "Stops the fastest blackout power losses within the very first minute"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Lowest brightness slider · Ultra power-save screen · Wireless, GPS & vibration off",
+        "In a dark room, drag the brightness slider all the way left to minimum and shorten auto-lock time",
+        "Enable ultra (emergency) power-save mode and close background maps, social media, and video apps",
+        "Zoom inset: turn off Wi-Fi, GPS location, and vibration to eliminate wasted radio scanning and motor drain",
+        "[KEY] Stop scrolling news or maps immediately — shut down screen glow and idle radios within one minute"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Turn On Airplane Mode and Check Texts Only on a Schedule",
+      "description": "1. **Flip on airplane mode whenever signal bars weaken or cell towers drop out**: Struggling towers force your phone to transmit at peak power until it feels warm and drains rapidly, so **keep airplane mode on while waiting**.\n2. **Disable airplane mode for just 1–2 minutes every 2–3 hours to pull alerts**: Instead of staying connected nonstop, **check at steady intervals using a wristwatch or daylight cues** to catch emergency alerts and family updates all at once.\n3. **Send brief SMS texts instead of long voice calls**: Voice calls burn far more energy and jam strained networks, so **write only your location, safety status, and remaining power level** in one or two short lines.",
+      "actionNote": "> Won't airplane mode make me miss urgent alerts? Leaving cell service on inside a weak-signal room or basement kills your handset within hours — leaving zero power for a real emergency call. Monitor official news on a separate emergency radio if available, and toggle airplane mode off for **only 1–2 minutes every 2–3 hours** to check texts.",
+      "svgFileName": "pr53-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // Airplane + Check Window",
+        "1. Airplane mode on weak signal",
+        "2. Check texts 1-2 min periodic",
+        "3. Short SMS over voice calls",
+        "[KEY] Block signal hunt to last"
+      ],
+      "deepDive": {
+        "badge": "AIRPLANE MODE & SCHEDULED CHECK",
+        "title": "Cell-Tower Outage Power Surge and Why Short SMS Wins",
+        "text": "When blackout-hit cell towers falter, smartphones push antenna power to maximum trying to reconnect. Feel the back casing with the **back of your hand — lukewarm heat** signals severe power loss from signal hunting. Keep **airplane mode active**, open service briefly **every 2–3 hours for 1–2 minutes** for SMS check-ins, and if trapped in an elevator follow [elevator power outage survival](/protocol-49) to avoid wasting charge on repeated calls.",
+        "fieldSpecs": [
+          {
+            "name": "Smartphone on airplane mode beside analog watch overlooking darkened city apartments",
+            "scientificName": "Smartphone Showing Airplane Icon Beside Analog Wristwatch On Dark Table Overlooking Blackout City",
+            "categoryTag": "Airplane Mode / Scheduled SMS",
+            "imageFileName": "id-phone-battery-airplane-scheduled-check.jpg",
+            "hudCode": "FIG. TOOLS-53B // MACRO OPTIC",
+            "hudStatus": "AIRPLANE MODE · SMS CHECK ONLY",
+            "traits": [
+              {
+                "label": "Cut/Signal",
+                "value": "Switch to **airplane mode before the handset warms** during weak or dead tower coverage."
+              },
+              {
+                "label": "Window/2-3h",
+                "value": "Stay disconnected, opening service **1–2 min every 2–3 hours** to pull queued alerts."
+              },
+              {
+                "label": "Use/SMS",
+                "value": "Replace long calls with **short text messages** giving location, safety, and power left."
+              }
+            ],
+            "fieldUse": "Stops rapid antenna-hunting drain and eases overloaded emergency cellular networks"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Airplane mode switch · Brief scheduled check window · Short text over voice",
+        "When cell towers drop and the phone feels warm, switch on airplane mode to halt maximum-power signal hunting",
+        "Turn airplane mode off for only 1–2 minutes every 2–3 hours to collect queued alerts and family check-ins",
+        "Zoom inset: choose short SMS text messages with location and status instead of draining long voice calls",
+        "[KEY] Giving up constant signal keeps emergency communication alive across multiple blackout days"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Copy Key Contacts to Paper and Warm the Phone Near Your Body",
+      "description": "1. **Write family numbers, shelter addresses, medications, and conditions on paper first**: Copying them while charge remains ensures you can still reach help **even after the screen dies completely**, using a landline or borrowed handset.\n2. **Wrap the phone in dry cloth and tuck it inside a winter coat inner pocket**: Cold temperatures make lithium cells shut off far earlier than true capacity, so **keep it off cold tables or windowsills** near gentle body warmth.\n3. **Keep moisture, wet hands, heaters, and direct hot packs completely away**: Pressing a handset directly against a stove or disposable warmer risks overheating and swelling, and **condensation dampness** ruins charging ports — maintain only dry, gentle body temperature.",
+      "actionNote": "> Can I place a disposable hand warmer or sit the phone beside a heater to warm it fast? Never! Excess heat damages internal components and risks battery swelling or fire. Wrap the handset in **one layer of dry cotton cloth** and keep it tucked inside your winter coat inner pocket using gentle natural body warmth only.",
+      "svgFileName": "pr53-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // Paper Note + Body Warmth",
+        "1. Copy contacts onto paper",
+        "2. Dry cloth inside coat pocket",
+        "3. Keep clear of water & heat",
+        "[KEY] Stop cold drop & overheat"
+      ],
+      "deepDive": {
+        "badge": "PAPER BACKUP & THERMAL PRESERVATION",
+        "title": "Cold-Weather Voltage Drops and Moisture/Heat Protection",
+        "text": "Inside an unheated winter apartment, resting a phone on cold stone or by a frosted window slows its chemical reaction and causes **sudden shutdown even with remaining charge**. Wrapping it in dry cloth inside an **inner coat pocket** blocks both cold air and sweat humidity. Check with your fingertips for **condensation droplets** when moving between cold and warm air, and pair overnight shelter warmth with [building an indoor thermal tent without heat](/protocol-22).",
+        "fieldSpecs": [
+          {
+            "name": "Adult tucking a dry cloth-wrapped smartphone into a winter coat chest pocket beside paper notes",
+            "scientificName": "Adult Sliding Dry Cloth-Wrapped Smartphone Into Inner Winter Coat Pocket Beside Blurred Paper Notepad",
+            "categoryTag": "Contact Backup / Thermal Keep",
+            "imageFileName": "id-phone-battery-write-contacts-thermal-keep.jpg",
+            "hudCode": "FIG. TOOLS-53C // MACRO OPTIC",
+            "hudStatus": "PAPER BACKUP · INNER POCKET WARMTH",
+            "traits": [
+              {
+                "label": "Log/Paper",
+                "value": "Record **family numbers, shelter addresses, and health needs** on paper before charge fails."
+              },
+              {
+                "label": "Warm/Pocket",
+                "value": "Wrap in **dry cloth inside an inner coat pocket** to stop sudden cold-air shutoffs."
+              },
+              {
+                "label": "Avoid/Heat",
+                "value": "Keep away from **wet hands, heaters, and direct hand warmers** to prevent damage or swelling."
+              }
+            ],
+            "fieldUse": "Preserves backup contact info off-device while preventing cold-induced shutdown and overheating"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Paper contact backup · Inner-pocket warmth · No moisture or direct heat",
+        "Write family phone numbers, shelter addresses, and medication info onto a paper notepad while charge remains",
+        "Avoid cold windowsills — wrap the phone in dry cloth and tuck it inside your winter coat inner pocket",
+        "Zoom inset: keep away from wet hands, water droplets, space heaters, and direct contact with hot packs",
+        "[KEY] Gentle body warmth plus a paper backup keeps you prepared even if the screen goes dark"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Power Off at Low Reserve and Use Safe Lighting and Charging Rules",
+      "description": "1. **Shut the phone completely off once charge drops to roughly one reserve bar**: Eliminating standby drain saves **your final emergency power strictly for a life-safety 911 call** when you truly need it.\n2. **Use a standalone LED flashlight or daylight instead of the phone torch**: Running the rear camera flash in the dark empties reserve fast — limit phone light strictly to **under 10 seconds** to check obstacles right at your feet.\n3. **Verify carbon monoxide and moisture safety before any car or backup charging**: Running a vehicle engine inside a closed garage, underground lot, or indoor room risks **lethal invisible carbon monoxide poisoning** — charge only outdoors in open air, and **never plug in wet cables or damaged post-storm outlets**.",
+      "actionNote": "> Doesn't turning a phone off and back on use more power? When waiting half a day, sleeping overnight, or holding **one last reserve bar**, **full power-off lasts much longer** than standby. Only keep airplane mode on if you will re-check within a few minutes. Never start a car in a closed garage to charge a phone.",
+      "svgFileName": "pr53-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // Power Off + Safe Charge",
+        "1. Power off at one bar left",
+        "2. Use separate LED torch",
+        "3. No closed car or wet cord",
+        "[KEY] Save last bar for 911 call"
+      ],
+      "deepDive": {
+        "badge": "FINAL RESERVE & SAFE CHARGING GUARD",
+        "title": "Protecting Your Final Emergency Call and Safe Recharging",
+        "text": "That last remaining bar can deliver your exact location to emergency dispatch when it counts. Use a **standalone LED flashlight** after dark, brighten dim daytime rooms with [solar water-bottle daylighting](/protocol-34), and reinforce calls with [whistle and mirror rescue signals](/protocol-27). Never run a car engine inside an **enclosed garage or underground lot** (carbon monoxide danger), and never plug wet cables or damaged storm-exposed outlets into your handset.",
+        "fieldSpecs": [
+          {
+            "name": "Powered-off smartphone beside active standalone LED flashlight and dry coiled charging cable",
+            "scientificName": "Powered-Off Smartphone Next To Active Standalone LED Flashlight And Dry Cable Away From Water Bottle",
+            "categoryTag": "Final Reserve / Safe Charging",
+            "imageFileName": "id-phone-battery-emergency-119-last-reserve.jpg",
+            "hudCode": "FIG. TOOLS-53D // MACRO OPTIC",
+            "hudStatus": "POWER OFF RESERVE · SAFE CHARGING",
+            "traits": [
+              {
+                "label": "Reserve/Off",
+                "value": "At **one bar left**, power completely off to preserve energy solely for urgent 911 calls."
+              },
+              {
+                "label": "Light/Split",
+                "value": "Use a **separate LED torch or daylight**; limit phone flash to under 10 seconds if urgent."
+              },
+              {
+                "label": "Safe/Charge",
+                "value": "**No closed-garage car idling** (CO risk) and **no wet charging cords or damaged outlets**."
+              }
+            ],
+            "fieldUse": "Saves final emergency-call reserve while preventing CO poisoning and wet-cable electric shock"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Final-bar power-off · Standalone flashlight · No closed-garage or wet charging",
+        "When power drops to one bar, shut the phone fully off to save final reserve for life-safety emergency calls",
+        "Use a separate LED flashlight or daytime sunlight instead of draining reserve with the phone camera flash",
+        "Zoom inset: never charge by idling a car in a closed garage (CO poisoning) or using wet charging cables",
+        "[KEY] Guard the final bar strictly for rescue dispatch and recharge only in dry, well-ventilated spaces"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Leaving Screen/Signal Hunting On, Direct Heater Contact, Closed-Garage Car Charging & Wet Cords",
+    "description": "Leaving news feeds, maps, bright screens, or the phone flashlight running after a blackout drains the device in hours and cuts off emergency calling when danger strikes. Pressing a cold phone directly against a stove or disposable hand warmer risks overheating and battery swelling, while idling a vehicle in a closed garage or underground lot to charge causes lethal invisible carbon monoxide poisoning. If flooding or electrical damage occurs simultaneously, never plug in damp cables — follow [escaping downed power lines in floodwater](/protocol-52) and [post-earthquake gas and electrical fire evacuation](/protocol-47).",
+    "consequence": "Loss of emergency 911 calling and isolation, battery overheating/swelling fire, fatal carbon monoxide poisoning in closed garages, and electric shock or short circuit from wet chargers."
+  },
+  "faqs": [
+    {
+      "question": "Doesn't turning my phone completely off and back on actually drain more power?",
+      "causeDiagnostic": "Rebooting uses a small burst of power, so repeatedly cycling power every few minutes can waste energy.",
+      "resolution": "If you plan to check again **within minutes to an hour**, stay in **ultra power-save + airplane mode**. Overnight, across long waits, or once **only one bar remains**, **full power-off saves far more reserve** by halting standby draw altogether."
+    },
+    {
+      "question": "With no power bank left, can I sit in my car inside an underground garage with the engine running to charge?",
+      "causeDiagnostic": "Running an engine inside an underground lot, garage, or enclosed space traps odorless, lethal carbon monoxide gas rapidly.",
+      "resolution": "**Never run a car engine inside a closed garage, underground lot, or indoor area to charge a phone.** Move to an **open outdoor parking space** with clear airflow first. Also avoid connecting wet cables or plugging into unstable outlets until utility crews confirm safe restoration."
+    },
+    {
+      "question": "How can I still receive emergency alerts overnight if I leave airplane mode on?",
+      "causeDiagnostic": "When towers lose power, keeping airplane mode off still fails to deliver reliable alerts while rapidly draining your phone searching for signal.",
+      "resolution": "Listen to official warnings on a **separate battery or hand-crank radio** first. Without a radio, keep **airplane mode on** and disable it for **1–2 minutes every 2–3 hours** to download queued alerts and family texts, then turn airplane mode right back on."
+    }
+  ],
+  "outcome": {
+    "title": "Min Brightness · Airplane Mode Checks · Paper & Warmth · Power-Off Reserve",
+    "badge": "TARGET OUTCOME // Extended Blackout Phone Power Preservation 4-Stage System",
+    "description": "A four-stage blackout communications plan prioritizing backup radios/power banks first while stretching remaining phone power for days: lowest brightness and ultra power save, airplane mode with brief 2–3 hour SMS checks, paper contact backups and dry body-warmth storage, plus full power-off at one bar with standalone lighting and safe outdoor-only charging.",
+    "svgFileName": "pr53-outcome.svg",
+    "svgLabels": [
+      "PR-53 OUTCOME // Blackout Phone Power 4 Stages",
+      "STAGE 01: Dim & Save",
+      "Min brightness · Cut radios",
+      "STAGE 02: Airplane",
+      "Brief SMS checks every 2-3h",
+      "STAGE 03: Note & Warm",
+      "Paper list · Coat pocket",
+      "STAGE 04: Reserve",
+      "Power off · Separate torch",
+      "[PRINCIPLE] Cut screen, signal, cold & idle drain to extend emergency calls"
+    ],
+    "imageFileName": "pr53-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-53 OUTCOME // Min Brightness · Airplane Mode Checks · Paper & Warmth · Power-Off Reserve",
+      "STAGE 01: Dim & Ultra Save — Drop brightness to minimum, enable ultra save, close apps, cut vibrate/Bluetooth/Wi-Fi/GPS",
+      "STAGE 02: Airplane & SMS — Hold airplane mode on weak signal, toggle 1–2 min every 2–3h for alerts, send short texts",
+      "STAGE 03: Paper & Warmth — Copy contacts to paper, tuck dry-cloth-wrapped phone in coat pocket, avoid water/heaters",
+      "STAGE 04: Reserve & Safe Charge — Power off at one bar, use separate torch, avoid closed-garage car idling & wet cords",
+      "[PRINCIPLE] Cutting screen glow, radio hunting, cold drain, and standby loss keeps emergency calling alive for days"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Checking news and running your phone flashlight in a blackout kills it in hours — leaving zero power to call 911! Four steps to last for days!",
+    "body": "Use charged power banks and emergency radios first! When only your phone remains: One, drag brightness all the way down, turn on ultra power save, and shut off background apps, vibration, Bluetooth, Wi-Fi, and GPS! Two, switch on airplane mode when signal drops or warms the phone, and open it for just 1–2 minutes every 2–3 hours for brief SMS checks! Three, copy family numbers onto paper, wrap the phone in dry cloth inside your coat inner pocket away from cold — never directly on heaters or hot packs! Four, power fully off at one bar for emergency 911 calls, use a separate flashlight, and never charge with a car idling in a closed garage or a wet cable!"
+  },
+  "createdAt": "2026-12-22T00:00:00.000Z",
+  "updatedAt": "2026-12-22T00:03:17.707Z",
+  "contentHash": "e314489d6a32b3ff"
+}

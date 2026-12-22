@@ -719,9 +719,9 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.ok(parsedUrls.length >= 300 && parsedUrls.includes('https://survival-protocol.com/protocol-47'));
 
     const latest1 = selectLatestProtocolUrls(parsedUrls, 'https://survival-protocol.com', 1);
-    assert.ok(latest1.includes('https://survival-protocol.com/protocol-52'), '--latest 1에 한국어 최신 프로토콜 포함 필수');
-    assert.ok(latest1.includes('https://survival-protocol.com/en/protocol-52'), '--latest 1에 영문 최신 프로토콜 포함 필수');
-    assert.ok(latest1.includes('https://survival-protocol.com/zh-tw/protocol-52'), '--latest 1에 번체 최신 프로토콜 포함 필수');
+    assert.ok(latest1.includes('https://survival-protocol.com/protocol-53'), '--latest 1에 한국어 최신 프로토콜 포함 필수');
+    assert.ok(latest1.includes('https://survival-protocol.com/en/protocol-53'), '--latest 1에 영문 최신 프로토콜 포함 필수');
+    assert.ok(latest1.includes('https://survival-protocol.com/zh-tw/protocol-53'), '--latest 1에 번체 최신 프로토콜 포함 필수');
 
     assert.strictEqual(validateIndexNowEndpoint('https://api.indexnow.org/indexnow'), 'https://api.indexnow.org/indexnow');
     assert.throws(() => validateIndexNowEndpoint('http://api.indexnow.org/indexnow'));

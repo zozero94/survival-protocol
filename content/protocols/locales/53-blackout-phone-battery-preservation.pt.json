@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-53",
+  "category": "TOOLS",
+  "title": "Como economizar bateria do celular no apagão",
+  "iconFileName": "pr53-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[Comunicação em apagão · Brilho mínimo e ultraeconomia · Modo avião · Proteção contra o frio]",
+  "summary": "Se houver power bank carregado, rádio a manivela ou com pilhas AA/AAA ou carregador veicular ao ar livre, ouça primeiro os avisos oficiais e poupe o celular. Sem reservas ou sem previsão de retorno da energia, siga quatro etapas — brilho mínimo e ultraeconomia, modo avião com checagens breves por SMS, contatos no papel com calor corporal e desligamento com uma barra usando lanterna separada — para manter chamadas de emergência por dias. Combine com [sobreviver preso em elevador sem energia](/protocol-49), [pedir socorro com apito e espelho](/protocol-27) e [montar barraca térmica interna sem aquecimento](/protocol-22).",
+  "timeRequired": "1–2 min para o ajuste inicial (checagens de 1–2 min a cada 2–3 horas)",
+  "successRate": "95% (mantendo brilho mínimo, modo avião, calor corporal e lanterna separada)",
+  "difficulty": "Básico (sem ferramentas extras: apenas ajustes, papel e bolso interno)",
+  "outputPerHour": "Reduz gasto da tela, busca de sinal e perda por frio para estender por dias chamadas de emergência",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Celular reservado para emergência (1 aparelho)",
+      "desc": "Seu aparelho normal ajustado para consumo mínimo e ligado apenas quando indispensável."
+    },
+    {
+      "id": "mat-02",
+      "name": "Bloco pequeno de papel e lápis (1 de cada)",
+      "desc": "Para anotar telefones da família, endereço do abrigo e dados médicos caso a tela apague de vez."
+    },
+    {
+      "id": "mat-03",
+      "name": "Pano de algodão seco e bolso interno do casaco",
+      "desc": "Evita desligamento súbito pelo frio e mantém umidade e suor longe da entrada de carga."
+    },
+    {
+      "id": "mat-04",
+      "name": "Lanterna LED separada (ou rádio de emergência)",
+      "desc": "Separa iluminação e alertas oficiais do telefone para não drenar a reserva com o flash."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Baixe o brilho ao mínimo e ative a ultraeconomia",
+      "description": "1. **Deixe o brilho no mínimo legível e encurte o tempo de tela**: A luz da tela é o maior gasto; no escuro **arraste o controle totalmente para a esquerda**.\n2. **Ative o modo de ultraeconomia e feche todos os apps em segundo plano**: Mapas, redes, notícias e vídeos seguem consumindo; **feche tudo e mantenha apenas ligações e SMS**.\n3. **Desligue vibração, Bluetooth, Wi-Fi, GPS e sincronização**: Procurar redes mortas e girar o motor de vibração desperdiça carga; **corte conexões sem uso e rotação automática**.",
+      "actionNote": "> O mínimo não fica escuro demais? No ambiente sem luz a visão se adapta rápido e **o nível mais baixo** fica legível. Deixar na metade multiplica o gasto várias vezes — desça tudo e deixe o bloqueio em 15–30 segundos.",
+      "svgFileName": "pr53-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // Brilho mín. + Economia",
+        "1. Brilho mínimo e tela curta",
+        "2. Ultraeconomia e fechar apps",
+        "3. Tirar vibração, Wi-Fi e GPS",
+        "[CHAVE] Tela e sinal consomem"
+      ],
+      "deepDive": {
+        "badge": "DISPLAY & RADIO DRAIN CONTROL",
+        "title": "Por que a tela acesa e a busca de rede drenam o aparelho rápido",
+        "text": "Ler notícias ou abrir mapas com brilho alto esgota o telefone em poucas horas. Os três maiores vilões são **brilho alto no escuro, varredura de Wi-Fi/Bluetooth/GPS e vibração**. Ligue a **ultraeconomia** nos dois primeiros minutos e, se faltar aquecimento, use [montar barraca térmica interna sem aquecimento](/protocol-22).",
+        "fieldSpecs": [
+          {
+            "name": "Celular preto com brilho no mínimo em apartamento escuro sem energia",
+            "scientificName": "Dimmed Matte-Black Smartphone Held In Dark Power-Outage Apartment With Brightness Slider Lowest",
+            "categoryTag": "Economia inicial / Tela e redes",
+            "imageFileName": "id-phone-battery-dim-powersave-mode.jpg",
+            "hudCode": "FIG. TOOLS-53A // MACRO OPTIC",
+            "hudStatus": "LOWEST BRIGHTNESS · POWER SAVE ON",
+            "traits": [
+              {
+                "label": "Tela/Mínimo",
+                "value": "Arraste o brilho **até o mínimo legível** e reduza o bloqueio."
+              },
+              {
+                "label": "Modo/Apps",
+                "value": "Ative **ultraeconomia** e feche mapas, redes e vídeos."
+              },
+              {
+                "label": "Corte/Sinal",
+                "value": "Desligue **vibração, Bluetooth, Wi-Fi e GPS** para poupar."
+              }
+            ],
+            "fieldUse": "Bloqueia no primeiro minuto os gastos que esgotam o celular em horas"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Brilho mínimo · Ultraeconomia · Wi-Fi, GPS e vibração desligados",
+        "No escuro arraste o brilho para a esquerda ao mínimo e deixe o tempo de tela bem curto",
+        "Ative o modo ultraeconomia e feche todos os apps de mapas, redes e vídeo no fundo",
+        "Lupa: desligue Wi-Fi, GPS e vibração para encerrar buscas sem sinal e gasto do motor",
+        "[CHAVE] Pare de rolar notícias ou mapas — corte tela e rádios ociosos no primeiro minuto"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Ligue o modo avião e cheque mensagens só em horários fixos",
+      "description": "1. **Ative o modo avião quando o sinal cair ou ficar fraco**: Sem antena estável, o aparelho transmite no máximo e esquenta perdendo carga rápido; **mantenha o modo avião em espera**.\n2. **Desative o modo avião só 1–2 minutos a cada 2–3 horas para ver alertas**: Use **um relógio ou a luz do dia como referência** para baixar avisos e mensagens da família de uma vez.\n3. **Prefira SMS curtos em vez de ligações demoradas**: Chamadas de voz drenam energia e congestionam a rede; **envie apenas local, segurança e carga restante**.",
+      "actionNote": "> Não vou perder alertas no modo avião? Deixar ligado com sinal fraco mata o aparelho em horas e impede pedir resgate depois. Ouça rádio separado se tiver e libere a rede só **1–2 min a cada 2–3 horas** para checar SMS.",
+      "svgFileName": "pr53-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // Modo avião + Pausa",
+        "1. Modo avião em sinal fraco",
+        "2. Checar SMS 1-2 min cada 3h",
+        "3. SMS curto em vez de ligar",
+        "[CHAVE] Travar busca rende dias"
+      ],
+      "deepDive": {
+        "badge": "AIRPLANE MODE & SCHEDULED CHECK",
+        "title": "Aquecimento pela busca de torre e vantagem do SMS curto",
+        "text": "Quando torres ficam sem energia, o celular eleva a potência ao limite para reconectar. Sentir calor com as **costas da mão** mostra fuga acelerada. Mantenha **modo avião**, conecte **1–2 min a cada 2–3 horas** e, em elevador parado, siga [sobreviver preso em elevador sem energia](/protocol-49).",
+        "fieldSpecs": [
+          {
+            "name": "Celular em modo avião ao lado de relógio analógico diante da cidade apagada",
+            "scientificName": "Smartphone Showing Airplane Icon Beside Analog Wristwatch On Dark Table Overlooking Blackout City",
+            "categoryTag": "Modo avião / Checagem SMS",
+            "imageFileName": "id-phone-battery-airplane-scheduled-check.jpg",
+            "hudCode": "FIG. TOOLS-53B // MACRO OPTIC",
+            "hudStatus": "AIRPLANE MODE · SMS CHECK ONLY",
+            "traits": [
+              {
+                "label": "Corte/Torre",
+                "value": "Ligue **modo avião antes do aparelho esquentar** com sinal ruim."
+              },
+              {
+                "label": "Pausa/2-3h",
+                "value": "Abra apenas **1–2 min a cada 2–3 horas** para baixar alertas."
+              },
+              {
+                "label": "Uso/SMS",
+                "value": "Troque ligações longas por **SMS curto** com local e situação."
+              }
+            ],
+            "fieldUse": "Evita drenagem súbita por antenas fracas e alivia redes sobrecarregadas"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Modo avião · Janela curta de checagem · SMS em vez de voz",
+        "Se o sinal cair e o aparelho aquecer, ligue o modo avião para parar a busca máxima",
+        "Desative por apenas 1–2 min a cada 2–3 horas para receber alertas e recados da família",
+        "Lupa: use SMS curto com local e estado em vez de ligações longas que drenam carga",
+        "[CHAVE] Abrir mão da conexão contínua mantém o canal de socorro vivo por dias"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Copie contatos no papel e proteja o celular com calor corporal",
+      "description": "1. **Anote no papel números da família, abrigo e dados de saúde**: Fazer isso enquanto há carga permite pedir ajuda **mesmo com a tela apagada**, em outro telefone.\n2. **Enrole em pano seco e guarde no bolso interno do casaco**: O frio derruba a energia antes da hora; **afaste de janelas geladas** perto do calor suave do corpo.\n3. **Evite umidade, mãos molhadas, aquecedores e bolsas quentes diretas**: Calor intenso pode inchar ou danificar o aparelho, e **gotas de condensação** estragam o conector; use apenas calor natural seco.",
+      "actionNote": "> Posso encostar em aquecedor ou bolsa térmica para esquentar rápido? Nunca! Calor forte estraga e pode inchar ou incendiar a peça. Enrole em **pano de algodão seco** no bolso interno do casaco usando só o calor suave do corpo.",
+      "svgFileName": "pr53-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // Papel + Calor corpo",
+        "1. Anotar contatos no papel",
+        "2. Pano seco no bolso interno",
+        "3. Longe de água e aquecedor",
+        "[CHAVE] Evita frio e supercalor"
+      ],
+      "deepDive": {
+        "badge": "PAPER BACKUP & THERMAL PRESERVATION",
+        "title": "Desligamento pelo frio e proteção contra condensação e calor",
+        "text": "Sem aquecimento no inverno, o ar frio retarda a química interna e causa **desligamento súbito mesmo com carga**. Um pano seco no **bolso interno** bloqueia frio e umidade. Verifique **com os dedos se há condensação** e reforce a proteção com [montar barraca térmica interna sem aquecimento](/protocol-22).",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa guardando celular em pano seco no bolso do casaco perto de bloco de notas",
+            "scientificName": "Adult Sliding Dry Cloth-Wrapped Smartphone Into Inner Winter Coat Pocket Beside Blurred Paper Notepad",
+            "categoryTag": "Backup em papel / Calor corporal",
+            "imageFileName": "id-phone-battery-write-contacts-thermal-keep.jpg",
+            "hudCode": "FIG. TOOLS-53C // MACRO OPTIC",
+            "hudStatus": "PAPER BACKUP · INNER POCKET WARMTH",
+            "traits": [
+              {
+                "label": "Anotar/Papel",
+                "value": "Copie **números, abrigo e saúde** antes de perder a tela."
+              },
+              {
+                "label": "Calor/Bolso",
+                "value": "Envolva em **pano seco no bolso interno** contra corte pelo frio."
+              },
+              {
+                "label": "Evitar/Calor",
+                "value": "Afaste **água, mãos molhadas, aquecedores e contato direto quente**."
+              }
+            ],
+            "fieldUse": "Mantém contatos fora do aparelho e evita tanto o frio quanto o superaquecimento"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Contatos no papel · Calor no bolso interno · Sem água nem calor direto",
+        "Anote telefones familiares, endereço de abrigo e remédios no papel enquanto houver tela",
+        "Afaste da janela gelada e guarde em pano seco dentro do bolso interno do casaco",
+        "Lupa: evite gotas de água, mãos molhadas, aquecedores e contato direto com fontes quentes",
+        "[CHAVE] Calor corporal leve e cópia em papel garantem saída mesmo se o aparelho apagar"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Desligue ao restar uma barra e use lanterna e carga seguras",
+      "description": "1. **Desligue totalmente quando restar apenas uma barra**: Cortar o gasto em espera preserva **a última reserva para uma chamada real de emergência (193/192/911)**.\n2. **Use lanterna LED separada ou luz do dia em vez do flash**: Ligar o flash no escuro esgota tudo em minutos; use no máximo **por menos de 10 segundos**.\n3. **Cheque monóxido de carbono e umidade antes de carregar no carro**: Motor ligado em garagem fechada ou subsolo gera **gás mortal sem cheiro** — carregue só ao ar livre e **nunca use cabo molhado ou tomada danificada**.",
+      "actionNote": "> Desligar e ligar não gasta mais? Se vai checar em minutos, mantenha modo avião. Para dormir, esperar meio dia ou com **uma última barra**, **desligar totalmente rende muito mais**. Jamais ligue carro em garagem fechada para carregar.",
+      "svgFileName": "pr53-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // Desligar + Segurança",
+        "1. Desligar com uma barra",
+        "2. Usar lanterna LED separada",
+        "3. Sem garagem nem cabo úmido",
+        "[CHAVE] Última barra ao socorro"
+      ],
+      "deepDive": {
+        "badge": "FINAL RESERVE & SAFE CHARGING GUARD",
+        "title": "Proteção da última chamada e prevenção de intoxicação e choque",
+        "text": "A última barra pode enviar sua localização ao socorro. À noite use **lanterna LED separada**, de dia use [iluminação solar com garrafa pet](/protocol-34) e reforce com [pedir socorro com apito e espelho](/protocol-27). Motor em **garagem fechada** provoca intoxicação fatal por CO; cabo molhado ou tomada danificada gera choque e curto.",
+        "fieldSpecs": [
+          {
+            "name": "Celular desligado ao lado de lanterna LED acesa e cabo seco longe da água",
+            "scientificName": "Powered-Off Smartphone Next To Active Standalone LED Flashlight And Dry Cable Away From Water Bottle",
+            "categoryTag": "Reserva final / Carga segura",
+            "imageFileName": "id-phone-battery-emergency-119-last-reserve.jpg",
+            "hudCode": "FIG. TOOLS-53D // MACRO OPTIC",
+            "hudStatus": "POWER OFF RESERVE · SAFE CHARGING",
+            "traits": [
+              {
+                "label": "Reserva/Off",
+                "value": "Com **uma barra restante**, desligue totalmente para guardar o socorro."
+              },
+              {
+                "label": "Luz/Separar",
+                "value": "**Lanterna LED separada ou luz solar**; flash do celular só 10 s."
+              },
+              {
+                "label": "Seguro/CO",
+                "value": "**Sem motor em garagem** nem **cabo molhado ou tomada danificada**."
+              }
+            ],
+            "fieldUse": "Preserva a última chamada e bloqueia intoxicação por CO ou choque elétrico"
+          }
+        ]
+      },
+      "imageFileName": "pr53-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Desligar com uma barra · Lanterna separada · Sem garagem fechada nem umidade",
+        "Com apenas uma barra restante, desligue por completo para salvar a chamada de emergência",
+        "Use lanterna LED independente ou luz do dia em vez do flash do telefone",
+        "Lupa: proibido carregar com motor ligado em garagem fechada (CO) ou cabos molhados",
+        "[CHAVE] Guarde a reserva final para resgate e recarregue só em local seco e ventilado"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Tela e sinal ativos, calor direto, carro em garagem fechada e cabo molhado",
+    "description": "Ver notícias, mapas ou usar o flash esgota o celular em horas e corta o socorro. Encostar em aquecedores ou fontes muito quentes pode danificar e inchar o equipamento, e ligar o carro em garagem fechada libera monóxido de carbono letal sem cheiro. Havendo enchente ou dano elétrico, não conecte cabos úmidos e siga [escapar de fios caídos em alagamento](/protocol-52) e [evacuação por gás e fogo elétrico após terremoto](/protocol-47).",
+    "consequence": "Falta de comunicação no resgate, dano ou incêndio por superaquecimento, morte por monóxido de carbono e choque ou curto com carregador úmido."
+  },
+  "faqs": [
+    {
+      "question": "Desligar e ligar o celular não consome ainda mais?",
+      "causeDiagnostic": "Reiniciar exige um pequeno pico, então ficar desligando e ligando a todo minuto atrapalha.",
+      "resolution": "Se for checar em **minutos ou uma hora**, fique em **ultraeconomia + modo avião**. Para dormir, aguardar meio dia ou com **uma barra**, **desligar por completo poupa bem mais**."
+    },
+    {
+      "question": "Posso ligar o carro na garagem subterrânea para carregar sem power bank?",
+      "causeDiagnostic": "Garagens fechadas e subsolos acumulam monóxido de carbono mortal e inodoro muito rápido.",
+      "resolution": "**Nunca ligue o motor em garagem fechada ou subsolo para carregar.** Vá para **área aberta e ventilada** primeiro e evite cabos molhados ou tomadas instáveis até liberação oficial."
+    },
+    {
+      "question": "Como receber alertas de emergência se deixar no modo avião?",
+      "causeDiagnostic": "Sem energia nas torres, sair do modo avião não garante alertas e drena rápido procurando sinal.",
+      "resolution": "Ouça primeiro um **rádio a pilhas ou manivela**. Sem rádio, mantenha **modo avião** e abra **1–2 min a cada 2–3 horas** para receber alertas e SMS, voltando ao modo avião em seguida."
+    }
+  ],
+  "outcome": {
+    "title": "Brilho mín. · Modo avião · Papel e calor · Reserva desligada",
+    "badge": "TARGET OUTCOME // Sistema de 4 etapas para preservar energia no apagão",
+    "description": "Plano em 4 etapas que prioriza rádio e power bank e estende o celular por dias: brilho mínimo e ultraeconomia, modo avião com SMS a cada 2–3 horas, contatos no papel e calor corporal, e desligamento com uma barra usando lanterna separada e carga segura.",
+    "svgFileName": "pr53-outcome.svg",
+    "svgLabels": [
+      "PR-53 RESULTADO // Economia no apagão",
+      "STAGE 01: Brilho",
+      "Mínimo · Cortar redes",
+      "STAGE 02: Avião",
+      "SMS curto cada 2-3h",
+      "STAGE 03: Papel",
+      "Lista · Bolso interno",
+      "STAGE 04: Reserva",
+      "Desligar · Lanterna",
+      "[PRINCÍPIO] Cortar tela, sinal, frio e espera salva o socorro"
+    ],
+    "imageFileName": "pr53-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-53 OUTCOME // Brilho mín. · Modo avião · Papel e calor · Reserva desligada",
+      "STAGE 01: Brilho e economia — Mínimo, ultraeconomia, fechar apps e cortar vibração, Bluetooth, Wi-Fi e GPS",
+      "STAGE 02: Avião e SMS — Modo avião em sinal fraco, abrir 1–2 min cada 2–3h para alertas e enviar SMS curto",
+      "STAGE 03: Papel e calor — Copiar contatos, pano seco no bolso interno, longe de água e aquecedores",
+      "STAGE 04: Reserva e carga — Desligar com uma barra, lanterna à parte, sem garagem fechada nem umidade",
+      "[PRINCÍPIO] Reduzir tela, busca de sinal, frio e espera prolonga por dias o acesso à emergência"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Notícias e flash no apagão matam seu celular em horas e você fica sem pedir socorro. Quatro passos para durar dias!",
+    "body": "Use primeiro power bank e rádio de emergência. Só com o celular: Um, brilho mínimo, ultraeconomia e feche apps, vibração, Bluetooth, Wi-Fi e GPS. Dois, modo avião em sinal fraco e abra 1–2 min a cada 2–3 horas para SMS curtos. Três, anote contatos no papel e leve em pano seco no bolso interno, longe de aquecedores. Quatro, desligue com uma barra, use lanterna separada e nunca carregue em garagem fechada nem com cabo molhado."
+  },
+  "createdAt": "2026-12-22T00:00:00.000Z",
+  "updatedAt": "2026-12-22T00:03:17.707Z",
+  "contentHash": "e314489d6a32b3ff"
+}
