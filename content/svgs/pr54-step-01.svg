@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg54s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid54s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg54s1)"/>
+  <rect width="400" height="400" fill="url(#grid54s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 01 // 어린 가지 · 속껍질 채취·불리기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 소리 없이 휘는 푸른 가지 선택</text>
+
+  <!-- Bent flexible green shoot -->
+  <path d="M 52 190 Q 108 98 164 190" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 52 190 Q 108 106 164 190" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-dasharray="6,4"/>
+  <!-- River stone scraping bark strip -->
+  <rect x="208" y="138" width="152" height="12" rx="5" fill="#d6c29f" stroke="#f5f5f4" stroke-width="1"/>
+  <rect x="208" y="156" width="152" height="9" rx="3" fill="#a88f64" stroke="#e7e5e4" stroke-width="0.8"/>
+  <ellipse cx="272" cy="126" rx="24" ry="15" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M 272 142 L 272 152" fill="none" stroke="#fde68a" stroke-width="1.8"/>
+  <polygon points="267,149 272,157 277,149" fill="#fde68a"/>
+  <!-- Shallow stream soaking box -->
+  <rect x="34" y="218" width="332" height="62" rx="4" fill="#0c2233" stroke="#1e3a5f" stroke-width="1.2"/>
+  <path d="M 56 238 Q 140 230 220 238 T 346 238" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="64" y="248" width="268" height="8" rx="4" fill="#d6c29f" stroke="#f4f4f5" stroke-width="0.8"/>
+  <rect x="86" y="262" width="224" height="7" rx="3" fill="#bda377" stroke="#e7e5e4" stroke-width="0.8"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 강돌로 겉껍질 긁어 매끈한 띠 손질</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 마른 줄기는 찬물에 담가 불리기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 마른 가지 버리고 젖은 탄력 유지</text>
+</svg>

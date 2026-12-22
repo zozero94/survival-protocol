@@ -1,0 +1,305 @@
+{
+  "protocolId": "PR-54",
+  "category": "MATERIALS",
+  "title": "Einen Korb aus wilder Weiden- und Kudzurinde flechten",
+  "iconFileName": "pr54-icon.webp",
+  "threatLevel": "MODERATE",
+  "threatLevelText": "[REINES NATURFLECHTEN · KNOTENLOSES KREUZBODEN-GERÜST · WECHSELGEFLECHT · EINGESTECKTER RAND]",
+  "summary": "Stehen ein robuster Wanderrucksack, eine Stofftasche, ein Eimer oder ein stabiler Korb bereit, nutze immer zuerst diese fertigen Tragehilfen für Proviant und Ausrüstung. Wenn eine Tasche reißt oder du ohne Werkzeug Eicheln, Beeren, Wildkräuter oder trockenen Zunder sammeln musst, flechtest du in vier Schritten einen haltbaren Naturkorb: biegsame Triebe und Baststreifen schälen und wässern, ein symmetrisches Kreuzgerüst (+) ohne Knoten ausrichten, die Seitenwand im Wechselgeflecht aufbauen und die Spitzen im Rand einstecken sowie im Schatten trocknen. Schäle außerhalb echter Notlagen niemals lebende Bäume gegen das Forstgesetz; sammle Fallholz und nur das Nötigste. Kombiniere dies mit [Stabile Wildnisschnur selbst drehen](/protocol-05), [Eicheln entbittern und verarbeiten](/protocol-36) und [Tongeschirr in der Feuergrube brennen](/protocol-45).",
+  "timeRequired": "1,5 bis 2 Stunden Vorbereitung und Flechten (ca. 1 Tag langsames Trocknen im Schatten)",
+  "successRate": "92 % (grüne Triebe, Einweichen, straffes Kreuzgerüst, Innenüberlappung, Schattentrocknung)",
+  "difficulty": "Anfänger (ohne Werkzeuge oder Knoten; nur Hände und glatter Flussstein; Giftsaft beachten)",
+  "outputPerHour": "Ein handspannentiefer Tragkorb für freihändigen Transport von Nüssen, Beeren und Zunder",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "8–12 Weiden- oder Kudzu-Staken, dünner als ein Finger",
+      "desc": "Gerade, glatte grüne Triebe von etwa zwei Unterarmlängen als Bodenkreuz und senkrechte Seitenrippen."
+    },
+    {
+      "id": "mat-02",
+      "name": "Ein Armvoll langer, flacher Baststreifen (Innenrinde)",
+      "desc": "Etwa ein halbes Fingerglied breit glatt abgezogen und gründlich gewässert für Zentrum und Wandgeflecht."
+    },
+    {
+      "id": "mat-03",
+      "name": "Ein faustgroßer, glatter und runder Flussstein",
+      "desc": "Natürliches Schabwerkzeug ohne Klinge, um raue Außenrinde und Knoten schonend abzulösen."
+    },
+    {
+      "id": "mat-04",
+      "name": "Flaches, klares Bachwasser und luftiger Baumschatten",
+      "desc": "Wasser macht trockene Streifen geschmeidig; kühler Schatten härtet den Korb langsam ohne Risse."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Schritt 1: Biegsame Grüntriebe wählen und glatte Baststreifen wässern",
+      "description": "1. **Fingerdünne, grüne Weiden- oder Kudzutriebe auswählen**: Trockene Zweige brechen sofort; prüfe jeden Trieb und behalte nur **grüne Stängel, die sich lautlos ohne Knacken biegen lassen**. (Schütze lebende Bäume und sammle Fallholz.)\n2. **Raue Außenrinde mit rundem Flussstein abreiben**: Knoten verletzen die Hände; schabe sanft, bis **sich die flachen Baststreifen glatt an den Fingern anfühlen**.\n3. **Steife Streifen im flachen Bachwasser einweichen**: Trockene Fasern reißen in engen Kurven; weiche **ellbogenlange Streifen** ein, bis sie weich und elastisch sind.",
+      "actionNote": "> Kann man trockene Ranken sofort ohne Wässern flechten? Auf keinen Fall! Ausgetrockneter Bast bricht an der ersten Biegung und reißt Löcher in den Boden. Nur lautlos U-förmig biegbare, feuchte Streifen ergeben ein stabiles Geflecht.",
+      "svgFileName": "pr54-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // TRIEBE & WÄSSERN",
+        "1. Lautlos biegbare Grüntriebe",
+        "2. Rinde mit Flussstein glätten",
+        "3. Streifen im Bach einweichen",
+        "[KERN] Trockenholz aus; feucht halten"
+      ],
+      "deepDive": {
+        "badge": "FLEXIBILITY & MOISTURE",
+        "title": "Warum feuchter Bast sauber biegt und trocken fest spannt",
+        "text": "Durchfeuchtete **Innenrindenfasern gleiten sanft aneinander vorbei** und nehmen enge Kurven ohne Riss. Beim **langsamen Trocknen im Schatten** ziehen sie sich wieder zusammen und erhöhen die Reibung ganz ohne Kleber oder Knoten.",
+        "fieldSpecs": [
+          {
+            "name": "Frische Weidentriebe, geschälte Baststreifen und runder Flussstein am Bach",
+            "scientificName": "Fresh Supple Willow Shoots, Peeled Kudzu Inner Bark Strips and Rounded River Stone",
+            "categoryTag": "AUSWAHL / WÄSSERN",
+            "imageFileName": "id-basket-harvest-peel-bark-strips.jpg",
+            "hudCode": "FIG. MAT-54A // MACRO OPTIC",
+            "hudStatus": "SUPPLE GREEN SHOOT · SOAKED INNER BARK",
+            "traits": [
+              {
+                "label": "Biegung",
+                "value": "Nur grüne Triebe nutzen, die sich **ohne Knackgeräusch oder weiße Risse** U-förmig biegen."
+              },
+              {
+                "label": "Haptik",
+                "value": "Mit glattem Stein schaben, bis **keine Splitter oder harten Knoten** stören."
+              },
+              {
+                "label": "Feuchte",
+                "value": "Steife Streifen in **klarem, flachem Wasser** geschmeidig einweichen."
+              }
+            ],
+            "fieldUse": "Trennt sprödes Totholz und Giftpflanzen ab und liefert bruchsicheres Flechtmaterial"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Triebauswahl · Rindenschaben mit Stein · Einweichen im Bach",
+        "Grüne Weiden- oder Kudzutriebe sanft biegen und nur lautlos biegsame Stängel behalten",
+        "Mit einem runden Flussstein raue Außenrinde abschaben, bis glatte Baststreifen entstehen",
+        "Steife Baststreifen flach im klaren Bachwasser einweichen, bis sie voll elastisch sind",
+        "[KERN] Trockene Zweige brechen sofort – nur durchfeuchtete Triebe und Streifen verflechten"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Schritt 2: Bodenstaken im Kreuz (+) legen und gleichmäßig spreizen",
+      "description": "1. **4–6 kräftigere Staken waagerecht und senkrecht als Kreuz (+) auslegen**: Halte **gleiche Anzahl mit unter einem halben Fingerglied Abstand**, damit der Boden nicht durchhängt.\n2. **Mitte mit dünnem Baststreifen diagonal 3–4-mal straff umwickeln**: Ohne komplizierte Knoten **abwechselnd über Kreuz spannen**, damit nichts verrutscht.\n3. **Staken sternförmig wie Radspeichen zu einer handtellergroßen Scheibe spreizen**: Gleichmäßige Abstände sichern eine runde, stabile Bodenfläche.",
+      "actionNote": "> Was passiert bei ungleicher Stakenanzahl oder lockerer Mitte? Beim Einfüllen der Eicheln klaffen Lücken auf und alles fällt heraus. Symmetrisch 4×4 oder 5×5 kreuzen, X-förmig straffen und durch Schütteln festen Sitz prüfen.",
+      "svgFileName": "pr54-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // KREUZBODEN (+)",
+        "1. 4-6 Staken als Kreuz (+) legen",
+        "2. Mitte diagonal fest wickeln",
+        "3. Speichen sternförmig spreizen",
+        "[KERN] Feste Mitte ganz ohne Knoten"
+      ],
+      "deepDive": {
+        "badge": "RADIAL LOAD SPREAD",
+        "title": "Warum symmetrische Kreuzstaken Lasten optimal verteilen",
+        "text": "Gleiche **Quer- und Längsstaken**, sternförmig gespreizt, leiten **das Gewicht auf alle Speichen** statt auf einen einzelnen Punkt. Die diagonale Wicklung hält **rein durch Faserreibung** und zieht beim Trocknen noch stärker an.",
+        "fieldSpecs": [
+          {
+            "name": "Fünf-mal-fünf Weidenstaken im Kreuz (+), diagonal mit Bast gesichert",
+            "scientificName": "Crossed Five-by-Five Willow Base Stakes Bound Diagonally With Inner Bark Strip",
+            "categoryTag": "BODENKREUZ / FIXIERUNG",
+            "imageFileName": "id-basket-cross-base-framework.jpg",
+            "hudCode": "FIG. MAT-54B // MACRO OPTIC",
+            "hudStatus": "CROSS (+) GRID · DIAGONAL CENTER LOCK",
+            "traits": [
+              {
+                "label": "Symmetrie",
+                "value": "**4–6 Staken je Richtung** mit weniger als halbem Fingerglied Abstand auslegen."
+              },
+              {
+                "label": "Fixierung",
+                "value": "Ohne Knoten **3–4 straffe X-Wicklungen** mit feuchtem Bast um das Zentrum legen."
+              },
+              {
+                "label": "Balance",
+                "value": "Speichen zu einer **handtellergroßen runden Scheibe** auffächern."
+              }
+            ],
+            "fieldUse": "Schafft ein knotenloses Fundament, das auch unter voller Nussladung geschlossen bleibt"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Kreuzboden (+) · Diagonales Wickeln · Sternförmiges Öffnen",
+        "Fünf dickere Weidenstaken rechtwinklig über fünf weitere zu einem exakten Kreuz (+) legen",
+        "Dünnen Baststreifen diagonal abwechselnd über und unter die Kreuzung straff ohne Knoten wickeln",
+        "Wie in der Lupe gezeigt, die Staken gleichmäßig wie Radspeichen zu einem runden Boden spreizen",
+        "[KERN] Gleiche Anzahl und rüttelfeste Mitte verhindern Aufklaffen unter Gewicht"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Schritt 3: Staken aufrichten und Seitenwand im Wechsel flechten",
+      "description": "1. **Staken mit Daumenschutz an der Innenseite sanft hochbiegen**: Scharfes Abknicken spaltet Holz; **stütze jede Innenkurve mit dem Daumen**, bis alle Rippen senkrecht stehen.\n2. **Feuchte Streifen abwechselnd innen und außen um jede Stake führen**: In jeder Reihe **wie ein Schachbrett wechseln** und jede Runde kräftig nach unten drücken.\n3. **Neue Streifen zwei Fingerbreit an der Innenwand überlappen**: Enden bleiben innen verborgen, hängen nirgends fest und wachsen bis auf eine Handspanne Höhe.",
+      "actionNote": "> Was geschieht ohne sauberen Wechsel oder mit Enden außen? Die Wand lockert sich und Äste im Gebüsch reißen lose Streifen heraus. Kontrolliere jede Reihe auf abwechselndes Geflecht und führe Stöße immer nach innen.",
+      "svgFileName": "pr54-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // WECHSELGEFLECHT",
+        "1. Staken mit Daumen hochbiegen",
+        "2. Wechselnd flechten & andrücken",
+        "3. Neue Streifen innen überlappen",
+        "[KERN] Enden innen; kein Abknicken"
+      ],
+      "deepDive": {
+        "badge": "OVER-UNDER FRICTION",
+        "title": "Reibungsschluss durch Schachbrettwechsel und Innenstoß",
+        "text": "Das **abwechselnde Über- und Unterflechten** erzeugt eine **feste Gitterreibung**, die Lücken schließt. Überlappende Enden **zwei Fingerbreit auf der Innenseite** werden durch den Zug der Wand sicher eingeklemmt.",
+        "fieldSpecs": [
+          {
+            "name": "Hände flechten feuchte Baststreifen abwechselnd um senkrechte Weidenrippen",
+            "scientificName": "Hands Weaving Moist Bark Strips Over and Under Rising Willow Basket Stakes",
+            "categoryTag": "SEITENWAND / STOSS",
+            "imageFileName": "id-basket-over-under-sidewall-weave.jpg",
+            "hudCode": "FIG. MAT-54C // MACRO OPTIC",
+            "hudStatus": "OVER-UNDER WEAVE · INSIDE OVERLAP SPLICE",
+            "traits": [
+              {
+                "label": "Biegeschutz",
+                "value": "Stütze die Innenbiegung **mit dem Daumen**, um Risse in den Staken zu vermeiden."
+              },
+              {
+                "label": "Dichte",
+                "value": "Jede Runde **abwechselnd innen/außen** führen und kräftig nach unten pressen."
+              },
+              {
+                "label": "Überlappung",
+                "value": "Neue Streifen **zwei Fingerbreit innen überlappen**, damit nichts außen absteht."
+              }
+            ],
+            "fieldUse": "Ergibt eine dichte, handspannentiefe Wand, die auch kleine Beeren und Samen hält"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Staken aufrichten · Wechselgeflecht · Innenüberlappung",
+        "Die Innenkante mit dem Daumen abstützen und die Weidenstaken knickfrei senkrecht biegen",
+        "Feuchte Baststreifen abwechselnd vor und hinter jede Rippe legen und fest hinunterdrücken",
+        "Wie in der Lupe gezeigt, endende und neue Streifen zwei Fingerbreit nur innen überlappen",
+        "[KERN] Sauberer Wechsel und versteckte Innenstöße erzeugen eine glatte, stabile Korbwand"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Schritt 4: Randspitzen einstecken, im Schatten trocknen und testen",
+      "description": "1. **Übrige Spitzen hinter die 2.–3. Nachbarstake einstecken**: Natürliche Holzspannung **verriegelt den runden Rand** stabil ohne Knoten.\n2. **Einen Tag langsam im luftigen Baumschatten trocknen**: Starke Sonne oder Feuer lassen Rinde reißen; **erst fertig, wenn die Wand auf Daumendruck nicht nachgibt**.\n3. **Zuerst leicht mit Eicheln, Beeren und trockenem Zunder testen**: Keine schweren Steine im feuchten Zustand einlegen, nur **ungiftige Fundstücke** aufteilen.",
+      "actionNote": "> Schnell am Lagerfeuer trocknen und Steine einfüllen? Niemals! Direkte Hitze macht den Bast spröde und schwere Steine dehnen feuchte Fugen auf. Erst nach einem Tag im Schatten und stabilem Daumentest belasten.",
+      "svgFileName": "pr54-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // RAND & TROCKNUNG",
+        "1. Spitzen hinter 2.-3. Rippe ein",
+        "2. Luftig im Baumschatten trocknen",
+        "3. Erst Eicheln & Zunder testen",
+        "[KERN] Kein Feuer; Randhärte prüfen"
+      ],
+      "deepDive": {
+        "badge": "RIM TENSION & CURE",
+        "title": "Federnder Randverschluss und langsame Schattentrocknung",
+        "text": "Das Einstecken jeder Spitze **hinter die zweite oder dritte Nachbarstake** nutzt die Rückstellkraft des Holzes zur dauerhaften Verriegelung. **Langsame Trocknung im Schatten** härtet die Fasern gleichmäßig ohne Spannungsrisse.",
+        "fieldSpecs": [
+          {
+            "name": "Im Schatten getrockneter Wildrindenkorb mit Eicheln und trockenem Zunder",
+            "scientificName": "Shade-Dried Wild Willow and Kudzu Bark Basket Loaded With Acorns and Dry Tinder",
+            "categoryTag": "RAND / BELASTUNGSTEST",
+            "imageFileName": "id-basket-rim-tuck-dry-load-test.jpg",
+            "hudCode": "FIG. MAT-54D // MACRO OPTIC",
+            "hudStatus": "SELF-LOCKED RIM · SHADE-CURED LOAD TEST",
+            "traits": [
+              {
+                "label": "Rand",
+                "value": "Jede freie Spitze seitwärts **tief hinter die 2.–3. Rippe** fest einstecken."
+              },
+              {
+                "label": "Trocknung",
+                "value": "Sonne und Feuer meiden; **ca. einen Tag im Schatten** bis fest auf Daumendruck trocknen."
+              },
+              {
+                "label": "Prüflast",
+                "value": "Mit **Eicheln und Zunder starten**; feuchte Speisen gut lüften gegen Schimmel."
+              }
+            ],
+            "fieldUse": "Robustes, knotenloses Tragegefäß für Nüsse, Wildpflanzen und Zundermaterial"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Selbstsichernder Rand · Schattentrocknung · Leichter Lasttest",
+        "Verbleibende senkrechte Spitzen seitlich hinter die zweite oder dritte Rippe stecken",
+        "Fernab von Sonne und Feuer rund einen Tag im kühlen, luftigen Schatten langsam härten",
+        "Den festen Korb zunächst mit sicheren Eicheln, Beeren und trockenem Zunder testen",
+        "[KERN] Langsame Schattentrocknung und sanfte Anfangslast vermeiden Risse und Verziehen"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Giftsaft-Gehölze bloßhändig schälen, lebende Wälder schädigen oder feuchte Kost einschließen",
+    "description": "Reizende Arten wie Giftsumach oder Oleander ungeschützt schälen, außerhalb echter Notlagen lebende Bäume illegal entrinden oder nasse Früchte und Pilze lange im noch feuchten Korb aufbewahren.",
+    "consequence": "Giftsaft verursacht schwere Blasen und Hautentzündungen; unerlaubtes Schälen verstößt gegen Forstgesetze; und eingeschlossene Feuchte fördert Schimmelgifte mit akuter Vergiftungsgefahr."
+  },
+  "faqs": [
+    {
+      "question": "Welche heimischen Naturstängel ersetzen Weide oder Kudzu bei fehlendem Vorkommen?",
+      "causeDiagnostic": "Die Flora variiert regional; unbekannte Ranken können brechen oder giftigen Milchsaft führen.",
+      "resolution": "Wähle nur sicher erkannte biegsame Pflanzen wie Schilf, Rohrkolbenblätter oder ungiftige Ranken ohne weißen Saft und stechenden Geruch. Unbekannte Pflanzen mit dunklem oder milchigem Saft niemals bloßhändig berühren."
+    },
+    {
+      "question": "Lässt sich im geflochtenen Rindenkorb Wasser tragen oder direkt über dem Feuer kochen?",
+      "causeDiagnostic": "Zwischen den Fasern entweichen Flüssigkeiten sofort, und trockener Bast fängt über Flammen Feuer.",
+      "resolution": "Der Korb eignet sich ausschließlich für festes Sammelgut wie Eicheln, Nüsse, Kräuter und Zunder. Für Flüssigkeiten und Kochen nutze [Tongeschirr in der Feuergrube brennen](/protocol-45)."
+    },
+    {
+      "question": "Wie bleibt der Korb über mehrere Tage im Freien frei von Fäulnis und Schimmel?",
+      "causeDiagnostic": "Feuchter Bodenkontakt oder nasse Essensreste lassen Naturfasern rasch faulen.",
+      "resolution": "Nach jeder Nutzung ausschütteln und auf trockenen Steinen im luftigen Schatten trocknen. Lockere Ränder mit gewässerten Baststreifen nachsichern oder einen Tragegurt aus [Stabile Wildnisschnur selbst drehen](/protocol-05) befestigen."
+    }
+  ],
+  "shortsScript": {
+    "hook": "Rucksack gerissen? Flechte einen stabilen Korb komplett aus wilder Rinde ohne Werkzeug!",
+    "body": "Sammle lautlos biegsame Grüntriebe und weiche Baststreifen im Bach ein. Lege fünf mal fünf Staken im Kreuz (+), umwickle die Mitte diagonal ohne Knoten und spreize sie wie Speichen. Mit Daumenschutz aufrichten, feuchte Streifen im Wechsel andrücken und neue Streifen zwei Fingerbreit innen überlappen. Spitzen hinter der dritten Rippe einstecken und im Schatten trocknen!",
+    "outro": "Nie am Feuer trocknen und Giftsaft meiden – jetzt die komplette Bauanleitung ansehen."
+  },
+  "outcome": {
+    "title": "Fertiger, knotenloser Tragekorb aus wilder Weiden- und Kudzurinde",
+    "description": "Kreuzboden-Lastverteilung, dichtes Wechselgeflecht, versteckte Innenstöße, selbstsichernder Rand und Schattentrocknung vereint in einem robusten Naturgefäß",
+    "svgFileName": "pr54-outcome.svg",
+    "svgLabels": [
+      "PR-54 ERGEBNIS // RINDENKORB 4 SCHRITTE",
+      "STUFE 01: SCHÄLEN & NASS",
+      "Triebe & feuchter Bast",
+      "STUFE 02: KREUZBODEN (+)",
+      "Kreuz & sternförmig",
+      "STUFE 03: SEITENWAND",
+      "Wechsel & Innenstoß",
+      "STUFE 04: RAND & SCHATTEN",
+      "Stecken & langsam hart",
+      "[KERN] Kreuzboden · Wechselreibung · Federrand"
+    ],
+    "imageFileName": "pr54-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-54 OUTCOME // 5-Punkte-Übersicht des wilden Weiden- und Kudzurindenkorbs",
+      "Biegsame grüne Weidentriebe und geschälte Baststreifen nach dem Einweichen im flachen Bach",
+      "Knotenlose Diagonalbindung auf dem symmetrischen Kreuzboden (+) mit sternförmigen Speichen",
+      "Schnittansicht der eng geflochtenen Seitenwand mit innen verborgenen Überlappungsstößen",
+      "Dicker selbstverriegelnder Rand aus seitlich hinter Nachbarstaken gesteckten Spitzen",
+      "Im Schatten ausgehärteter stabiler Korb sicher beladen mit Eicheln und trockenem Zunder",
+      "[KERN] Reines Naturgeflecht ohne Knoten: Giftsaft meiden, im Schatten trocknen, leicht testen"
+    ]
+  },
+  "recommendedGearIds": [
+    "paracord-tarp",
+    "multitool-saw"
+  ],
+  "createdAt": "2026-12-22T09:57:37.171Z",
+  "contentHash": "54331f52aa318c6d"
+}
