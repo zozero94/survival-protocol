@@ -1,0 +1,305 @@
+{
+  "protocolId": "PR-54",
+  "category": "MATERIALS",
+  "title": "Cómo tejer una cesta con corteza silvestre de sauce y kudzu",
+  "iconFileName": "pr54-icon.webp",
+  "threatLevel": "MODERATE",
+  "threatLevelText": "[TEJIDO NATURAL PURO · BASE EN CRUZ SIN NUDOS · PARED ALTERNADA · BORDE ENCAJADO]",
+  "summary": "Si dispones de una mochila resistente, bolsa de tela, balde o cesta comercial, usa primero ese equipo para transportar alimentos y herramientas sin esfuerzo. Cuando se rompe el bolso o quedas varado sin equipo para llevar bellotas, bayas, hojas silvestres o yesca seca, puedes tejer una cesta natural en cuatro pasos: recolectar y remojar brotes flexibles y corteza interna, armar una base en cruz (+) sin nudos, levantar la pared en tejido alternado por arriba y por abajo, y rematar el borde encajando las puntas antes de secar a la sombra. Fuera de una emergencia real, no peles árboles vivos donde lo prohíbe la ley forestal; usa ramas caídas y cantidad mínima. Combínalo con [Cómo torcer cuerda silvestre resistente](/protocol-05), [Cómo procesar bellotas silvestres](/protocol-36) y [Cómo hacer vasijas de arcilla al fuego](/protocol-45).",
+  "timeRequired": "1,5 a 2 horas de preparación y tejido (aprox. 1 día de secado lento a la sombra)",
+  "successRate": "92% (brotes verdes, remojo en agua fría, centro firme en cruz, empalme interno y sombra)",
+  "difficulty": "Principiante (sin herramientas ni nudos; solo manos y piedra lisa de río; cuidar savias tóxicas)",
+  "outputPerHour": "Una cesta portátil de un palmo de profundidad para llevar frutos y yesca con manos libres",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "8 a 12 varas de sauce o kudzu más finas que un dedo",
+      "desc": "Elige brotes verdes rectos y lisos de unos dos antebrazos de largo para formar la base y las costillas verticales."
+    },
+    {
+      "id": "mat-02",
+      "name": "Un brazado de tiras planas de corteza interna remojadas",
+      "desc": "Tiras limpias de medio falange de ancho, hidratadas en agua fría para atar el centro y tejer la pared."
+    },
+    {
+      "id": "mat-03",
+      "name": "Una piedra de río redondeada y lisa del tamaño de un puño",
+      "desc": "Sirve para raspar la corteza externa áspera sin usar cuchillas y evitar lastimar las manos."
+    },
+    {
+      "id": "mat-04",
+      "name": "Agua limpia poco profunda y sombra ventilada bajo árboles",
+      "desc": "El agua devuelve elasticidad a las tiras antes de tejer y la sombra endurece la cesta sin agrietarla."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Paso 1: Seleccionar brotes flexibles y pelar tiras lisas de corteza interna",
+      "description": "1. **Elegir brotes verdes de sauce o kudzu más finos que un dedo**: Las ramas secas se rompen enseguida; usa solo **tallos verdes que se curven sin chasquido ni grietas**. (Evita dañar árboles vivos y recoge ramas caídas.)\n2. **Raspar la corteza externa con una piedra lisa de río**: Los nudos ásperos hieren las manos; frota hasta obtener **tiras suaves al tacto en la punta de los dedos**.\n3. **Remojar las tiras rígidas en agua fría poco profunda**: La fibra seca se parte en curvas cerradas; remoja **tiras del largo de un codo** hasta que queden bien flexibles.",
+      "actionNote": "> ¿Se puede tejer con enredaderas secas sin remojar? ¡Nunca! La corteza sin agua se quiebra en el primer doblez y deja huecos en la base. Dobla en U antes de empezar y trabaja solo con material húmedo y silencioso.",
+      "svgFileName": "pr54-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // CORTEZA Y REMOJO",
+        "1. Brotes verdes sin chasquido",
+        "2. Raspar corteza con piedra lisa",
+        "3. Remojar tiras en agua fría",
+        "[CLAVE] Descartar secas; mantener humedad"
+      ],
+      "deepDive": {
+        "badge": "FLEXIBILITY & MOISTURE",
+        "title": "Por qué la corteza húmeda no se quiebra y se aprieta al secar",
+        "text": "Cuando **el agua empapa las fibras internas**, estas se deslizan entre sí y doblan en curva cerrada sin partirse. Al **secarse lentamente a la sombra**, las fibras se contraen aumentando la fricción de cada cruce sin pegamento ni nudos.",
+        "fieldSpecs": [
+          {
+            "name": "Brotes verdes de sauce, corteza interna pelada y piedra de río junto al arroyo",
+            "scientificName": "Fresh Supple Willow Shoots, Peeled Kudzu Inner Bark Strips and Rounded River Stone",
+            "categoryTag": "SELECCIÓN / REMOJO",
+            "imageFileName": "id-basket-harvest-peel-bark-strips.jpg",
+            "hudCode": "FIG. MAT-54A // MACRO OPTIC",
+            "hudStatus": "SUPPLE GREEN SHOOT · SOAKED INNER BARK",
+            "traits": [
+              {
+                "label": "Flexión",
+                "value": "Conserva solo brotes verdes que forman una U suave **sin chasquidos ni fisuras blancas**."
+              },
+              {
+                "label": "Tacto",
+                "value": "Raspa con piedra redondeada hasta dejar **tiras planas sin astillas ni nudos**."
+              },
+              {
+                "label": "Humedad",
+                "value": "Remoja en **agua corriente poco profunda** hasta recuperar elasticidad completa."
+              }
+            ],
+            "fieldUse": "Descarta madera seca y plantas tóxicas asegurando fibras firmes y seguras para tejer"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Selección de brotes verdes · Raspado con piedra · Remojo en arroyo",
+        "Doblar suavemente un brote verde de sauce o kudzu y conservar solo los que no chasquean",
+        "Raspar la corteza áspera con una piedra redondeada para sacar tiras internas planas y lisas",
+        "Remojar las tiras secas en agua clara poco profunda hasta recuperar toda su flexibilidad",
+        "[CLAVE] Las ramas secas se rompen; teje únicamente con brotes y tiras bien hidratados"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Paso 2: Cruzar la base en cruz (+) y abrir los radios de forma pareja",
+      "description": "1. **Colocar 4 a 6 varas gruesas en cruz (+) equilibrada**: Mantén **igual número en ambos sentidos con separación menor a medio dedo** para que el fondo no ceda.\n2. **Sujetar el centro en diagonal por arriba y abajo con una tira fina**: Sin nudos complejos, da **3 a 4 vueltas diagonales tensas** para bloquear el cruce.\n3. **Abrir las varas como radios de rueda hasta el tamaño de la palma**: Separa cada costilla con espacio uniforme formando una base redonda.",
+      "actionNote": "> ¿Qué ocurre si pones distinto número de varas o atas flojo el centro? El peso de las bellotas abre el hueco y todo cae por debajo. Empareja 4×4 o 5×5, tensa en X diagonal y sacude suavemente para confirmar que nada desliza.",
+      "svgFileName": "pr54-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // BASE (+) Y RADIOS",
+        "1. Cruzar 4-6 varas en cruz (+)",
+        "2. Atar el centro en diagonal",
+        "3. Abrir radios en círculo parejo",
+        "[CLAVE] Centro firme sin usar nudos"
+      ],
+      "deepDive": {
+        "badge": "RADIAL LOAD SPREAD",
+        "title": "Cómo la base en cruz reparte el peso de forma uniforme",
+        "text": "Al cruzar **igual cantidad de varas** y abrirlas en estrella, el peso de los frutos se **distribuye por todos los radios** sin forzar un solo punto. El cruce diagonal se sostiene por **fricción pura** y se aprieta más al secar.",
+        "fieldSpecs": [
+          {
+            "name": "Cinco por cinco varas de sauce cruzadas y fijadas diagonalmente con tira interna",
+            "scientificName": "Crossed Five-by-Five Willow Base Stakes Bound Diagonally With Inner Bark Strip",
+            "categoryTag": "BASE EN CRUZ / FIJACIÓN",
+            "imageFileName": "id-basket-cross-base-framework.jpg",
+            "hudCode": "FIG. MAT-54B // MACRO OPTIC",
+            "hudStatus": "CROSS (+) GRID · DIAGONAL CENTER LOCK",
+            "traits": [
+              {
+                "label": "Simetría",
+                "value": "Cruza **4 a 6 varas por lado** con separación uniforme menor a media falange."
+              },
+              {
+                "label": "Sujeción",
+                "value": "Sin nudos: da **3 a 4 vueltas en X diagonal** bien tensas para fijar el centro."
+              },
+              {
+                "label": "Equilibrio",
+                "value": "Abre los radios en **disco del tamaño de la palma** para centrar toda la carga."
+              }
+            ],
+            "fieldUse": "Construye una base firme sin nudos capaz de sostener frutos sin abrir huecos"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Base en cruz (+) · Atado diagonal · Apertura radial",
+        "Cruzar cinco varas gruesas de sauce con otras cinco formando una cuadrícula en cruz (+)",
+        "Envolver el centro en diagonal por arriba y por abajo varias vueltas tensas sin nudos",
+        "Como muestra el círculo ampliado, abrir los radios parejos como una rueda del tamaño de la palma",
+        "[CLAVE] Igual cantidad y centro inmóvil evitan que el fondo se abra al cargar la cesta"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Paso 3: Curvar las varas hacia arriba y tejer la pared alternando",
+      "description": "1. **Subir las varas suavemente apoyando el pulgar por dentro**: Un doblez brusco las parte; **protege cada curva interna con el pulgar** mientras levantas la pared.\n2. **Pasar las tiras húmedas por dentro y fuera de cada vara**: Alterna **estilo tablero en cada vuelta** y presiona hacia abajo con las yemas para cerrar huecos.\n3. **Empalmar la tira nueva dos dedos por la pared interior**: Oculta los extremos adentro para que no se enganchen con ramas y teje hasta un palmo de alto.",
+      "actionNote": "> ¿Qué pasa si repites el mismo lado o dejas puntas hacia afuera? La pared se afloja y las ramas del bosque enganchan y rasgan el tejido. Revisa que cada vuelta alterne y mete todo empalme siempre por la cara interior.",
+      "svgFileName": "pr54-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // TEJIDO ALTERNADO",
+        "1. Levantar varas apoyando pulgar",
+        "2. Alternar dentro-fuera y apretar",
+        "3. Empalmar tira nueva por dentro",
+        "[CLAVE] Ocultar puntas en el interior"
+      ],
+      "deepDive": {
+        "badge": "OVER-UNDER FRICTION",
+        "title": "Bloqueo por fricción alternada y empalme interno invisible",
+        "text": "Pasar las tiras **alternando arriba y abajo** genera un **bloqueo en cuadrícula** que sella aberturas pequeñas. Superponer la tira nueva **dos dedos dentro de la pared** queda prensado por la propia tensión sin necesidad de nudos.",
+        "fieldSpecs": [
+          {
+            "name": "Manos tejiendo tiras húmedas de corteza alternando sobre varas verticales de sauce",
+            "scientificName": "Hands Weaving Moist Bark Strips Over and Under Rising Willow Basket Stakes",
+            "categoryTag": "PARED / EMPALME",
+            "imageFileName": "id-basket-over-under-sidewall-weave.jpg",
+            "hudCode": "FIG. MAT-54C // MACRO OPTIC",
+            "hudStatus": "OVER-UNDER WEAVE · INSIDE OVERLAP SPLICE",
+            "traits": [
+              {
+                "label": "Curva",
+                "value": "Sujeta la cara interna **con el pulgar** para curvar las costillas sin partirlas."
+              },
+              {
+                "label": "Densidad",
+                "value": "Alterna dentro y fuera en cada fila y **presiona bien hacia abajo** al terminar cada vuelta."
+              },
+              {
+                "label": "Empalme",
+                "value": "Superpón la nueva tira **dos dedos por dentro** para evitar enganches externos."
+              }
+            ],
+            "fieldUse": "Levanta una pared firme de un palmo de alto que retiene hasta semillas pequeñas"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Levantamiento de varas · Tejido alternado · Empalme interior",
+        "Apoyar el pulgar en la curva interna para levantar cada vara vertical sin quebrarla",
+        "Tejer la corteza húmeda alternando dentro y fuera de cada vara y apretar cada vuelta hacia abajo",
+        "Como muestra el círculo ampliado, unir tiras cortas superponiendo dos dedos solo por la pared interior",
+        "[CLAVE] El cruce alternado y las puntas ocultas adentro dan una pared firme y sin enganches"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Paso 4: Encajar las puntas en el borde, secar a la sombra y probar carga",
+      "description": "1. **Doblar las puntas sobrantes detrás de la 2.ª o 3.ª vara vecina**: La propia elasticidad de la madera **traba todo el borde circular** sin nudos.\n2. **Secar lentamente cerca de un día en sombra ventilada**: El sol directo o el fuego agrietan la corteza; **comprueba que el borde resista presión del pulgar sin hundirse**.\n3. **Probar primero con bellotas, bayas y yesca seca ligera**: Evita piedras pesadas mientras está húmeda; carga solo **alimentos seguros y material seco**.",
+      "actionNote": "> ¿Conviene secar junto a la fogata y cargar piedras pesadas? ¡No! El calor directo vuelve quebradiza la corteza y las piedras abren el tejido húmedo. Espera un día completo en sombra ventilada hasta que el borde quede firme.",
+      "svgFileName": "pr54-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // BORDE Y SECADO",
+        "1. Encajar puntas tras 2ª-3ª vara",
+        "2. Secar lento en sombra fresca",
+        "3. Probar con bellotas y hierba",
+        "[CLAVE] Evitar fuego; revisar firmeza"
+      ],
+      "deepDive": {
+        "badge": "RIM TENSION & CURE",
+        "title": "Cierre elástico del borde y endurecimiento en sombra",
+        "text": "Encajar cada punta **detrás de la segunda o tercera vara vecina** usa la tensión natural para trabar la boca. Al **secarse despacio a la sombra**, las fibras pierden humedad de manera pareja y ganan rigidez frente a golpes leves.",
+        "fieldSpecs": [
+          {
+            "name": "Cesta natural seca a la sombra cargada con bellotas y yesca seca",
+            "scientificName": "Shade-Dried Wild Willow and Kudzu Bark Basket Loaded With Acorns and Dry Tinder",
+            "categoryTag": "BORDE / PRUEBA",
+            "imageFileName": "id-basket-rim-tuck-dry-load-test.jpg",
+            "hudCode": "FIG. MAT-54D // MACRO OPTIC",
+            "hudStatus": "SELF-LOCKED RIM · SHADE-CURED LOAD TEST",
+            "traits": [
+              {
+                "label": "Borde",
+                "value": "Dobla cada punta sobrante y **encájala tras la 2.ª o 3.ª vara** para cerrar sin nudos."
+              },
+              {
+                "label": "Secado",
+                "value": "Evita sol fuerte y fuego; **seca cerca de un día a la sombra** hasta que quede firme."
+              },
+              {
+                "label": "Carga",
+                "value": "Inicia con **bellotas y yesca seca**, ventilando siempre los frutos húmedos contra el moho."
+              }
+            ],
+            "fieldUse": "Lista para recolectar frutos y yesca seca con manos libres sin nudos ni equipo moderno"
+          }
+        ]
+      },
+      "imageFileName": "pr54-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Borde trabado por elasticidad · Secado en sombra · Prueba ligera",
+        "Doblar las puntas verticales y meterlas detrás de la segunda o tercera vara para fijar el borde",
+        "Secar lentamente durante un día bajo sombra fresca con brisa, lejos del sol fuerte o fogatas",
+        "Con la cesta firme, probar primero con bellotas, bayas seguras y yesca seca ligera",
+        "[CLAVE] El secado lento a la sombra evita grietas y alarga la vida útil de la cesta"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Pelar árboles con savia tóxica sin guantes, dañar el bosque o guardar comida húmeda",
+    "description": "Manipular especies irritantes como el zumaque venenoso o la adelfa sin protección, descortezar árboles vivos fuera de emergencias, o dejar frutos y hongos húmedos cerrados dentro de una cesta todavía mojada.",
+    "consequence": "La savia tóxica causa ampollas graves y dermatitis; el descortezado ilegal daña el ecosistema y es sancionable; y la humedad atrapada genera mohos tóxicos capaces de provocar intoxicación alimentaria severa."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué tallos naturales sirven si no hay sauce ni kudzu en mi zona?",
+      "causeDiagnostic": "La flora cambia según la región y usar enredaderas desconocidas conlleva riesgo de rotura o savia tóxica.",
+      "resolution": "Usa únicamente juncos, hojas de espadaña o enredaderas locales seguras que no suelten látex blanco ni olor fuerte al doblarlas. Nunca toques plantas desconocidas con savia oscura o irritante con manos desnudas."
+    },
+    {
+      "question": "¿Puedo transportar agua potable o hervir comida directamente en esta cesta?",
+      "causeDiagnostic": "El tejido tiene rendijas que filtran líquidos al instante y la fibra vegetal arde sobre el fuego.",
+      "resolution": "Úsala exclusivamente para sólidos secos como bellotas, nueces, hierbas y yesca. Para contener o hervir líquidos, aplica [Cómo hacer vasijas de arcilla al fuego](/protocol-45)."
+    },
+    {
+      "question": "¿Cómo evitar que se pudra o le salga moho durante varios días en el campo?",
+      "causeDiagnostic": "Apoyarla sobre suelo húmedo o guardar alimentos mojados pudre las fibras y multiplica el moho.",
+      "resolution": "Sacude restos tras cada uso y déjala secar sobre piedras secas o ramas en sombra ventilada. Si el borde cede, añade una tira remojada; para llevarla al hombro, agrega una correa con [Cómo torcer cuerda silvestre resistente](/protocol-05)."
+    }
+  ],
+  "shortsScript": {
+    "hook": "¿Se rompió tu mochila en el monte? ¡Teje una cesta sin cuchillo ni nudos con corteza natural!",
+    "body": "Elige brotes verdes que doblen en silencio y remoja tiras de corteza en agua fría. Cruza cinco varas por cinco en cruz (+), ata el centro en diagonal y ábrelas como rueda. Levanta las varas con el pulgar, teje alternando dentro y fuera, y une tiras nuevas dos dedos por dentro. Encaja las puntas detrás de la tercera vara y seca a la sombra un día.",
+    "outro": "Nunca seques junto al fuego ni toques savias tóxicas. Revisa el diagrama y las reglas completas."
+  },
+  "outcome": {
+    "title": "Cesta portátil terminada de corteza silvestre de sauce y kudzu sin nudos",
+    "description": "Base radial en cruz (+), pared en tejido alternado, empalmes ocultos interiores, borde autoblocante y secado lento en sombra para transportar alimentos y yesca",
+    "svgFileName": "pr54-outcome.svg",
+    "svgLabels": [
+      "PR-54 RESULTADO // CESTA DE CORTEZA 4 PASOS",
+      "PASO 01: CORTEZA Y AGUA",
+      "Brotes y remojo frío",
+      "PASO 02: BASE EN CRUZ",
+      "Cruce (+) y abanico",
+      "PASO 03: PARED TEJIDA",
+      "Alternado e interior",
+      "PASO 04: BORDE Y SECA",
+      "Encaje y sombra",
+      "[CLAVE] Base radial · Fricción alternada · Borde elástico"
+    ],
+    "imageFileName": "pr54-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-54 OUTCOME // Estructura en 5 puntos de la cesta de sauce y kudzu",
+      "Brotes verdes flexibles y tiras planas de corteza interna bien remojadas en arroyo poco profundo",
+      "Cruce diagonal sin nudos fijando la base en cruz (+) abierta como radios uniformes",
+      "Pared tejida alternando dentro y fuera con los extremos superpuestos ocultos en el interior",
+      "Borde superior grueso formado al encajar las puntas detrás de las varas vecinas",
+      "Cesta ya seca en sombra y firme para transportar bellotas y yesca seca con seguridad",
+      "[CLAVE] Fricción y elasticidad pura sin nudos; evita savias tóxicas, seca en sombra y prueba carga ligera"
+    ]
+  },
+  "recommendedGearIds": [
+    "paracord-tarp",
+    "multitool-saw"
+  ],
+  "createdAt": "2026-12-22T09:57:37.171Z",
+  "contentHash": "54331f52aa318c6d"
+}

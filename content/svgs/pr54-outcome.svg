@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg54out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid54out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg54out)"/>
+  <rect width="800" height="450" fill="url(#grid54out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="monospace" font-size="11" font-weight="bold">PR-54 완성체 // 칡·버드나무 껍질 바구니 4단계</text>
+
+  <!-- STAGE 01 -->
+  <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+  <text x="34" y="102" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="bold">STAGE 01: 껍질 손질·불림</text>
+  <path d="M 52 208 Q 108 134 166 208" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round"/>
+  <rect x="44" y="226" width="130" height="36" rx="3" fill="#0c2233" stroke="#1e3a5f"/>
+  <rect x="56" y="240" width="106" height="8" rx="3" fill="#d6c29f"/>
+  <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="34" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">푸른 가지 · 물 불림</text>
+
+  <!-- STAGE 02 -->
+  <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+  <text x="228" y="102" fill="#38bdf8" font-family="monospace" font-size="8" font-weight="bold">STAGE 02: 십자 바닥 뼈대</text>
+  <g stroke="#a88856" stroke-width="5" stroke-linecap="round">
+    <line x1="303" y1="146" x2="303" y2="262"/>
+    <line x1="245" y1="204" x2="361" y2="204"/>
+    <line x1="262" y1="163" x2="344" y2="245"/>
+    <line x1="344" y1="163" x2="262" y2="245"/>
+  </g>
+  <circle cx="303" cy="204" r="18" fill="#18181b" stroke="#fde68a" stroke-width="3"/>
+  <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="228" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">+자 교차 · 부채살 펼침</text>
+
+  <!-- STAGE 03 -->
+  <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#dc2626" stroke-width="1"/>
+  <text x="422" y="102" fill="#ef4444" font-family="monospace" font-size="8" font-weight="bold">STAGE 03: 옆벽 교차 짜기</text>
+  <g stroke="#a88856" stroke-width="5">
+    <line x1="454" y1="150" x2="454" y2="258"/>
+    <line x1="497" y1="150" x2="497" y2="258"/>
+    <line x1="540" y1="150" x2="540" y2="258"/>
+  </g>
+  <rect x="442" y="176" width="110" height="10" rx="3" fill="#d6c29f"/>
+  <rect x="442" y="198" width="110" height="10" rx="3" fill="#bfa172"/>
+  <rect x="442" y="220" width="110" height="10" rx="3" fill="#d6c29f"/>
+  <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="422" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">위아래 교차 · 안쪽 잇기</text>
+
+  <!-- STAGE 04 -->
+  <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+  <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+  <text x="616" y="102" fill="#10b981" font-family="monospace" font-size="8" font-weight="bold">STAGE 04: 테두리·건조</text>
+  <path d="M 642 184 L 656 248 Q 691 258 726 248 L 740 184" fill="#57462d" stroke="#d6c29f" stroke-width="2.5"/>
+  <ellipse cx="691" cy="184" rx="49" ry="11" fill="#18181b" stroke="#fde68a" stroke-width="4"/>
+  <circle cx="678" cy="184" r="6" fill="#92400e"/>
+  <circle cx="694" cy="182" r="6" fill="#78350f"/>
+  <circle cx="708" cy="185" r="6" fill="#92400e"/>
+  <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="616" y="341" fill="#94a3b8" font-family="monospace" font-size="7.5">테두리 끼움 · 그늘 건조</text>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="monospace" font-size="9.5" font-weight="bold">[공학 원리] 열십자 바닥 분산 · 위아래 마찰 직조 · 탄력 테두리 마감</text>
+</svg>

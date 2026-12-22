@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg54s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid54s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg54s3)"/>
+  <rect width="400" height="400" fill="url(#grid54s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 03 // 옆벽 세우기 · 위아래 교차 짜기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 엄지로 받쳐 뼈대 살 부드럽게 세우기</text>
+
+  <!-- Vertical bent stakes -->
+  <g stroke="#a88856" stroke-width="8" stroke-linecap="round">
+    <path d="M 90 264 Q 82 232 82 114"/>
+    <path d="M 140 264 Q 140 232 140 114"/>
+    <path d="M 196 264 Q 196 232 196 114"/>
+    <path d="M 252 264 Q 252 232 252 114"/>
+    <path d="M 308 264 Q 316 232 316 114"/>
+  </g>
+  <!-- Horizontal alternating weave rows -->
+  <g stroke="#f5f5f4" stroke-width="0.9">
+    <rect x="74" y="232" width="250" height="12" rx="4" fill="#d6c29f"/>
+    <rect x="74" y="212" width="250" height="12" rx="4" fill="#bfa172"/>
+    <rect x="74" y="192" width="250" height="12" rx="4" fill="#d6c29f"/>
+    <rect x="74" y="172" width="250" height="12" rx="4" fill="#bfa172"/>
+    <rect x="74" y="152" width="250" height="12" rx="4" fill="#d6c29f"/>
+  </g>
+  <!-- Over/under visual mask patches -->
+  <rect x="136" y="231" width="8" height="14" fill="#a88856"/>
+  <rect x="248" y="231" width="8" height="14" fill="#a88856"/>
+  <rect x="192" y="211" width="8" height="14" fill="#a88856"/>
+  <rect x="136" y="191" width="8" height="14" fill="#a88856"/>
+  <rect x="248" y="191" width="8" height="14" fill="#a88856"/>
+  <rect x="192" y="171" width="8" height="14" fill="#a88856"/>
+  <!-- Inside overlap splice highlight -->
+  <rect x="148" y="150" width="96" height="16" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Upward curve arrow -->
+  <path d="M 46 254 Q 42 204 58 148" fill="none" stroke="#fde68a" stroke-width="2"/>
+  <polygon points="52,152 60,141 64,154" fill="#fde68a"/>
+  <!-- Bottom curved base -->
+  <ellipse cx="199" cy="266" rx="112" ry="12" fill="#57462d" stroke="#a88856" stroke-width="2"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 안팎 번갈아 끼우고 아래로 꾹꾹 누르기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 안쪽 면에서 두 마디 겹쳐 새 띠 잇기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 직각 꺾임 방지 · 끝은 항상 안쪽으로</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg54s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid54s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg54s4)"/>
+  <rect width="400" height="400" fill="url(#grid54s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 04 // 테두리 끼워 마감 · 그늘 건조</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 남은 끝을 옆 2~3번째 살 안쪽에 끼움</text>
+
+  <!-- Basket rim tuck diagram -->
+  <path d="M 74 168 L 94 256 Q 160 272 226 256 L 246 168" fill="#57462d" stroke="#d6c29f" stroke-width="3"/>
+  <ellipse cx="160" cy="168" rx="86" ry="18" fill="#18181b" stroke="#fde68a" stroke-width="5"/>
+  <!-- Tucked tips arcs -->
+  <path d="M 96 154 Q 128 122 162 152" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="156,153 166,156 162,146" fill="#38bdf8"/>
+  <path d="M 164 152 Q 198 122 228 154" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <!-- Acorns inside basket -->
+  <circle cx="136" cy="170" r="8" fill="#92400e" stroke="#fde68a" stroke-width="1"/>
+  <circle cx="158" cy="166" r="9" fill="#78350f" stroke="#fde68a" stroke-width="1"/>
+  <circle cx="182" cy="170" r="8" fill="#92400e" stroke="#fde68a" stroke-width="1"/>
+  <!-- Woven wall bands -->
+  <line x1="84" y1="196" x2="236" y2="196" stroke="#d6c29f" stroke-width="4" stroke-dasharray="14,6"/>
+  <line x1="89" y1="220" x2="231" y2="220" stroke="#bfa172" stroke-width="4" stroke-dasharray="12,6"/>
+  <line x1="94" y1="244" x2="226" y2="244" stroke="#d6c29f" stroke-width="4" stroke-dasharray="10,6"/>
+
+  <!-- Shade breeze lines on right -->
+  <path d="M 272 154 Q 312 142 356 154" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+  <path d="M 272 178 Q 312 166 356 178" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+  <path d="M 272 202 Q 312 190 356 202" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="316" cy="236" r="18" fill="none" stroke="#10b981" stroke-width="2"/>
+  <polyline points="308,236 314,242 325,229" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 바람 통하는 그늘에서 천천히 건조</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 도토리 · 마른 풀부터 가볍게 시험</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 불·직사광선 피하고 탄력 마감 확인</text>
+</svg>
