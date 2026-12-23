@@ -20,6 +20,17 @@ import {
   renderTermsPage,
   renderContactPage,
 } from './render-policy.ts';
+import { renderNotFoundPage } from './render-not-found.ts';
+import {
+  PROTOCOL_CATEGORIES,
+  CATEGORY_SLUG_MAP,
+  STATIC_FEED_PAGE_SIZE,
+} from './types/protocol.types.ts';
+import {
+  buildProtocolRuntimeJs,
+  buildFeedRuntimeJs,
+  buildPolicyRuntimeJs,
+} from './state/runtime-bundles.ts';
 import { selectRelatedProtocolIds, buildProtocolOutboundMap } from './components/index.ts';
 import { ShortsService } from './services/shorts.service.ts';
 import { TopicCuratorService } from './services/topic-curator.service.ts';
@@ -198,7 +209,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     searchDocsByLocale[lang] = SearchService.buildSlimIndex(protosForLang, lang);
   }
 
-  // 3-1. 메인 인덱스 대문 피드 컴파일 (7개국어 Subdirectory SSG: /, /en, /ja, /es, /de, /pt, /zh-tw)
+  // 3-1. 메인 인덱스 & 정적 페이지네이션(/page/N) & 5대 분과 정적 카테고리 아카이브(/category/{slug}) 컴파일
   const sortedForFeed = [...allMasterProtocols].sort((a, b) => {
     const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
@@ -207,6 +218,9 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     if (timeB !== timeA) return timeB - timeA;
     return numB - numA;
   });
+  const allProtocolsById: Record<string, Protocol> = Object.fromEntries(
+    allMasterProtocols.map((p) => [p.protocolId, p])
+  );
   const allLocales = Object.keys(SUPPORTED_LOCALES) as SupportedLocale[];
   const precacheEntries: Array<{ url: string; content: string }> = [];
   const compiledPages: string[] = [];
@@ -215,13 +229,74 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     const slug = LOCALE_URL_SLUG[lang];
     const targetDir = slug ? path.join(publicDir, slug) : publicDir;
     fs.mkdirSync(targetDir, { recursive: true });
-    const indexHtml = renderIndexPage(sortedForFeed, localesByProtocolId, searchDocsByLocale, lang);
-    fs.writeFileSync(path.join(targetDir, 'index.html'), indexHtml, 'utf-8');
-    const relPage = slug ? `${slug}/index.html` : 'index.html';
-    compiledPages.push(relPage);
-    precacheEntries.push({ url: getLocalizedPath('/', lang), content: indexHtml });
+    // 기존 정적 분할 폴더 초기화 (고아 페이지 방지)
+    fs.rmSync(path.join(targetDir, 'page'), { recursive: true, force: true });
+    fs.rmSync(path.join(targetDir, 'category'), { recursive: true, force: true });
+
+    // 전체 홈 피드 페이지네이션 (/, /page/2, ...)
+    const totalPages = Math.ceil(sortedForFeed.length / STATIC_FEED_PAGE_SIZE) || 1;
+    for (let pNum = 1; pNum <= totalPages; pNum++) {
+      const slice = sortedForFeed.slice(
+        (pNum - 1) * STATIC_FEED_PAGE_SIZE,
+        pNum * STATIC_FEED_PAGE_SIZE
+      );
+      const html = renderIndexPage(slice, localesByProtocolId, searchDocsByLocale, lang, {
+        currentPage: pNum,
+        totalPages,
+        totalItems: sortedForFeed.length,
+        allProtocolsById,
+        pageSize: STATIC_FEED_PAGE_SIZE,
+      });
+      if (pNum === 1) {
+        fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
+        compiledPages.push(slug ? `${slug}/index.html` : 'index.html');
+        precacheEntries.push({ url: getLocalizedPath('/', lang), content: html });
+      } else {
+        const pageDir = path.join(targetDir, 'page');
+        fs.mkdirSync(pageDir, { recursive: true });
+        fs.writeFileSync(path.join(pageDir, `${pNum}.html`), html, 'utf-8');
+        compiledPages.push(slug ? `${slug}/page/${pNum}.html` : `page/${pNum}.html`);
+      }
+    }
+
+    // 5대 분과 정적 카테고리 아카이브 (/category/{catSlug}, /category/{catSlug}/page/{pNum})
+    const catBaseDir = path.join(targetDir, 'category');
+    fs.mkdirSync(catBaseDir, { recursive: true });
+    for (const cat of PROTOCOL_CATEGORIES) {
+      const catSlug = CATEGORY_SLUG_MAP[cat];
+      const catList = sortedForFeed.filter((p) => p.category === cat);
+      const catTotalPages = Math.ceil(catList.length / STATIC_FEED_PAGE_SIZE) || 1;
+      for (let pNum = 1; pNum <= catTotalPages; pNum++) {
+        const slice = catList.slice(
+          (pNum - 1) * STATIC_FEED_PAGE_SIZE,
+          pNum * STATIC_FEED_PAGE_SIZE
+        );
+        const html = renderIndexPage(slice, localesByProtocolId, searchDocsByLocale, lang, {
+          category: cat,
+          currentPage: pNum,
+          totalPages: catTotalPages,
+          totalItems: catList.length,
+          allProtocolsById,
+          pageSize: STATIC_FEED_PAGE_SIZE,
+        });
+        if (pNum === 1) {
+          fs.writeFileSync(path.join(catBaseDir, `${catSlug}.html`), html, 'utf-8');
+          compiledPages.push(slug ? `${slug}/category/${catSlug}.html` : `category/${catSlug}.html`);
+          if (lang === 'ko') {
+            precacheEntries.push({ url: `/category/${catSlug}`, content: html });
+          }
+        } else {
+          const catPageDir = path.join(catBaseDir, catSlug, 'page');
+          fs.mkdirSync(catPageDir, { recursive: true });
+          fs.writeFileSync(path.join(catPageDir, `${pNum}.html`), html, 'utf-8');
+          compiledPages.push(
+            slug ? `${slug}/category/${catSlug}/page/${pNum}.html` : `category/${catSlug}/page/${pNum}.html`
+          );
+        }
+      }
+    }
   }
-  log(`📑 [3/4 Presentational] 7개국어 메인 인덱스 피드 컴파일 완료 (총 ${allMasterProtocols.length}편 × 7개국어)`);
+  log(`📑 [3/4 Presentational] 홈 피드 정적 분할(${Math.ceil(sortedForFeed.length / STATIC_FEED_PAGE_SIZE)}p) 및 5대 카테고리 아카이브 컴파일 완료`);
 
   // 3-2-1. 호버 프리뷰 썸네일: 방안 A+ WebP(/images/*.webp)는 런타임 Cache-First(pwa.service.ts)로 온디맨드 캐시하고,
   // WebP가 없는 레거시 SVG 전용 프로토콜만 PWA 사전 캐시에 등록하여 모바일 초기 대역폭(2.26 MB) 낭비를 방지한다.
@@ -256,7 +331,18 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   const uiStringsPath = path.join(fuseAssetDir, 'ui-strings.js');
   fs.writeFileSync(uiStringsPath, uiStringsJs, 'utf-8');
   precacheEntries.push({ url: '/assets/ui-strings.js', content: uiStringsJs });
-  log(`🔍 [Search & i18n] 정적 번들 배포 완료: public/assets/fuse.basic.min.js, search-index.js & ui-strings.js`);
+
+  // 3-3-1b. 외장 런타임 JS 번들 3종 배포 (상세/피드/정책 페이지 인라인 <script> ~185KB → <1KB 다이어트)
+  const runtimeBundles = [
+    { name: 'protocol-runtime.js', content: buildProtocolRuntimeJs() },
+    { name: 'feed-runtime.js', content: buildFeedRuntimeJs() },
+    { name: 'policy-runtime.js', content: buildPolicyRuntimeJs() },
+  ];
+  for (const bundle of runtimeBundles) {
+    fs.writeFileSync(path.join(fuseAssetDir, bundle.name), bundle.content, 'utf-8');
+    precacheEntries.push({ url: `/assets/${bundle.name}`, content: bundle.content });
+  }
+  log(`🔍 [Search & i18n] 정적 번들 배포 완료: fuse.basic.min.js, search-index.js, ui-strings.js & 런타임 3종`);
 
   const activeProtoFiles = new Set(
     allMasterProtocols.map((p) => `protocol-${p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}.html`)
@@ -351,7 +437,11 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
       }
     }
   }
-  log(`⚖️ [3/4 Presentational] 운영 안내·규정 4대 페이지 컴파일 완료 (about, privacy, terms, contact × 7개국어 = ${4 * allLocales.length}개)`);
+  // 3-4-b. 커스텀 404.html 컴파일 (Stitch Screen 5, 광고 스크립트 0건, noindex)
+  const notFoundHtml = renderNotFoundPage();
+  fs.writeFileSync(path.join(publicDir, '404.html'), notFoundHtml, 'utf-8');
+  compiledPages.push('404.html');
+  log(`⚖️ [3/4 Presentational] 운영 안내·규정 4대 페이지 및 404.html 컴파일 완료`);
 
   // 4. PWA 오프라인 캐시 시스템 빌드 (Service Worker, Manifest, Icon)
   const manifestCode = PwaService.buildManifest('/');
@@ -453,6 +543,10 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '',
     '/assets/tailwind.min.css',
     '  Content-Type: text/css; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/assets/*.js',
+    '  Content-Type: application/javascript; charset=utf-8',
     '  Cache-Control: public, max-age=3600',
     '',
     '/manifest.webmanifest',

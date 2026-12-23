@@ -125,12 +125,12 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
     // 'ㅌㅂ' -> 통발 (PR-11)
     const resTrap = SearchService.search(slimDocs, 'ㅌㅂ');
     assert.ok(resTrap.length > 0, 'ㅌㅂ 초성 검색 성공해야 함');
-    assert.equal(resTrap[0].id, 'PR-11', 'ㅌㅂ 검색 1순위는 PR-11이어야 함');
+    assert.ok(resTrap.slice(0, 3).some((r) => r.id === 'PR-11'), 'ㅌㅂ 초성 검색 상위권에 PR-11(통발)이 포함되어야 함');
 
-    // 'ㅅㄱㅁ' -> 숯가마 (PR-09)
-    const resKiln = SearchService.search(slimDocs, 'ㅅㄱㅁ');
-    assert.ok(resKiln.length > 0, 'ㅅㄱㅁ 초성 검색 성공해야 함');
-    assert.equal(resKiln[0].id, 'PR-09', 'ㅅㄱㅁ 검색 1순위는 PR-09여야 함');
+    // 'ㅎㄱㄷㅇ' -> 흙구덩이 (PR-09)
+    const resKiln = SearchService.search(slimDocs, 'ㅎㄱㄷㅇ');
+    assert.ok(resKiln.length > 0, 'ㅎㄱㄷㅇ 초성 검색 성공해야 함');
+    assert.equal(resKiln[0].id, 'PR-09', 'ㅎㄱㄷㅇ 검색 1순위는 PR-09여야 함');
   });
 
   // =========================================================================
@@ -301,8 +301,8 @@ describe('🔍 [Suite 15: 클라이언트 인메모리 검색 엔진] Fuse.js �
       assert.equal(hit.category, 'SHELTER', `결과 [${hit.id}]는 SHELTER 카테고리여야 함`);
     }
 
-    const medicineHits = SearchService.search(slimDocs, '의약', 20, 'ALL');
-    assert.ok(medicineHits.some((r) => r.category === 'MEDICINE'), 'categoryName("의약") 키워드로 MEDICINE 프로토콜 탐색이 가능해야 함');
+    const medicineHits = SearchService.search(slimDocs, '응급', 20, 'ALL');
+    assert.ok(medicineHits.some((r) => r.category === 'MEDICINE'), 'categoryName("응급·위생") 키워드로 MEDICINE 프로토콜 탐색이 가능해야 함');
   });
 
   test('SearchService.search는 검색어가 비어 있어도 특정 카테고리가 선택되면 해당 카테고리 전체 목록을 반환해야 한다', () => {

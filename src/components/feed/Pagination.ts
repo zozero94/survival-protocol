@@ -1,90 +1,74 @@
 import type { SupportedLocale } from '../../i18n/locales.ts';
 import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
+import { STATIC_FEED_PAGE_SIZE } from '../../types/protocol.types.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
+
+export function buildStaticArchivePagePath(baseArchivePath: string, pageNum: number): string {
+  const cleanBase = baseArchivePath === '/' ? '' : baseArchivePath.replace(/\/+$/, '');
+  if (pageNum <= 1) return cleanBase || '/';
+  return `${cleanBase}/page/${pageNum}`;
+}
 
 /**
  * [Presentational Component]
- * 5개 단위 페이징(Pagination) 네비게이션 컴포넌트 (Stitch 디자인 1:1 완벽 이식 + 7개국어 data-i18n 바인딩)
- * [←] [01] [02] [→] 버튼 매트릭스 + "기록 1 - 5 / 총 N건" 메타데이터 레이블
+ * 정적 분할 페이지네이션 바 (Stitch Screen 1 & Screen 3)
+ * ?page= 쿼리 대신 실제 정적 URL(/, /page/2, /category/food, /category/food/page/2)만 링크한다.
  */
 export function renderPagination(
   currentPage: number,
   totalPages: number,
-  totalItems: number = 7,
-  locale: SupportedLocale = 'ko'
+  totalItems: number = 0,
+  locale: SupportedLocale = 'ko',
+  baseArchivePath: string = '/',
+  pageSize: number = STATIC_FEED_PAGE_SIZE
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-  const homePath = escapeHtml(getLocalizedPath('/', locale));
-  const prevDisabled = currentPage <= 1;
-  const nextDisabled = currentPage >= totalPages;
-
-  const pageButtons: string[] = [];
   const safeTotalPages = Math.max(1, totalPages);
-  for (let i = 1; i <= safeTotalPages; i++) {
-    const isCurrent = i === currentPage;
-    const padNum = String(i).padStart(2, '0');
-    pageButtons.push(`
-      <a href="${i === 1 ? homePath : `${homePath}?page=${i}`}"
-        data-action="goto-page"
-        data-page-target="${i}"
-        ${isCurrent ? 'aria-current="page"' : ''}
-        class="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
-          isCurrent
-            ? 'bg-white text-black font-bold border border-white'
-            : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
-        }">
-        ${padNum}
-      </a>
-    `);
+  if (safeTotalPages <= 1 && totalItems <= pageSize) {
+    return totalItems > 0
+      ? `<div class="pt-6 text-right text-xs text-[#9ca3af]">${escapeHtml(ui.catalogCountPrefix)} ${totalItems}${escapeHtml(ui.catalogCountSuffix)}</div>`
+      : '';
   }
 
-  const startIdx = totalItems > 0 ? (currentPage - 1) * 5 + 1 : 0;
-  const endIdx = Math.min(currentPage * 5, totalItems);
+  const prevDisabled = currentPage <= 1;
+  const nextDisabled = currentPage >= safeTotalPages;
+  const prevLabel = locale === 'ko' ? '이전' : 'Prev';
+  const nextLabel = locale === 'ko' ? '다음' : 'Next';
+
+  const prevControl = prevDisabled
+    ? `<span aria-disabled="true" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed">${escapeHtml(prevLabel)}</span>`
+    : `<a rel="prev" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage - 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(prevLabel)}</a>`;
+
+  const nextControl = nextDisabled
+    ? `<span aria-disabled="true" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed">${escapeHtml(nextLabel)}</span>`
+    : `<a rel="next" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage + 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(nextLabel)}</a>`;
+
+  const pageLinks: string[] = [];
+  for (let i = 1; i <= safeTotalPages; i++) {
+    const isCurrent = i === currentPage;
+    const href = escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, i), locale));
+    pageLinks.push(
+      `<a href="${href}" ${isCurrent ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+        isCurrent
+          ? 'bg-amber-400 text-[#111315] font-bold border border-amber-400'
+          : 'bg-[#181b20] text-[#d1d5db] hover:text-white border border-[#262b33] hover:border-[#3f4754]'
+      }">${i}</a>`
+    );
+  }
+
+  const startIdx = totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0;
+  const endIdx = Math.min(currentPage * pageSize, totalItems);
 
   return `
-<nav id="pagination-nav" aria-label="${locale === 'ko' ? '페이지 탐색' : 'Pagination'}" class="no-print pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-800 font-mono text-xs">
-  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1 max-w-full" id="pagination-buttons-bar">
-    <!-- 이전 버튼 -->
-    <button type="button"
-      id="pagination-prev-btn"
-      data-action="goto-page"
-      data-pagination="prev"
-      data-page-target="${currentPage - 1}"
-      aria-label="${locale === 'ko' ? '이전 페이지' : 'Previous page'}"
-      ${prevDisabled ? 'disabled' : ''}
-      class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
-        prevDisabled
-          ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
-          : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
-      }">
-      <span aria-hidden="true">[←]</span>
-    </button>
-
-    <!-- 페이지 번호 링크 목록 -->
-    <div id="pagination-pages-container" class="flex flex-wrap items-center justify-center sm:justify-start gap-1 max-w-full">
-      ${pageButtons.join('')}
-    </div>
-
-    <!-- 다음 버튼 -->
-    <button type="button"
-      id="pagination-next-btn"
-      data-action="goto-page"
-      data-pagination="next"
-      data-page-target="${currentPage + 1}"
-      aria-label="${locale === 'ko' ? '다음 페이지' : 'Next page'}"
-      ${nextDisabled ? 'disabled' : ''}
-      class="min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ${
-        nextDisabled
-          ? 'bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed'
-          : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800'
-      }">
-      <span aria-hidden="true">[→]</span>
-    </button>
+<nav id="pagination-nav" aria-label="${locale === 'ko' ? '페이지 이동' : 'Pagination'}" class="no-print pt-8 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#262b33] text-xs mt-8">
+  <div class="flex flex-wrap items-center justify-center gap-1.5">
+    ${prevControl}
+    ${pageLinks.join('\n    ')}
+    ${nextControl}
   </div>
-
-  <div id="pagination-summary-label" class="text-neutral-400 font-mono text-xs">
-    <span data-i18n="paginationRecordPrefix">${escapeHtml(ui.paginationRecordPrefix)}</span> <span id="pagination-range-label" class="text-neutral-300 font-bold">${startIdx} - ${endIdx}</span> <span data-i18n="paginationTotalPrefix">${escapeHtml(ui.paginationTotalPrefix)}</span> <span id="pagination-total-items-label" class="text-neutral-300 font-bold">${totalItems}</span><span data-i18n="paginationTotalSuffix">${escapeHtml(ui.paginationTotalSuffix)}</span>
+  <div class="text-[#9ca3af] tabular-nums">
+    <span class="text-[#f3f4f6] font-medium">${startIdx} - ${endIdx}</span> ${escapeHtml(ui.paginationTotalPrefix)} <span class="text-[#f3f4f6] font-medium">${totalItems}</span>${escapeHtml(ui.paginationTotalSuffix)}
   </div>
 </nav>
   `.trim();

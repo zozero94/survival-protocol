@@ -17,17 +17,17 @@ const LOCALE_SHORT_LABEL: Record<SupportedLocale, string> = {
 };
 
 const LOCALE_DROPDOWN_NAME: Record<SupportedLocale, string> = {
-  ko: 'KO // Korean',
-  en: 'EN // English',
-  ja: 'JA // 日本語',
-  es: 'ES // Español',
-  de: 'DE // Deutsch',
-  pt: 'PT // Português',
-  'zh-TW': 'ZH-TW // 繁體中文',
+  ko: 'Korean (KO)',
+  en: 'English (EN)',
+  ja: '日本語 (JA)',
+  es: 'Español (ES)',
+  de: 'Deutsch (DE)',
+  pt: 'Português (PT)',
+  'zh-TW': '繁體中文 (TW)',
 };
 
 /**
- * 상단 헤더 / 피드 헤더용 컴팩트 HTML-only 언어 선택 드롭다운 (<details> + <a href>)
+ * 상단 헤더용 에디토리얼 언어 선택 드롭다운 (<details> + <a href>)
  */
 export function renderLanguageDropdownHtml(
   basePath: string = '/',
@@ -41,23 +41,23 @@ export function renderLanguageDropdownHtml(
       const isCurrent = loc === currentLocale;
       return `<a href="${href}" hreflang="${hreflang}" data-locale-link="${loc}" ${
         isCurrent ? 'aria-current="page"' : ''
-      } class="flex items-center justify-between gap-3 px-3 py-2 min-h-[44px] sm:min-h-0 whitespace-nowrap border-b border-[#252525] last:border-b-0 font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a] ${
+      } class="flex items-center justify-between gap-3 px-3 py-2 min-h-[40px] sm:min-h-0 whitespace-nowrap text-xs transition-colors rounded-md ${
         isCurrent
-          ? 'bg-[#2a2a2a] text-white font-bold'
-          : 'text-neutral-300 hover:bg-[#1f1f1f] hover:text-white'
+          ? 'bg-amber-500/15 text-amber-300 font-semibold'
+          : 'text-neutral-300 hover:bg-white/5 hover:text-white'
       }"><span>${escapeHtml(LOCALE_DROPDOWN_NAME[loc])}</span>${
-        isCurrent ? '<span aria-hidden="true" class="text-[#fde68a]">✓</span>' : ''
+        isCurrent ? '<span aria-hidden="true" class="text-amber-300">✓</span>' : ''
       }</a>`;
     })
     .join('\n      ');
 
   return `
-<details data-lang-switcher="true" class="no-print relative group">
-  <summary aria-label="${escapeHtml(`Language: ${activeCode}`)}" class="list-none cursor-pointer min-h-[44px] sm:min-h-0 px-2.5 py-1 border border-neutral-800 bg-neutral-900 hover:border-neutral-600 text-neutral-300 hover:text-white font-mono text-[11px] uppercase flex items-center gap-1 select-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a]">
+<details data-lang-switcher="true" class="no-print relative">
+  <summary aria-label="${escapeHtml(`Language: ${activeCode}`)}" class="list-none cursor-pointer h-9 px-2.5 rounded-md border border-[#262b33] bg-[#181b20] hover:border-[#3f4754] text-neutral-200 hover:text-white text-xs font-medium flex items-center gap-1 select-none transition-colors">
     <span>${escapeHtml(activeCode)}</span>
-    <span aria-hidden="true" class="text-[9px] text-neutral-400">▾</span>
+    <span aria-hidden="true" class="text-[10px] text-[#9ca3af]">▾</span>
   </summary>
-  <nav aria-label="Languages" class="absolute right-0 top-full mt-1 min-w-[10.5rem] bg-[#121212] border border-[#404040] shadow-2xl z-50 flex flex-col">
+  <nav aria-label="Languages" class="absolute right-0 top-full mt-1.5 min-w-[10.5rem] bg-[#181b20] border border-[#262b33] rounded-lg p-1 shadow-xl z-50 flex flex-col gap-0.5">
     ${linksHtml}
   </nav>
 </details>
@@ -65,7 +65,7 @@ export function renderLanguageDropdownHtml(
 }
 
 /**
- * 푸터 상단 레일용 크롤러 친화형 7개국어 직접 링크 바 (KO · EN · JA · ES · DE · PT · 繁體)
+ * 푸터용 7개국어 링크 레일
  */
 export function renderLanguageRailHtml(
   basePath: string = '/',
@@ -78,10 +78,10 @@ export function renderLanguageRailHtml(
       const isCurrent = loc === currentLocale;
       return `<a href="${href}" hreflang="${hreflang}" data-locale-link="${loc}" ${
         isCurrent ? 'aria-current="page"' : ''
-      } class="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-2 py-1 sm:px-1.5 sm:py-0.5 text-[10px] font-mono transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a] ${
+      } class="inline-flex items-center justify-center px-2 py-1 rounded text-[11px] transition-colors ${
         isCurrent
-          ? 'bg-white text-black font-bold'
-          : 'text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-600'
+          ? 'bg-amber-400 text-[#111315] font-semibold'
+          : 'text-[#9ca3af] hover:text-[#f3f4f6] border border-[#262b33] hover:border-[#3f4754]'
       }">${escapeHtml(LOCALE_SHORT_LABEL[loc])}</a>`;
     })
     .join('\n        ');

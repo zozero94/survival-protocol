@@ -108,14 +108,22 @@ test('🌐 [Suite 20: UI 다국어 사전(UI_STRINGS) 및 data-i18n 커버리지
     }
   });
 
-  await t.test('20-5: 푸터 5대 카테고리(footerCat1~5)가 최신 분류 규격([01 FOOD] ~ [05 MEDICINE])과 일치해야 한다', () => {
+  await t.test('20-5: 푸터 5대 카테고리(footerCat1~5)가 한국어 자연 표현 및 전 언어 비공백 규격과 일치해야 한다', () => {
+    assert.deepEqual(
+      [
+        UI_STRINGS.ko.footerCat1,
+        UI_STRINGS.ko.footerCat2,
+        UI_STRINGS.ko.footerCat3,
+        UI_STRINGS.ko.footerCat4,
+        UI_STRINGS.ko.footerCat5,
+      ],
+      ['식수·식량', '체온·은신', '도구·탈출', '보수·물자', '응급·위생']
+    );
     for (const locale of ALL_LOCALES) {
       const dict = UI_STRINGS[locale];
-      assert.ok(dict.footerCat1.startsWith('[01 FOOD]'), `[${locale}] footerCat1은 [01 FOOD]로 시작해야 함 (실제: ${dict.footerCat1})`);
-      assert.ok(dict.footerCat2.startsWith('[02 SHELTER]'), `[${locale}] footerCat2는 [02 SHELTER]로 시작해야 함 (실제: ${dict.footerCat2})`);
-      assert.ok(dict.footerCat3.startsWith('[03 TOOLS]'), `[${locale}] footerCat3는 [03 TOOLS]로 시작해야 함 (실제: ${dict.footerCat3})`);
-      assert.ok(dict.footerCat4.startsWith('[04 MATERIALS]'), `[${locale}] footerCat4는 [04 MATERIALS]로 시작해야 함 (실제: ${dict.footerCat4})`);
-      assert.ok(dict.footerCat5.startsWith('[05 MEDICINE]'), `[${locale}] footerCat5는 [05 MEDICINE]로 시작해야 함 (실제: ${dict.footerCat5})`);
+      for (const k of ['footerCat1', 'footerCat2', 'footerCat3', 'footerCat4', 'footerCat5'] as const) {
+        assert.ok(typeof dict[k] === 'string' && dict[k].trim().length > 0, `[${locale}] ${k} 비어있지 않아야 함`);
+      }
     }
   });
 });

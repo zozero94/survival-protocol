@@ -30,9 +30,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Passo 1: Retirar Todo Rótulo da Garrafa Transparente de 1,5L e Lixar Só a Faixa do Terço Superior",
+      "title": "Retirar Todo Rótulo da Garrafa Transparente de 1,5L e Lixar Só a Faixa do Terço Superior",
       "description": "1. **Escolher Garrafa Incolor e Limpar Rótulo**: Remova rótulo e restos de cola exatamente como para a [Desinfecção Solar (SODIS)](/protocol-23).\n2. **Raspar Leve Só o Anel do Terço Superior**: Com lixa ou pedra áspera, fosqueie uma **faixa de dois dedos de largura no terço superior**, onde encaixará na placa.\n3. **Proteger os Dois Terços Inferiores**: Mantenha a parte baixa totalmente lisa e limpa para irradiar luz com máxima força.",
-      "actionNote": "> Por que só arranhar a faixa de encaixe e poupar a base: Resina e vedantes escorregam no plástico liso sob chuva. Fosquear só a cinta de 2–3 cm garante aderência firme preservando 100% da transparência embaixo.",
+      "actionNote": "Por que só arranhar a faixa de encaixe e poupar a base: Resina e vedantes escorregam no plástico liso sob chuva. Fosquear só a cinta de 2–3 cm garante aderência firme preservando 100% da transparência embaixo.",
       "svgFileName": "pr34-step-01.svg",
       "svgLabels": [
         "FIG. 01 // TIRAR RÓTULO + LIXAR SÓ FAIXA SUPERIOR 1/3",
@@ -48,11 +48,8 @@
         "fieldSpecs": [
           {
             "name": "Garrafa Transparente de 1,5L Sem Rótulo com Cinta do Terço Superior Lixada",
-            "scientificName": "Clear 1.5L Water Vessel with Lightly Scuffed Upper-Third Collar Band",
             "categoryTag": "Clareza Óptica / Preparo de Vedação",
             "imageFileName": "id-clean-pet-bottle-scuffed-collar.jpg",
-            "hudCode": "FIG. SHELTER-34A // MACRO OPTIC",
-            "hudStatus": "OPTICAL BODY: 100% CLEAR",
             "traits": [
               {
                 "label": "Incolor/Clara",
@@ -73,7 +70,7 @@
       },
       "imageFileName": "pr34-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // TIRAR RÓTULO + LIXAR SÓ FAIXA SUPERIOR 1/3",
+        "TIRAR RÓTULO + LIXAR SÓ FAIXA SUPERIOR 1/3",
         "Remover rótulos opacos e toda cola aderida",
         "Lixar leve só faixa de 1/3 superior com pedra áspera",
         "Manter os 2/3 inferiores sem riscos e cristalinos",
@@ -82,9 +79,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Passo 2: Encher Até o Gargalo com Água Filtrada e Pingar 3 Gotas de Água Sanitária (ou Sal) Contra Algas",
+      "title": "Encher Até o Gargalo com Água Filtrada e Pingar 3 Gotas de Água Sanitária (ou Sal) Contra Algas",
       "description": "1. **Completar com Água Cristalina**: Encha até o pescoço com água limpa do [Filtro de Carvão e Areia](/protocol-01) ou [Sifão de Toalha](/protocol-23).\n2. **Adicionar 3 Gotas de Água Sanitária ou Sal Grosso**: Pingue **3 gotas exatas de água sanitária sem perfume** (ou **meia colher de sopa de sal grosso**) evitando algas verdes no sol.\n3. **Tirar Ar e Vedar Tampa Forte**: Aperte leve para reduzir ar no topo, feche forte a tampa e vede a borda contra evaporação.",
-      "actionNote": "> Por que água pura falha em semanas: Sol direto em água parada gera algas verdes em 2–3 semanas fechando a passagem de luz. Traços de cloro ou sal mantêm cristalina por mais de 5 anos.",
+      "actionNote": "Por que água pura falha em semanas: Sol direto em água parada gera algas verdes em 2–3 semanas fechando a passagem de luz. Traços de cloro ou sal mantêm cristalina por mais de 5 anos.",
       "svgFileName": "pr34-step-02.svg",
       "svgLabels": [
         "FIG. 02 // ÁGUA LIMPA CHEIA + 3 GOTAS CONTRA ALGAS VERDES",
@@ -100,11 +97,8 @@
         "fieldSpecs": [
           {
             "name": "Prisma Claro de 1,5L Recebendo Água Limpa e 3 Gotas Antialgas",
-            "scientificName": "Crystal-Clear Water Prism with Trace Bleach or Salt Algae Inhibitor",
             "categoryTag": "Meio Refrativo n=1,33 / Bloqueio de Algas",
             "imageFileName": "id-bleach-drops-clear-water-bottle.jpg",
-            "hudCode": "FIG. SHELTER-34B // MACRO OPTIC",
-            "hudStatus": "ALGAE RISK: 0% SUPPRESSED",
             "traits": [
               {
                 "label": "Cheia/Topo",
@@ -125,7 +119,7 @@
       },
       "imageFileName": "pr34-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // ÁGUA LIMPA CHEIA + 3 GOTAS CONTRA ALGAS VERDES",
+        "ÁGUA LIMPA CHEIA + 3 GOTAS CONTRA ALGAS VERDES",
         "Encher água filtrada até o gargalo com mínimo ar",
         "Pingar 3 gotas de água sanitária ou sal contra algas",
         "Fechar tampa firme e selar contra evaporação",
@@ -134,9 +128,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Passo 3: Cortar Furo Justo na Placa de Janela e Encaixar na Vertical em Proporção 1/3 Fora : 2/3 Dentro",
+      "title": "Cortar Furo Justo na Placa de Janela e Encaixar na Vertical em Proporção 1/3 Fora : 2/3 Dentro",
       "description": "1. **Furar Menor que o Diâmetro**: Risque o fundo na madeira ou [Painel Térmico de Papelão Triplo](/protocol-22) e corte **meio dedo (0,5 cm) por dentro da marca** para ajuste firme.\n2. **Adicionar Anel com Abas Protetoras**: Recorte um colarinho com abas radiais abraçando a cintura contra ventos.\n3. **Posicionar 1/3 Fora e 2/3 Dentro**: Encaixe na vertical deixando o **1/3 superior exposto ao sol** e os **2/3 inferiores pendendo dentro** do quarto escuro.",
-      "actionNote": "> Por que usar 1/3 fora e 2/3 dentro e não meio a meio: Pouca ponta fora capta pouco sol; ponta longa demais desperdiça luz fora. A proporção 1:2 otimiza captação externa e brilho 360° interno.",
+      "actionNote": "Por que usar 1/3 fora e 2/3 dentro e não meio a meio: Pouca ponta fora capta pouco sol; ponta longa demais desperdiça luz fora. A proporção 1:2 otimiza captação externa e brilho 360° interno.",
       "svgFileName": "pr34-step-03.svg",
       "svgLabels": [
         "FIG. 03 // FURO NA PLACA + ENCAIXE VERTICAL 1/3 : 2/3",
@@ -152,11 +146,8 @@
         "fieldSpecs": [
           {
             "name": "Garrafa de Água Fixada 1:2 na Vertical em Placa Escura com Colarinho Protetor",
-            "scientificName": "Circular Cutout Blackout Panel & Protective Flashing Collar Mount",
             "categoryTag": "Proporção 1:2 / Encaixe Firme Antideslizante",
             "imageFileName": "id-window-board-bottle-collar-fit.jpg",
-            "hudCode": "FIG. SHELTER-34C // MACRO OPTIC",
-            "hudStatus": "MOUNT RATIO: 1/3 OUT : 2/3 IN",
             "traits": [
               {
                 "label": "Furo/Justo",
@@ -177,7 +168,7 @@
       },
       "imageFileName": "pr34-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // FURO NA PLACA + ENCAIXE VERTICAL 1/3 : 2/3",
+        "FURO NA PLACA + ENCAIXE VERTICAL 1/3 : 2/3",
         "Cortar furo ligeiramente menor para encaixe justo",
         "1/3 superior voltado ao sol externo capta claridade",
         "2/3 inferiores no interior irradiam luz em 360 graus",
@@ -186,9 +177,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Passo 4: Vedar a Junta Externa com Resina ou Barro Impermeável e Pôr Aba de Alumínio por Dentro",
+      "title": "Vedar a Junta Externa com Resina ou Barro Impermeável e Pôr Aba de Alumínio por Dentro",
       "description": "1. **Vedação Dupla Externa**: Cubra a cinta lixada no encontro com a placa usando [Cola de Resina de Pinheiro](/protocol-10), barro oleado ou fita impermeável inclinada para fora impedindo **qualquer goteira na chuva**.\n2. **Colar Aba de Alumínio Interna**: Cole um palmo de papel alumínio em volta do furo pelo lado interno rebatendo luz perdida para a mesa e chão, elevando o brilho em 1,5x.\n3. **Prender no Batente da Janela**: Fixe com [Fita Reforçada](/protocol-31) obtendo luz diurna limpa sem chama.",
-      "actionNote": "> Por que vedar o lado externo perfeitamente é essencial: Água de chuva escorrendo para dentro encharca cobertores e comida gerando hipotermia e mofo. Modele sempre queda voltada para fora.",
+      "actionNote": "Por que vedar o lado externo perfeitamente é essencial: Água de chuva escorrendo para dentro encharca cobertores e comida gerando hipotermia e mofo. Modele sempre queda voltada para fora.",
       "svgFileName": "pr34-step-04.svg",
       "svgLabels": [
         "FIG. 04 // JUNTA IMPERMEÁVEL + LUZ INTERNA DE 55W 360",
@@ -204,11 +195,8 @@
         "fieldSpecs": [
           {
             "name": "Abrigo Escuro Iluminado em 360 Graus a Equivalência 55W por Claraboia Solar Vedada",
-            "scientificName": "Waterproof Sealed Solar Water Bottle Prism Delivering 55W Equivalent Indoor Light",
             "categoryTag": "Vedação Total / Luz Diurna Sem Calor",
             "imageFileName": "id-solar-bottle-360-indoor-glow.jpg",
-            "hudCode": "FIG. SHELTER-34D // MACRO OPTIC",
-            "hudStatus": "OUTPUT: ~55W DAYLIGHT EQUIV",
             "traits": [
               {
                 "label": "Vedação/Chuva",
@@ -229,7 +217,7 @@
       },
       "imageFileName": "pr34-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // JUNTA IMPERMEÁVEL + LUZ INTERNA DE 55W 360",
+        "JUNTA IMPERMEÁVEL + LUZ INTERNA DE 55W 360",
         "Vedar encontro garrafa-placa com resina ou barro oleado",
         "Aba interna de alumínio multiplica luz sobre o chão",
         "Ilumina a 55W em 360 graus durante o dia sem fogo",
@@ -238,7 +226,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Beber por Engano a Água com Água Sanitária da Claraboia ou Deixar Vazamento de Chuva no Abrigo",
+    "title": "Beber por Engano a Água com Água Sanitária da Claraboia ou Deixar Vazamento de Chuva no Abrigo",
     "description": "A água dentro da garrafa tem água sanitária ou sal concentrado contra algas e NUNCA serve para consumo; sele a tampa para sempre com [Resina de Pinheiro](/protocol-10) evitando confusão. Além disso, falha na vedação externa deixa entrar chuva molhando mantas dentro da sua [Cápsula Térmica de Papelão](/protocol-22). Se alguém beber água imprópria tendo vômito ou diarreia, hidrate logo com [Soro Caseiro (ORS)](/protocol-24).",
     "consequence": "Lesão gástrica e desidratação por ingestão errada, ou hipotermia por abrigo molhado."
   },
@@ -273,7 +261,7 @@
     ],
     "imageFileName": "pr34-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-34 OUTCOME // PRISMA SOLAR DE ÁGUA 1.5L 55W",
+      "PRISMA SOLAR DE ÁGUA 1.5L 55W",
       "ETAPA 01: LIMPAR & 1/3 LIXA — Corpo claro + faixa áspera",
       "ETAPA 02: ÁGUA & 3 GOTAS — Cheia ao topo + sem algas",
       "ETAPA 03: MONTAGEM 1:2 PLACA — 1/3 sol fora + 2/3 dentro",
@@ -286,6 +274,6 @@
     "body": "Velas de dia gastam estoque e causam incêndio. Primeiro, tire rótulos de uma garrafa transparente de 1,5L e lixe leve só uma faixa no terço superior. Segundo, encha até a boca com água limpa e 3 gotas de água sanitária ou meia colher de sal contra algas, fechando forte. Terceiro, faça um furo justo no painel da janela deixando 1/3 para o sol fora e 2/3 dentro. Quarto, vede a junta contra chuva com resina ou fita impermeável e tenha luz de 55 watts grátis o dia inteiro!"
   },
   "createdAt": "2026-11-18T05:23:28.224Z",
-  "contentHash": "a008730dda5a8f57",
-  "updatedAt": "2026-12-14T01:01:50.292Z"
+  "contentHash": "c78943cc464e56af",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

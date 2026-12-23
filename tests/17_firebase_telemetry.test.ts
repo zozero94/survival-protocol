@@ -187,14 +187,15 @@ test('Telemetry Suite 17-3: getFirebaseRuntimeScript 모드 분리, 구문 검�
 });
 
 test('Telemetry Suite 17-4: 컴포넌트 DOM 계약 및 A11y/CSS 규격 검증', () => {
-  // StickyActionBar
+  // StickyActionBar (In-flow Article Navigation Bar)
   const actionBarHtml = renderStickyActionBar('다음 프로토콜', '/protocol-02');
-  assert.match(actionBarHtml, /id="btn-like-protocol"/, '생존 확인 버튼 ID가 존재해야 합니다.');
-  assert.match(actionBarHtml, /id="proto-likes-count"/, '좋아요 카운터 ID가 존재해야 합니다.');
+  assert.match(actionBarHtml, /id="article-action-bar"/, '인플로우 하단 액션 바 ID가 존재해야 합니다.');
+  assert.match(actionBarHtml, /id="btn-like-protocol"/, '유용했어요 버튼 ID가 존재해야 합니다.');
+  assert.match(actionBarHtml, /id="proto-likes-count"/, '추천 카운터 ID가 존재해야 합니다.');
   assert.match(actionBarHtml, /min-h-\[44px\]/, '모바일 접근성을 위해 min-h-[44px] 터치 규격을 만족해야 합니다.');
   assert.match(actionBarHtml, /aria-pressed="false"/, '초기 aria-pressed="false" 속성이 있어야 합니다.');
   assert.match(actionBarHtml, /tabular-nums/, '숫자 변경 시 레이아웃 흔들림을 막기 위해 tabular-nums가 지정되어야 합니다.');
-  assert.match(actionBarHtml, /safe-area-inset-bottom/, 'iOS 홈 바 겹침 방지를 위해 safe-area 패딩이 포함되어야 합니다.');
+  assert.doesNotMatch(actionBarHtml, /\bfixed bottom-0\b/, '도면/광고 가림 방지를 위해 fixed bottom-0을 사용하지 않아야 합니다.');
 
   // HeroSection
   const mockProtocol: Protocol = {
@@ -233,7 +234,7 @@ test('Telemetry Suite 17-4: 컴포넌트 DOM 계약 및 A11y/CSS 규격 검증',
   assert.match(cardHtml, /data-comments="0"/, '카드 정렬용 초기 data-comments 속성이 있어야 합니다.');
   assert.doesNotMatch(cardHtml, />[VLC]:</, 'V:/L:/C: 텍스트 접두사 대신 직관적인 아이콘만 표시해야 합니다.');
   assert.equal((cardHtml.match(/title="조회수"/g) || []).length, 1, '조회수 아이콘 그룹이 정확히 1개 있어야 합니다.');
-  assert.equal((cardHtml.match(/title="좋아요"/g) || []).length, 1, '좋아요 아이콘 그룹이 정확히 1개 있어야 합니다.');
+  assert.equal((cardHtml.match(/title="추천"/g) || []).length, 1, '추천 아이콘 그룹이 정확히 1개 있어야 합니다.');
   assert.equal((cardHtml.match(/title="댓글"/g) || []).length, 1, '댓글 아이콘 그룹이 정확히 1개 있어야 합니다.');
   assert.match(cardHtml, /data-i18n="metricViews"/, '조회수 스크린리더 다국어 라벨이 있어야 합니다.');
   assert.match(cardHtml, /data-i18n="metricLikes"/, '좋아요 스크린리더 다국어 라벨이 있어야 합니다.');

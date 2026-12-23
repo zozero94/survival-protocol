@@ -57,11 +57,8 @@
         "fieldSpecs": [
           {
             "name": "広幅革ベルト・綿布止血バンド",
-            "scientificName": "Wide Circumferential Arterial Compression Band",
             "categoryTag": "戦時大量出血止血",
             "imageFileName": "id-leather-belt-tourniquet-band.jpg",
-            "hudCode": "TQ-BAND-01",
-            "hudStatus": "WIDTH >= 4CM VERIFIED",
             "traits": [
               {
                 "label": "装着位置",
@@ -82,7 +79,7 @@
       },
       "imageFileName": "pr32-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // 出血創の上5〜7cm（心臓側）に幅4cm以上の広幅ベルト結束",
+        "出血創の上5〜7cm（心臓側）に幅4cm以上の広幅ベルト結束",
         "関節を避け傷の上側・指3本分（5〜7cm）の筋肉に2周密着させて巻く",
         "バンド幅は最低4cm（指2本分）以上を確保し皮膚・筋肉の損傷を防止",
         "電線・細い紐の使用絶対禁止：皮膚に食い込み神経と血管を切断する",
@@ -109,11 +106,8 @@
         "fieldSpecs": [
           {
             "name": "ウィンドラス回転圧着棒",
-            "scientificName": "High-Torque Windlass Torsion Rod",
             "categoryTag": "てこ動脈圧着",
             "imageFileName": "id-windlass-rod-twist.jpg",
-            "hudCode": "TQ-ROD-02",
-            "hudStatus": "PULSE OCCLUDED",
             "traits": [
               {
                 "label": "推奨素材",
@@ -134,7 +128,7 @@
       },
       "imageFileName": "pr32-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // 結び目に棒（スプーン・枝）を挿入し360度回転で動脈圧着",
+        "結び目に棒（スプーン・枝）を挿入し360度回転で動脈圧着",
         "一咫（15cm）の頑丈な金属スプーン・ナラの枝を結び目に挟んで回転",
         "鮮紅色の出血が完全に止まり手首・足首の脈が消えるまで2〜3周締める",
         "中途半端な圧迫禁止：静脈だけ塞がり動脈が開くと出血がかえって悪化",
@@ -161,11 +155,8 @@
         "fieldSpecs": [
           {
             "name": "回転棒ロック固定および止血時刻表記",
-            "scientificName": "Windlass Keeper Lock & Tourniquet Time Stamp",
             "categoryTag": "壊死防止時間管理",
             "imageFileName": "id-tourniquet-time-mark.jpg",
-            "hudCode": "TQ-TIME-03",
-            "hudStatus": "TIME LOGGED (<=2H)",
             "traits": [
               {
                 "label": "表記様式",
@@ -186,7 +177,7 @@
       },
       "imageFileName": "pr32-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 回転棒の両端緩み防止固定および止血開始時刻（T）の記録",
+        "回転棒の両端緩み防止固定および止血開始時刻（T）の記録",
         "ベルト端や補助紐で棒の端を縛り、額・バンドに時刻（T）を明記",
         "止血帯を服や毛布で覆い隠さず、医療陣から一目で分かるよう露出",
         "現場での勝手な解除禁止：再出血ショックおよび毒素逆流で心停止危険",
@@ -213,11 +204,8 @@
         "fieldSpecs": [
           {
             "name": "3面テープ密閉ビニール胸部バルブ",
-            "scientificName": "Three-Sided Occlusive Flutter Valve Dressing",
             "categoryTag": "胸部気胸応急処置",
             "imageFileName": "id-three-sided-chest-seal.jpg",
-            "hudCode": "CHEST-SEAL-04",
-            "hudStatus": "1-WAY VALVE ACTIVE",
             "traits": [
               {
                 "label": "ビニール規格",
@@ -238,7 +226,7 @@
       },
       "imageFileName": "pr32-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 胸部貫通創の四角ビニール被覆および3面テープ一方向弁密閉",
+        "胸部貫通創の四角ビニール被覆および3面テープ一方向弁密閉",
         "息を吐かせた後に手のひら大のビニールを被せ上・左・右の3面だけ密閉",
         "呼気時は胸腔の空気と血が下側の隙間から排出され吸気時は密着遮断",
         "4面全面密閉に注意：内部の空気が抜けず肺が潰れて窒息する危険",
@@ -286,11 +274,11 @@
     ],
     "imageFileName": "pr32-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-32 OUTCOME // 戦時大量出血の棒回転止血帯(Windlass)および胸部3面弁密閉ドレッシング",
-      "STAGE 01: 傷の上5cm広幅ベルト結束 — 指3本分上に幅4cm以上のベルト密着",
-      "STAGE 02: 棒360度回転で動脈圧着 — 頑丈な棒をねじり動脈出血を完全遮断",
-      "STAGE 03: 棒ロックと時刻(T)記録 — 緩み防止固定後に止血時刻(T 14:30)表記",
-      "STAGE 04: 胸部貫通創3面バルブ密閉 — 上・左・右3面テープ密閉と下部空気排出",
+      "戦時大量出血の棒回転止血帯(Windlass)および胸部3面弁密閉ドレッシング",
+      "手順1 · 傷の上5cm広幅ベルト結束 — 指3本分上に幅4cm以上のベルト密着",
+      "手順2 · 棒360度回転で動脈圧着 — 頑丈な棒をねじり動脈出血を完全遮断",
+      "手順3 · 棒ロックと時刻(T)記録 — 緩み防止固定後に止血時刻(T 14:30)表記",
+      "手順4 · 胸部貫通創3面バルブ密閉 — 上・左・右3面テープ密閉と下部空気排出",
       "[救護原理] 棒のてこ回転で四肢動脈を圧着遮断し3面ビニール弁で緊張性気胸を予防"
     ]
   },
@@ -299,6 +287,6 @@
     "body": "手足から鮮紅色の血が噴水のように噴き出すとき、タオルで押さえるだけでは止まりません。第一に、傷口から心臓側へ指3本分上の筋肉に幅4センチ以上の革ベルトや折りたたんだ布を固く結びます。第二に、結び目の間に頑丈なスプーンの柄やナラの枝を差し込み、血が完全に止まるまで2〜3周強くねじり締めます。第三に、棒が戻らないよう端を縛り、額に止血時刻Tを大きく書きます。もし胸に穴が開いて風の音がしたら、四角いビニールを被せて上と左右の3面だけテープで貼り、下から空気を抜く命の弁を作ってください！"
   },
   "createdAt": "2026-11-16T03:34:15.333Z",
-  "contentHash": "c3fced771809da8e",
-  "updatedAt": "2026-12-14T00:56:15.399Z"
+  "contentHash": "cb9c9ce628a08a66",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

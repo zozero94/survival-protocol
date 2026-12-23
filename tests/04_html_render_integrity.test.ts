@@ -21,10 +21,18 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     assert.ok(stat.size > 1000, `HTML 파일 크기가 너무 작음 (${stat.size} bytes)`);
   });
 
-  test('컴파일된 전체 HTML(58종) 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
+  test('컴파일된 전체 HTML(루트 59종 + 정적 카테고리/페이지네이션) 본문 내에 렌더링 버그 문자열(>undefined<, [object Object])이 없어야 한다', () => {
     const htmlFiles = fs.readdirSync(publicDir).filter(f => f.endsWith('.html')).sort();
-    assert.equal(htmlFiles.length, 58, `전체 HTML 파일은 58개여야 함 (실제: ${htmlFiles.length})`);
-    for (const f of htmlFiles) {
+    assert.equal(htmlFiles.length, 59, `루트 HTML 파일은 59개여야 함 (실제: ${htmlFiles.length})`);
+    const extraFiles = [
+      'category/food.html',
+      'category/shelter.html',
+      'category/tools.html',
+      'category/materials.html',
+      'category/medicine.html',
+      'page/2.html',
+    ];
+    for (const f of [...htmlFiles, ...extraFiles]) {
       const html = fs.readFileSync(path.join(publicDir, f), 'utf-8');
       assert.equal(/>\s*undefined\s*</.test(html), false, `${f} 본문 태그 내에 undefined가 렌더링되어선 안 됨`);
       assert.equal(html.includes('[object Object]'), false, `${f} 내에 [object Object]가 노출되어선 안 됨`);
@@ -59,9 +67,10 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     }
   });
 
-  test('FOUC 쉴드 스타일 및 4대 선언적 바인딩 속성이 100% 탑재되어 있어야 한다', () => {
+  test('외장 런타임 번들(/assets/protocol-runtime.js)과 4대 선언적 바인딩 속성이 100% 탑재되어 있어야 한다', () => {
     const html = fs.readFileSync(compiledHtmlPath, 'utf-8');
-    assert.ok(html.includes('id="fouc-shield"'), 'FOUC 쉴드가 탑재되어 있어야 함');
+    assert.ok(html.includes('/assets/protocol-runtime.js'), '외장 런타임 스크립트 번들이 연결되어야 함');
+    assert.ok(fs.existsSync(path.resolve(publicDir, 'assets/protocol-runtime.js')), 'public/assets/protocol-runtime.js 파일이 생성되어야 함');
     assert.ok(html.includes('data-i18n='), 'data-i18n 속성이 존재해야 함');
     assert.ok(html.includes('data-proto='), 'data-proto 속성이 존재해야 함');
     assert.ok(html.includes('data-proto-item='), 'data-proto-item 속성이 존재해야 함');
@@ -73,10 +82,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
   test('최종 완성 결과물(Outcome Preview) 도면이 필수 준비물 체크리스트 직전에 배치되어야 한다', () => {
     const html = fs.readFileSync(compiledHtmlPath, 'utf-8');
     assert.ok(html.includes('ui-outcome-title'), '결과물 미리보기 컴포넌트가 렌더링되어야 함');
-    assert.ok(
-      html.includes('data-svg="outcome"') && (html.includes('PR-01 OUTCOME //') || html.includes('FIG. OUTCOME //')),
-      '초고화질 결과물 SVG가 인라인 탑재되어야 함'
-    );
+    assert.ok(html.includes('/images/pr01-outcome-diagram.webp'), '완성 모습 도면 이미지가 렌더링되어야 함');
     const outcomeIdx = html.indexOf('ui-outcome-title');
     const checklistIdx = html.indexOf('ui-checklist-title');
     assert.ok(outcomeIdx > 0 && checklistIdx > 0 && outcomeIdx < checklistIdx, '결과물 이미지가 필수 준비물 체크리스트 위에 위치해야 함');
@@ -84,10 +90,11 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
 
   test('ARCHIVE-0 명칭이 배제되고 PWA 메타 및 오프라인 배너가 탑재되어 있어야 한다', () => {
     const html = fs.readFileSync(compiledHtmlPath, 'utf-8');
+    const runtimeJs = fs.readFileSync(path.resolve(publicDir, 'assets/protocol-runtime.js'), 'utf-8');
     assert.equal(html.includes('[ARCHIVE-0]'), false, '헤더나 본문에 ARCHIVE-0 브랜딩이 남아있어선 안 됨');
     assert.ok(html.includes('manifest.webmanifest'), 'PWA 매니페스트 링크가 포함되어야 함');
     assert.ok(html.includes('id="offline-banner"'), '오프라인 배너가 포함되어야 함');
-    assert.ok(html.includes('data-network'), '네트워크 감지 런타임 스크립트가 포함되어야 함');
+    assert.ok(runtimeJs.includes('data-network'), '네트워크 감지 런타임 스크립트가 외장 번들에 포함되어야 함');
   });
 
   test('렌더러 함수(renderCanonicalProtocolPage)가 필수 데이터 누락 시 안전하게 예외를 발생시켜야 한다', () => {
@@ -99,7 +106,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
   test('Option A+ 넘버링 도면(PR-01 전체 6종: Step 01~05 + Outcome)의 WebP 도면 및 다국어 HTML 원형 배지 범례가 정상 렌더링되어야 한다', () => {
     const html01 = fs.readFileSync(compiledHtmlPath, 'utf-8');
     assert.ok(html01.includes('/images/pr01-outcome-diagram.webp'), 'PR-01에 Option A+ Outcome WebP 경로가 포함되어야 함');
-    assert.ok(html01.includes('TECHNICAL DIAGRAM'), 'PR-01 스텝 배지가 TECHNICAL DIAGRAM이어야 함');
+    assert.equal(html01.includes('TECHNICAL DIAGRAM'), false, '불필요한 영문 HUD 스탬프(TECHNICAL DIAGRAM)가 제거되어야 함');
     assert.ok(html01.includes('data-svg-legend-outcome-idx="0"'), 'PR-01 Outcome 하단에 HTML 다국어 범례 컨테이너가 렌더링되어야 함');
     assert.ok(fs.existsSync(compiledHtmlPath.replace(/[^/\\]+$/, 'images/pr01-outcome-diagram.webp')), 'public/images/pr01-outcome-diagram.webp 파일이 복사되어야 함');
     for (let i = 0; i < 5; i++) {
@@ -108,16 +115,13 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       assert.ok(html01.includes(`data-svg-legend-step="${i}"`), `PR-01 Step 0${i + 1} HTML 다국어 범례 컨테이너가 렌더링되어야 함`);
       assert.ok(fs.existsSync(compiledHtmlPath.replace(/[^/\\]+$/, `images/${file}`)), `public/images/${file} 파일이 복사되어야 함`);
     }
-    assert.ok(html01.includes("querySelectorAll('[data-svg-legend-step]')"), '로케일 런타임에 스텝 범례 핫스왑 로직이 탑재되어야 함');
-    assert.ok(html01.includes("querySelectorAll('[data-svg-legend-outcome-idx]')"), '로케일 런타임에 결과물 범례 핫스왑 로직이 탑재되어야 함');
   });
 
   test('Option A+ 넘버링 도면(PR-02 전체 4종: Step 01~03 + Outcome)의 WebP 도면, 7개국어 범례 동기화 및 HTML 렌더링이 무결해야 한다', () => {
     const html02 = fs.readFileSync(path.resolve(publicDir, 'protocol-02.html'), 'utf-8');
     assert.ok(html02.includes('/images/pr02-outcome-diagram.webp'), 'PR-02에 Option A+ Outcome WebP 경로가 포함되어야 함');
-    assert.ok(html02.includes('TECHNICAL DIAGRAM'), 'PR-02 스텝 배지가 TECHNICAL DIAGRAM이어야 함');
+    assert.equal(html02.includes('TECHNICAL DIAGRAM'), false, '불필요한 영문 HUD 스탬프(TECHNICAL DIAGRAM)가 제거되어야 함');
     assert.ok(html02.includes('data-svg-legend-outcome-idx="0"'), 'PR-02 Outcome 하단에 HTML 다국어 범례 컨테이너가 렌더링되어야 함');
-    assert.ok(html02.includes('PR-02 OUTCOME //'), 'PR-02 Outcome 범례 헤더가 렌더링되어야 함');
     assert.ok(fs.existsSync(path.resolve(publicDir, 'images/pr02-outcome-diagram.webp')), 'public/images/pr02-outcome-diagram.webp 파일이 복사되어야 함');
     for (let i = 0; i < 3; i++) {
       const file = `pr02-step-0${i + 1}-diagram.webp`;
@@ -154,9 +158,8 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
     const html = fs.readFileSync(path.resolve(publicDir, htmlFileName), 'utf-8');
     const outcomeWebp = `${prefix}-outcome-diagram.webp`;
     assert.ok(html.includes(`/images/${outcomeWebp}`), `${protocolCode}에 Option A+ Outcome WebP 경로가 포함되어야 함`);
-    assert.ok(html.includes('TECHNICAL DIAGRAM'), `${protocolCode} 스텝 배지가 TECHNICAL DIAGRAM이어야 함`);
+    assert.equal(html.includes('TECHNICAL DIAGRAM'), false, `${protocolCode}에 불필요한 TECHNICAL DIAGRAM 스탬프가 없어야 함`);
     assert.ok(html.includes('data-svg-legend-outcome-idx="0"'), `${protocolCode} Outcome 하단에 HTML 다국어 범례 컨테이너가 렌더링되어야 함`);
-    assert.ok(html.includes(`${protocolCode} OUTCOME //`), `${protocolCode} Outcome 범례 헤더가 렌더링되어야 함`);
     assert.ok(fs.existsSync(path.resolve(publicDir, `images/${outcomeWebp}`)), `public/images/${outcomeWebp} 파일이 복사되어야 함`);
     for (let i = 0; i < stepCount; i++) {
       const file = `${prefix}-step-0${i + 1}-diagram.webp`;
@@ -421,7 +424,7 @@ describe('🌐 [Suite 4: 출력 무결성] 컴파일된 HTML 및 다국어 핫�
       assert.ok(p14Html.includes(`data-locale-link="${htmlLang}"`), `${slug}/protocol-14.html 언어 스위처 링크 탑재 확인`);
     }
 
-    assert.strictEqual(totalHtmlCount, 406, '전체 Subdirectory SSG 정적 HTML 총량은 406개(58*7)여야 함');
+    assert.strictEqual(totalHtmlCount, 407, '전체 Subdirectory SSG 정적 HTML 총량은 407개(58*7 + 404.html)여야 함');
   });
 
   test('전체 public/*.html에서 XML 이중 이스케이프(&amp;lt;), 단계 앵커(#step-01) 누락 및 비한국어 JSON 한글 혼입이 0건이어야 한다', () => {

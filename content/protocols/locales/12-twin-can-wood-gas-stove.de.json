@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Schritt 1: Stabile Stahldosen wählen, Kabel abisolieren & innere Epoxidschicht ausbrennen",
+      "title": "Stabile Stahldosen wählen, Kabel abisolieren & innere Epoxidschicht ausbrennen",
       "description": "1. **Geriffelte Stahldosen auswählen**: Wählen Sie zwei feste Konservendosen mit querverlaufenden Verstärkungsrillen, die sich mit der Hand nicht eindrücken lassen. Zwischen Innen- und Außendose muss ringsum **eine Fingerbreite (1,5–2cm)** Luftspalt bleiben.\n2. **Elektrokabel abisolieren**: Ritzen Sie den Mantel eines alten Kabels mit einer [scharfen Steinklinge](/protocol-04) längs auf und ziehen Sie **50cm blanken Kupfer- oder Stahldraht** heraus.\n3. **5 Minuten Ausbrennen der Beschichtung**: Füllen Sie vor dem Lochen trockenes Laub und Reisig in beide leeren Dosen und **brennen Sie diese im Freien 5 Minuten lang aus**, um Innenbeschichtung und Farbe restlos zu verkohlen.\n4. **Mattgraue Stahloberfläche prüfen**: Sobald kein beißender Geruch mehr aufsteigt und das Innere **matt dunkelgrau** ist, lassen Sie die Dosen im Schatten abkühlen.",
-      "actionNote": "> Giftgas- & Metall-Check: Ohne vorheriges Ausbrennen gelangen giftige Dämpfe ins Kochwasser. Dünne Getränkedosen schmelzen wie Papier – prüfen Sie anhand der Fotos unten die geriffelten Stahldosen und den blanken Drahtkern.",
+      "actionNote": "Giftgas- & Metall-Check: Ohne vorheriges Ausbrennen gelangen giftige Dämpfe ins Kochwasser. Dünne Getränkedosen schmelzen wie Papier – prüfen Sie anhand der Fotos unten die geriffelten Stahldosen und den blanken Drahtkern.",
       "svgFileName": "pr12-step-01.svg",
       "svgLabels": [
         "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Hitzefeste geriffelte Stahl-Konservendose",
-            "scientificName": "Tin-Coated Corrugated Carbon Steel",
             "categoryTag": "Urbaner Metallschrott / Brennkammerkörper",
             "imageFileName": "id-steel-tin-can.jpg",
-            "hudCode": "FIG. SALV-12A // MACRO OPTIC",
-            "hudStatus": "MELT POINT 1500C: VERIFIED",
             "traits": [
               {
                 "label": "RILLEN",
@@ -76,11 +73,8 @@
           },
           {
             "name": "Blanker Schrottdraht & trockene Zweige",
-            "scientificName": "Stripped Copper/Steel Core & Dry Hardwood",
             "categoryTag": "Stadt-Natur-Hybrid / Bindedraht & Brennstoff",
             "imageFileName": "id-salvage-wire-twigs.jpg",
-            "hudCode": "FIG. SALV-12B // MACRO OPTIC",
-            "hudStatus": "INSULATION STRIPPED: VERIFIED",
             "traits": [
               {
                 "label": "ADER",
@@ -101,7 +95,7 @@
       },
       "imageFileName": "pr12-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF: Stahldosenwahl, Kabel-Abisolierung & Innenbeschichtung ausbrennen",
+        "STEEL CAN SELECTION & LINER BURN-OFF: Stahldosenwahl, Kabel-Abisolierung & Innenbeschichtung ausbrennen",
         "Große gewellte Stahldose (außen) — verrippte Weißblechwand mit festem Bördelrand, formstabil bis 1.500 °C",
         "Ringförmiger Doppelwandspalt — daumenbreiter Luftkanal (1,5–2 cm) rundum zwischen Außen- und eingesetzter Innendose",
         "Abisolierter Schrottdraht & Steinklinge — blanke hitzebeständige Kupfer- und Stahldrahtadern, mit Steinklinge vom Kunststoffmantel befreit",
@@ -111,9 +105,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Schritt 2: Primärrost-Löcher und sekundäre Holzgas-Düsen in die Innendose schlagen",
+      "title": "Primärrost-Löcher und sekundäre Holzgas-Düsen in die Innendose schlagen",
       "description": "1. **Innendose abstützen**: Stecken Sie ein passendes Holzstück oder feste Erde in die kleine Dose, damit das Blech beim Einschlagen nicht eindellt.\n2. **Untere Primärlöcher einschlagen**: Schlagen Sie mit dem spitzen Nagel oder Steinpfriem und dem Schlagstein **12–15 kleinfingerdicke (8mm) Löcher** gleichmäßig in den Boden der kleinen Dose.\n3. **Obere Sekundär-Gasdüsen einschlagen**: Schlagen Sie **eine Fingerbreite (1,5cm) unterhalb des oberen Randes** ringsum **8–10 daumendicke (10–12mm) Löcher** in die Seitenwand der kleinen Dose.\n4. **Scharfe Blechgrate glätten**: Klopfen Sie nach innen stehende scharfe Metallkanten mit dem Stein flach an die Wand, um Schnittwunden zu vermeiden.",
-      "actionNote": "> Funktion der oberen Düsen: Die 8–10 großen Löcher unter dem oberen Rand wirken wie Gasherd-Düsen, die vorgewärmten Sauerstoff in den Rauch blasen. Machen Sie diese daumendick für starke Flammenstrahlen.",
+      "actionNote": "Funktion der oberen Düsen: Die 8–10 großen Löcher unter dem oberen Rand wirken wie Gasherd-Düsen, die vorgewärmten Sauerstoff in den Rauch blasen. Machen Sie diese daumendick für starke Flammenstrahlen.",
       "svgFileName": "pr12-step-02.svg",
       "svgLabels": [
         "FIG. 02 // INNER BURN CHAMBER PERFORATION",
@@ -129,7 +123,7 @@
       },
       "imageFileName": "pr12-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // INNER CHAMBER PERFORATION: Primärluft-Siebboden & Obere Sekundärgas-Düsen",
+        "INNER CHAMBER PERFORATION: Primärluft-Siebboden & Obere Sekundärgas-Düsen",
         "Primärluft- und Aschelöcher am Boden — 12–15 kleinfingerdicke Löcher (8 mm) gleichmäßig durch den Innenboden geschlagen",
         "Oberer Sekundärdüsenring — 8–10 daumendicke (10–12 mm) Düsenlöcher rundum etwa 1,5 cm unterhalb des oberen Dosenrands",
         "Altnagel & Fluss-Hammerstein — Holzklotz und gestampfte Erde stützen die Innenseite, damit die Wand beim Lochen nicht eindellt",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Schritt 3: Außendose öffnen, Innendose einsetzen & mit blankem Draht fixieren",
+      "title": "Außendose öffnen, Innendose einsetzen & mit blankem Draht fixieren",
       "description": "1. **Untere Lufteinlässe in die Außendose schlagen**: Schlagen Sie rings um die große Außendose **1,5cm über dem Boden 8–10 daumendicke (12mm) Kaltluftlöcher** ein.\n2. **Obere Öffnung ausschneiden**: Meißeln Sie eine runde Öffnung in den Deckel der großen Dose, sodass die kleine Innendose stramm bis zum oberen Rand hineinpasst.\n3. **Beide Dosen mit Draht verbinden**: Ziehen Sie den **blanken Kupfer- oder Stahldraht** durch gegenüberliegende Randlöcher und verdrillen Sie ihn fest, sodass die Innendose **2cm über dem Außenboden** frei schwebt.\n4. **Kreuz-Topfauflage biegen**: Biegen Sie den restlichen dicken Draht über der Öffnung zu einem **2–3cm hohen Topfkreuz**, damit der Topf die Flamme nicht erstickt.",
-      "actionNote": "> Wichtiger Abgasspalt: Stellen Sie niemals einen Topf direkt flach auf den Dosenrand! Ohne den 2–3cm hohen Drahtabstand erstickt die Sekundärflamme sofort und qualmt schwarz.",
+      "actionNote": "Wichtiger Abgasspalt: Stellen Sie niemals einen Topf direkt flach auf den Dosenrand! Ohne den 2–3cm hohen Drahtabstand erstickt die Sekundärflamme sofort und qualmt schwarz.",
       "svgFileName": "pr12-step-03.svg",
       "svgLabels": [
         "FIG. 03 // DOUBLE-WALL NESTING & WIRE BINDING",
@@ -157,7 +151,7 @@
       },
       "imageFileName": "pr12-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // DOUBLE-WALL COAXIAL ASSEMBLY: Untere Außen-Lufteinlässe, Koaxial-Einbau & Draht-Topfständer",
+        "DOUBLE-WALL COAXIAL ASSEMBLY: Untere Außen-Lufteinlässe, Koaxial-Einbau & Draht-Topfständer",
         "Untere Kaltluft-Einlässe — 8–10 daumendicke (12 mm) Öffnungen rund um den Sockel der äußeren Stahldose",
         "Deckel-Ausschnitt & obere Ringdichtung — Innendose bündig in die runde Öffnung gesetzt und am Rand mit Lehm oder Harzkitt luftdicht verstrichen",
         "Schwebender Boden & Doppelwandspalt — 3–4 cm Bodenabstand sorgen für gleichmäßige Luftverteilung und starken Kaminzug im Ringspalt",
@@ -167,9 +161,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Schritt 4: Zweige senkrecht schlichten, von oben entzünden & rauchfrei Wasser kochen",
+      "title": "Zweige senkrecht schlichten, von oben entzünden & rauchfrei Wasser kochen",
       "description": "1. **Zweige senkrecht einstellen**: Brechen Sie trockene Laubholzzweige auf Daumenlänge und stellen Sie diese **senkrecht und dicht an dicht** in die Innendose bis **knapp unter die oberen Düsenlöcher**.\n2. **Zündung von oben nach unten (Top-Down)**: Legen Sie trockene Rinde und [Kiefernharz-Zunder](/protocol-10) **oben auf die senkrechten Zweige** und entzünden Sie diese von oben mit Glut vom [Feuerbogen](/protocol-02).\n3. **Sekundäre Holzgas-Flammen prüfen**: Nach 2–3 Minuten erhitzt sich die Doppelwand; aus den oberen Düsen schießen **hellgelb-bläuliche Flammenstrahlen** nach innen und der Rauch verschwindet komplett.\n4. **Wasser abkochen & Pflanzenkohle sichern**: Setzen Sie Ihr Gefäß mit [gefiltertem Wasser](/protocol-01) auf das Drahtkreuz (kocht in 7–8 Minuten) und löschen Sie danach die rote Restglut mit Erde ab, um [reine Holzkohle](/protocol-09) zu gewinnen.",
-      "actionNote": "> Warum von oben anzünden?: Von unten angezündet qualmt das gesamte Holz auf einmal. Von oben brennt die Glut langsam wie eine Kerze nach unten, sodass aller aufsteigende Rauch durch den oberen Flammenring gezogen und restlos verbrannt wird.",
+      "actionNote": "Warum von oben anzünden?: Von unten angezündet qualmt das gesamte Holz auf einmal. Von oben brennt die Glut langsam wie eine Kerze nach unten, sodass aller aufsteigende Rauch durch den oberen Flammenring gezogen und restlos verbrannt wird.",
       "svgFileName": "pr12-step-04.svg",
       "svgLabels": [
         "FIG. 04 // TOP-DOWN PYROLYSIS & SECONDARY JETS",
@@ -185,7 +179,7 @@
       },
       "imageFileName": "pr12-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // TOP-DOWN IGNITION & WOOD GAS JET: Senkrechte Zweigladung, Top-Down-Feuer & Rauchfreies Kochen",
+        "TOP-DOWN IGNITION & WOOD GAS JET: Senkrechte Zweigladung, Top-Down-Feuer & Rauchfreies Kochen",
         "Senkrecht geschichtetes Trockenholz — daumenlange Hartholzzweige dicht stehend bis knapp unter die oberen Sekundärdüsen gepackt",
         "Top-Down-Zündzone oben — Kiefernharz und trockene Rinde brennen strikt oben auf dem Holzstoß für saubere Abwärtspyrolyse",
         "Vorgeheizte Sekundärgas-Düsenflammen — im Doppelmantel erhitzte Luft schießt horizontal nach innen und verbrennt Holzgas zu rauchfreien Flammen",
@@ -210,7 +204,7 @@
     "description": "Gebaut aus zwei geborgenen Stahldosen und blankem Draht mit 1,5–2cm Doppelwand-Luftspalt, unteren Kaltlufteinlässen, oberen Sekundärluftdüsen, Draht-Topfkreuz und rauchfreier 850°C-Holzgasverbrennung.",
     "imageFileName": "pr12-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-12 OUTCOME // Thermodynamischer Querschnitt des Doppelwand-Holzvergaser-Kochers",
+      "Thermodynamischer Querschnitt des Doppelwand-Holzvergaser-Kochers",
       "Äußerer gewellter Stahlkörper & Bodenluft-Ring: bis 1.500 °C hitzefeste Stahldose mit 8–10 unteren Kaltlufteinlässen",
       "Doppelwand-Vorwärmkanal & schwebender Plenumraum: 3–4 cm Bodenabstand und 1,5–2 cm Ringspalt für starken Kaminzug",
       "Senkrechter Zweigstapel & Biokohle-Pyrolysezone: Abwärtsschwelung gibt Holzgas ab und hinterlässt reine Holzkohle",
@@ -220,6 +214,6 @@
     ]
   },
   "createdAt": "2026-10-17T10:12:00.000Z",
-  "contentHash": "1495bb2185e4c8cf",
-  "updatedAt": "2026-12-04T05:22:22.491Z"
+  "contentHash": "4d8a824514eb2959",
+  "updatedAt": "2026-12-14T17:15:54+09:00"
 }

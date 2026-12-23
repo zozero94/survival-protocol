@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Passo 1: Lavar ao redor da ferida com água fervida e pressionar por 10 minutos com pano fervido",
+      "title": "Lavar ao redor da ferida com água fervida e pressionar por 10 minutos com pano fervido",
       "description": "1. **Lavar as Mãos e Limpar a Terra ao Redor**: Lave bem as mãos com [Sabão Natural de Cinzas](/protocol-13) e despeje devagar [Água Filtrada Fervida](/protocol-01) morna de cima para baixo ao redor da ferida para remover terra e areia, prevenindo o tétano.\n2. **Pressionar por 10 Minutos com Compressa de 8 Camadas**: Dobre um pano de estopa fervido em **8 camadas do tamanho da palma**, coloque sobre o sangramento e **pressione com firmeza constante por 10 minutos seguidos** sem levantar.\n3. **Nunca Forçar o Osso para o Lugar**: Mesmo que o osso esteja torto ou aparente, nunca puxe nem empurre para dentro para não romper artérias profundas; **apoie o membro exatamente na posição encontrada**.",
-      "actionNote": "> Nunca arranque a primeira compressa encharcada: Levantar o pano para olhar arranca o coágulo recém-formado e faz o sangue jorrar novamente. Se a primeira compressa encharcar, deixe-a no lugar e coloque outra compressa limpa por cima.",
+      "actionNote": "Nunca arranque a primeira compressa encharcada: Levantar o pano para olhar arranca o coágulo recém-formado e faz o sangue jorrar novamente. Se a primeira compressa encharcar, deixe-a no lugar e coloque outra compressa limpa por cima.",
       "svgFileName": "pr18-step-01.svg",
       "svgLabels": [
         "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "Compressa hemostática de estopa de 8 camadas lavada com sabão de cinzas e fervida",
-            "scientificName": "Boiled 8-Layer Coarse Hemp Direct-Pressure Pad",
             "categoryTag": "Lavagem de Feridas / Compressão Direta de 10 Minutos",
             "imageFileName": "id-boiled-burlap-wound-pad.jpg",
-            "hudCode": "FIG. BIO-18A // MACRO OPTIC",
-            "hudStatus": "BOILED STERILE PAD: VERIFIED",
             "traits": [
               {
                 "label": "ESTÉRIL",
@@ -83,7 +80,7 @@
       },
       "imageFileName": "pr18-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
         "Lavar terra ao redor com água fervida morna e sabão de cinzas",
         "Pressionar compressa fervida de 8 camadas por 10 min seguidos",
         "Se encharcar, não tire; coloque outro pano limpo por cima",
@@ -92,9 +89,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Passo 2: Escolher 2 galhos retos que cubram ambas as articulações e forrar com musgo e couro",
+      "title": "Escolher 2 galhos retos que cubram ambas as articulações e forrar com musgo e couro",
       "description": "1. **Cortar 2 Galhos Mais Longos que Ambas as Articulações**: Escolha dois galhos retos da grossura do polegar que **alcancem desde a articulação de cima (cotovelo/joelho) até passar a de baixo (pulso/tornozelo)—cerca de 45-50 cm**—e raspe os nós com uma [Lasca de Pedra Afiada](/protocol-04).\n2. **Forrar o Interior com Musgo e Couro Macio**: Para que a madeira dura não machuque a pele inchada, cubra toda a face interna dos galhos com **musgo limpo ou folhas macias de 2 cm de espessura** e envolva com [Couro Natural Macio](/protocol-17).\n3. **Colocar um Rolo de Musgo na Palma da Mão**: Em fraturas de antebraço ou pulso, coloque um **rolinho de musgo do tamanho de um ovo na palma** para manter os dedos levemente curvados.",
-      "actionNote": "> Proibido usar gravetos curtos que só cubram o meio quebrado: Amarrar gravetos curtos só no meio do osso quebrado deixa o cotovelo e o pulso girarem, torcendo as pontas quebradas. Use sempre galhos longos que travem as duas articulações vizinhas.",
+      "actionNote": "Proibido usar gravetos curtos que só cubram o meio quebrado: Amarrar gravetos curtos só no meio do osso quebrado deixa o cotovelo e o pulso girarem, torcendo as pontas quebradas. Use sempre galhos longos que travem as duas articulações vizinhas.",
       "svgFileName": "pr18-step-02.svg",
       "svgLabels": [
         "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
@@ -110,11 +107,8 @@
         "fieldSpecs": [
           {
             "name": "Par de galhos retos de madeira dura forrados por dentro com musgo e couro macio",
-            "scientificName": "Moss-and-Buckskin Padded Dual Hardwood Splint Sticks",
             "categoryTag": "Trava de Duas Articulações / Almofada Antinecrose",
             "imageFileName": "id-padded-hardwood-splint-sticks.jpg",
-            "hudCode": "FIG. BIO-18B // MACRO OPTIC",
-            "hudStatus": "DUAL SPLINT PADDING: VERIFIED",
             "traits": [
               {
                 "label": "RIGIDEZ",
@@ -135,7 +129,7 @@
       },
       "imageFileName": "pr18-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "TWO-JOINT SPLINT SIZING & MOSS PADDING",
         "2 galhos longos da articulação superior (cotovelo) à inferior (pulso)",
         "Forrar lado interno com musgo (2 cm) e couro macio acolchoado",
         "Colocar rolo de musgo na palma para manter dedos curvados",
@@ -144,9 +138,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Passo 3: Apoiar as talas nos dois lados e amarrar em 4 pontos evitando o centro da ferida",
+      "title": "Apoiar as talas nos dois lados e amarrar em 4 pontos evitando o centro da ferida",
       "description": "1. **Apoiar as 2 Talas Acolchoadas nos Dois Lados**: Enquanto um ajudante segura com cuidado as articulações de cima e de baixo, posicione os dois galhos acolchoados **paralelos nos lados interno e externo do membro**.\n2. **Amarrar em 4 Pontos (2 Acima e 2 Abaixo) Evitando a Fratura**: Nunca amarre em cima do osso quebrado. Passe tiras largas de pano em **dois pontos acima da fratura e dois pontos abaixo (4 no total)** e firme com [Corda de Cipó Silvestre](/protocol-05).\n3. **Deixar Folga para 1 Dedo Sob Cada Amarra**: Confira se **cabe um dedo mínimo justo por baixo de cada tira** para não prender o sangue, e dê os nós sobre a madeira externa.",
-      "actionNote": "> Proibido amarrar sobre a fratura ou usar corda fina direto na pele: Apertar em cima do osso quebrado empurra farpas ósseas para dentro da carne. Também nunca amarre cipó fino direto na pele; passe sempre tiras de pano de dois dedos de largura primeiro.",
+      "actionNote": "Proibido amarrar sobre a fratura ou usar corda fina direto na pele: Apertar em cima do osso quebrado empurra farpas ósseas para dentro da carne. Também nunca amarre cipó fino direto na pele; passe sempre tiras de pano de dois dedos de largura primeiro.",
       "svgFileName": "pr18-step-03.svg",
       "svgLabels": [
         "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
@@ -162,11 +156,8 @@
         "fieldSpecs": [
           {
             "name": "Tala amarrada em 4 pontos com faixas largas de pano e cipó (centro livre)",
-            "scientificName": "Four-Point Broad-Cloth & Vine Lashing Splint Assembly",
             "categoryTag": "Proteção sem Contato na Fratura / Amarração em 4 Pontos",
             "imageFileName": "id-four-point-splint-lashing.jpg",
-            "hudCode": "FIG. BIO-18C // MACRO OPTIC",
-            "hudStatus": "4-POINT LASHING: VERIFIED",
             "traits": [
               {
                 "label": "4 PONTOS",
@@ -187,7 +178,7 @@
       },
       "imageFileName": "pr18-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
         "Apoiar 2 galhos acolchoados com musgo nos dois lados do braço",
         "Deixar a ferida livre; amarrar 2 pontos acima e 2 abaixo (4 total)",
         "Deixar folga de 1 dedo sob a tira e dar o nó sobre a madeira",
@@ -196,9 +187,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Passo 4: Testar o retorno rosado da unha em 2 segundos e elevar na altura do coração",
+      "title": "Testar o retorno rosado da unha em 2 segundos e elevar na altura do coração",
       "description": "1. **Testar Retorno Rosado em 2 Segundos na Unha**: Logo após amarrar e a cada 30 minutos, **aperte a unha do polegar ou do pé machucado até ficar branca, solte e confirme se a cor rosada volta em até 2 segundos**.\n2. **Afrouxar os Nós se Esfriar ou Formigar**: Se as pontas dos dedos ficarem geladas, pálidas ou roxas, ou formigarem, o inchaço está apertando as faixas; **afrouxe imediatamente os 4 nós em meio dedo**.\n3. **Apoiar na Altura do Coração com Tipóia de Couro**: Pendure uma **tipóia triangular larga de [Couro Natural Macio](/protocol-17) no pescoço para manter a mão levemente mais alta que o cotovelo (altura do coração)** e reduzir o inchaço.",
-      "actionNote": "> Verificação obrigatória da unha a cada 30 minutos: Mesmo deixando um dedo de folga no início, o inchaço interno da fratura aumenta com o tempo e pode cortar a circulação causando necrose. Teste a unha a cada 30 minutos.",
+      "actionNote": "Verificação obrigatória da unha a cada 30 minutos: Mesmo deixando um dedo de folga no início, o inchaço interno da fratura aumenta com o tempo e pode cortar a circulação causando necrose. Teste a unha a cada 30 minutos.",
       "svgFileName": "pr18-step-04.svg",
       "svgLabels": [
         "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
@@ -214,11 +205,8 @@
         "fieldSpecs": [
           {
             "name": "Tipóia de couro na altura do coração e teste de retorno rosado na unha em 2 s",
-            "scientificName": "Heart-Level Buckskin Arm Sling & 2-Second Nail-Bed Blanch Check",
             "categoryTag": "Elevação Anti-inchaço / Monitoramento de Circulação Distal",
             "imageFileName": "id-capillary-nail-blanch-sling.jpg",
-            "hudCode": "FIG. BIO-18D // MACRO OPTIC",
-            "hudStatus": "2-SEC PINK REFILL: VERIFIED",
             "traits": [
               {
                 "label": "UNHA 2 SEG",
@@ -239,7 +227,7 @@
       },
       "imageFileName": "pr18-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
         "Apertar unha e soltar: ver cor rosada voltar em até 2 seg",
         "Pendurar tipóia larga de couro mantendo a mão ao coração",
         "Se os dedos ficarem frios ou roxos, afrouxar os 4 nós",
@@ -272,11 +260,11 @@
     ],
     "imageFileName": "pr18-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
-      "STAGE 1: Compressa Fervida 8 Camadas Pressão 10 Min",
-      "STAGE 2: Galhos 2 Articulações + Almofada Musgo e Couro",
-      "STAGE 3: Evitar Ferida; Amarrar 2 Acima e 2 Abaixo (4 Total)",
-      "STAGE 4: Tipóia ao Coração e Unha Rosada em 2 Seg",
+      "FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "Passo 1 · Compressa Fervida 8 Camadas Pressão 10 Min",
+      "Passo 2 · Galhos 2 Articulações + Almofada Musgo e Couro",
+      "Passo 3 · Evitar Ferida; Amarrar 2 Acima e 2 Abaixo (4 Total)",
+      "Passo 4 · Tipóia ao Coração e Unha Rosada em 2 Seg",
       "SAFETY RULE: Folga de 1 Dedo Sob Tiras e Não Forçar Osso",
       "[FINAL] Compressa + Tala Acolchoada 2 Articulações + Unha 2 Seg = 0% Dano Secundário"
     ]
@@ -294,6 +282,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-12-13T08:01:35.710Z",
-  "contentHash": "b2bec4a500c6a098"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "9efa8692481d31ce"
 }

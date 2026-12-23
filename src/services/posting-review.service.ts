@@ -9,6 +9,7 @@ import {
 import { SeoService } from './seo.service.ts';
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
 import { SUPPORTED_LOCALES, NON_KO_LOCALE_SLUGS, type SupportedLocale } from '../i18n/locales.ts';
+import { isGenuineScientificName } from '../components/protocol/StepCard.ts';
 
 export interface ReviewPillarResult {
   pillar:
@@ -223,6 +224,29 @@ export class PostingReviewService {
     } else {
       score -= 15;
       warnings.push('요약문(summary)이 너무 짧아 검색 스니펫 품질이 저하될 수 있습니다.');
+    }
+
+    // AI HUD/중복 접두어/가짜 영문 학명 차단 검사
+    for (const s of protocol.steps || []) {
+      if (/^(?:step\s*\d+\s*[:.]|\d+\s*단계\s*[:.])/i.test(s.title || '')) {
+        score -= 10;
+        warnings.push(`Step ${s.stepNumber}: title에 중복 'Step N:' 또는 'N단계:' 접두어를 넣지 마세요.`);
+      }
+      if (/^\s*>\s*/.test(s.actionNote || '')) {
+        score -= 10;
+        warnings.push(`Step ${s.stepNumber}: actionNote 선두에 마크다운 '>' 기호를 넣지 마세요.`);
+      }
+      for (const spec of s.deepDive?.fieldSpecs || []) {
+        if (spec.scientificName && !isGenuineScientificName(spec.scientificName)) {
+          score -= 15;
+          warnings.push(`Step ${s.stepNumber}: 가짜 영문 프롬프트 scientificName 감지 ("${spec.scientificName}")`);
+        }
+      }
+    }
+    const rawDump = JSON.stringify(protocol);
+    if (/MACRO OPTIC|TECHNICAL DIAGRAM|TARGET OUTCOME \/\/|FATAL \/\//.test(rawDump)) {
+      score -= 20;
+      warnings.push('본문 JSON에 불필요한 영문 HUD 스탬프(MACRO OPTIC, TECHNICAL DIAGRAM, TARGET OUTCOME //, FATAL //)가 남아 있습니다.');
     }
 
     try {
@@ -477,18 +501,20 @@ export class PostingReviewService {
       publicHtmlDir ||
       (typeof process !== 'undefined' ? path.resolve(process.cwd(), 'public') : undefined);
     if (targetDir && fs.existsSync(targetDir)) {
-      const htmlPaths: string[] = fs
-        .readdirSync(targetDir)
-        .filter((f) => f.endsWith('.html'))
-        .map((f) => path.join(targetDir, f));
-      for (const slug of NON_KO_LOCALE_SLUGS) {
-        const subDir = path.join(targetDir, slug);
-        if (fs.existsSync(subDir)) {
-          for (const f of fs.readdirSync(subDir)) {
-            if (f.endsWith('.html')) htmlPaths.push(path.join(subDir, f));
+      const collectHtmlFiles = (dir: string, acc: string[]) => {
+        if (!fs.existsSync(dir)) return;
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            if (entry.name === 'images' || entry.name === 'svgs' || entry.name === 'assets' || entry.name === 'icons') continue;
+            collectHtmlFiles(full, acc);
+          } else if (entry.name.endsWith('.html')) {
+            acc.push(full);
           }
         }
-      }
+      };
+      const htmlPaths: string[] = [];
+      collectHtmlFiles(targetDir, htmlPaths);
       const usedKeys = new Set<string>();
 
       for (const fullHtmlPath of htmlPaths) {

@@ -1,25 +1,25 @@
-# [재난에서 살아남기 // SURVIVAL PROTOCOL]
-> **"재난에서 살아남기 (포스트 아포칼립스 생존 아카이브)"**  
-> Disaster & Post-Apocalyptic Survival Field Manual & Autonomous Knowledge Pipeline
+# 재난에서 살아남기 (SURVIVAL PROTOCOL)
+> **"정전·단수·화재·고립 위기에서 생명을 지키는 실전 재난 안전 가이드"**  
+> Practical Disaster Safety Field Guide & Autonomous Knowledge Pipeline
 
 ---
 
 ## 🧭 프로젝트 개요
-대규모 재난(정전·단수·가스 중단·전쟁)부터 문명이 멈춘 포스트 아포칼립스 상황까지, 가정 내 완제품 비상장비 우선 활용 안내는 물론 완제품/연료 고갈 시 주변의 버려진 생활용품(빈 깡통·식용유·화장지·은박지·폐전선 등)과 야생 자연물(나무·돌·흙)을 업사이클링하여 생명을 유지하기 위한 실전 생존 기술 기록서입니다.
+정전·단수·화재·침수·지진·야외 고립 등 갑작스러운 재난 상황에서 가정 내 완제품 비상장비를 우선 활용하는 방법은 물론, 완제품이나 연료가 없을 때 주변 생활 도구와 자연물로 안전하게 버티고 대처하는 실전 안전 가이드입니다.
 
-* **완전 오프라인 PWA (Progressive Web App)**: 1회 방문 시 모든 교범 데이터와 스타일이 기기에 사전 캐시되어 비행기 모드 및 통신 두절 시에도 100% 작동
-* **인메모리 초고속 검색 & 초성 탐색 엔진**: `Fuse.js` 기반 0ms 반응 속도, 한글 자음 초성 분해 검색(`ㅅㅅ` -> 식수, `ㅌㅂ` -> 통발, `ㅈㅅㄱ` -> 정수기), 실시간 택티컬 하이라이팅 및 35자 스니펫, `Cmd+K` / `/` 단축키 및 방향키 내비게이션 완비
-* **7대 글로벌 다국어 Subdirectory SSG 지원**: `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) 총 392종 정적 HTML 빌드(인덱스·51편 가이드·4대 정책 페이지 × 7개국어) + 7개국어 양방향 `hreflang` · `x-default` · 단일 홉 301 정규화
-* **5대 핵심 생존 공학 체계 (SSOT 강타입 `PROTOCOL_CATEGORIES`)**: `[물·식량·보존] (FOOD)`, `[불·거처·보온] (SHELTER)`, `[도구·의복·공작] (TOOLS)`, `[소재·천연화학] (MATERIALS)`, `[의약·위생·방호] (MEDICINE)`
-* **완제품 우선 활용 & 비상 대체 호환 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·고체연료·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품 고갈 시 생활 폐자재/자연물 기반 DIY 대체 제작법을 함께 제시
-* **5개 단위 페이징 피드 & 최신순 정렬 토글**: 최신 등록 순서 기본 정렬, 최신순 ↔ 오래된순 1-클릭 토글 및 0.01초 무새로고침 페이징
-* **피드 & 상세 일시 정밀 표기**: 피드 카드 헤더 및 상세 히어로 섹션 제원 배지에 등록일(`YYYY.MM.DD`) 및 최종 수정 일시(`YYYY.MM.DD HH:mm`) 표기 (소요 독해 시간 문구 완전 배제)
-* **브루탈리즘 테크니컬 디자인**: 칠흑의 피치 블랙(`border-radius: 0px`), Stitch 다크 브루탈리즘 브랜드 엠블럼·5대 카테고리 SVG 아이콘(`icons.ts`), 주제별 고유 WebP 카드 아이콘(`prXX-icon.webp`, 전편 51/51 100% 전환), 방안 A+ 넘버링 다크 테크니컬 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`), 레거시 SVG 폴백, 3D 실물 이미지 에셋 및 16:9 와이드스크린 결과물 프리뷰(Target Outcome)
-* **비번호 독립 문서 체계**: 가이드 간 읽는 순서 제약이 없도록 사용자 화면 전반에서 `PR-XX` 일련번호 전면 배제
+* **완전 오프라인 PWA (Progressive Web App)**: 1회 방문 시 80개 경로(한국어 가이드·카테고리·외장 번들·스타일)가 기기에 사전 캐시되어 통신 두절 시에도 작동
+* **인메모리 초고속 검색 & 초성 탐색 엔진**: `Fuse.js` 기반 0ms 반응 속도, 한글 자음 초성 분해 검색(`ㅈㅅㄱ` -> 정수기, `ㅌㅂ` -> 통발, `ㅎㄱㄷㅇ` -> 흙구덩이), 실시간 하이라이팅 및 `Cmd+K` / `/` 단축키 지원
+* **7대 글로벌 다국어 Subdirectory SSG & 한국어 집중 색인**: `/` (`ko`), `/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw` 총 407종 정적 HTML + 한국어 5대 정적 카테고리 아카이브(`/category/*`) + 정적 페이지네이션(`/page/2..6`) 빌드 (AdSense 승인 전까지 외국어 6종 `noindex, follow` 및 한국어 63개 URL `sitemap.xml` 제출)
+* **5대 재난 안전 분과 (SSOT 강타입 `PROTOCOL_CATEGORIES`)**: `식수·식량 (FOOD)`, `체온·은신 (SHELTER)`, `도구·탈출 (TOOLS)`, `보수·물자 (MATERIALS)`, `응급·위생 (MEDICINE)`
+* **완제품 우선 활용 & 비상 대체 안내 (Ready-Made Alternative)**: 휴대용 가스버너·양초·정수 알약 등 완제품이 있을 때의 안전 활용법과 완제품이 없을 때 주변 도구·자연물로 대체하는 방법을 함께 제시
+* **정적 분할 피드 & 최신순 정렬**: 10개 단위 정적 페이지 분할(`/page/2..6`)과 5대 분과별 정적 아카이브(`/category/{slug}`) 제공
+* **Google Stitch `"Korean Safety Editorial System"` 디자인**: 웜 다크 슬레이트(`#111315`), 읽기 편한 산세리프 타이포그래피(`line-height: 1.8`), 본문 하단 인플로우 액션 바(`#article-action-bar`), Stitch 브랜드·카테고리 SVG 아이콘(`icons.ts`), 주제별 고유 WebP 카드 아이콘(`pr01~55-icon.webp`, 전편 53/53 100% 전환), 방안 A+ 넘버링 WebP 도면 + 7개국어 원형 HTML 범례(`data-svg-legend-*`)
+* **비번호 독립 문서 체계**: 사용자 화면 전반에서 `PR-XX` 일련번호 및 영문 HUD 스탬프 전면 배제
+* **AdSense 정책 준수**: `/about`, `/privacy`, `/terms`, `/contact`, `/404.html` 광고 스크립트 0건, 쿠팡 제휴 `AFFILIATE_ENABLED = false` 마스터 스위치 적용(자동 키워드 매칭 영구 삭제)
 
 ---
 
-## 🧱 5대 핵심 생존 공학 분과 및 발행 현황 (총 51편 배포 완료 · Option A+ 전환 51/51 · 100%)
+## 🧱 5대 재난 안전 분과 및 발행 현황 (총 53편 배포 완료 · Option A+ 전환 53/53 · 100%)
 
 | 카테고리 | 가이드 명칭 | 결과물 도면/이미지 | 세부 스텝 비주얼 | 다국어 지원 | 배포 상태 |
 |:---:|:---|:---:|:---:|:---:|:---:|
@@ -96,7 +96,8 @@ primitive-survival/
 │   ├── types/             # [Type Layer] TypeScript 엄격 규격 (단일 진실 공급원)
 │   ├── site.config.ts     # 사이트 메타데이터, PWA 경로, AdSense, Firebase 설정
 │   ├── i18n/              # [i18n Layer] 7대 언어 사전 및 무상태 판별 엔진
-│   ├── state/             # [State Layer] 페이징, 카테고리 필터, 검색 런타임, 테마, 댓글, 선언적 바인딩 스크립트
+│   ├── state/             # [State Layer] 외장 런타임 번들(`runtime-bundles.ts`) + 페이징, 카테고리, 검색, 테마, 댓글 상태 모듈
+│   │   ├── runtime-bundles.ts # protocol-runtime.js, feed-runtime.js, policy-runtime.js 외장 번들 생성기
 │   │   ├── search.state.ts # 인메모리 검색, 초성 탐색, 카테고리 필터 칩 및 키보드 단축키(Cmd+K, /, ESC, Tab, 방향키) 런타임
 │   │   ├── feed.state.ts   # 동적 피드 페이징 및 정렬 상태 관리
 │   │   ├── locale.state.ts # 7개국어 Subdirectory 경로 라우팅 & 언어 드롭다운 상태 관리 엔진
@@ -108,8 +109,9 @@ primitive-survival/
 │   │   └── firebase.state.ts # Firebase Realtime Database 조회수/확인 텔레메트리 스크립트
 │   ├── components/        # [Presentational Layer] 순수 UI 컴포넌트 (DOM 무의존)
 │   │   ├── feed/          # FeedHeader, QuickScenarioHub, ProtocolCard, Pagination
-│   │   ├── layout/        # Header, LanguageSwitcher, StickyActionBar, SearchModal, CrosslinkPopover, Footer
+│   │   ├── layout/        # GlobalNav, Header, LanguageSwitcher, StickyActionBar(in-flow), SearchModal, CrosslinkPopover, Footer
 │   │   └── protocol/      # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, KoreanAffiliateGear, RelatedProtocols, ReferenceSafetySection, CommentSection
+│   ├── content/           # category-meta.ts (5대 카테고리 정적 메타), protocol-faqs.ts (전편 FAQ)
 │   ├── services/          # [Service Layer]
 │   │   ├── search.service.ts # Fuse.js 퍼지 검색, 슬림 인덱스 구축, 택티컬 하이라이팅 및 스니펫
 │   │   ├── affiliate.service.ts # 한국어(`ko`) 전용 비상용품 자동 매칭, 제휴 URL/배너 검증 및 비한국어 격리 엔진
@@ -133,18 +135,19 @@ primitive-survival/
 │   │   ├── sanitize.util.ts # HTML XSS 이스케이프 및 문자열 정제 유틸
 │   │   ├── svg-renderer.ts # 고해상도 SVG-to-PNG 렌더링 유틸
 │   │   └── protocol-timestamp.ts # Git 커밋 및 콘텐츠 해시 기반 타임스탬프 동기화 유틸
-│   ├── render-policy.ts   # Google AdSense 4대 규정 페이지(About, Privacy, Terms, Contact) 정적 컴파일러
+│   ├── render-policy.ts   # Google AdSense 4대 규정 페이지(About, Privacy, Terms, Contact, 광고 스크립트 0건) 정적 컴파일러
+│   ├── render-not-found.ts # 커스텀 404.html 정적 컴파일러 (noindex, follow)
 │   ├── policy-content.ts  # 7개국어 4대 정책 페이지 본문 마크업 (국가별 공식 안내, DART 쿠키, 동의 관리, 면책)
 │   ├── render.ts          # 상세 교범 정규 웹 페이지 컴파일러
-│   ├── render-index.ts    # 5개 페이징 메인 피드 인덱스 컴파일러
+│   ├── render-index.ts    # 정적 분할 홈 피드(/page/2..6) 및 5대 카테고리 아카이브(/category/*) 컴파일러
 │   └── pipeline.ts        # 엔드투엔드 정적 사이트 컴파일 파이프라인
 ├── database.rules.json    # Firebase RTDB 보안 규칙 (조회수/좋아요, 댓글 2FA PIN 검증 & 1회용 토큰 소각, 스팸 차단)
 ├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, sync-coupang.ts, serve.ts
-├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, run_worker_first)
+├── wrangler.jsonc         # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, not_found_handling: 404-page, run_worker_first)
 ├── worker/                # [Edge Layer] Cloudflare Worker 진입점
-│   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /zh-TW 소문자 정규화, ?lang= → Subdirectory 301 통합, 보안/PWA/RSS 헤더
-├── public/                # [Build Artifacts] 406종 정적 HTML(7개국어 Subdirectory SSG 58×7), 7개국어 rss.xml, IndexNow 키, sw.js, _headers, _redirects, assets/{tailwind.min.css,fuse.basic.min.js,search-index.js,ui-strings.js}, manifest, sitemap
-└── tests/                 # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 291개 테스트 (전수 PASS)
+│   └── index.ts           # www→apex 301, PR-07/08 전 언어 301, /?cat=·/?page=·?lang= 정규화, 보안/PWA/RSS 헤더
+├── public/                # [Build Artifacts] 407종 정적 HTML + /category/*·/page/*, 7개국어 rss.xml, sw.js(80개 경로), assets/{tailwind.min.css,fuse.basic.min.js,search-index.js,ui-strings.js,protocol-runtime.js,feed-runtime.js,policy-runtime.js}, sitemap.xml(한국어 63 URL)
+└── tests/                 # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 285개 테스트 (전수 PASS)
 ```
 
 ---
@@ -173,7 +176,7 @@ node --experimental-strip-types src/pipeline.ts
 ```bash
 npm test
 ```
-*(22개 테스트 파일 / 16개 스위트 / 291개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 348페이지 한글 누수 0건 · PR-01~06·09~55 전편 53/53 Option A+ 도면/범례 · 상세 하단 연관 교범(`RelatedProtocols`) 검증, 5) PWA 오프라인 캐시(72개 스마트 프리캐시 · 자체 호스팅 Tailwind CSS · opaque/opaqueredirect 리디렉션 방어 · 언어별 오프라인 폴백 VM 검증), 6) 5개 페이징 & 피드(비한국어 정렬 라벨 보존 · 6대 위기 바로가기(`QuickScenarioHub`) · 53/53 주제 전용 아이콘 검증 · 오프라인 폴백 경로 격리), 8) 자동 생성 파이프라인, 9) SEO & AdSense · 키워드 우선 `<title>` · 7개국어 RSS 2.0(`rss.xml`) · IndexNow 키/제출 · 301 URL 다국어 hreflang 사이트맵 · Cloudflare Worker 프로토타입/정책/보안·RSS 헤더·301 규격, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 테크니컬 라이팅 & 유아어 배제 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 다국어 하위 경로 URL · 카테고리 필터 칩 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · SSOT 카테고리 강타입 검증 · 문맥 인라인 하이퍼링킹(`protocol-cross-linker`) · 미변환 마크다운 링크 0건 무결성 · 콘텐츠 보강 감수(`content-enrichment-auditor`) 엔진, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지 · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커·sharp WebP 폴백, 24) 한국어(`ko`) 전용 쿠팡 파트너스 비상용품 자동 매칭·공정위 2024.12 상단 고지·다이나믹 배너·Open API HMAC 서명 및 비한국어 6개 언어 완전 격리)*
+*(22개 테스트 파일 / 16개 스위트 / 285개 단위 테스트 전수 검증: 1) 원시 고증 방어, 2) 스키마 규격, 3) LLM 회복력, 4) HTML 무결성 · FOUC 차단 · Subdirectory SSG 비한국어 348페이지 한글 누수 0건 · PR-01~06·09~55 전편 53/53 Option A+ 도면/범례 · 상세 하단 연관 교범(`RelatedProtocols`) 검증, 5) PWA 오프라인 캐시(80개 스마트 프리캐시 · 자체 호스팅 Tailwind CSS · 외장 런타임 3종 · 언어별 오프라인 폴백 VM 검증), 6) 정적 분할 피드(`/page/2..6`, `/category/*`) · 6대 위기 바로가기(`QuickScenarioHub`) · 53/53 주제 전용 아이콘 검증, 8) 자동 생성 파이프라인, 9) SEO & AdSense · 한국어 63 URL `sitemap.xml` · 외국어 `noindex, follow` · `404.html` · Cloudflare Worker 정규화 검증, 10) 벡터 도면 기하학 감사 & 무한루프 차단, 12) 기계공학 축 & 유클리드 좌표 정밀 감사, 13) Git/콘텐츠 해시 기반 타임스탬프 동기화 엔진, 14) 쉬운 한국어 문체 감수 엔진, 15) 클라이언트 인메모리 검색 엔진 · 초성 탐색 무결성, 16) 5대 포스팅 품질 심사 · AI 조어/가짜 영문 학명/`Step N:`/`>` 0건 · 내부 링크 0~2개 제한 검증, 17) Firebase 텔레메트리 런타임 & 보안 규격, 18) 쇼츠 OSMU 패키지, 19) 7개국어 4대 정책 페이지(광고 코드 0건) · Consent Mode v2, 20) 7개국어 UI_STRINGS 커버리지, 21) 제미나이 최신 모델 & 이미지 생성 동적 자동 리졸버 무결성, 22) Firebase RTDB 2FA 댓글·1단 대댓글·무과금 1-클릭 번역·스팸 차단 및 보안 규칙 무결성, 23) gen:image CLI 입력 검증·보안 가드·원자적 쓰기·서킷 브레이커·sharp WebP 폴백, 24) 쿠팡 제휴 비활성화(`AFFILIATE_ENABLED = false`)·수동 매칭 전용·URL 보안 및 Open API 서명 검증)*
 
 ### 5. 타임스탬프 & 콘텐츠 해시 물리 동기화
 ```bash

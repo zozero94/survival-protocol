@@ -4,14 +4,12 @@ import { LOCALE_OG_CODE, getLocalizedPath, type SupportedLocale } from './i18n/l
 import { UI_STRINGS } from './i18n/ui-strings.ts';
 import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.ts';
 import {
-  renderBrandMarkHtml,
+  renderGlobalNav,
   renderSearchModal,
-  renderSearchTriggerButton,
-  renderLanguageDropdownHtml,
   renderFooter,
   type FooterActivePage,
+  type GlobalNavActive,
 } from './components/index.ts';
-import { getLangSwitcherUxScript, getPwaRuntimeScript, getSearchRuntimeScript } from './state/index.ts';
 import {
   buildAboutMainContent,
   buildPrivacyMainContent,
@@ -35,8 +33,8 @@ export interface PolicyPageOptions {
 
 /**
  * [Policy Page Compiler]
- * 4대 운영 안내 및 정책 페이지(About, Privacy, Terms, Contact) 정적 HTML 생성기
- * 다크 브루탈리즘 정책 페이지 공통 쉘 및 7개국어 Subdirectory SSG + PWA 오프라인 캐시 탑재
+ * Stitch Screen 4 (사이트 소개 / 개인정보처리방침 / 이용약관 / 문의)
+ * - Google AdSense 비콘텐츠 페이지 정책 준수: adsbygoogle.js 완전 제거!
  */
 export function renderPolicyShell(options: PolicyPageOptions): string {
   const locale: SupportedLocale = options.locale || 'ko';
@@ -46,13 +44,20 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   const homeHref = escapeHtml(getLocalizedPath('/', locale));
   const searchModalHtml = renderSearchModal(locale);
   const footerHtml = renderFooter(options.activePage, locale, options.basePath);
-  const pwaScript = getPwaRuntimeScript();
-  const searchScript = getSearchRuntimeScript();
-  const langSwitcherUxScript = getLangSwitcherUxScript();
-  const pageFullTitle = `${options.title} // ${shellText.siteName}`;
+  const pageFullTitle = `${options.title} | ${locale === 'ko' ? SITE_META.name : shellText.siteName}`;
   const canonicalUrl = `${SITE_META.siteUrl}${localizedPath}`;
   const ogImageUrl = `${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}`;
   const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
+  const navActive: GlobalNavActive =
+    options.activePage === 'about'
+      ? 'ABOUT'
+      : options.activePage === 'contact'
+      ? 'CONTACT'
+      : options.activePage === 'privacy'
+      ? 'PRIVACY'
+      : options.activePage === 'terms'
+      ? 'TERMS'
+      : 'NONE';
 
   return `<!DOCTYPE html>
 <html class="dark" lang="${escapeHtml(locale)}">
@@ -62,6 +67,7 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <title>${escapeHtml(pageFullTitle)}</title>
   <meta name="description" content="${escapeHtml(options.description)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
+  ${SeoService.renderRobotsMetaTag(locale)}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   ${SeoService.renderHreflangTags(options.basePath, SITE_META.siteUrl)}
   ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
@@ -70,9 +76,8 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
-  <!-- Open Graph & Social Cards -->
   <meta property="og:locale" content="${escapeHtml(ogLocale)}">
-  <meta property="og:site_name" content="${escapeHtml(shellText.siteName)}">
+  <meta property="og:site_name" content="${escapeHtml(locale === 'ko' ? SITE_META.name : shellText.siteName)}">
   <meta property="og:title" content="${escapeHtml(pageFullTitle)}">
   <meta property="og:description" content="${escapeHtml(options.description)}">
   <meta property="og:type" content="website">
@@ -85,28 +90,14 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
   <meta name="twitter:description" content="${escapeHtml(options.description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
 
-  <!-- Search Engine Verifications -->
   ${SeoService.renderVerificationMetaTags()}
 
-  <!-- Google AdSense Official Script -->
-  ${SeoService.renderAdsenseHeadScript()}
-
-  <!-- Styles & Fonts (Dark Brutalist) -->
   <link rel="stylesheet" href="${PWA_PATHS.tailwindCss}">
-  <script defer src="/assets/fuse.basic.min.js"></script>
-  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
   <link rel="stylesheet" href="${EXTERNAL_RUNTIME_ASSETS.materialSymbolsCss}" />
   <style>
-    * {
-      border-radius: 0px !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-    summary::-webkit-details-marker { display: none; }
-    #offline-banner { display: none; }
-    html[data-network="offline"] #offline-banner { display: block !important; }
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
       font-size: 16px;
@@ -114,88 +105,47 @@ export function renderPolicyShell(options: PolicyPageOptions): string {
       display: inline-block;
       vertical-align: middle;
     }
-    .bg-grid-tactical, .technical-grid {
-      background-size: 24px 24px;
-      background-image: 
-        linear-gradient(to right, rgba(68, 71, 72, 0.15) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(68, 71, 72, 0.15) 1px, transparent 1px);
-    }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, aside, header, footer, div, ul, ol, li, table, thead, tbody, tr, td, th, code, a, button { background: #ffffff !important; color: #111111 !important; border-color: #d4d4d4 !important; }
-      h1, h2, h3, h4, p, span, li, strong, code { color: #111111 !important; }
-      a { color: #000000 !important; text-decoration: underline !important; }
+      body, main, section, aside, div { background: #fff !important; color: #111 !important; border-color: #d4d4d4 !important; }
     }
   </style>
 </head>
-<body class="bg-[#050505] text-[#e5e2e1] font-body antialiased min-h-screen overflow-x-clip flex flex-col selection:bg-white selection:text-black">
-  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(ui.skipToContent)}</a>
-  <div id="offline-banner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider font-bold relative z-50">
+<body class="bg-[#111315] text-[#d1d5db] antialiased min-h-screen overflow-x-clip flex flex-col">
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-amber-400 focus:text-[#111315] focus:px-3 focus:py-2 focus:rounded-md focus:text-xs focus:font-semibold">${escapeHtml(ui.skipToContent)}</a>
+  <div id="offline-banner" class="no-print bg-amber-950/90 border-b border-amber-500/40 text-amber-200 text-center text-xs py-2 px-4 font-medium">
     ${escapeHtml(ui.offlineBanner)}
   </div>
-  <!-- 상단 오프라인 열람 안내 스트립 -->
-  <aside aria-label="${escapeHtml(shellText.topAriaLabel)}" class="no-print w-full bg-[#0e0e0e] border-b border-neutral-800 px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-neutral-400 font-mono text-[11px]">
-    <div class="flex items-center space-x-3">
-      <span class="text-emerald-400 font-bold flex items-center gap-1.5">
-        <span aria-hidden="true" class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-        ${escapeHtml(shellText.topBadge)}
-      </span>
-    </div>
-    <div class="flex items-center space-x-3 text-[10px] text-neutral-400">
-      <span>${escapeHtml(shellText.topFreeTag)}</span>
-      <span aria-hidden="true" class="text-neutral-600">|</span>
-      <a href="${homeHref}" class="text-white hover:underline font-bold">${escapeHtml(shellText.topBackAll)}</a>
-    </div>
-  </aside>
 
-  <!-- 글로벌 네비게이션 헤더 -->
-  <header class="no-print sticky top-0 z-40 bg-[#131313]/95 backdrop-blur border-b border-neutral-800 transition-colors">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 font-mono text-xs">
-      <div class="flex items-center space-x-2 min-w-0">
-        <a href="${homeHref}" class="font-bold text-white tracking-widest hover:text-white/80 transition-colors flex items-center gap-1.5 shrink-0">
-          ${renderBrandMarkHtml('w-4 h-4')}
-          <span class="lg:hidden">${escapeHtml(shellText.headerMobileBrand)}</span>
-          <span class="hidden lg:inline">${escapeHtml(shellText.headerDesktopBrand)}</span>
-        </a>
-        <span aria-hidden="true" class="text-neutral-600 font-normal">/</span>
-        <div class="flex items-center gap-1 text-neutral-400 text-[11px] truncate min-w-0">
-          <span class="hidden sm:inline text-neutral-400 shrink-0">${escapeHtml(options.categoryLabel)}</span>
-          <span aria-hidden="true" class="hidden sm:inline">&gt;</span>
-          <span class="text-white font-semibold truncate">${escapeHtml(options.shortTitle)}</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <a href="${homeHref}" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-neutral-800 bg-[#1a1a1a] hover:bg-neutral-800 text-neutral-300 hover:text-white font-mono text-xs">
-          ${escapeHtml(shellText.headerBackList)}
-        </a>
-        ${renderLanguageDropdownHtml(options.basePath, locale)}
-        ${renderSearchTriggerButton(locale)}
-      </div>
-    </div>
-  </header>
+  ${renderGlobalNav(navActive, locale, options.basePath)}
+
+  <nav aria-label="${locale === 'ko' ? '현재 위치' : 'Breadcrumb'}" class="no-print max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 pb-1">
+    <ol class="flex items-center gap-1.5 text-xs text-[#9ca3af]">
+      <li><a href="${homeHref}" class="hover:text-[#f3f4f6] transition-colors">${locale === 'ko' ? '홈' : 'Home'}</a></li>
+      <li aria-hidden="true" class="text-[#4b5563]">›</li>
+      <li>${escapeHtml(options.categoryLabel)}</li>
+      <li aria-hidden="true" class="text-[#4b5563]">›</li>
+      <li aria-current="page" class="text-[#d1d5db] font-medium">${escapeHtml(options.shortTitle)}</li>
+    </ol>
+  </nav>
 
   ${searchModalHtml}
 
-  <!-- 메인 본문 캔버스 -->
-  ${options.mainContent}
+  <div class="flex-1 w-full">
+    ${options.mainContent}
+  </div>
 
-  <!-- 통합 글로벌 푸터 -->
   ${footerHtml}
 
-  <script src="/assets/ui-strings.js"></script>
-  <script>
-    ${pwaScript}
-    ${searchScript}
-    ${langSwitcherUxScript}
-    ${options.pageScript || ''}
-  </script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
+  <script defer src="/assets/ui-strings.js"></script>
+  <script defer src="/assets/policy-runtime.js"></script>
+  ${options.pageScript ? `<script>${options.pageScript}</script>` : ''}
 </body>
 </html>`;
 }
 
-/**
- * 1. About Us (사이트 소개 및 이용 안내) 페이지 렌더러
- */
 export function renderAboutPage(locale: SupportedLocale = 'ko'): string {
   const meta = getPolicyPageMeta('about', locale);
   return renderPolicyShell({
@@ -210,9 +160,6 @@ export function renderAboutPage(locale: SupportedLocale = 'ko'): string {
   });
 }
 
-/**
- * 2. Privacy Policy (개인정보처리방침 및 광고 쿠키·로컬 저장소 안내) 페이지 렌더러
- */
 export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
   const meta = getPolicyPageMeta('privacy', locale);
   const shellText = getPolicyShellText(locale);
@@ -238,8 +185,9 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
     }
     function executeHardPurge() {
       try {
+        var preservedConsent = null;
         try {
-          var preservedConsent = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
+          preservedConsent = (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') ? localStorage.getItem('ps_analytics_consent') : null;
           localStorage.clear();
           if (preservedConsent === 'denied' && typeof localStorage.setItem === 'function') {
             localStorage.setItem('ps_analytics_consent', 'denied');
@@ -255,16 +203,16 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
             for (var i = 0; i < names.length; i++) caches.delete(names[i]);
           });
         }
-        if (typeof getEffectiveAnalyticsConsent === 'function') {
-          var effectiveAfterPurge = getEffectiveAnalyticsConsent();
-          if (typeof gtag === 'function' && effectiveAfterPurge === 'denied') {
-            gtag('consent', 'update', {
-              analytics_storage: 'denied',
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied'
-            });
-          }
+        var effectiveAfterPurge = typeof getEffectiveAnalyticsConsent === 'function'
+          ? getEffectiveAnalyticsConsent()
+          : (preservedConsent === 'denied' ? 'denied' : 'granted');
+        if (typeof gtag === 'function' && effectiveAfterPurge === 'denied') {
+          gtag('consent', 'update', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
         }
         if (typeof syncConsentStatusLabel === 'function') {
           syncConsentStatusLabel();
@@ -278,26 +226,18 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
             : ${escapeJsonForScript(shellText.purgeStatusAll)};
         }
         if (purgeBtn) {
-          purgeBtn.classList.remove('border-rose-600', 'text-rose-400');
-          purgeBtn.classList.add('border-emerald-500', 'text-emerald-400');
           var doneText = ${escapeJsonForScript(shellText.purgeBtnDone)};
-          var labelEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('[data-purge-label]') : null;
-          var iconEl = (typeof purgeBtn.querySelector === 'function') ? purgeBtn.querySelector('.material-symbols-outlined') : null;
-          if (labelEl) {
-            labelEl.textContent = doneText;
-            if (iconEl) iconEl.textContent = 'done_all';
-          } else {
-            purgeBtn.textContent = doneText;
-          }
+          var labelEl = purgeBtn.querySelector('[data-purge-label]');
+          if (labelEl) labelEl.textContent = doneText;
+          else purgeBtn.textContent = doneText;
+          var iconEl = purgeBtn.querySelector('.material-symbols-outlined');
+          if (iconEl) iconEl.textContent = 'done_all';
         }
-      } catch (e) {
-        console.error('Purge error:', e);
-      }
+      } catch (e) {}
     }
     function toggleAnalyticsConsent() {
       try {
-        var curEffective = getEffectiveAnalyticsConsent();
-        var next = curEffective === 'denied' ? 'granted' : 'denied';
+        var next = getEffectiveAnalyticsConsent() === 'denied' ? 'granted' : 'denied';
         localStorage.setItem('ps_analytics_consent', next);
         if (typeof gtag === 'function') {
           gtag('consent', 'update', {
@@ -333,9 +273,6 @@ export function renderPrivacyPage(locale: SupportedLocale = 'ko'): string {
   });
 }
 
-/**
- * 3. Terms of Service (이용약관 및 안전 면책고지) 페이지 렌더러
- */
 export function renderTermsPage(locale: SupportedLocale = 'ko'): string {
   const meta = getPolicyPageMeta('terms', locale);
   return renderPolicyShell({
@@ -350,9 +287,6 @@ export function renderTermsPage(locale: SupportedLocale = 'ko'): string {
   });
 }
 
-/**
- * 4. Contact (문의 및 오류·안전 제보) 페이지 렌더러
- */
 export function renderContactPage(locale: SupportedLocale = 'ko'): string {
   const meta = getPolicyPageMeta('contact', locale);
   return renderPolicyShell({

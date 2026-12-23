@@ -1,5 +1,6 @@
-import { isProtocolCategory, type Protocol } from '../../types/protocol.types.ts';
+import { isProtocolCategory, CATEGORY_SLUG_MAP, type Protocol } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
+import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml } from '../../utils/sanitize.util.ts';
 import { highlightTechnicalTerms } from './StepCard.ts';
@@ -9,101 +10,93 @@ function formatDate(iso?: string): string {
   const d = new Date(iso);
   if (isNaN(d.getTime())) return '';
   const kst = new Date(d.getTime() + 9 * 3600 * 1000);
-  const y = kst.getUTCFullYear();
-  const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(kst.getUTCDate()).padStart(2, '0');
-  return `${y}.${m}.${day}`;
+  return `${kst.getUTCFullYear()}.${String(kst.getUTCMonth() + 1).padStart(2, '0')}.${String(kst.getUTCDate()).padStart(2, '0')}`;
 }
 
-function formatDateTime(iso?: string): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  const kst = new Date(d.getTime() + 9 * 3600 * 1000);
-  const y = kst.getUTCFullYear();
-  const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(kst.getUTCDate()).padStart(2, '0');
-  const hh = String(kst.getUTCHours()).padStart(2, '0');
-  const mm = String(kst.getUTCMinutes()).padStart(2, '0');
-  return `${y}.${m}.${day} ${hh}:${mm}`;
+export function cleanThreatBadgeText(raw: string | undefined, locale: SupportedLocale): string {
+  if (!raw) return '';
+  let text = String(raw).trim().replace(/^\[|\]$/g, '').trim();
+  if (locale === 'ko') {
+    text = text
+      .replace(/\s*공학$/g, '')
+      .replace(/무전력\s+/g, '')
+      .replace(/·/g, ' · ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  return text;
 }
 
 /**
  * [Presentational Component]
- * 생존 프로토콜 상단 히어로 섹션 (Stitch Utilitarian Brutalist Spec Card)
- * 선언적 data-i18n 및 data-proto 속성 100% 탑재 + 등록/최종 수정 일시 배지
+ * 에디토리얼 상세 페이지 히어로 영역 (Stitch Screen 2)
  */
 export function renderHeroSection(protocol: Protocol, locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const safeCategory = isProtocolCategory(protocol.category) ? protocol.category : 'FOOD';
+  const catSlug = CATEGORY_SLUG_MAP[safeCategory];
+  const catHref = escapeHtml(getLocalizedPath(`/category/${catSlug}`, locale));
   const catLabel = (ui as unknown as Record<string, string>)['cat_' + safeCategory] || safeCategory;
   const dateStr = formatDate(protocol.createdAt);
-  const dateHtml = `<span class="${dateStr ? '' : 'hidden '}border border-[#333] text-[#a3a3a3] px-1.5 py-0.5 text-[11px] font-mono"><span data-i18n="createdPrefix">${escapeHtml(ui.createdPrefix)}</span>: <span id="proto-date" data-proto="createdAt">${dateStr || ''}</span></span>`;
+  const updatedStr = formatDate(protocol.updatedAt);
 
-  const updatedDateStr = formatDateTime(protocol.updatedAt);
-  const updatedHtml = `<div id="proto-updated-container" class="${updatedDateStr ? 'flex' : 'hidden'} items-center gap-1.5 bg-[#141414] text-[#a3a3a3] border border-[#333] px-2 py-0.5 text-xs font-mono tracking-wider rounded-none">
-      <svg aria-hidden="true" class="w-3 h-3 text-[#a3a3a3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <span><span data-i18n="updatedPrefix">${escapeHtml(ui.updatedPrefix)}</span>: <span id="proto-updated" data-proto="updatedAt">${updatedDateStr || ''}</span></span>
-    </div>`;
+  const urgencyBadge =
+    protocol.threatLevel === 'CRITICAL'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/15 border border-red-500/30 text-red-300">${escapeHtml(ui.threat_CRITICAL)}</span>`
+      : protocol.threatLevel === 'HIGH'
+      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300">${escapeHtml(ui.threat_HIGH)}</span>`
+      : `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#13161a] border border-[#262b33] text-[#d1d5db]">${escapeHtml(ui.threat_MODERATE)}</span>`;
+
+  const cleanedThreatText = cleanThreatBadgeText(protocol.threatLevelText, locale);
+  const summaryParagraphs = String(protocol.summary || '')
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p class="text-[15.5px] sm:text-[16.5px] text-[#d1d5db] leading-[1.82]">${highlightTechnicalTerms(p, locale)}</p>`)
+    .join('\n    ');
 
   return `
-<section class="border border-[#333] bg-[#1c1b1b] p-5 sm:p-7 relative overflow-hidden mb-6">
-  <!-- Decorative Technical Corner Markers -->
-  <div class="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-white"></div>
-  <div class="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-white"></div>
-  <div class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-white"></div>
-  <div class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-white"></div>
-
-  <!-- Hero Header Badges (Stitch Utilitarian Layout: Threat/Category/Created Date on Left, Last Modified on Right) -->
-  <div class="flex items-center justify-between mb-3.5 font-mono text-xs flex-wrap gap-2">
-    <div class="flex items-center gap-2 flex-wrap">
-      <span id="proto-threat-badge" data-proto="threatLevelText" class="bg-white text-black font-bold px-1.5 py-0.5 tracking-tight uppercase">
-        ${escapeHtml(protocol.threatLevelText)}
-      </span>
-      <span class="border border-[#444] text-[#ccc] px-1.5 py-0.5 text-[11px] uppercase">
-        <span id="proto-hero-category" data-proto="category" data-i18n="cat_${safeCategory}">${escapeHtml(catLabel)}</span>
-      </span>
-      ${dateHtml}
-      <span class="border border-[#333] text-[#a3a3a3] px-1.5 py-0.5 text-[11px] font-mono flex items-center gap-1 rounded-none">
-        <svg aria-hidden="true" class="w-3 h-3 text-[#a3a3a3] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-        <span data-i18n="viewsPrefix">${escapeHtml(ui.viewsPrefix)}</span>: <span id="proto-views-count" class="text-white font-bold tabular-nums min-w-[20px] inline-block text-right">-</span>
-      </span>
+<section class="rounded-xl border border-[#262b33] bg-[#181b20] p-6 sm:p-8 mb-6 space-y-5">
+  <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+    <div class="flex items-center flex-wrap gap-2">
+      ${urgencyBadge}
+      <a href="${catHref}" id="proto-hero-category" data-proto="category" data-i18n="cat_${safeCategory}" class="px-2.5 py-0.5 rounded-full bg-[#13161a] border border-[#262b33] text-[#d1d5db] hover:text-amber-300 hover:border-amber-500/40 transition-colors font-medium">${escapeHtml(catLabel)}</a>
+      ${cleanedThreatText ? `<span id="proto-threat-badge" data-proto="threatLevelText" class="text-[#9ca3af] text-xs">${escapeHtml(cleanedThreatText)}</span>` : ''}
     </div>
-    ${updatedHtml}
+    <div class="flex items-center gap-2 text-xs text-[#9ca3af]">
+      ${dateStr ? `<span><span data-i18n="createdPrefix">${escapeHtml(ui.createdPrefix)}</span> <span id="proto-date" data-proto="createdAt">${dateStr}</span></span>` : ''}
+      ${updatedStr && updatedStr !== dateStr ? `<span aria-hidden="true" class="text-[#4b5563]">·</span><span id="proto-updated-container"><span data-i18n="updatedPrefix">${escapeHtml(ui.updatedPrefix)}</span> <span id="proto-updated" data-proto="updatedAt">${updatedStr}</span></span>` : ''}
+      <span aria-hidden="true" class="text-[#4b5563]">·</span>
+      <span><span data-i18n="viewsPrefix">${escapeHtml(ui.viewsPrefix)}</span> <span id="proto-views-count" class="text-[#f3f4f6] font-medium tabular-nums">-</span></span>
+    </div>
   </div>
 
-  <!-- Large Bold Title -->
-  <h1 id="proto-main-title" data-proto="title" class="font-title text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-3.5 uppercase">
+  <h1 id="proto-main-title" data-proto="title" class="text-2xl sm:text-3xl font-bold text-[#f3f4f6] tracking-tight leading-[1.35]">
     ${escapeHtml(protocol.title)}
   </h1>
 
-  <!-- Clean Summary Paragraph with Left Accent Border -->
-  <div class="border-l-2 border-white pl-3.5 py-1 text-xs sm:text-sm text-[#d1d1d1] leading-relaxed mb-4 bg-[#141414]/60">
-    <p id="proto-summary" data-proto="summary">
-      ${highlightTechnicalTerms(protocol.summary, locale)}
-    </p>
+  <div id="proto-summary" data-proto="summary" class="border-l-2 border-amber-400/80 pl-4 py-1 space-y-3">
+    ${summaryParagraphs}
   </div>
 
-  <!-- Minimal 4-column Spec Strip -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-3 border-t border-[#2e2e2e] font-mono text-center text-xs">
-    <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="timeRequired" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">${escapeHtml(ui.timeRequired)}</span>
-      <span id="proto-time" data-proto="timeRequired" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.timeRequired)}</span>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-[#262b33]">
+    <div class="rounded-lg bg-[#13161a] border border-[#222730] p-3">
+      <span data-i18n="timeRequired" class="block text-[11px] text-[#9ca3af] mb-1">${escapeHtml(ui.timeRequired)}</span>
+      <span id="proto-time" data-proto="timeRequired" class="text-[#f3f4f6] font-semibold text-xs sm:text-[13px] leading-snug block">${escapeHtml(protocol.timeRequired)}</span>
     </div>
-    <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="successRate" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">${escapeHtml(ui.successRate)}</span>
-      <span id="proto-success" data-proto="successRate" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.successRate)}</span>
+    <div class="rounded-lg bg-[#13161a] border border-[#222730] p-3">
+      <span data-i18n="difficulty" class="block text-[11px] text-[#9ca3af] mb-1">${escapeHtml(ui.difficulty)}</span>
+      <span id="proto-difficulty" data-proto="difficulty" class="text-[#f3f4f6] font-semibold text-xs sm:text-[13px] leading-snug block">${escapeHtml(protocol.difficulty)}</span>
     </div>
-    <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="difficulty" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">${escapeHtml(ui.difficulty)}</span>
-      <span id="proto-difficulty" data-proto="difficulty" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.difficulty)}</span>
+    <div class="rounded-lg bg-[#13161a] border border-[#222730] p-3">
+      <span data-i18n="outputPerHour" class="block text-[11px] text-[#9ca3af] mb-1">${escapeHtml(ui.outputPerHour)}</span>
+      <span id="proto-output" data-proto="outputPerHour" class="text-[#f3f4f6] font-semibold text-xs sm:text-[13px] leading-snug block">${escapeHtml(protocol.outputPerHour || '-')}</span>
     </div>
-    <div class="bg-[#141414] p-2 border border-[#2a2a2a]">
-      <span data-i18n="outputPerHour" class="block text-[10px] text-[#a3a3a3] uppercase tracking-tighter">${escapeHtml(ui.outputPerHour)}</span>
-      <span id="proto-output" data-proto="outputPerHour" class="text-white font-bold text-xs sm:text-sm">${escapeHtml(protocol.outputPerHour || '1.5L / h')}</span>
+    <div class="rounded-lg bg-[#13161a] border border-[#222730] p-3">
+      <span data-i18n="successRate" class="block text-[11px] text-[#9ca3af] mb-1">${escapeHtml(ui.successRate)}</span>
+      <span id="proto-success" data-proto="successRate" class="text-[#f3f4f6] font-semibold text-xs sm:text-[13px] leading-snug block">${escapeHtml(protocol.successRate)}</span>
     </div>
   </div>
 </section>
   `.trim();
 }
-

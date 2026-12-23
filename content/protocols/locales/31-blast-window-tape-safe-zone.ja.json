@@ -57,11 +57,8 @@
         "fieldSpecs": [
           {
             "name": "格子補強防爆テーピング窓",
-            "scientificName": "Blast Mitigation Grid Taped Window",
             "categoryTag": "戦時屋内防護",
             "imageFileName": "id-blast-taped-window.jpg",
-            "hudCode": "BLAST-TAPE-01",
-            "hudStatus": "GRID REINFORCED",
             "traits": [
               {
                 "label": "施工間隔",
@@ -82,7 +79,7 @@
       },
       "imageFileName": "pr31-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // 窓全面指3本幅格子テーピングおよび窓枠サッシ固定",
+        "窓全面指3本幅格子テーピングおよび窓枠サッシ固定",
         "乾いた布でガラス面を清掃後サッシ枠シリコン境界から密着テーピング",
         "縦横5cm（指3本幅）間隔の密な碁盤目格子状に交差貼り付け",
         "単なるX字貼り禁止: ガラス中央が巨大な刃物塊となり落下し危険",
@@ -109,11 +106,8 @@
         "fieldSpecs": [
           {
             "name": "水分吸着新聞紙防護膜",
-            "scientificName": "Wet Pulp Surface Tension Glass Seal",
             "categoryTag": "破片飛散防止",
             "imageFileName": "id-wet-newspaper-glass-seal.jpg",
-            "hudCode": "PULP-SEAL-02",
-            "hudStatus": "MOISTURE ADHESION",
             "traits": [
               {
                 "label": "使用材料",
@@ -134,7 +128,7 @@
       },
       "imageFileName": "pr31-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // 霧吹き散水後の湿潤新聞紙・ビニール3層表面圧着",
+        "霧吹き散水後の湿潤新聞紙・ビニール3層表面圧着",
         "ガラス全面に水を散布し新聞紙や厚手ビニールを気泡なく密着",
         "水の表面張力で紙とガラスが吸着し破片の飛び散りを防ぐ皮膜形成",
         "乾燥防止: 2〜3時間おきに霧吹きで水分補給し密着力を維持",
@@ -161,11 +155,8 @@
         "fieldSpecs": [
           {
             "name": "密閉遮光布第2次防護カーテン",
-            "scientificName": "Hermetically Sealed Shrapnel Catchment Curtain",
             "categoryTag": "第2次破片捕集",
             "imageFileName": "id-blast-curtain-containment.jpg",
-            "hudCode": "CURTAIN-WALL-03",
-            "hudStatus": "4-EDGE SEALED",
             "traits": [
               {
                 "label": "密閉仕様",
@@ -186,7 +177,7 @@
       },
       "imageFileName": "pr31-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 厚手遮光カーテン・毛布の窓枠4面強力テープ密閉結束",
+        "厚手遮光カーテン・毛布の窓枠4面強力テープ密閉結束",
         "窓枠より20cm大きい厚手カーテンまたは冬用毛布を前面に展張",
         "上部レール・左右壁面・床下端をガムテープで隙間なく密閉固定",
         "単なるカーテン閉め禁止: 爆風で裾がめくれガラス破片が飛散",
@@ -213,11 +204,8 @@
         "fieldSpecs": [
           {
             "name": "耐力壁マットレス三角避難所",
-            "scientificName": "Load-Bearing Wall Triangle of Life Shelter",
             "categoryTag": "戦時屋内退避所",
             "imageFileName": "id-interior-safe-zone-triangle.jpg",
-            "hudCode": "SAFE-ZONE-04",
-            "hudStatus": "TRIANGLE ARMORED",
             "traits": [
               {
                 "label": "位置選定",
@@ -238,7 +226,7 @@
       },
       "imageFileName": "pr31-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 窓から3m離れた耐力壁コーナー三角安全地帯の構築",
+        "窓から3m離れた耐力壁コーナー三角安全地帯の構築",
         "窓の破片飛来直線から完全に外れた屋内中心のコンクリート耐力壁へ退避",
         "頑丈な机の横にマットレスを45度で立てかけ生命の三角形を形成",
         "頭を抱え首と耳を守り口を少し開けて爆風気圧から体を守る防護姿勢",
@@ -286,11 +274,11 @@
     ],
     "imageFileName": "pr31-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-31 OUTCOME // 戦時空爆・衝撃波窓3重防護および屋内耐力壁三角安全地帯（セーフゾーン）",
-      "STAGE 01: 窓全面格子テーピング — 指3本幅間隔の格子で衝撃波を分散",
-      "STAGE 02: 湿潤新聞紙・ビニール表面圧着 — 表面張力で微小ガラス粉塵を吸着結束",
-      "STAGE 03: 遮光カーテン4面テープ密閉 — 厚手カーテン4面密閉で破片を捕集",
-      "STAGE 04: 耐力壁三角安全地帯構築 — 外壁から3m離れた耐力壁マットレス避難",
+      "戦時空爆・衝撃波窓3重防護および屋内耐力壁三角安全地帯（セーフゾーン）",
+      "手順1 · 窓全面格子テーピング — 指3本幅間隔の格子で衝撃波を分散",
+      "手順2 · 湿潤新聞紙・ビニール表面圧着 — 表面張力で微小ガラス粉塵を吸着結束",
+      "手順3 · 遮光カーテン4面テープ密閉 — 厚手カーテン4面密閉で破片を捕集",
+      "手順4 · 耐力壁三角安全地帯構築 — 外壁から3m離れた耐力壁マットレス避難",
       "[防護原理] 3重遮断幕で破片を95%結束し耐力壁三角地帯で衝撃波を回避"
     ]
   },
@@ -299,6 +287,6 @@
     "body": "爆弾が落ちると、衝撃波で窓ガラスが時速数百キロの凶器に変わります。単純なX字貼りでは大きな刃物となって飛び散ります！ 第1に、指3本幅の細かな碁盤目格子でテープを貼り振動を分散させてください。第2に、水を吹き付けて濡れた新聞紙を貼り、微細なガラス粉塵を吸着させます。第3に、厚手の遮光カーテンをかけ四方をテープで密閉してください。最後に、窓から3メートル離れた耐力壁の机の横にマットレスを立てかけ、生命の三角形へ退避してください！"
   },
   "createdAt": "2026-11-13T00:05:48.223Z",
-  "contentHash": "0eb47c1d2d68df78",
-  "updatedAt": "2026-12-14T00:55:51.926Z"
+  "contentHash": "da4017258076a28a",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

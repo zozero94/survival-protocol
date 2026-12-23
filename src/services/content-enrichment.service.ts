@@ -18,7 +18,7 @@ export interface InlineLinkValidationIssue {
   location: string;
   rawLink: string;
   targetUrl: string;
-  reason: 'BROKEN_TARGET' | 'SELF_LINK' | 'EMPTY_LABEL';
+  reason: 'BROKEN_TARGET' | 'SELF_LINK' | 'EMPTY_LABEL' | 'TOO_MANY_LINKS';
   message: string;
 }
 
@@ -332,6 +332,17 @@ export class CrossLinkerService {
       }
     }
 
+    // 글당 내부 인라인 링크는 실제 연속 동작에 꼭 필요한 최대 2개까지만 허용
+    if (existingLinks.length > 2) {
+      validationIssues.push({
+        location: 'protocol',
+        rawLink: `${existingLinks.length} links`,
+        targetUrl: existingLinks.map((l) => l.url).join(', '),
+        reason: 'TOO_MANY_LINKS',
+        message: `${protocol.protocolId}: 인라인 내부 링크가 ${existingLinks.length}개로 과도합니다. 꼭 필요한 연속 절차 0~2개 이하로 줄이세요.`,
+      });
+    }
+
     return {
       protocolId: protocol.protocolId,
       existingLinksCount: existingLinks.length,
@@ -410,7 +421,7 @@ export class ContentEnrichmentService {
       }
 
       // 행동의 이유(목적/원리 연결어)가 전혀 없으면 보강 제안
-      const hasReasonContext = /(위해|도록|막기|방지|야만|하면|되어|원리|덕분에|효과|이유|역할|유지|차단|보호|걸러|사멸|제거|분산|저하|흡수)/.test(
+      const hasReasonContext = /(위해|도록|막기|막아|막으|방지|예방|야만|하면|되어|원리|덕분에|효과|이유|역할|유지|차단|보호|걸러|사멸|제거|분산|저하|흡수|그래서|때문|므로|늦추|줄이|지키|피하|덜어)/.test(
         `${step.description} ${step.actionNote} ${step.deepDive?.text || ''}`
       );
       if (!hasReasonContext) {

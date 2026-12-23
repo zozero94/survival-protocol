@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Step 1: Baja el brillo al mínimo y activa el modo ultraahorro",
+      "title": "Baja el brillo al mínimo y activa el modo ultraahorro",
       "description": "1. **Reduce el brillo hasta que apenas se lea y acorta el tiempo de apagado**: La pantalla consume la mayor parte de la energía; en la oscuridad **desliza el control al extremo izquierdo**.\n2. **Activa el modo de ultraahorro y cierra todas las apps en segundo plano**: Mapas, redes, noticias y vídeo siguen gastando sin parar, así que **ciérralas y deja solo llamadas y SMS**.\n3. **Apaga vibración, Bluetooth, Wi-Fi, GPS y sincronización automática**: Buscar redes muertas y mover el motor de vibración desperdicia carga; **desactiva toda conexión innecesaria y el giro automático**.",
-      "actionNote": "> ¿No queda demasiado oscuro al mínimo? En un cuarto sin luz el ojo se adapta rápido y **el brillo más bajo** se lee bien. A la mitad de brillo el consumo se multiplica varias veces; bájalo del todo y deja el bloqueo automático en 15–30 segundos.",
+      "actionNote": "¿No queda demasiado oscuro al mínimo? En un cuarto sin luz el ojo se adapta rápido y **el brillo más bajo** se lee bien. A la mitad de brillo el consumo se multiplica varias veces; bájalo del todo y deja el bloqueo automático en 15–30 segundos.",
       "svgFileName": "pr53-step-01.svg",
       "svgLabels": [
         "FIG. 01 // Brillo mín. + Ahorro",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Móvil negro con el brillo al mínimo en un piso a oscuras por apagón",
-            "scientificName": "Dimmed Matte-Black Smartphone Held In Dark Power-Outage Apartment With Brightness Slider Lowest",
             "categoryTag": "Ahorro inicial / Pantalla y redes",
             "imageFileName": "id-phone-battery-dim-powersave-mode.jpg",
-            "hudCode": "FIG. TOOLS-53A // MACRO OPTIC",
-            "hudStatus": "LOWEST BRIGHTNESS · POWER SAVE ON",
             "traits": [
               {
                 "label": "Pantalla/Mín",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr53-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Brillo mínimo · Pantalla ultraahorro · Wi-Fi, GPS y vibración apagados",
+        "Brillo mínimo · Pantalla ultraahorro · Wi-Fi, GPS y vibración apagados",
         "En un cuarto oscuro desliza el brillo al extremo izquierdo mínimo y acorta el tiempo de apagado automático",
         "Activa el modo ultraahorro y cierra todas las apps de mapas, redes y vídeo abiertas en segundo plano",
         "Lupa: desactiva Wi-Fi, GPS y vibración para evitar búsquedas inútiles de señal y gasto del motor",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Step 2: Activa el modo avión y revisa mensajes solo a horas fijas",
+      "title": "Activa el modo avión y revisa mensajes solo a horas fijas",
       "description": "1. **Pon el modo avión cuando la señal caiga o se corte la antena**: Si la torre falla, el móvil emite a máxima potencia y se calienta gastando rápido; **mantén el modo avión en espera**.\n2. **Quita el modo avión solo 1–2 minutos cada 2–3 horas para leer avisos**: En vez de seguir conectado, **revisa en pausas fijas mirando tu reloj o la luz del día** para recibir alertas y noticias familiares.\n3. **Envía SMS cortos en lugar de llamadas largas**: La voz consume mucha energía y satura la red; **escribe solo ubicación, si estás a salvo y cuánta carga queda**.",
-      "actionNote": "> ¿No me perderé alertas si uso modo avión? Dejarlo conectado sin buena señal agota el móvil en horas y te deja incomunicado en una urgencia real. Usa radio aparte si tienes y desactiva el modo avión **1–2 minutos cada 2–3 horas** para recibir mensajes.",
+      "actionNote": "¿No me perderé alertas si uso modo avión? Dejarlo conectado sin buena señal agota el móvil en horas y te deja incomunicado en una urgencia real. Usa radio aparte si tienes y desactiva el modo avión **1–2 minutos cada 2–3 horas** para recibir mensajes.",
       "svgFileName": "pr53-step-02.svg",
       "svgLabels": [
         "FIG. 02 // Modo avión + Pausa",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Móvil en modo avión junto a reloj analógico frente a ciudad a oscuras",
-            "scientificName": "Smartphone Showing Airplane Icon Beside Analog Wristwatch On Dark Table Overlooking Blackout City",
             "categoryTag": "Modo avión / Revisión SMS",
             "imageFileName": "id-phone-battery-airplane-scheduled-check.jpg",
-            "hudCode": "FIG. TOOLS-53B // MACRO OPTIC",
-            "hudStatus": "AIRPLANE MODE · SMS CHECK ONLY",
             "traits": [
               {
                 "label": "Corte/Antena",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr53-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Modo avión · Ventana breve de revisión · SMS corto frente a voz",
+        "Modo avión · Ventana breve de revisión · SMS corto frente a voz",
         "Si la antena falla y el equipo se calienta, activa modo avión para frenar el rastreo a máxima potencia",
         "Desactiva modo avión solo 1–2 minutos cada 2–3 horas para descargar alertas y mensajes familiares",
         "Lupa: prioriza SMS cortos con tu ubicación y estado antes que llamadas largas que agotan la carga",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Step 3: Anota contactos en papel y protege el móvil del frío con tu cuerpo",
+      "title": "Anota contactos en papel y protege el móvil del frío con tu cuerpo",
       "description": "1. **Copia en papel teléfonos familiares, refugio y datos médicos**: Hacerlo mientras queda carga te permite pedir ayuda **incluso si la pantalla se apaga**, usando otro teléfono.\n2. **Envuelve el equipo en paño seco y guárdalo en el bolsillo interior del abrigo**: El frío apaga el móvil antes de tiempo; **aléjalo de ventanas y suelos helados** cerca del calor suave del pecho.\n3. **Evita manos mojadas, agua, estufas y bolsas térmicas pegadas**: El calor directo puede hinchar o dañar el interior y **la humedad de condensación** arruina el conector; conserva solo sequedad y calor corporal.",
-      "actionNote": "> ¿Puedo pegarlo a una estufa o bolsa caliente para templarlo rápido? ¡Nunca! El calor excesivo daña componentes y provoca riesgo de incendio o hinchazón. Envuélvelo en **un paño de algodón seco** dentro del bolsillo interior del abrigo con solo tu calor natural.",
+      "actionNote": "¿Puedo pegarlo a una estufa o bolsa caliente para templarlo rápido? ¡Nunca! El calor excesivo daña componentes y provoca riesgo de incendio o hinchazón. Envuélvelo en **un paño de algodón seco** dentro del bolsillo interior del abrigo con solo tu calor natural.",
       "svgFileName": "pr53-step-03.svg",
       "svgLabels": [
         "FIG. 03 // Papel + Calor cuerpo",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Persona guardando móvil envuelto en paño seco en bolsillo del abrigo junto a libreta",
-            "scientificName": "Adult Sliding Dry Cloth-Wrapped Smartphone Into Inner Winter Coat Pocket Beside Blurred Paper Notepad",
             "categoryTag": "Respaldo papel / Abrigo térmico",
             "imageFileName": "id-phone-battery-write-contacts-thermal-keep.jpg",
-            "hudCode": "FIG. TOOLS-53C // MACRO OPTIC",
-            "hudStatus": "PAPER BACKUP · INNER POCKET WARMTH",
             "traits": [
               {
                 "label": "Nota/Papel",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr53-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Contactos en papel · Calor en bolsillo interior · Sin humedad ni calor directo",
+        "Contactos en papel · Calor en bolsillo interior · Sin humedad ni calor directo",
         "Anota teléfonos familiares, dirección de refugio y medicación en papel mientras aún quede pantalla",
         "Aléjalo de la ventana fría y guarda el móvil envuelto en paño seco dentro del bolsillo interior",
         "Lupa: mantén lejos gotas de agua, manos húmedas, estufas eléctricas y contacto directo con calor fuerte",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Step 4: Apaga el equipo al quedar una barra y usa linterna y carga seguras",
+      "title": "Apaga el equipo al quedar una barra y usa linterna y carga seguras",
       "description": "1. **Apaga completamente el móvil cuando quede una sola barra**: Quitar el consumo en espera guarda **esa última reserva solo para llamar a emergencias (112/911)** si tu vida corre peligro.\n2. **Usa una linterna LED aparte o luz del día en vez del flash**: Mantener la linterna del teléfono vacía la carga en minutos; limítala a **menos de 10 segundos** para mirar obstáculos.\n3. **Comprueba riesgo de monóxido y humedad antes de cargar en coche**: Encender el motor en un garaje cerrado o sótano causa **intoxicación mortal sin olor**; carga solo al aire libre y **nunca enchufes cables mojados ni tomas dañadas**.",
-      "actionNote": "> ¿No gasta más apagar y volver a encender? Si vas a esperar media jornada, dormir o queda **una última barra**, **apagarlo por completo rinde mucho más** que dejarlo en espera. Usa modo avión solo si mirarás en minutos. Nunca arranques un coche en un garaje cerrado para cargar.",
+      "actionNote": "¿No gasta más apagar y volver a encender? Si vas a esperar media jornada, dormir o queda **una última barra**, **apagarlo por completo rinde mucho más** que dejarlo en espera. Usa modo avión solo si mirarás en minutos. Nunca arranques un coche en un garaje cerrado para cargar.",
       "svgFileName": "pr53-step-04.svg",
       "svgLabels": [
         "FIG. 04 // Apagar + Carga segura",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Móvil apagado junto a linterna LED encendida y cable seco lejos del agua",
-            "scientificName": "Powered-Off Smartphone Next To Active Standalone LED Flashlight And Dry Cable Away From Water Bottle",
             "categoryTag": "Reserva final / Carga segura",
             "imageFileName": "id-phone-battery-emergency-119-last-reserve.jpg",
-            "hudCode": "FIG. TOOLS-53D // MACRO OPTIC",
-            "hudStatus": "POWER OFF RESERVE · SAFE CHARGING",
             "traits": [
               {
                 "label": "Reserva/Off",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr53-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Apagado con una barra · Linterna aparte · Sin garaje cerrado ni cable mojado",
+        "Apagado con una barra · Linterna aparte · Sin garaje cerrado ni cable mojado",
         "Al quedar una sola barra, apaga por completo el móvil para reservar la última llamada de auxilio",
         "Emplea una linterna LED independiente o luz natural en lugar del flash del teléfono",
         "Lupa: prohibido cargar con coche encendido en garaje cerrado (gas tóxico) o con cables húmedos",
@@ -243,7 +231,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Dejar brillo o señal activos, calor directo, coche en garaje cerrado y cables mojados",
+    "title": "Dejar brillo o señal activos, calor directo, coche en garaje cerrado y cables mojados",
     "description": "Ver noticias, mapas o dejar la linterna encendida agota el móvil en horas y corta la llamada a emergencias. Pegarlo a estufas o calor fuerte daña e hincha el equipo, y cargar con el motor en marcha dentro de un garaje o sótano cerrado produce monóxido de carbono letal sin olor. Si hay inundación o daños eléctricos, no conectes cables húmedos y sigue [escapar de cables caídos en agua](/protocol-52) y [evacuación por gas y fallos eléctricos tras un terremoto](/protocol-47).",
     "consequence": "Incomunicación ante emergencias, daño o incendio por sobrecalentamiento, muerte por monóxido de carbono y descarga eléctrica por cargador mojado."
   },
@@ -283,11 +271,11 @@
     ],
     "imageFileName": "pr53-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-53 OUTCOME // Brillo mín. · Modo avión · Papel y calor · Reserva apagada",
-      "STAGE 01: Brillo y ahorro — Brillo al mínimo, ultraahorro, cerrar apps y cortar vibración, Bluetooth, Wi-Fi y GPS",
-      "STAGE 02: Avión y SMS — Modo avión con poca señal, abrir 1–2 min cada 2–3h para alertas y mandar SMS breves",
-      "STAGE 03: Papel y abrigo — Copiar contactos, móvil en paño seco dentro del abrigo, lejos de agua y estufas",
-      "STAGE 04: Reserva y carga — Apagar con una barra, linterna aparte, prohibido garaje cerrado y cables mojados",
+      "Brillo mín. · Modo avión · Papel y calor · Reserva apagada",
+      "Paso 1 · Brillo y ahorro — Brillo al mínimo, ultraahorro, cerrar apps y cortar vibración, Bluetooth, Wi-Fi y GPS",
+      "Paso 2 · Avión y SMS — Modo avión con poca señal, abrir 1–2 min cada 2–3h para alertas y mandar SMS breves",
+      "Paso 3 · Papel y abrigo — Copiar contactos, móvil en paño seco dentro del abrigo, lejos de agua y estufas",
+      "Paso 4 · Reserva y carga — Apagar con una barra, linterna aparte, prohibido garaje cerrado y cables mojados",
       "[PRINCIPIO] Frenar pantalla, búsqueda de señal, frío y espera extiende días las llamadas de emergencia"
     ]
   },
@@ -296,6 +284,6 @@
     "body": "Usa primero baterías externas y radio de emergencia. Si solo queda tu móvil: Uno, brillo al mínimo, ultraahorro y cierra apps, vibración, Bluetooth, Wi-Fi y GPS. Dos, pon modo avión con señal débil y ábrelo 1–2 min cada 2–3 horas solo para SMS cortos. Tres, anota números en papel y guarda el equipo en paño seco dentro del abrigo, nunca pegado a estufas. Cuatro, apágalo si queda una barra, usa linterna aparte y jamás cargues con el motor en un garaje cerrado ni cable mojado."
   },
   "createdAt": "2026-12-22T00:00:00.000Z",
-  "updatedAt": "2026-12-22T00:03:17.707Z",
-  "contentHash": "e314489d6a32b3ff"
+  "updatedAt": "2026-12-23T03:40:00.000Z",
+  "contentHash": "7b0e12a88d8bf5e0"
 }

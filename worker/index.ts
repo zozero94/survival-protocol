@@ -22,6 +22,15 @@ const LOCALE_SLUG_MAP = new Map<string, string>([
 
 const STATIC_ROOT_PATHS = new Set(['/sw.js', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/ads.txt']);
 const ARCHIVED_PROTOCOL_RE = /^\/protocol-0?[78](?:\.html)?$/i;
+const CATEGORY_PARAM_MAP = new Map<string, string>([
+  ['food', 'food'],
+  ['water', 'food'],
+  ['shelter', 'shelter'],
+  ['fire', 'shelter'],
+  ['tools', 'tools'],
+  ['materials', 'materials'],
+  ['medicine', 'medicine'],
+]);
 
 function applySecurityHeaders(headers: Headers, isHttps: boolean = true): Headers {
   headers.set('X-Content-Type-Options', 'nosniff');
@@ -64,9 +73,11 @@ export default {
 
     const isArchived = ARCHIVED_PROTOCOL_RE.test(basePath);
     const hadLangParam = url.searchParams.has('lang');
+    const hadCatParam = basePath === '/' && url.searchParams.has('cat');
+    const hadPageParam = basePath === '/' && url.searchParams.has('page');
     const isPrefixedStaticAsset = Boolean(normalizedSlug) && STATIC_ROOT_PATHS.has(basePath);
 
-    if (isWww || isHttpCanonical || hasUppercaseSlug || isArchived || hadLangParam || isPrefixedStaticAsset) {
+    if (isWww || isHttpCanonical || hasUppercaseSlug || isArchived || hadLangParam || hadCatParam || hadPageParam || isPrefixedStaticAsset) {
       const cleanParams = new URLSearchParams(url.searchParams);
       let targetSlug = normalizedSlug;
 
@@ -78,7 +89,23 @@ export default {
         }
       }
 
-      const targetBase = isArchived ? '/' : basePath;
+      let targetBase = isArchived ? '/' : basePath;
+      if (hadCatParam || hadPageParam) {
+        const rawCat = (cleanParams.get('cat') || '').trim().toLowerCase();
+        const rawPage = (cleanParams.get('page') || '').trim();
+        cleanParams.delete('cat');
+        cleanParams.delete('page');
+        const catSlug = CATEGORY_PARAM_MAP.get(rawCat);
+        const pageNum = parseInt(rawPage, 10);
+        const validPage = !Number.isNaN(pageNum) && pageNum >= 2 ? pageNum : 1;
+        if (catSlug) {
+          targetBase = validPage >= 2 ? `/category/${catSlug}/page/${validPage}` : `/category/${catSlug}`;
+        } else if (validPage >= 2) {
+          targetBase = `/page/${validPage}`;
+        } else {
+          targetBase = '/';
+        }
+      }
       if (STATIC_ROOT_PATHS.has(targetBase)) {
         targetSlug = '';
       }
@@ -92,7 +119,7 @@ export default {
       const qs = cleanParams.toString();
       const relativeTarget = `${safeFinalPath}${qs ? `?${qs}` : ''}`;
       const location = (isWww || isHttpCanonical) ? `https://${CANONICAL_HOST}${relativeTarget}` : relativeTarget;
-      const isHostOnlyRedirect = (isWww || isHttpCanonical) && !hasUppercaseSlug && !isArchived && !hadLangParam && !isPrefixedStaticAsset;
+      const isHostOnlyRedirect = (isWww || isHttpCanonical) && !hasUppercaseSlug && !isArchived && !hadLangParam && !hadCatParam && !hadPageParam && !isPrefixedStaticAsset;
 
       return new Response(null, {
         status: 301,

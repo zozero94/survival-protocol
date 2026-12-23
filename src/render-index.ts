@@ -1,173 +1,176 @@
-import type { Protocol } from './types/index.ts';
-import type { SupportedLocale } from './i18n/locales.ts';
 import {
-  CLIENT_LOCALE_DETECTOR_BODY,
-  LOCALE_OG_CODE,
-  getLocalizedPath,
-} from './i18n/locales.ts';
+  CATEGORY_SLUG_MAP,
+  STATIC_FEED_PAGE_SIZE,
+  type Protocol,
+  type ProtocolCategory,
+} from './types/index.ts';
+import type { SupportedLocale } from './i18n/locales.ts';
+import { LOCALE_OG_CODE, getLocalizedPath } from './i18n/locales.ts';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService } from './services/seo.service.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
-import { escapeHtml, escapeJsonForScript } from './utils/sanitize.util.ts';
+import { getCategoryEditorialMeta } from './content/category-meta.ts';
+import { escapeHtml } from './utils/sanitize.util.ts';
 import {
   renderFeedHeader,
   renderQuickScenarioHub,
   renderProtocolCard,
   renderPagination,
+  buildStaticArchivePagePath,
   renderSearchModal,
   renderCrosslinkPopover,
   renderFooter,
 } from './components/index.ts';
 import type { SearchDocument } from './services/search.service.ts';
-import {
-  getThemeRuntimeScript,
-  getPwaRuntimeScript,
-  getFeedRuntimeScript,
-  getSearchRuntimeScript,
-  getCrosslinkRuntimeScript,
-  getFirebaseRuntimeScript,
-} from './state/index.ts';
+
+export interface FeedArchiveRenderOptions {
+  category?: ProtocolCategory;
+  currentPage?: number;
+  totalPages?: number;
+  totalItems?: number;
+  allProtocolsById?: Record<string, Protocol>;
+  pageSize?: number;
+}
 
 /**
- * [Index Page Renderer]
- * 원시 생존 교범 메인 피드 인덱스 페이지 컴파일러 (7개국어 하위 경로 SSG + 5개 단위 페이징)
- * 각 언어별 정적 HTML을 컴파일하며 검색/정렬/필터 런타임을 탑재한다.
+ * [Editorial Feed & Category Archive Renderer]
+ * Stitch Screen 1 (홈) & Screen 3 (분과별 정적 아카이브) 1:1 이식
+ * - 페이지당 pageSize(기본 10)개 카드만 정적 렌더링
+ * - 자기참조 canonical + rel="prev" / rel="next"
+ * - 비한국어 페이지는 noindex, follow 및 AdSense 미삽입
  */
 export function renderIndexPage(
   protocols: Protocol[],
   localesByProtocolId: Record<string, Partial<Record<SupportedLocale, Protocol>>> = {},
   _searchDocsByLocale: Partial<Record<SupportedLocale, SearchDocument[]>> = {},
-  locale: SupportedLocale = 'ko'
+  locale: SupportedLocale = 'ko',
+  options: FeedArchiveRenderOptions = {}
 ): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-  const localizedProtocols = protocols.map((p) => localesByProtocolId[p.protocolId]?.[locale] || p);
-  const localizedById: Record<string, Protocol> = Object.fromEntries(
-    localizedProtocols.map((p) => [p.protocolId, p])
+  const activeCat = options.category;
+  const pageSize = options.pageSize || STATIC_FEED_PAGE_SIZE;
+  const totalItems = options.totalItems ?? protocols.length;
+  const totalPages = options.totalPages ?? (Math.ceil(totalItems / pageSize) || 1);
+  const currentPage = options.currentPage ?? 1;
+
+  const baseArchivePath = activeCat ? `/category/${CATEGORY_SLUG_MAP[activeCat]}` : '/';
+  const currentBasePath = buildStaticArchivePagePath(baseArchivePath, currentPage);
+
+  const pageSlice =
+    options.totalItems !== undefined
+      ? protocols
+      : protocols.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const localizedPageProtocols = pageSlice.map(
+    (p) => localesByProtocolId[p.protocolId]?.[locale] || p
   );
-  const feedHeaderHtml = renderFeedHeader(localizedProtocols.length, locale);
-  const quickHubHtml = renderQuickScenarioHub(localizedById, locale);
-  const searchModalHtml = renderSearchModal(locale);
-  const cardsHtml = localizedProtocols.map((p) => renderProtocolCard(p, locale)).join('\n');
-  const totalPages = Math.ceil(localizedProtocols.length / 5) || 1;
-  const paginationHtml = renderPagination(1, totalPages, localizedProtocols.length, locale);
 
-  // 해당 언어 피드 카드 경량 데이터 맵 구성 (Subdirectory SSG 경량 임베딩)
-  const feedProtocolsMap: Record<
-    string,
-    Record<string, { title: string; summary: string; materials: string[] }>
-  > = { [locale]: {} };
-
-  for (const masterProto of protocols) {
-    const pid = masterProto.protocolId;
-    const localized = localesByProtocolId[pid]?.[locale] || masterProto;
-    feedProtocolsMap[locale][pid] = {
-      title: localized.title,
-      summary: localized.summary,
-      materials: (localized.materials || [])
-        .slice(0, 3)
-        .map((m) => m.name.replace(/\s*\(.*?\)\s*/g, '').trim()),
-    };
+  const hubSourceMap: Record<string, Protocol> = {};
+  if (options.allProtocolsById) {
+    for (const [id, p] of Object.entries(options.allProtocolsById)) {
+      hubSourceMap[id] = localesByProtocolId[id]?.[locale] || p;
+    }
+  } else {
+    for (const p of protocols) {
+      hubSourceMap[p.protocolId] = localesByProtocolId[p.protocolId]?.[locale] || p;
+    }
   }
 
+  const feedHeaderHtml = renderFeedHeader({
+    totalCount: totalItems,
+    locale,
+    activeCategory: activeCat,
+    currentPage,
+    basePath: currentBasePath,
+  });
+  const quickHubHtml = !activeCat && currentPage === 1 ? renderQuickScenarioHub(hubSourceMap, locale) : '';
+  const searchModalHtml = renderSearchModal(locale);
   const crosslinkPopoverHtml = renderCrosslinkPopover(locale);
-  const themeScript = getThemeRuntimeScript();
-  const pwaScript = getPwaRuntimeScript();
-  const feedScript = getFeedRuntimeScript();
-  const searchScript = getSearchRuntimeScript();
-  const crosslinkScript = getCrosslinkRuntimeScript();
-  const firebaseScript = getFirebaseRuntimeScript('feed');
+  const cardsHtml = localizedPageProtocols.map((p) => renderProtocolCard(p, locale)).join('\n');
+  const paginationHtml = renderPagination(currentPage, totalPages, totalItems, locale, baseArchivePath, pageSize);
 
-  const localizedIndexPath = getLocalizedPath('/', locale);
-  const canonicalIndex = `${SITE_META.siteUrl}${localizedIndexPath}`;
+  const localizedCanonicalPath = getLocalizedPath(currentBasePath, locale);
+  const canonicalUrl = `${SITE_META.siteUrl}${localizedCanonicalPath}`;
   const ogImageUrl = `${SITE_META.siteUrl}${SEO_CONFIG.defaultOgImage}`;
-  const brandLongClean =
-    locale === 'ko'
-      ? SITE_META.name
-      : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
-  const pageTitle = ui.indexPageTitle || `${brandLongClean} | ${ui.feedHeaderTitle}`;
-  const metaDesc = SeoService.truncateMetaDescription(
-    locale === 'ko' ? SITE_META.description : (ui.feedHeroSubtext || ui.footerDesc),
+  const brandName = locale === 'ko' ? SITE_META.name : (ui.brandShort || SITE_META.name);
+
+  let pageTitle = ui.indexPageTitle || brandName;
+  let metaDesc = SeoService.truncateMetaDescription(
+    locale === 'ko' ? SITE_META.description : ui.feedHeroSubtext,
     155
   );
-  const ogTitle = pageTitle;
-  const metaKeywords =
-    locale === 'ko'
-      ? '재난에서 살아남기, 포스트 아포칼립스, 전쟁 생존, 비상사태 생존법, 도시 재난, 단수 대처, 정전 난방, 생존 교범, 서바이벌 프로토콜, survival protocol, post-apocalypse, emergency preparedness'
-      : `${ui.feedHeroHeadline}, ${ui.brandArchive}, survival protocol, emergency preparedness`;
+  if (activeCat) {
+    const catMeta = getCategoryEditorialMeta(activeCat, locale);
+    const pageSuffix = currentPage > 1 ? ` (${currentPage}${locale === 'ko' ? '페이지' : ''})` : '';
+    pageTitle = `${catMeta.label}${pageSuffix} | ${brandName}`;
+    metaDesc = SeoService.truncateMetaDescription(catMeta.overview, 155);
+  } else if (currentPage > 1) {
+    pageTitle = `${brandName} — ${currentPage}${locale === 'ko' ? '페이지' : ''}`;
+  }
+
   const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
+  const robotsMeta = SeoService.renderRobotsMetaTag(locale);
+  const adsenseHead = locale === 'ko' ? SeoService.renderAdsenseHeadScript() : '';
+
+  const prevLinkTag =
+    currentPage > 1
+      ? `<link rel="prev" href="${escapeHtml(`${SITE_META.siteUrl}${getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage - 1), locale)}`)}">`
+      : '';
+  const nextLinkTag =
+    currentPage < totalPages
+      ? `<link rel="next" href="${escapeHtml(`${SITE_META.siteUrl}${getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage + 1), locale)}`)}">`
+      : '';
+
+  const listHeadingText = activeCat
+    ? `${getCategoryEditorialMeta(activeCat, locale).label} ${locale === 'ko' ? '가이드 목록' : 'Guides'}`
+    : locale === 'ko'
+    ? '전체 가이드 목록'
+    : 'All Guides';
 
   return `<!DOCTYPE html>
 <html class="dark" lang="${escapeHtml(locale)}">
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-  <title data-i18n="indexPageTitle">${escapeHtml(pageTitle)}</title>
+  <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(metaDesc)}">
-  <meta name="keywords" content="${escapeHtml(metaKeywords)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
-  <link rel="canonical" href="${escapeHtml(canonicalIndex)}">
-  ${SeoService.renderHreflangTags('/')}
+  ${robotsMeta}
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  ${prevLinkTag}
+  ${nextLinkTag}
+  ${SeoService.renderHreflangTags(currentBasePath)}
   ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
   ${SeoService.renderQueryNoindexScript()}
   <link rel="manifest" href="${PWA_PATHS.manifest}">
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
-  <!-- Open Graph & Social Cards -->
   <meta property="og:locale" content="${escapeHtml(ogLocale)}">
-  <meta property="og:site_name" content="${escapeHtml(brandLongClean)}">
-  <meta property="og:title" content="${escapeHtml(ogTitle)}">
+  <meta property="og:site_name" content="${escapeHtml(brandName)}">
+  <meta property="og:title" content="${escapeHtml(pageTitle)}">
   <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${escapeHtml(canonicalIndex)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(ogTitle)}">
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}">
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
 
-  <!-- Search Engine Verifications -->
   ${SeoService.renderVerificationMetaTags()}
-
-  <!-- Google AdSense Official Script -->
-  ${SeoService.renderAdsenseHeadScript()}
-
-  <!-- FOUC(Flash of Untranslated Content) 방지 쉴드 및 동기 언어 감지 -->
-  <style id="fouc-shield">
-    html[data-fouc="true"] body { opacity: 0 !important; }
-    body { transition: opacity 0.08s ease-in; }
-    #offline-banner { display: none; }
-    html[data-network="offline"] #offline-banner { display: block !important; }
-    ::-webkit-scrollbar { display: none; }
-    summary::-webkit-details-marker { display: none; }
-    * { border-radius: 0px !important; -webkit-tap-highlight-color: transparent; }
-    @media print {
-      .no-print { display: none !important; }
-      body, main, section, article, aside, div { background: white !important; color: black !important; border-color: #d4d4d4 !important; }
-      h1, h2, h3, p, span, li, strong { color: #111111 !important; }
-      a { color: #000000 !important; }
-    }
-  </style>
-  <script>
-    (function() {
-      ${CLIENT_LOCALE_DETECTOR_BODY}
-      document.documentElement.lang = lang || '${locale}';
-    })();
-  </script>
+  ${adsenseHead}
 
   <link rel="stylesheet" href="${PWA_PATHS.tailwindCss}">
-  <script defer src="/assets/fuse.basic.min.js"></script>
-  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
 </head>
-<body class="bg-[#131313] text-[#e5e2e1] font-body min-h-screen overflow-x-clip selection:bg-white selection:text-black flex flex-col justify-between">
-  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml(ui.skipToContent)}</a>
-  <!-- 비상 오프라인 모드 감지 배너 -->
-  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
+<body class="bg-[#111315] text-[#d1d5db] min-h-screen overflow-x-clip flex flex-col justify-between">
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-amber-400 focus:text-[#111315] focus:px-3 focus:py-2 focus:rounded-md focus:text-xs focus:font-semibold">${escapeHtml(ui.skipToContent)}</a>
+  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-amber-950/90 border-b border-amber-500/40 text-amber-200 text-center text-xs py-2 px-4 font-medium">
     ${escapeHtml(ui.offlineBanner)}
   </div>
 
@@ -175,32 +178,27 @@ export function renderIndexPage(
   ${searchModalHtml}
   ${crosslinkPopoverHtml}
 
-  <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-2 flex-1 pb-16">
+  <main id="main-content" class="max-w-5xl mx-auto w-full px-4 sm:px-6 pt-3 pb-16 flex-1">
     ${quickHubHtml}
 
-    <!-- 피드 카드 컨테이너 (한 페이지당 5개 노출) -->
-    <div id="protocol-feed-container" class="flex flex-col gap-3">
-      ${cardsHtml}
-    </div>
+    <section aria-labelledby="feed-list-heading" class="space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-1">
+        <h2 id="feed-list-heading" class="text-lg font-bold text-[#f3f4f6] tracking-tight">${escapeHtml(listHeadingText)}</h2>
+      </div>
+      <div id="protocol-feed-container" class="flex flex-col gap-3.5">
+        ${cardsHtml}
+      </div>
+    </section>
 
-    <!-- 5개 단위 페이징 바 -->
     ${paginationHtml}
   </main>
 
-  <!-- Stitch Tactical HUD Global Footer -->
-  ${renderFooter('index', locale, '/')}
+  ${renderFooter(activeCat ? 'category' : 'index', locale, currentBasePath)}
 
-  <script src="/assets/ui-strings.js"></script>
-  <script>
-    window.__FEED_LOCALE__ = ${escapeJsonForScript(locale)};
-    window.__FEED_PROTOCOLS__ = ${escapeJsonForScript(feedProtocolsMap)};
-    ${themeScript}
-    ${pwaScript}
-    ${feedScript}
-    ${searchScript}
-    ${crosslinkScript}
-    ${firebaseScript}
-  </script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
+  <script defer src="/assets/ui-strings.js"></script>
+  <script defer src="/assets/feed-runtime.js"></script>
 </body>
 </html>`;
 }

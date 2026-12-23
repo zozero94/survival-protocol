@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Step 1: Sofort Sicherheitsgurt lösen und Seitenfenster herunterfahren solange Strom fließt",
+      "title": "Sofort Sicherheitsgurt lösen und Seitenfenster herunterfahren solange Strom fließt",
       "description": "1. **Roten Gurtschlossknopf sofort drücken, sobald Wasser die Räder erreicht**: Verlieren Sie keine wertvollen Sekunden mit Anrufen oder Taschensuche—schnallen Sie zuerst sich und Kinder ab.\n2. **Seitenfenster-Schalter in den ersten 30 Sekunden komplett nach unten drücken**: Senken Sie vordere und hintere Scheiben ab, bevor steigendes Wasser die Bordelektronik kurzschließt.\n3. **Durch das geöffnete Seitenfenster aufs Dach klettern statt gegen die Tür zu drücken**: Äußerer Wasserdruck blockiert die Tür mit Hunderten Kilogramm Kraft—vermeiden Sie Atemverlust am Türgriff.",
-      "actionNote": "> Warum nicht zuerst die breitere Tür aufdrücken? Schon eine Handspanne (etwa 20 cm) Außenwasser presst die Fahrzeugtür mit hunderten Kilogramm Kraft nach innen zu; das Herunterfahren der Fenster in den ersten 30 Sekunden verhindert diese Falle komplett.",
+      "actionNote": "Warum nicht zuerst die breitere Tür aufdrücken? Schon eine Handspanne (etwa 20 cm) Außenwasser presst die Fahrzeugtür mit hunderten Kilogramm Kraft nach innen zu; das Herunterfahren der Fenster in den ersten 30 Sekunden verhindert diese Falle komplett.",
       "svgFileName": "pr46-step-01.svg",
       "svgLabels": [
         "FIG. 01 // GURT LÖSEN & FENSTER ÖFFNEN",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Hand drückt rotes Gurtschloss bei abgesenkter Seitenscheibe über steigendem Hochwasser",
-            "scientificName": "Driver Pressing Red Seatbelt Release Latch With Side Door Window Lowered Above Rising Floodwater",
             "categoryTag": "Erste 30s / Fenster Zuerst",
             "imageFileName": "id-flooded-car-seatbelt-window-first.jpg",
-            "hudCode": "FIG. TOOLS-46A // MACRO OPTIC",
-            "hudStatus": "GOLDEN TIME: UNBUCKLE & LOWER WINDOW",
             "traits": [
               {
                 "label": "Abschnallen",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr46-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Schnelles Abschnallen, Fensterabsenkung & Ausstieg zum Dach",
+        "Schnelles Abschnallen, Fensterabsenkung & Ausstieg zum Dach",
         "Anrufe und Gepäck ignorieren und zuerst das rote Gurtschloss lösen",
         "Seitenscheibe vollständig herunterfahren solange die Bordelektrik läuft",
         "Durch die offene Fensterluke direkt hinauf zum Fahrzeugdach klettern",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Step 2: Bei Stromausfall Kopfstütze ziehen und untere Ecke der Seitenscheibe hebeln",
+      "title": "Bei Stromausfall Kopfstütze ziehen und untere Ecke der Seitenscheibe hebeln",
       "description": "1. **Verriegelung an der Lehne drücken und Kopfstütze für die Stahlstreben nach oben ziehen**: Fällt der Strom aus, liefert die entfernte Kopfstütze zwei dicke Metallhebel.\n2. **Untere Ecke einer gehärteten Seitenscheibe anvisieren—niemals die Frontscheibe**: Die Windschutzscheibe hat eine Verbundfolie und bricht nicht durch, zielen Sie daher strikt auf eine **untere Seiteneck-Kante**.\n3. **Eine Stahlspitze zwei Finger tief in den Gummispalt stecken und kräftig hebeln**: Die Hebelkraft am starren Rand lässt Einscheibensicherheitsglas sofort in tausend kleine Krümel zerfallen.",
-      "actionNote": "> Warum prallen Faustschläge oder Tritte von der Fenstermitte ab? Gehärtetes Seitenglas federt mittig elastisch ein, während ein Stahlstab im Eck-Gummispalt die Kraft wie bei [Schwere Trümmer per Hebel anheben](/protocol-37) auf einen Punkt konzentriert und die Scheibe sofort sprengt.",
+      "actionNote": "Warum prallen Faustschläge oder Tritte von der Fenstermitte ab? Gehärtetes Seitenglas federt mittig elastisch ein, während ein Stahlstab im Eck-Gummispalt die Kraft wie bei [Schwere Trümmer per Hebel anheben](/protocol-37) auf einen Punkt konzentriert und die Scheibe sofort sprengt.",
       "svgFileName": "pr46-step-02.svg",
       "svgLabels": [
         "FIG. 02 // KOPFSTÜTZEN-ECKHEBELUNG",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Stahlstrebe der gezogenen Kopfstütze tief im unteren Gummispalt einer Seitenscheibe",
-            "scientificName": "Detached Seat Headrest Steel Prong Wedged Into Lower Rear Rubber Gap Of Side Tempered Window",
             "categoryTag": "Kopfstütze / Eckhebelung",
             "imageFileName": "id-submerged-car-headrest-lever-corner-glass.jpg",
-            "hudCode": "FIG. TOOLS-46B // MACRO OPTIC",
-            "hudStatus": "LEVERAGE: SIDE CORNER GLASS SHATTER",
             "traits": [
               {
                 "label": "Ausbauen",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr46-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Kopfstützen-Ausbau, Seitenecken-Ziel & Gummispalt-Hebelung",
+        "Kopfstützen-Ausbau, Seitenecken-Ziel & Gummispalt-Hebelung",
         "Entriegelung der Lehne drücken und Kopfstütze samt zwei Stahlstreben ziehen",
         "Verbund-Frontscheibe meiden und gezielt die untere Seitenfensterecke ansteuern",
         "Stahlspitze tief in den unteren Gummispalt stecken und nach außen hebeln (Lupe)",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Step 3: Wenn Glas hält, in der Dachluftblase atmen bis der Wasserstand sich ausgleicht",
+      "title": "Wenn Glas hält, in der Dachluftblase atmen bis der Wasserstand sich ausgleicht",
       "description": "1. **Ruhig bleiben und Kinn in die verbliebene Luftblase direkt unter dem Autodach heben**: Steigendes Wasser drückt die Restluft ganz nach oben unter den Himmel—atmen Sie langsam und sparsam.\n2. **Ohne Kraftkampf warten bis der Innenwasserstand genau der Außenhöhe entspricht**: Sobald das Wasser bis Brust oder Kinn steigt und innen wie außen gleich hoch steht, fällt der Sperrdruck ab.\n3. **Türverriegelung hochziehen, tief einatmen und die Tür kräftig nach außen aufstoßen**: Bei Druckgleichgewicht lässt sich die entsperrte Tür mit Hand und Fuß weit aufdrücken.",
-      "actionNote": "> Ertrinkt man nicht beim Warten, bis sich der Wagen füllt? Solange innen Luft ist und außen Wasser drückt, blockiert der Wasserdruck jede Tür gegen drei Erwachsene; ruhiges Atmen in der Dachluftblase bis exakt zum Druckausgleich ist der einzige Moment, in dem die Tür leicht nachgibt.",
+      "actionNote": "Ertrinkt man nicht beim Warten, bis sich der Wagen füllt? Solange innen Luft ist und außen Wasser drückt, blockiert der Wasserdruck jede Tür gegen drei Erwachsene; ruhiges Atmen in der Dachluftblase bis exakt zum Druckausgleich ist der einzige Moment, in dem die Tür leicht nachgibt.",
       "svgFileName": "pr46-step-03.svg",
       "svgLabels": [
         "FIG. 03 // DACHLUFT & DRUCKAUSGLEICH",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Überlebender atmet unter Dachluftblase und öffnet Tür bei ausgeglichenem Wasserstand",
-            "scientificName": "Survivor Breathing Near Roof Headliner Air Pocket While Pushing Car Door Open At Equal Water Level",
             "categoryTag": "Dachluft / Druckausgleich",
             "imageFileName": "id-water-pressure-equalize-door-exit.jpg",
-            "hudCode": "FIG. TOOLS-46C // MACRO OPTIC",
-            "hudStatus": "EQUALIZED: CEILING AIR & DOOR PUSH",
             "traits": [
               {
                 "label": "Dachluft",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr46-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Atmen in der Dachluftblase, Pegelausgleich & Türöffnung",
+        "Atmen in der Dachluftblase, Pegelausgleich & Türöffnung",
         "Nase und Mund nach oben in die letzte Luftblase direkt unter das Dach neigen",
         "Ruhig warten bis Innenwasser das Außenniveau erreicht und Sperrdruck abbaut",
         "Entriegeln, tief durchatmen und die Tür mit Hand und Fuß weit nach außen drücken",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Step 4: Fensterkante abpolstern, Kinder zuerst retten, Anhöhe erreichen & signalisieren",
+      "title": "Fensterkante abpolstern, Kinder zuerst retten, Anhöhe erreichen & signalisieren",
       "description": "1. **Dicke Jacke oder Handtuch über Glassplitter legen und Kinder zuerst aufs Dach heben**: Schützen Sie Arme und Brust vor scharfen Scherben, während Schwächere zuerst ins Freie gehoben werden.\n2. **Treibende Autos sofort Richtung trockener Betonstufen, Brücken oder Hügel verlassen**: Bleiben Sie nur auf dem Dach, wenn das Fahrzeug stabil steht—droht Strömung, wechseln Sie auf trockenes Hochland.\n3. **Nasse Körper vor Wind schützen und helles Tuch als Notsignal schwenken**: Isolieren Sie gemäß [Notfall-Wärmeschutzzelt im Innenraum](/protocol-22) und winken Sie mit hellem Stoff plus [Notpfeife und Spiegel-Signalgebung](/protocol-27).",
-      "actionNote": "> Warum darf man nach dem Entkommen niemals für Geldbeutel, Handy oder Taschen ins Auto zurücktauchen? Ein überflutetes Fahrzeug kann binnen Sekunden voll absinken oder von einer Flutwelle gekippt werden und verwandelt den Rückweg durch zerbrochenes Glas in akute Lebensgefahr.",
+      "actionNote": "Warum darf man nach dem Entkommen niemals für Geldbeutel, Handy oder Taschen ins Auto zurücktauchen? Ein überflutetes Fahrzeug kann binnen Sekunden voll absinken oder von einer Flutwelle gekippt werden und verwandelt den Rückweg durch zerbrochenes Glas in akute Lebensgefahr.",
       "svgFileName": "pr46-step-04.svg",
       "svgLabels": [
         "FIG. 04 // DACH, ANHÖHE & NOTSIGNAL",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Gerettete auf trockenen hohen Betonstufen schwenken ein leuchtend gelbes Tuch zur Rettung",
-            "scientificName": "Flood Survivors Standing Safely On Elevated Concrete Steps Raising Bright Yellow Rescue Cloth",
             "categoryTag": "Anhöhe / Rettungssignal",
             "imageFileName": "id-car-roof-escape-high-ground-signal.jpg",
-            "hudCode": "FIG. TOOLS-46D // MACRO OPTIC",
-            "hudStatus": "SAFE GROUND: SIGNAL & WARMTH",
             "traits": [
               {
                 "label": "Polstern",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr46-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Gepolsterter Rahmen, Kinder-Erstrettung, Anhöhe & Signal",
+        "Gepolsterter Rahmen, Kinder-Erstrettung, Anhöhe & Signal",
         "Scharfen Fensterrahmen mit dicker Jacke abdecken und Kinder zuerst hochheben",
         "Strömungsgefährdetes Fahrzeug verlassen und sichere trockene Stufen oder Anhöhen erreichen",
         "Nasse Körper vor Auskühlung schützen und helles Tuch weit sichtbar hochwinken",
@@ -243,7 +231,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Druckgesperrte Türen stemmen, Frontscheibe schlagen, Unterführungen durchfahren & Rückkehr",
+    "title": "Druckgesperrte Türen stemmen, Frontscheibe schlagen, Unterführungen durchfahren & Rückkehr",
     "description": "Drei tödliche Fehler führen bei Fahrzeugüberflutung oft zum Tod: das Verpassen der ersten 30 Sekunden durch Telefonate oder Türdrücken gegen den Wasserdruck; Schläge auf die Verbund-Frontscheibe oder die elastische Fenstermitte; und das Einfahren in überflutete Unterführungen ab halber Reifenhöhe. Folgen Sie den Verkehrs- und Katastrophenregeln, verlassen Sie das Fahrzeug rechtzeitig zu Fuß, kehren Sie niemals für Gepäck zurück und bergen Sie Verletzte sicher mittels [Behelfstrage aus Jacken und Stangen](/protocol-40).",
     "consequence": "Verlust des 30-Sekunden-Stromfensters, Sauerstoffmangel hinter druckblockierten Türen oder Wegspülen in Unterführungen."
   },
@@ -283,7 +271,7 @@
     ],
     "imageFileName": "pr46-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-46 OUTCOME // Frühes Fensterabsenken, Eckhebelung & Druckausgleichs-Flucht",
+      "Frühes Fensterabsenken, Eckhebelung & Druckausgleichs-Flucht",
       "STUFE 01: Gurt & Fenster — Zuerst abschnallen und Seitenscheiben bei aktivem Strom senken",
       "STUFE 02: Kopfstützen-Eckhebel — Stahlstrebe in unteren Seiten-Gummispalt stecken und hebeln",
       "STUFE 03: Druckausgleich — Unter dem Dach atmen bis Innen- und Außenpegel zur Türöffnung passen",
@@ -296,6 +284,6 @@
     "body": "Mit Nothammer sofort die Seitenscheibenecke treffen. Ohne Werkzeug: Erstens, Handy und Taschen vergessen, sofort abschnallen und binnen 30 Sekunden alle Seitenfenster runterfahren! Zweitens, fällt der Strom aus, Kopfstütze herausziehen, Metallstange tief in den unteren Eck-Gummispalt einer Seitenscheibe klemmen—nie an die Frontscheibe—und kräftig hebeln! Drittens, hält das Glas, ruhig in der Dachluftblase atmen bis Innen- und Außenwasser gleich hoch sind, dann geht die Tür leicht auf! Viertens, Rahmen mit Jacke abdecken, Kinder zuerst hochheben und von trockener Anhöhe winken!"
   },
   "createdAt": "2026-12-17T00:05:00.000Z",
-  "updatedAt": "2026-12-17T00:07:10.576Z",
-  "contentHash": "ede2b67a019aa037"
+  "updatedAt": "2026-12-23T03:40:00.000Z",
+  "contentHash": "cf1317c2044049a5"
 }

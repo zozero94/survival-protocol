@@ -48,11 +48,8 @@
         "fieldSpecs": [
           {
             "name": "樹木枝葉蒸散水蒸気採集袋",
-            "scientificName": "Plant Transpiration Condensation Bag",
             "categoryTag": "野戦水分採集",
             "imageFileName": "id-transpiration-bag-tree.jpg",
-            "hudCode": "TR-01",
-            "hudStatus": "ACTIVE CONDENSATION",
             "traits": [
               {
                 "label": "適用樹種",
@@ -77,7 +74,7 @@
       },
       "imageFileName": "pr30-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // 日当たりの良い広葉樹の枝へ透明袋結束と小石の設置",
+        "日当たりの良い広葉樹の枝へ透明袋結束と小石の設置",
         "ナラ・カエデなど無毒な広葉樹の日当たりの良い枝先を選別",
         "穴のない透明袋を深く被せ角に握りこぶし大の小石を配置",
         "最も低い角に滑らかな石を入れ水滴の集水点を形成",
@@ -104,11 +101,8 @@
         "fieldSpecs": [
           {
             "name": "葉水分離用支え木と採集水",
-            "scientificName": "Leaf-Water Separation Spacer",
             "categoryTag": "水質保護装置",
             "imageFileName": "id-water-reservoir-spacer-stick.jpg",
-            "hudCode": "TR-02",
-            "hudStatus": "CLEAR PURIFIED",
             "traits": [
               {
                 "label": "離隔距離",
@@ -133,7 +127,7 @@
       },
       "imageFileName": "pr30-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // 葉の水没防止支え木設置と枝周りの紐密閉",
+        "葉の水没防止支え木設置と枝周りの紐密閉",
         "葉の下部に短い小枝を横たえて空間を確保",
         "葉が溜まり水に触れて腐敗や苦味成分が出るのを遮断",
         "袋の口を枝周りに合わせて紐で隙間なく結束",
@@ -160,11 +154,8 @@
         "fieldSpecs": [
           {
             "name": "地中太陽熱蒸留ピットと粉砕青草",
-            "scientificName": "Solar Earth Pit Biomass Layer",
             "categoryTag": "地中太陽熱蒸留",
             "imageFileName": "id-solar-still-green-foliage-pit.jpg",
-            "hudCode": "SS-01",
-            "hudStatus": "THERMAL VAPORIZING",
             "traits": [
               {
                 "label": "掘削寸法",
@@ -189,7 +180,7 @@
       },
       "imageFileName": "pr30-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 50cm地中掘削と水受け容器・湿った草の配置",
+        "50cm地中掘削と水受け容器・湿った草の配置",
         "湿った地面に幅50cm、膝深さ（50cm）の穴を掘削",
         "穴の底の中央に口の広い清潔な受水容器を水平に固定",
         "容器の周囲の地面に揉み潰した青草と湿った落ち葉を厚く積載",
@@ -216,11 +207,8 @@
         "fieldSpecs": [
           {
             "name": "45度逆円錐透明膜と滴下水滴",
-            "scientificName": "Inverted Solar Still Condenser Cone",
             "categoryTag": "重力集水凝縮",
             "imageFileName": "id-solar-still-condensed-droplets.jpg",
-            "hudCode": "SS-02",
-            "hudStatus": "ACTIVE DRIPPING",
             "traits": [
               {
                 "label": "傾斜角度",
@@ -245,7 +233,7 @@
       },
       "imageFileName": "pr30-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 透明膜の土密閉と中央小石による45度逆円錐の形成",
+        "透明膜の土密閉と中央小石による45度逆円錐の形成",
         "穴の上を透明膜で覆い外周を掘った土と石で密閉",
         "水受け器の真上の中央にクルミ大の滑らかな小石を配置",
         "45度の逆円錐傾斜を伝って水滴が容器中央へ落下",
@@ -299,17 +287,17 @@
     ],
     "imageFileName": "pr30-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-30 OUTCOME // 無電力木の葉蒸散採集および地中太陽熱凝縮淡水化システム",
-      "STAGE 01: 無毒広葉樹の透明袋結束 — 小石による水ポケット形成と葉の密閉",
-      "STAGE 02: 葉の水没防止支え木設置 — 苦味・腐敗防止の支え木と紐密閉",
-      "STAGE 03: 50cm土ピットと受水容器 — 湿った草・落ち葉配置で蒸発量3倍増大",
-      "STAGE 04: 45度逆円錐凝縮小石 — 密閉透明膜上の小石で水滴を誘導",
+      "無電力木の葉蒸散採集および地中太陽熱凝縮淡水化システム",
+      "手順1 · 無毒広葉樹の透明袋結束 — 小石による水ポケット形成と葉の密閉",
+      "手順2 · 葉の水没防止支え木設置 — 苦味・腐敗防止の支え木と紐密閉",
+      "手順3 · 50cm土ピットと受水容器 — 湿った草・落ち葉配置で蒸発量3倍増大",
+      "手順4 · 45度逆円錐凝縮小石 — 密閉透明膜上の小石で水滴を誘導",
       "[完成原理] 生きた葉の蒸散作用と地中太陽熱蒸発を45度漏斗で集め1日1L採集"
     ]
   },
   "createdAt": "2026-11-12T01:50:38.970Z",
-  "contentHash": "7c26c1334ae9df0e",
+  "contentHash": "b574494e5f25daba",
   "protocolId": "PR-30",
   "category": "FOOD",
-  "updatedAt": "2026-12-14T00:38:21.304Z"
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

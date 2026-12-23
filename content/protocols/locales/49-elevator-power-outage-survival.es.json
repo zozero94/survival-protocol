@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Pulsar el Botón de Alarma y Prohibir Abrir Puertas a la Fuerza",
+      "title": "Pulsar el Botón de Alarma y Prohibir Abrir Puertas a la Fuerza",
       "description": "1. **Pulsa los botones de abrir y alarma con icono de campana para avisar al 911/112 o conserjería**: Al detenerse el ascensor, aléjate del techo y **presiona la campana de auxilio** indicando el código de la cabina.\n2. **Baja el brillo de la pantalla al mínimo y envía mensajes aunque la señal sea débil**: Reduce el consumo dejando **la pantalla apenas visible**, reinicia el modo avión si hace falta y manda un SMS con piso y edificio.\n3. **Jamás separes con las manos una puerta entreabierta ni salgas entre pisos**: Para evitar **caídas mortales por el hueco oscuro o aplastamiento si vuelve la corriente**, mantén puertas y trampilla cerradas.",
-      "actionNote": "> Si las puertas quedaron abiertas un palmo mostrando el pasillo, ¿puedo deslizarme afuera? ¡Nunca lo hagas! Casi todas las muertes en ascensores ocurren no porque caiga la cabina, sino cuando alguien intenta salir por la rendija y el ascensor arranca de golpe o la persona resbala bajo el piso hacia el foso oscuro. No salgas salvo que el suelo quede nivelado y totalmente abierto.",
+      "actionNote": "Si las puertas quedaron abiertas un palmo mostrando el pasillo, ¿puedo deslizarme afuera? ¡Nunca lo hagas! Casi todas las muertes en ascensores ocurren no porque caiga la cabina, sino cuando alguien intenta salir por la rendija y el ascensor arranca de golpe o la persona resbala bajo el piso hacia el foso oscuro. No salgas salvo que el suelo quede nivelado y totalmente abierto.",
       "svgFileName": "pr49-step-01.svg",
       "svgLabels": [
         "FIG. 01 // ALARMA Y NO FORZAR PUERTA",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Pasajero Pulsando Botón de Alarma con Móvil Atenuado Dentro de Cabina Cerrada",
-            "scientificName": "Passenger Inside Dimly Lit Elevator Pressing Circular Alarm Intercom Button With Dimmed Phone",
             "categoryTag": "Alerta Inicial / Puerta Cerrada",
             "imageFileName": "id-elevator-intercom-door-stay.jpg",
-            "hudCode": "FIG. SHELTER-49A // MACRO OPTIC",
-            "hudStatus": "INTERCOM CALL ON · DOORS SEALED",
             "traits": [
               {
                 "label": "Alarma",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr49-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Llamada de Emergencia, Ahorro del Móvil y Prohibición de Forzar Puertas",
+        "Llamada de Emergencia, Ahorro del Móvil y Prohibición de Forzar Puertas",
         "Aléjate un paso de las puertas y pulsa el botón circular de campana y abrir para avisar a seguridad o al 911/112",
         "Mantén la pantalla del teléfono al mínimo brillo para ahorrar energía e intenta avisar por mensaje si falla la voz",
         "Ampliación: Prohibido forzar puertas entreabiertas sobre el vacío del hueco por riesgo fatal de aplastamiento o caída",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Sentarse Bajo Contra la Pared, Cuidar la Respiración y Confiar en la Ventilación",
+      "title": "Sentarse Bajo Contra la Pared, Cuidar la Respiración y Confiar en la Ventilación",
       "description": "1. **Respira lento por la nariz porque el aire circula por rejillas del techo y rendijas**: La cabina no es hermética; **la ventilación natural entra de continuo por techo y puertas**, evitando la asfixia.\n2. **Apoya la espalda en la pared trasera con rodillas flexionadas y sujeta la barandilla**: Ante réplicas o tirones bruscos, **siéntate bajo agarrando el pasamanos** o cubriendo cabeza y nuca.\n3. **Coloca tu abrigo o mochila bajo el cuerpo y bebe sorbos mínimos de agua**: Aísla el frío metálico con un **abrigo doblado de un palmo** y humedece labios según [Suero Oral Casero y Solución Salina](/protocol-24).",
-      "actionNote": "> Si varias personas quedan encerradas a oscuras, ¿se agotará el oxígeno pronto? No: las cabinas no son cajas selladas; las ranuras del techo y todo el borde de las puertas comunican con el tiro vertical del edificio, renovando el aire constantemente. Hiperventilar por la boca por miedo provoca mareo: cierra los ojos, toca la pared fría y respira lento por la nariz exhalando largo.",
+      "actionNote": "Si varias personas quedan encerradas a oscuras, ¿se agotará el oxígeno pronto? No: las cabinas no son cajas selladas; las ranuras del techo y todo el borde de las puertas comunican con el tiro vertical del edificio, renovando el aire constantemente. Hiperventilar por la boca por miedo provoca mareo: cierra los ojos, toca la pared fría y respira lento por la nariz exhalando largo.",
       "svgFileName": "pr49-step-02.svg",
       "svgLabels": [
         "FIG. 02 // POSTURA BAJA Y VENTILACIÓN",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Persona Sentada Bajo Sobre Mochila Apoyada en Pared Sujetando Barandilla",
-            "scientificName": "Survivor Sitting Low On Folded Bag Pad Against Elevator Wall Gripping Handrail Under Vent",
             "categoryTag": "Postura Baja / Flujo de Aire",
             "imageFileName": "id-elevator-wall-sit-vent-breathe.jpg",
-            "hudCode": "FIG. SHELTER-49B // MACRO OPTIC",
-            "hudStatus": "LOW BRACE POSTURE · VENT AIRFLOW ACTIVE",
             "traits": [
               {
                 "label": "Aireación",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr49-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Ventilación Pasiva por Rejillas, Postura Baja en Pared y Aislamiento Térmico",
+        "Ventilación Pasiva por Rejillas, Postura Baja en Pared y Aislamiento Térmico",
         "El aire fresco fluye de continuo por las rejillas del techo y rendijas de puertas, evitando cualquier falta de oxígeno",
         "Siéntate bajo en el suelo con la espalda firme contra la pared trasera, rodillas dobladas y mano sujetando el pasamanos",
         "Coloca debajo un abrigo o mochila doblada contra el frío del suelo metálico y guarda agua para sorbos breves",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Golpear Tres Veces con el Tacón del Zapato y Prohibir Cualquier Llama",
+      "title": "Golpear Tres Veces con el Tacón del Zapato y Prohibir Cualquier Llama",
       "description": "1. **Golpea la puerta metálica tres veces rítmicas con el tacón del zapato o llaves**: Sin intercomunicador, protege tus nudillos **dando tres golpes secos con la suela o moneda** para propagar vibración al pasillo.\n2. **Sopla un silbato o lata vacía solo cuando oigas pasos fuera**: Evita quedarte sin voz y reserva tu aire usando [Señales con Silbato y Espejo](/protocol-27) al notar movimiento cercano.\n3. **Jamás enciendas llamas ni velas para alumbrar la cabina oscura**: Cualquier fuego consume aire, genera humo tóxico y amenaza con incendiar ropa; usa solo la luz mínima del móvil.",
-      "actionNote": "> Si ya contestaron en el 911 o conserjería, ¿debo seguir golpeando sin parar? Una vez confirmado tu aviso, ahorra fuerzas. Gritar seguido seca la garganta y acelera el agotamiento. Da tres golpes firmes con el tacón del zapato únicamente cuando escuches pisadas o voces en el pasillo para señalar exactamente en qué piso estás.",
+      "actionNote": "Si ya contestaron en el 911 o conserjería, ¿debo seguir golpeando sin parar? Una vez confirmado tu aviso, ahorra fuerzas. Gritar seguido seca la garganta y acelera el agotamiento. Da tres golpes firmes con el tacón del zapato únicamente cuando escuches pisadas o voces en el pasillo para señalar exactamente en qué piso estás.",
       "svgFileName": "pr49-step-03.svg",
       "svgLabels": [
         "FIG. 03 // GOLPE CON ZAPATO Y CERO FUEGO",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Superviviente Sentado Golpeando Puerta de Acero con Tacón de Zapato y Silbato",
-            "scientificName": "Seated Survivor Knocking Rubber Sneaker Heel Against Closed Steel Elevator Door With Whistle",
             "categoryTag": "Señal Acústica / Cero Llama",
             "imageFileName": "id-elevator-shoe-knock-whistle-signal.jpg",
-            "hudCode": "FIG. SHELTER-49C // MACRO OPTIC",
-            "hudStatus": "3-KNOCK ACOUSTIC SIGNAL · ZERO OPEN FLAME",
             "traits": [
               {
                 "label": "3 Golpes",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr49-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Tres Golpes con Zapato, Silbato de Auxilio y Prohibición Total de Llamas",
+        "Tres Golpes con Zapato, Silbato de Auxilio y Prohibición Total de Llamas",
         "Usa el tacón del zapato o una moneda gruesa para golpear tres veces rítmicas la puerta metálica hacia el pasillo",
         "Ampliación: Haz sonar un silbato o borde de lata cuando escuches pasos o rescatistas recorriendo los pisos",
         "Prohibido encender fuego o velas en la cabina estrecha, pues consumen oxígeno y generan humo tóxico",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Retroceder al Abrir el Rescate y Revisar el Escalón del Piso",
+      "title": "Retroceder al Abrir el Rescate y Revisar el Escalón del Piso",
       "description": "1. **Retrocede al menos un paso hacia la pared trasera al oír que abren la puerta desde fuera**: Mientras los bomberos usan palancas, **apártate del umbral** para evitar golpes de herramientas.\n2. **Observa el desnivel entre el suelo de la cabina y el pasillo antes de pisar**: El ascensor suele detenerse **un palmo o más arriba o abajo**, así que verifica el hueco y toma la mano del rescatista.\n3. **Baja siempre por las escaleras de emergencia sin usar otros ascensores**: En sismos o incendios sigue [Corte de Gas y Evacuación Tras Sismo](/protocol-47) y [Sellado de Puertas ante Humo e Incendio](/protocol-43) hasta un espacio abierto.",
-      "actionNote": "> ¿Por qué es peligroso saltar hacia afuera en cuanto se abre la puerta? Al fallar la luz, casi nunca la cabina queda al nivel del suelo exterior y suele quedar un escalón alto o un hueco abierto justo debajo del umbral. Dar un salto apresurado puede hacerte resbalar hacia atrás directo al vacío del pozo; espera a que los rescatistas cubran el espacio y te sujeten con firmeza.",
+      "actionNote": "¿Por qué es peligroso saltar hacia afuera en cuanto se abre la puerta? Al fallar la luz, casi nunca la cabina queda al nivel del suelo exterior y suele quedar un escalón alto o un hueco abierto justo debajo del umbral. Dar un salto apresurado puede hacerte resbalar hacia atrás directo al vacío del pozo; espera a que los rescatistas cubran el espacio y te sujeten con firmeza.",
       "svgFileName": "pr49-step-04.svg",
       "svgLabels": [
         "FIG. 04 // RETROCEDER Y SALIR POR ESCALERA",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Pasajero Retrocediendo Mientras Bombero Extiende Mano Sobre Desnivel del Piso",
-            "scientificName": "Rescued Passenger Stepping Back Inside Elevator While Rescuer Extends Gloved Hand Across Uneven Floor Gap",
             "categoryTag": "Apertura / Control de Desnivel",
             "imageFileName": "id-elevator-rescue-door-step-clear.jpg",
-            "hudCode": "FIG. SHELTER-49D // MACRO OPTIC",
-            "hudStatus": "STEP BACK · CHECK FLOOR GAP · STAIRS EXIT",
             "traits": [
               {
                 "label": "Retroceso",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr49-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Retroceso Seguro, Inspección del Desnivel del Suelo y Salida por Escaleras",
+        "Retroceso Seguro, Inspección del Desnivel del Suelo y Salida por Escaleras",
         "Retrocede al menos un paso hacia la pared trasera en cuanto oigas a los rescatistas destrabar y abrir la puerta exterior",
         "Ampliación: Revisa la diferencia de altura entre el piso de la cabina y el pasillo, sujetando firme la mano del rescatista",
         "Ya en el pasillo, evita cualquier otro ascensor y desciende por las escaleras de emergencia hasta zona abierta exterior",
@@ -243,7 +231,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Forzar Puertas Entreabiertas o Trepar por la Escotilla del Techo Hacia el Pozo",
+    "title": "Forzar Puertas Entreabiertas o Trepar por la Escotilla del Techo Hacia el Pozo",
     "description": "Introducir manos u objetos para abrir una puerta entreabierta o forzar la trampilla del techo hacia el pozo oscuro supone un peligro mortal inmediato. Si vuelve el suministro o se suelta el freno mientras alguien cruza la rendija, la cabina aplasta al pasajero contra el marco; en el interior del pozo hay cables de alta tensión, contrapesos móviles a gran velocidad y caídas de decenas de metros. Además, dañar los cerrojos entorpece el rescate profesional.",
     "consequence": "Aplastamiento mortal en el marco al reactivarse el ascensor, caída libre al fondo del hueco, electrocución o incendio por llamas."
   },
@@ -283,7 +271,7 @@
     ],
     "imageFileName": "pr49-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-49 OUTCOME // Alerta de Emergencia, Postura Baja, Señal con Zapato y Salida Segura",
+      "Alerta de Emergencia, Postura Baja, Señal con Zapato y Salida Segura",
       "ETAPA 01: Alarma y No Forzar — Pulsa campana y atenúa el móvil; prohíbe abrir puertas entreabiertas sobre el pozo",
       "ETAPA 02: Ventilación y Pared — Confía en el flujo por techo y rendijas, siéntate sobre abrigo junto a la barandilla",
       "ETAPA 03: Señal de 3 Golpes — Golpea la puerta tres veces con zapato o usa silbato; prohíbe cualquier llama abierta",
@@ -296,5 +284,6 @@
     "body": "Si el intercomunicador o tu móvil responden, informa de inmediato el número de cabina y piso y espera dentro. Si todo queda oscuro e incomunicado: Primero, aunque la puerta quede entreabierta mostrando el pasillo, ¡NUNCA la fuerces ni te arrastres afuera, porque un rearranque o caída al pozo es fatal! Segundo, el ascensor no es hermético: entra aire por techo y ranuras, así que siéntate bajo con la espalda contra la pared y sujeta la barandilla. Tercero, jamás prendas fuego; golpea la puerta metálica tres veces rítmicas con el tacón del zapato o usa un silbato al oír pasos. Cuarto, retrocede cuando lleguen los bomberos, revisa el escalón del suelo y evacua por las escaleras!"
   },
   "createdAt": "2026-12-18T02:42:00.000Z",
-  "contentHash": "db9d5c54bba13cd9"
+  "contentHash": "70057bd87681ec99",
+  "updatedAt": "2026-12-23T03:40:00.000Z"
 }

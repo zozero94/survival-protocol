@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Step 1: Mindestens eine Buslänge Abstand zu Kabel und Pfütze halten",
+      "title": "Mindestens eine Buslänge Abstand zu Kabel und Pfütze halten",
       "description": "1. **Jede abgerissene Leitung auch ohne Funken oder Geräusche als stromführend einstufen**: Selbst unbeschädigte Isolierung kann tödliche Spannung tragen; betrachten Sie **jedes liegende Kabel** als aktiv.\n2. **Mindestens 10 große Schritte (eine Buslänge, ca. 10 m) von Kabelende und Pfützen zurücktreten**: Nasser Asphalt leitet Strom weit über den sichtbaren Punkt hinaus, halten Sie daher **großen Abstand**.\n3. **Nasse Laternen, Strommasten, Metallgeländer und Baumstämme meiden**: Strom kann über Metall und nasse Bäume weitergeleitet werden; **weder mit Händen noch Schirm berühren**.",
-      "actionNote": "> Keine Funken, kein Knistern — darf ich vorsichtig darübersteigen? Niemals! Hochspannungsleitungen setzen nasse Fahrbahnen und Pfützen völlig lautlos unter Strom. Umgehen Sie jedes gefallene Kabel mit mindestens 10 großen Schritten (~10 m).",
+      "actionNote": "Keine Funken, kein Knistern — darf ich vorsichtig darübersteigen? Niemals! Hochspannungsleitungen setzen nasse Fahrbahnen und Pfützen völlig lautlos unter Strom. Umgehen Sie jedes gefallene Kabel mit mindestens 10 großen Schritten (~10 m).",
       "svgFileName": "pr52-step-01.svg",
       "svgLabels": [
         "FIG. 01 // Stromkabel + Abstand",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Abgerissenes Stromkabel in Regenpfütze mit Fußgänger weit über 10 Schritte zurück",
-            "scientificName": "Downed Overhead Power Cable In Rainwater Puddle With Pedestrian Safely Ten Meters Back",
             "categoryTag": "Gefahrenzone / Sicherheitsabstand",
             "imageFileName": "id-powerline-hazard-zone-distance.jpg",
-            "hudCode": "FIG. SHELTER-52A // MACRO OPTIC",
-            "hudStatus": "LIVE ASSUMED · TEN-STEP SETBACK",
             "traits": [
               {
                 "label": "Gefahr/Lautlos",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr52-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Strompfütze · 10 Schritte Abstand · Metallmasten meiden",
+        "Strompfütze · 10 Schritte Abstand · Metallmasten meiden",
         "Betrachten Sie jedes abgerissene Kabel und jede verbundene Pfütze auch ohne Funken oder Geräusche als aktiv",
         "Halten Sie mindestens 10 große Schritte (eine Buslänge, ca. 10 m) Abstand zu Kabelende und Pfützenrand",
         "Berühren Sie keine nassen Laternen, Strommasten, Metallgeländer oder Baumstämme als mögliche Nebenleiter",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Step 2: Wenn Sie schon nahe sind, mit geschlossenen Füßen wegschlurfen",
+      "title": "Wenn Sie schon nahe sind, mit geschlossenen Füßen wegschlurfen",
       "description": "1. **Keine großen Schritte machen und nicht rennen**: Gespreizte Beine überbrücken unterschiedliche Bodenspannungen und leiten Strom durch den Körper; **Schrittweite niemals vergrößern**.\n2. **Beide Füße dicht aneinander halten und Fersen flach in kurzen Zügen schieben**: Ein Sturz vergrößert die Kontaktfläche gefährlich; **Knie leicht beugen und Balance mit Armen halten**.\n3. **Geradeaus weg vom Kabel auf trockenen erhöhten Boden ziehen**: Schlurfen Sie weiter, bis Sie einen **trockenen erhöhten Gehweg oder Gebäudeeingang** erreichen.",
-      "actionNote": "> Ist ein großer Sprung weg nicht schneller? Nein! Beim Aufkommen trennen sich die Füße oder Sie rutschen aus und fassen mit den Händen auf den Boden — der Strom läuft direkt durch Brust und Herz. Dicht geschlossene Füße in kurzen flachen Gleitschritten sind am sichersten.",
+      "actionNote": "Ist ein großer Sprung weg nicht schneller? Nein! Beim Aufkommen trennen sich die Füße oder Sie rutschen aus und fassen mit den Händen auf den Boden — der Strom läuft direkt durch Brust und Herz. Dicht geschlossene Füße in kurzen flachen Gleitschritten sind am sichersten.",
       "svgFileName": "pr52-step-02.svg",
       "svgLabels": [
         "FIG. 02 // Enges Fuß-Schlurfen",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Fußgänger mit leicht gebeugten Knien und geschlossenen Füßen Richtung trockenem Bordstein",
-            "scientificName": "Pedestrian Keeping Both Feet Pressed Together Shuffling Across Wet Asphalt Toward Dry Curb",
             "categoryTag": "Enges Schlurfen / Balance",
             "imageFileName": "id-powerline-feet-together-shuffle.jpg",
-            "hudCode": "FIG. SHELTER-52B // MACRO OPTIC",
-            "hudStatus": "FEET TOGETHER · NO WIDE STRIDE",
             "traits": [
               {
                 "label": "Kein/Sprint",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr52-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Spannungsringe · Enges Fuß-Schlurfen · Trockener hoher Boden",
+        "Spannungsringe · Enges Fuß-Schlurfen · Trockener hoher Boden",
         "Die Bodenspannung sinkt nach außen ab; weite Schritte oder Rennen leiten Strom zwischen den Füßen hindurch",
         "Detailansicht: beide Schuhe dicht seitlich aneinanderpressen und flach in kurzen Zügen mit gebeugten Knien vorschieben",
         "Geradeaus weg von der Pfütze bis zum trockenen erhöhten Gehweg oder sicheren Hauseingang weiterbewegen",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Step 3: Passanten warnen und 112 sowie den Netzbetreiber rufen",
+      "title": "Passanten warnen und 112 sowie den Netzbetreiber rufen",
       "description": "1. **Herannahende Fußgänger und Autos von außerhalb der Gefahrenzone mit Ruf und Handzeichen stoppen**: Nie zurück in den Bereich gehen; warnen Sie **nur mit Stimme und Gesten**.\n2. **Kabel niemals mit Taschen, Holzstöcken, Besen oder Schirmen wegschieben**: Regen bildet sogar auf Holz und Griffen einen leitenden Film; **Bewegen mit Gegenständen verboten**.\n3. **112 und die Störungsstelle des Netzbetreibers mit exakter Adresse alarmieren**: Nennen Sie Straßenname, Geschäfte und die aus der Ferne sichtbare **Mastnummer**, damit zuerst abgeschaltet wird.",
-      "actionNote": "> Darf ich das Kabel mit einem Holzbesen oder Regenschirm an den Rand schieben? Extrem gefährlich! Bei Regen liegt auf Holz, Besen und Schirmen ein Wasserfilm, der Hochspannung sofort in die Hände leitet. Warnen Sie aus der Ferne und überlassen Sie die Arbeit Fachkräften.",
+      "actionNote": "Darf ich das Kabel mit einem Holzbesen oder Regenschirm an den Rand schieben? Extrem gefährlich! Bei Regen liegt auf Holz, Besen und Schirmen ein Wasserfilm, der Hochspannung sofort in die Hände leitet. Warnen Sie aus der Ferne und überlassen Sie die Arbeit Fachkräften.",
       "svgFileName": "pr52-step-03.svg",
       "svgLabels": [
         "FIG. 03 // Warnung + Notruf",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Person auf trockenem Gehweg gibt Stopp-Handzeichen während des Notrufs",
-            "scientificName": "Adult In Raincoat On Dry Sidewalk Safely Waving Stop Gesture While Calling Emergency Services",
             "categoryTag": "Absperrung / Notruf",
             "imageFileName": "id-powerline-block-warn-call-utility.jpg",
-            "hudCode": "FIG. SHELTER-52C // MACRO OPTIC",
-            "hudStatus": "BLOCK APPROACH · NO POLE/WIRE CONTACT",
             "traits": [
               {
                 "label": "Warnen/Hand",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr52-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Stopp-Warnung aus Distanz · Kein Berühren mit Objekten · Notruf",
+        "Stopp-Warnung aus Distanz · Kein Berühren mit Objekten · Notruf",
         "Stoppen Sie herannahende Fußgänger und Autos außerhalb der Absperrzone durch Rufe und gehobene Hand",
         "Detailansicht: schieben oder berühren Sie Kabel niemals mit nassen Holzstöcken oder Regenschirmen — Stromgefahr",
         "Wählen Sie abseits des Strommastes aus trockenem Bereich 112 und den Netzbetreiber mit genauer Ortsangabe",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Step 4: Verletzte nicht anfassen — erst offizielle Abschaltung abwarten",
+      "title": "Verletzte nicht anfassen — erst offizielle Abschaltung abwarten",
       "description": "1. **Bewusstlose neben einem Stromkabel niemals mit bloßen Händen oder Schirm wegziehen**: Der Körper kann unter Spannung stehen und **beide Personen sofort gefährden**.\n2. **112 und Netzbetreiber über Verletzte informieren und bestätigte Freischaltung abwarten**: Halten Sie Abstand bis zur **offiziellen Entwarnung, dass der Strom abgeschaltet ist**.\n3. **Erst danach Atmung prüfen — liegt ein Kabel auf Ihrem Auto, bleiben Sie sitzen**: Fenster und Türen geschlossen halten und Metall meiden. Nur bei **sofortiger Brandgefahr** mit **geschlossenen Füßen** herausspringen ohne Metall und Boden zugleich zu berühren, dann wegschlurfen.",
-      "actionNote": "> Jemand atmet vielleicht nicht — darf ich nur kurz an der Jacke ziehen? Niemals! Nasse Kleidung leitet den Strom direkt durch Ihre Arme und das Herz. Melden Sie zuerst einen Verletzten und warten Sie unbedingt auf die bestätigte Abschaltung.",
+      "actionNote": "Jemand atmet vielleicht nicht — darf ich nur kurz an der Jacke ziehen? Niemals! Nasse Kleidung leitet den Strom direkt durch Ihre Arme und das Herz. Melden Sie zuerst einen Verletzten und warten Sie unbedingt auf die bestätigte Abschaltung.",
       "svgFileName": "pr52-step-04.svg",
       "svgLabels": [
         "FIG. 04 // Nicht anfassen + Warten",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Abgesperrte nasse Straße mit Kabel neben Limousine und anfahrendem Montagewagen",
-            "scientificName": "Cordoned Wet Road With Downed Power Cable Near Parked Sedan And Distant Utility Bucket Truck",
             "categoryTag": "Kein Kontakt / Im Auto bleiben",
             "imageFileName": "id-powerline-no-touch-rescue-safe-aid.jpg",
-            "hudCode": "FIG. SHELTER-52D // MACRO OPTIC",
-            "hudStatus": "WAIT FOR SHUTOFF · STAY IN VEHICLE",
             "traits": [
               {
                 "label": "Kein/Griff",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr52-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Kontaktverbot · Warten auf Abschaltung · Im betroffenen Auto bleiben",
+        "Kontaktverbot · Warten auf Abschaltung · Im betroffenen Auto bleiben",
         "Bleiben Sie klar außerhalb der gestrichelten Gefahrenzone und berühren Sie keine am Kabel liegende Person",
         "Melden Sie Verletzte bei 112 und Netzbetreiber und warten Sie die bestätigte Stromabschaltung ab",
         "Detailansicht: bei einem Kabel auf dem Auto Türen und Fenster schließen und ruhig sitzen bleiben ohne Metallkontakt",
@@ -243,7 +231,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Betreten von Pfützen, Rennen, Wegschieben mit Stöcken und bloße Rettung",
+    "title": "Betreten von Pfützen, Rennen, Wegschieben mit Stöcken und bloße Rettung",
     "description": "Abgerissene Leitungen bei Starkregen setzen ganze Pfützen, Laternen und Metallgeländer lautlos unter Strom. Hineingehen, schnelles Rennen mit Sturz auf die Hände, Wegschieben mit nassen Schirmen oder Besen, Rettungsversuche vor Freischaltung sowie das Aussteigen aus einem betroffenen Auto mit Boden- und Karosseriekontakt enden meist tödlich. Bei gleichzeitigen Überschwemmungen beachten Sie auch [Schutz vor Kanalrückstau](/protocol-35) und [Gas- und Stromsicherung nach Erdbeben](/protocol-47).",
     "consequence": "Sofortiger Herzstillstand im nassen Bereich, tödliche Schrittspannung, Tod des Ersthelfers und Ausstiegs-Stromschlag am Fahrzeug."
   },
@@ -283,11 +271,11 @@
     ],
     "imageFileName": "pr52-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-52 OUTCOME // 10 Schritte · Enges Schlurfen · Warnung & Notruf · Abschalt-Wartezeit",
-      "STAGE 01: Gefahr & Abstand — Lautloses Kabel als aktiv sehen; 10 Schritte weg, Laternen und Geländer meiden",
-      "STAGE 02: Enges Schlurfen — Nicht rennen; beide Füße flach zusammen zu trockenem erhöhtem Boden schieben",
-      "STAGE 03: Warnen & Notruf — Aus Distanz warnen, keine nassen Gegenstände, 112 und Netzbetreiber rufen",
-      "STAGE 04: Warten & Auto — Kein Retten vor Abschaltung; im betroffenen Auto geschlossen sitzen bleiben",
+      "10 Schritte · Enges Schlurfen · Warnung & Notruf · Abschalt-Wartezeit",
+      "Schritt 1 · Gefahr & Abstand — Lautloses Kabel als aktiv sehen; 10 Schritte weg, Laternen und Geländer meiden",
+      "Schritt 2 · Enges Schlurfen — Nicht rennen; beide Füße flach zusammen zu trockenem erhöhtem Boden schieben",
+      "Schritt 3 · Warnen & Notruf — Aus Distanz warnen, keine nassen Gegenstände, 112 und Netzbetreiber rufen",
+      "Schritt 4 · Warten & Auto — Kein Retten vor Abschaltung; im betroffenen Auto geschlossen sitzen bleiben",
       "[PRINZIP] Abstand, geschlossene Füße, Absperrung und Warten auf Freischaltung senken die Stromschlaggefahr stark"
     ]
   },
@@ -296,6 +284,6 @@
     "body": "Befolgen Sie zuerst Absperrungen und Umleitungen! Bei einem gefallenen Kabel gilt: Erstens, auch ohne Funken als aktiv betrachten und 10 große Schritte (~10 m) weg von Pfütze, Masten und nassen Bäumen! Zweitens, schon zu nah? Nicht rennen — beide Füße eng flach aneinander über den Boden zu trockenem Bordstein schlurfen! Drittens, aus der Ferne warnen, niemals Schirme oder Stöcke nutzen und 112 plus Netzbetreiber rufen! Viertens, Verletzte erst nach bestätigter Abschaltung berühren und im Auto mit Kabel einfach geschlossen drinbleiben!"
   },
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T00:04:34.569Z",
-  "contentHash": "ee480250168da871"
+  "updatedAt": "2026-12-23T03:40:00.000Z",
+  "contentHash": "52205711ff8b0ece"
 }

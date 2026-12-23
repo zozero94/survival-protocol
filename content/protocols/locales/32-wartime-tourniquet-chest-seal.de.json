@@ -57,11 +57,8 @@
         "fieldSpecs": [
           {
             "name": "Breites Ledergürtel- & Tuch-Tourniquetband",
-            "scientificName": "Wide Circumferential Arterial Compression Band",
             "categoryTag": "Kriegs-Blutstillung",
             "imageFileName": "id-leather-belt-tourniquet-band.jpg",
-            "hudCode": "TQ-BAND-01",
-            "hudStatus": "WIDTH >= 4CM VERIFIED",
             "traits": [
               {
                 "label": "Position",
@@ -82,7 +79,7 @@
       },
       "imageFileName": "pr32-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Breiten Gürtel (>=4cm) 5-7cm Über der Wunde Herzwärts Binden",
+        "Breiten Gürtel (>=4cm) 5-7cm Über der Wunde Herzwärts Binden",
         "Gelenke meiden; 3 Fingerbreit (5-7cm) über der Wunde 2-mal straff um Muskel wickeln",
         "Mindestens 4cm (2 Finger) Bandbreite sichern, um Haut- und Nervenschäden zu verhindern",
         "VERBOT von Draht oder dünner Schnur: durchtrennt Nerven und Gefäße ohne Blutstillung",
@@ -109,11 +106,8 @@
         "fieldSpecs": [
           {
             "name": "Windlass-Drehknebelstab",
-            "scientificName": "High-Torque Windlass Torsion Rod",
             "categoryTag": "Hebel-Arterienklemme",
             "imageFileName": "id-windlass-rod-twist.jpg",
-            "hudCode": "TQ-ROD-02",
-            "hudStatus": "PULSE OCCLUDED",
             "traits": [
               {
                 "label": "Material",
@@ -134,7 +128,7 @@
       },
       "imageFileName": "pr32-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Stab (Löffel/Ast) in Knoten Schieben & 360 Grad Drehen",
+        "Stab (Löffel/Ast) in Knoten Schieben & 360 Grad Drehen",
         "15cm (1 Handspanne) langen Metalllöffel oder Eichenast in Knoten legen & drehen",
         "2-3 Umdrehungen festziehen, bis hellrote Blutung stoppt und Puls verschwindet",
         "Halbherziges Anziehen verboten: Venenstau bei offener Arterie verstärkt Blutung",
@@ -161,11 +155,8 @@
         "fieldSpecs": [
           {
             "name": "Stabsicherung & Zeitstempel-Markierung",
-            "scientificName": "Windlass Keeper Lock & Tourniquet Time Stamp",
             "categoryTag": "Nekroseschutz-Zeitlog",
             "imageFileName": "id-tourniquet-time-mark.jpg",
-            "hudCode": "TQ-TIME-03",
-            "hudStatus": "TIME LOGGED (<=2H)",
             "traits": [
               {
                 "label": "Format",
@@ -186,7 +177,7 @@
       },
       "imageFileName": "pr32-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Stabenden Gegen Lösen Sichern & Anlagezeit (T HH:MM) Notieren",
+        "Stabenden Gegen Lösen Sichern & Anlagezeit (T HH:MM) Notieren",
         "Stabenden mit Gürtelende oder Schnur festbinden & Uhrzeit (T) auf Stirn schreiben",
         "Tourniquet niemals mit Kleidung oder Decken verdecken; für Ärzte sichtbar lassen",
         "NIEMALS im Feld lockern: Gefahr von Herzstillstand durch Toxine & Nachblutung",
@@ -213,11 +204,8 @@
         "fieldSpecs": [
           {
             "name": "3-Seitig Verklebtes Folien-Brustventil",
-            "scientificName": "Three-Sided Occlusive Flutter Valve Dressing",
             "categoryTag": "Thorax-Traumahilfe",
             "imageFileName": "id-three-sided-chest-seal.jpg",
-            "hudCode": "CHEST-SEAL-04",
-            "hudStatus": "1-WAY VALVE ACTIVE",
             "traits": [
               {
                 "label": "Foliengröße",
@@ -238,7 +226,7 @@
       },
       "imageFileName": "pr32-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Offene Brustwunde mit Folie Bedecken & 3 Seiten als Ventil Kleben",
+        "Offene Brustwunde mit Folie Bedecken & 3 Seiten als Ventil Kleben",
         "Ausatmen lassen, handgroße Folie auflegen und OBEN, LINKS, RECHTS dicht verkleben",
         "Beim Ausatmen entweichen Luft & Blut unten; beim Einatmen saugt sich Folie dicht",
         "WARNUNG vor 4-Seiten-Verschluss: gestaute Luft drückt Lunge ab und erstickt",
@@ -286,11 +274,11 @@
     ],
     "imageFileName": "pr32-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-32 OUTCOME // Knebel-Tourniquet (Windlass) & 3-Seiten-Brustventilverband",
-      "STAGE 01: Breiter Gürtel 5cm Über Wunde — Mind. 4cm breites Band 3 Finger über Wunde",
-      "STAGE 02: 360°-Stabdrehung Arterienklemme — Stabilen Stab drehen bis Blutung 100% stoppt",
-      "STAGE 03: Stabsicherung & Zeit (T) Notiz — Stab sichern und Uhrzeit (T 14:30) vermerken",
-      "STAGE 04: 3-Seiten-Brustventil-Dichtung — Oben/links/rechts kleben; Luft unten ablassen",
+      "Knebel-Tourniquet (Windlass) & 3-Seiten-Brustventilverband",
+      "Schritt 1 · Breiter Gürtel 5cm Über Wunde — Mind. 4cm breites Band 3 Finger über Wunde",
+      "Schritt 2 · 360°-Stabdrehung Arterienklemme — Stabilen Stab drehen bis Blutung 100% stoppt",
+      "Schritt 3 · Stabsicherung & Zeit (T) Notiz — Stab sichern und Uhrzeit (T 14:30) vermerken",
+      "Schritt 4 · 3-Seiten-Brustventil-Dichtung — Oben/links/rechts kleben; Luft unten ablassen",
       "[RETTUNGSPRINZIP] Hebeldrehmoment klemmt Arterien ab und 3-Seiten-Ventil verhindert Pneumothorax"
     ]
   },
@@ -299,6 +287,6 @@
     "body": "Wenn hellrotes Blut aus Arm oder Bein spritzt, reicht einfaches Drücken mit einem Tuch nicht aus. Erstens: Binden Sie einen mindestens 4 Zentimeter breiten Ledergürtel oder ein gefaltetes Tuch drei Fingerbreit oberhalb der Wunde Richtung Herz fest um. Zweitens: Stecken Sie einen stabilen Metalllöffelstiel oder Eichenast in den Knoten und drehen Sie ihn zwei- bis dreimal kräftig herum, bis die Blutung komplett stoppt. Drittens: Sichern Sie den Stab gegen Aufdrehen und schreiben Sie T mit der Uhrzeit auf die Stirn. Bei einem pfeifenden Loch in der Brust legen Sie saubere Plastikfolie auf und kleben nur drei Seiten fest, damit Luft nach unten entweicht!"
   },
   "createdAt": "2026-11-16T03:34:15.333Z",
-  "contentHash": "c3fced771809da8e",
-  "updatedAt": "2026-12-14T00:56:15.399Z"
+  "contentHash": "cb9c9ce628a08a66",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

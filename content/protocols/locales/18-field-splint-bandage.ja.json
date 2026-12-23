@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "ステップ1: 沸かして冷ました水で傷の周りを洗い、煮沸した麻布パッドで10分間押さえて止血する",
+      "title": "沸かして冷ました水で傷の周りを洗い、煮沸した麻布パッドで10分間押さえて止血する",
       "description": "1. **手洗いと傷口周辺の泥洗い**: 処置する人はまず[天然灰汁石鹸](/protocol-13)で両手をきれいに洗い、沸騰させて人肌に冷ました[清潔なろ過水](/protocol-01)を傷口の上から下へゆっくり流して泥や砂粒を洗い流し、破傷風と細菌感染を防ぎます。\n2. **煮沸した8重麻布パッドで10分間直接圧迫止血**: 熱湯で煮沸して絞った清潔な麻布を**手のひらサイズに8重に折りたたんで厚いパッド**を作り、出血部位に当てて手のひらで**10分間休まず一定の力でぐっと押さえ続けて**血を止めます。\n3. **無理に骨を戻そうとせず現在の形を保つ**: 骨が曲がっていたり皮膚から飛び出していても、無理に押し込んだり引っ張ったりすると太い血管が切れるため、**負傷したそのままの角度で動かないよう手で支えます**。",
-      "actionNote": "> 血が滲んでも最初の布パッドを剥がさないこと: 途中で布をめくって確認すると、せっかく固まり始めたかさぶたが剥がれて再び大量に出血します。最初のパッドに血が染み込んだら剥がさず、その上から新しい麻布パッドを重ねて押さえてください。",
+      "actionNote": "血が滲んでも最初の布パッドを剥がさないこと: 途中で布をめくって確認すると、せっかく固まり始めたかさぶたが剥がれて再び大量に出血します。最初のパッドに血が染み込んだら剥がさず、その上から新しい麻布パッドを重ねて押さえてください。",
       "svgFileName": "pr18-step-01.svg",
       "svgLabels": [
         "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "灰汁石鹸で洗い熱湯で煮沸した8重麻布の圧迫止血パッド",
-            "scientificName": "Boiled 8-Layer Coarse Hemp Direct-Pressure Pad",
             "categoryTag": "野外創傷洗浄 / 10分間直接圧迫止血パッド",
             "imageFileName": "id-boiled-burlap-wound-pad.jpg",
-            "hudCode": "FIG. BIO-18A // MACRO OPTIC",
-            "hudStatus": "BOILED STERILE PAD: VERIFIED",
             "traits": [
               {
                 "label": "煮沸消毒",
@@ -83,7 +80,7 @@
       },
       "imageFileName": "pr18-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
         "沸かして冷ました水と灰汁石鹸で傷口周辺の泥を洗い流す",
         "煮沸した麻布8重パッドを出血部に当て10分間しっかり押さえる",
         "最初の布が濡れたら剥がさず上に新しい布パッドを重ねる",
@@ -92,9 +89,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "ステップ2: 上下の関節を覆う真っ直ぐな枝2本を選び、内側に水ゴケと革パッドを巻く",
+      "title": "上下の関節を覆う真っ直ぐな枝2本を選び、内側に水ゴケと革パッドを巻く",
       "description": "1. **上下の関節より長い真っ直ぐな枝2本を選ぶ**: 折れた骨の**上の関節（肘・膝）から下の関節（手首・足首）まで全て覆う長さ（約45〜50cm）**の親指ほどの真っ直ぐな枝2本を選び、[鋭い石刃](/protocol-04)で出っ張った節を滑らかに削ります。\n2. **枝の内側に厚い水ゴケと革パッドを巻く**: 硬い木が皮膚に直接当たって傷つかないよう、枝の内側全体に**清潔な水ゴケや柔らかい落ち葉を指の第一関節の厚さ（約2cm）**に敷き、[柔らかい天然革](/protocol-17)で包んで縛ります。\n3. **手のひらの中に卵大の水ゴケ玉を握らせる**: 前腕や手首を骨折した場合は指が固まらないよう、手のひらの中に**卵サイズの柔らかい水ゴケの塊**を軽く握らせ、指が自然に曲がった姿勢を保ちます。",
-      "actionNote": "> 折れた場所だけを覆う短い枝の使用禁止: 折れた骨の真ん中だけを短い棒で縛ると、肘や手首の関節が動くたびに折れた骨がねじれて再びずれてしまいます。必ず上の関節と下の関節を同時に固定できる長い枝を使ってください。",
+      "actionNote": "折れた場所だけを覆う短い枝の使用禁止: 折れた骨の真ん中だけを短い棒で縛ると、肘や手首の関節が動くたびに折れた骨がねじれて再びずれてしまいます。必ず上の関節と下の関節を同時に固定できる長い枝を使ってください。",
       "svgFileName": "pr18-step-02.svg",
       "svgLabels": [
         "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
@@ -110,11 +107,8 @@
         "fieldSpecs": [
           {
             "name": "内側に水ゴケと柔らかい革クッションを当てた広葉樹のペア添え木",
-            "scientificName": "Moss-and-Buckskin Padded Dual Hardwood Splint Sticks",
             "categoryTag": "上下関節同時ロック / 骨突出部の圧迫壊死防止パッド",
             "imageFileName": "id-padded-hardwood-splint-sticks.jpg",
-            "hudCode": "FIG. BIO-18B // MACRO OPTIC",
-            "hudStatus": "DUAL SPLINT PADDING: VERIFIED",
             "traits": [
               {
                 "label": "強度/RIGID",
@@ -135,7 +129,7 @@
       },
       "imageFileName": "pr18-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "TWO-JOINT SPLINT SIZING & MOSS PADDING",
         "上の関節（肘）から下の関節（手首）まで覆う長い枝2本",
         "枝の内側に水ゴケ（2cm）と柔らかい革の緩衝パッドを巻く",
         "手のひらに卵大の水ゴケ玉を握らせて指のこわばりを防ぐ",
@@ -144,9 +138,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "ステップ3: 手足の両脇に添え木を当て、傷口の上を避けて上下4ヶ所に分けて縛る",
+      "title": "手足の両脇に添え木を当て、傷口の上を避けて上下4ヶ所に分けて縛る",
       "description": "1. **両脇にパッド付き添え木を並べて当てる**: 補助者が負傷した手足の上下関節をそっと支えた状態で、パッドを巻いた枝2本を**手足の外側と内側の両脇に平行に**当てます。\n2. **骨折部の真上を避けて上下4ヶ所を結ぶ**: 折れた場所（傷パッドの上）を直接縛ると折れた骨が内側に押し込まれて悪化するため、傷口を避けて**上側2ヶ所・下側2ヶ所（計4ヶ所）**に幅広の麻布を巻き、その上から[野生クズのつるロープ](/protocol-05)で縛って固定します。\n3. **結び目の下に指1本が入る隙間を残す**: 腫れた皮膚が締まって血が止まらないよう、縛った帯の下に**小指1本がぎりぎり入る程度の隙間**を残し、結び目は外側の木の枝の上で作ります。",
-      "actionNote": "> 骨折部の真上での結束および細い紐単独での使用禁止: 折れた場所の真上を紐で縛ると鋭い骨片が深い肉を刺します。また細いつる紐を直接肌に縛ると皮膚に食い込んで血流が止まるため、必ず指2本幅の布帯を先に巻いてから紐を結んでください。",
+      "actionNote": "骨折部の真上での結束および細い紐単独での使用禁止: 折れた場所の真上を紐で縛ると鋭い骨片が深い肉を刺します。また細いつる紐を直接肌に縛ると皮膚に食い込んで血流が止まるため、必ず指2本幅の布帯を先に巻いてから紐を結んでください。",
       "svgFileName": "pr18-step-03.svg",
       "svgLabels": [
         "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
@@ -162,11 +156,8 @@
         "fieldSpecs": [
           {
             "name": "傷口の真上を避けて上下4ヶ所を幅広布とつる紐で結んだ添え木構造",
-            "scientificName": "Four-Point Broad-Cloth & Vine Lashing Splint Assembly",
             "categoryTag": "骨折部非接触保護 / 4点圧力分散結束",
             "imageFileName": "id-four-point-splint-lashing.jpg",
-            "hudCode": "FIG. BIO-18C // MACRO OPTIC",
-            "hudStatus": "4-POINT LASHING: VERIFIED",
             "traits": [
               {
                 "label": "4点配置",
@@ -187,7 +178,7 @@
       },
       "imageFileName": "pr18-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
         "手足の両脇に水ゴケパッド付きの枝添え木2本を並べて当てる",
         "骨折部の真上は空け、上2ヶ所・下2ヶ所（計4ヶ所）に分けて縛る",
         "帯の下に指1本が入る隙間を残し、外側の木の上で結び目を作る",
@@ -196,9 +187,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "ステップ4: 爪先を押して2秒の血色回復を確認し、心臓の高さに上げて三角巾で吊るす",
+      "title": "爪先を押して2秒の血色回復を確認し、心臓の高さに上げて三角巾で吊るす",
       "description": "1. **爪先を押して2秒以内のピンク色血色回復を確認**: 添え木を縛った直後とその後30分ごとに、負傷した側の**親指の爪先を白くなるまでぐっと押してから離し、2秒以内に温かいピンク色が戻るか**確認します。\n2. **冷たい・しびれる場合は直ちに結び目を少し緩める**: 指先を触って氷のように冷たかったり、紫色・白色に変色してしびれがある場合は、腫れによって紐が血管を絞めているため、**直ちに4ヶ所の結び目を指半分ほど緩めて**血を通わせます。\n3. **心臓の高さに少し上げて革の三角巾で吊るす**: 負傷部位が下に垂れ下がると血が溜まって腫れと痛みが強まるため、腕は[柔らかい天然革](/protocol-17)で作った**幅広の三角巾を首にかけて指先が肘より少し高くなる位置（心臓の高さ）**で支えます。",
-      "actionNote": "> 30分ごとの爪の血色・指先温度チェック必須: 最初は指1本分の余裕があっても、時間が経つと骨折部の内側が腫れ上がり、紐がロープのように食い込んで壊死を引き起こします。必ず30分ごとに爪先を押して2秒以内にピンク色に戻るか点検してください。",
+      "actionNote": "30分ごとの爪の血色・指先温度チェック必須: 最初は指1本分の余裕があっても、時間が経つと骨折部の内側が腫れ上がり、紐がロープのように食い込んで壊死を引き起こします。必ず30分ごとに爪先を押して2秒以内にピンク色に戻るか点検してください。",
       "svgFileName": "pr18-step-04.svg",
       "svgLabels": [
         "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
@@ -214,11 +205,8 @@
         "fieldSpecs": [
           {
             "name": "革製三角巾での心臓高さ保持および爪先2秒ピンク色血色チェック",
-            "scientificName": "Heart-Level Buckskin Arm Sling & 2-Second Nail-Bed Blanch Check",
             "categoryTag": "腫れ・痛み軽減保持 / 末端血流・壊死モニタリング",
             "imageFileName": "id-capillary-nail-blanch-sling.jpg",
-            "hudCode": "FIG. BIO-18D // MACRO OPTIC",
-            "hudStatus": "2-SEC PINK REFILL: VERIFIED",
             "traits": [
               {
                 "label": "2秒血色",
@@ -239,7 +227,7 @@
       },
       "imageFileName": "pr18-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
         "爪先を押して離した時、2秒以内にピンク色の血色が戻るか確認",
         "幅広の革製三角巾を首にかけ、手を心臓の高さに少し上げる",
         "指先が冷たい・紫色の時は直ちに4ヶ所の結び目を少し緩める",
@@ -272,11 +260,11 @@
     ],
     "imageFileName": "pr18-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
-      "STAGE 1: 煮沸麻布8重パッド10分間直接圧迫止血",
-      "STAGE 2: 上下関節を覆う枝＋内側水ゴケ・革パッド",
-      "STAGE 3: 傷の真上を避け上2ヶ所・下2ヶ所（計4点）結束",
-      "STAGE 4: 革三角巾で心臓の高さ保持＆爪2秒血色確認",
+      "FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "手順1 · 煮沸麻布8重パッド10分間直接圧迫止血",
+      "手順2 · 上下関節を覆う枝＋内側水ゴケ・革パッド",
+      "手順3 · 傷の真上を避け上2ヶ所・下2ヶ所（計4点）結束",
+      "手順4 · 革三角巾で心臓の高さ保持＆爪2秒血色確認",
       "SAFETY RULE: 帯の下に指1本の隙間維持＆無理な骨戻し禁止",
       "[最終完成] 止血パッド＋上下関節パッド添え木＋2秒血色確認＝二次損傷0%"
     ]
@@ -294,6 +282,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-12-13T08:01:35.710Z",
-  "contentHash": "b2bec4a500c6a098"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "9efa8692481d31ce"
 }

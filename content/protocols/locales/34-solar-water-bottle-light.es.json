@@ -30,9 +30,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Quitar Etiquetas de la Botella Transparente de 1,5L y Lijar Solo la Banda Superior del Tercio",
+      "title": "Quitar Etiquetas de la Botella Transparente de 1,5L y Lijar Solo la Banda Superior del Tercio",
       "description": "1. **Elegir Botella Incolora y Quitar Etiqueta**: Retira toda etiqueta y resto de goma igual que para la [Desinfección Solar (SODIS)](/protocol-23).\n2. **Raspar Suavemente la Banda del Tercio Superior**: Frota con piedra áspera o lija solo una **franja circular de dos dedos de ancho en el tercio superior**, donde encajará en el panel.\n3. **Proteger los Dos Tercios Inferiores**: Mantén intacta y reluciente la parte inferior que irradiará la luz dentro de la habitación.",
-      "actionNote": "> Por qué solo se raspa la banda de agarre y no la base: Los selladores y resinas resbalan sobre plástico liso cuando llueve. Lijar solo la cinta de 2–3 cm da agarre hermético sin restar transparencia abajo.",
+      "actionNote": "Por qué solo se raspa la banda de agarre y no la base: Los selladores y resinas resbalan sobre plástico liso cuando llueve. Lijar solo la cinta de 2–3 cm da agarre hermético sin restar transparencia abajo.",
       "svgFileName": "pr34-step-01.svg",
       "svgLabels": [
         "FIG. 01 // QUITAR ETIQUETA + LIJADO DEL TERCIO SUPERIOR",
@@ -48,11 +48,8 @@
         "fieldSpecs": [
           {
             "name": "Botella Clara de 1,5L Sin Etiquetas con Banda del Tercio Superior Ligeramente Lijada",
-            "scientificName": "Clear 1.5L Water Vessel with Lightly Scuffed Upper-Third Collar Band",
             "categoryTag": "Claridad Óptica / Preparación Impermeable",
             "imageFileName": "id-clean-pet-bottle-scuffed-collar.jpg",
-            "hudCode": "FIG. SHELTER-34A // MACRO OPTIC",
-            "hudStatus": "OPTICAL BODY: 100% CLEAR",
             "traits": [
               {
                 "label": "SinColor/Clara",
@@ -73,7 +70,7 @@
       },
       "imageFileName": "pr34-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // QUITAR ETIQUETA + LIJADO DEL TERCIO SUPERIOR",
+        "QUITAR ETIQUETA + LIJADO DEL TERCIO SUPERIOR",
         "Retirar etiquetas opacas y restos de pegamento",
         "Raspar solo la franja superior 1/3 con piedra áspera",
         "Proteger los 2/3 inferiores libres de rayaduras",
@@ -82,9 +79,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Llenar al Borde con Agua Filtrada y Añadir 3 Gotas de Lejía (o Sal) para Evitar Algas Verdes",
+      "title": "Llenar al Borde con Agua Filtrada y Añadir 3 Gotas de Lejía (o Sal) para Evitar Algas Verdes",
       "description": "1. **Llenar con Agua Pura Hasta el Cuello**: Vierte agua cristalina del [Filtro de Carbón y Arena](/protocol-01) o [Sifón de Toalla](/protocol-23) casi hasta desbordar.\n2. **Agregar 3 Gotas de Lejía o Sal Gruesa**: Añade **exactamente 3 gotas de lejía líquida sin aroma** (o **media cucharada de sal gruesa**) para impedir que el sol cree algas verdes.\n3. **Sacar Aire y Sellar Tapa Fuerte**: Presiona leve para reducir aire arriba, enrosca la tapa con fuerza y sella su borde para evitar evaporación.",
-      "actionNote": "> Por qué falla en semanas el agua sola sin lejía ni sal: El sol continuo hace proliferar algas verdes en 2–3 semanas convirtiendo tu foco solar en un tapón oscuro. Tres gotas de cloro o sal la mantienen cristalina más de 5 años.",
+      "actionNote": "Por qué falla en semanas el agua sola sin lejía ni sal: El sol continuo hace proliferar algas verdes en 2–3 semanas convirtiendo tu foco solar en un tapón oscuro. Tres gotas de cloro o sal la mantienen cristalina más de 5 años.",
       "svgFileName": "pr34-step-02.svg",
       "svgLabels": [
         "FIG. 02 // AGUA LIMPIA LLENA + 3 GOTAS DE LEJÍA ANTI-ALGAS",
@@ -100,11 +97,8 @@
         "fieldSpecs": [
           {
             "name": "Botella Prisma Clara Recibiendo Agua Pura y 3 Gotas de Lejía Anti-Algas",
-            "scientificName": "Crystal-Clear Water Prism with Trace Bleach or Salt Algae Inhibitor",
             "categoryTag": "Medio Refractivo n=1,33 / Inhibición de Algas",
             "imageFileName": "id-bleach-drops-clear-water-bottle.jpg",
-            "hudCode": "FIG. SHELTER-34B // MACRO OPTIC",
-            "hudStatus": "ALGAE RISK: 0% SUPPRESSED",
             "traits": [
               {
                 "label": "Llenado/Tope",
@@ -125,7 +119,7 @@
       },
       "imageFileName": "pr34-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // AGUA LIMPIA LLENA + 3 GOTAS DE LEJÍA ANTI-ALGAS",
+        "AGUA LIMPIA LLENA + 3 GOTAS DE LEJÍA ANTI-ALGAS",
         "Llenar agua filtrada hasta el cuello con mínimo aire",
         "Añadir 3 gotas de lejía o sal contra algas verdes",
         "Cerrar tapa y sellar borde contra evaporación",
@@ -134,9 +128,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Cortar Agujero Justo en el Panel Oscurecedor y Montar en Proporción 1/3 Afuera y 2/3 Adentro",
+      "title": "Cortar Agujero Justo en el Panel Oscurecedor y Montar en Proporción 1/3 Afuera y 2/3 Adentro",
       "description": "1. **Recortar Orificio Ajustado**: Marca el diámetro en madera o [Panel Térmico de Cartón Triple](/protocol-22) y corta **medio dedo (0,5 cm) por dentro del trazo** para encaje a presión.\n2. **Colocar Aro de Soporte con Pestañas**: Añade un anillo con cortes radiales abrazando la cintura para resistir viento.\n3. **Montar 1/3 Exterior y 2/3 Interior**: Encaja la botella dejando el **tercio superior expuesto al sol exterior** y los **dos tercios inferiores colgando dentro** del cuarto oscuro.",
-      "actionNote": "> Por qué usar proporción 1/3 exterior y 2/3 interior y no mitad y mitad: Sacar poco afuera reduce captación solar; sacar demasiado deja escapar luz afuera. El 1:2 maximiza captación arriba y dispersión 360° adentro.",
+      "actionNote": "Por qué usar proporción 1/3 exterior y 2/3 interior y no mitad y mitad: Sacar poco afuera reduce captación solar; sacar demasiado deja escapar luz afuera. El 1:2 maximiza captación arriba y dispersión 360° adentro.",
       "svgFileName": "pr34-step-03.svg",
       "svgLabels": [
         "FIG. 03 // CORTE EN PANEL + MONTAJE VERTICAL 1/3 : 2/3",
@@ -152,11 +146,8 @@
         "fieldSpecs": [
           {
             "name": "Botella de Agua Montada Verticalmente 1:2 en Panel Oscurecedor con Aro Protector",
-            "scientificName": "Circular Cutout Blackout Panel & Protective Flashing Collar Mount",
             "categoryTag": "Proporción 1:2 / Encaje Ajustado sin Caída",
             "imageFileName": "id-window-board-bottle-collar-fit.jpg",
-            "hudCode": "FIG. SHELTER-34C // MACRO OPTIC",
-            "hudStatus": "MOUNT RATIO: 1/3 OUT : 2/3 IN",
             "traits": [
               {
                 "label": "Corte/Ajuste",
@@ -177,7 +168,7 @@
       },
       "imageFileName": "pr34-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // CORTE EN PANEL + MONTAJE VERTICAL 1/3 : 2/3",
+        "CORTE EN PANEL + MONTAJE VERTICAL 1/3 : 2/3",
         "Recortar agujero menor al diámetro para ajuste firme",
         "1/3 superior al sol exterior capta luz del cielo",
         "2/3 inferiores adentro iluminan en 360 grados",
@@ -186,9 +177,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Impermeabilizar la Junta Externa con Resina o Masilla y Sumar Faldón Reflector de Aluminio Adentro",
+      "title": "Impermeabilizar la Junta Externa con Resina o Masilla y Sumar Faldón Reflector de Aluminio Adentro",
       "description": "1. **Sellar Doble la Junta Exterior**: Cubre la franja lijada donde toca el panel usando [Pegamento de Resina de Pino](/protocol-10), arcilla aceitada o cinta impermeable inclinada hacia afuera para que **no entre ni una gota de lluvia**.\n2. **Colocar Faldón de Aluminio Interior**: Rodea el borde interior del agujero con un palmo de papel aluminio para rebotar hacia el piso rayos que subían, multiplicando el brillo en mesa 1,5x.\n3. **Fijar en Marco de Ventana**: Asegura el panel con [Cinta de Refuerzo](/protocol-31) logrando visibilidad diurna segura sin fuego.",
-      "actionNote": "> Por qué es vital impermeabilizar bien por fuera: Si la lluvia se filtra por el collarín, mojará colchones y comida provocando hipotermia y moho. Forma siempre pendiente hacia afuera alrededor del sello.",
+      "actionNote": "Por qué es vital impermeabilizar bien por fuera: Si la lluvia se filtra por el collarín, mojará colchones y comida provocando hipotermia y moho. Forma siempre pendiente hacia afuera alrededor del sello.",
       "svgFileName": "pr34-step-04.svg",
       "svgLabels": [
         "FIG. 04 // SELLO IMPERMEABLE + LUZ SOLAR DE 55W EN 360",
@@ -204,11 +195,8 @@
         "fieldSpecs": [
           {
             "name": "Refugio Oscuro Iluminado en 360 Grados con Brillo Equivalente a 55W por Claraboya Solar Sellada",
-            "scientificName": "Waterproof Sealed Solar Water Bottle Prism Delivering 55W Equivalent Indoor Light",
             "categoryTag": "Junta Impermeable / Luz Natural Sin Calor",
             "imageFileName": "id-solar-bottle-360-indoor-glow.jpg",
-            "hudCode": "FIG. SHELTER-34D // MACRO OPTIC",
-            "hudStatus": "OUTPUT: ~55W DAYLIGHT EQUIV",
             "traits": [
               {
                 "label": "Sello/Lluvia",
@@ -229,7 +217,7 @@
       },
       "imageFileName": "pr34-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // SELLO IMPERMEABLE + LUZ SOLAR DE 55W EN 360",
+        "SELLO IMPERMEABLE + LUZ SOLAR DE 55W EN 360",
         "Sellar junta externa con resina o arcilla aceitada",
         "Faldón reflector interno de aluminio amplifica el suelo",
         "Luz diurna de 55W en 360 grados sin fuego ni energía",
@@ -238,7 +226,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Confundir el Agua con Lejía de la Claraboya con Agua Potable o Dejar Filtraciones de Lluvia Adentro",
+    "title": "Confundir el Agua con Lejía de la Claraboya con Agua Potable o Dejar Filtraciones de Lluvia Adentro",
     "description": "El agua sellada adentro contiene lejía o sal concentrada contra algas y JAMÁS debe beberse; sella la tapa permanentemente con [Resina de Pino](/protocol-10) para evitar errores en escasez de agua. Además, un mal sellado exterior deja escurrir lluvia empapando mantas y tu [Cápsula Térmica de Cartón](/protocol-22). Si alguien ingiere agua tratada sufriendo vómitos o diarrea, hidrata ya con [Solución de Rehidratación Oral (ORS)](/protocol-24).",
     "consequence": "Lesión gástrica y deshidratación por ingestión accidental, o hipotermia por refugio mojado bajo lluvia."
   },
@@ -273,7 +261,7 @@
     ],
     "imageFileName": "pr34-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-34 OUTCOME // PRISMA SOLAR DE AGUA 1.5L EQUIVALENTE 55W",
+      "PRISMA SOLAR DE AGUA 1.5L EQUIVALENTE 55W",
       "ETAPA 01: LIMPIAR & 1/3 LIJA — Cuerpo claro + banda rugosa",
       "ETAPA 02: AGUA & 3 GOTAS LEJÍA — Lleno al cuello + cero algas",
       "ETAPA 03: MONTAJE 1:2 EN PANEL — 1/3 exterior sol + 2/3 interior",
@@ -286,6 +274,6 @@
     "body": "Gastar velas de día desperdicia combustible y causa incendios. Primero, quita etiquetas a una botella transparente de 1,5L y lija solo una franja en el tercio superior. Segundo, llénala hasta arriba con agua limpia y añade 3 gotas de lejía o media cucharada de sal para evitar algas verdes, cerrando bien la tapa. Tercero, abre un agujero en el tablón de ventana e inserta 1/3 hacia afuera al sol y 2/3 adentro. Cuarto, sella la unión contra lluvia con resina o cinta impermeable: ¡tendrás luz de 55 vatios gratis todo el día!"
   },
   "createdAt": "2026-11-18T05:23:28.224Z",
-  "contentHash": "a008730dda5a8f57",
-  "updatedAt": "2026-12-14T01:01:50.292Z"
+  "contentHash": "c78943cc464e56af",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

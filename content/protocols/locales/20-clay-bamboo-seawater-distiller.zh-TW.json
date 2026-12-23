@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "步驟1：用燒紅木棍打通竹管內部竹節，並以松脂與黏土將竹管密封固定於陶蓋孔",
+      "title": "用燒紅木棍打通竹管內部竹節，並以松脂與黏土將竹管密封固定於陶蓋孔",
       "description": "1. **用燒紅木棍貫穿竹子內部竹節**: 挑選**長五拃（約1m）、手腕粗（直徑4～5cm）**的筆直竹子，將前端燒紅的堅硬木棍推入竹管內，**伴隨嘶嘶白煙燒穿並捅破所有內部竹節隔膜**，直到能直接看穿對面。\n2. **在陶蓋鑽孔並插入竹管末端**: 用[鋒利石刀](/protocol-04)或石錐在陶蓋正中央鑽出能緊密卡住竹管的孔洞，將竹管插入**兩指節深（約4cm）**。\n3. **以松脂與黏土雙重封死接口縫隙**: 為防止水蒸氣從旁漏出，先在竹管與陶蓋縫隙塗上溫熱的[松脂防水膠](/protocol-10)，再於外層**厚敷一層手指粗（約1.5cm）的濕黏土**完全封死。",
-      "actionNote": "> 打通竹節前先在竹管外側綁上濕繩防裂：用力捅乾竹子時容易導致竹管側壁裂開漏氣。請先在竹管外部每隔一段綁上濕草繩或葛藤，再慢慢轉動燒紅木棍貫穿竹節。",
+      "actionNote": "打通竹節前先在竹管外側綁上濕繩防裂：用力捅乾竹子時容易導致竹管側壁裂開漏氣。請先在竹管外部每隔一段綁上濕草繩或葛藤，再慢慢轉動燒紅木棍貫穿竹節。",
       "svgFileName": "pr20-step-01.svg",
       "svgLabels": [
         "FIG. 01 // HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "打通竹節之1m竹蒸氣導管與松脂黏土雙重密封陶蓋",
-            "scientificName": "Node-Punctured 1m Bamboo Steam Conduit & Pitch-Clay Sealed Lid",
             "categoryTag": "無洩漏蒸氣導引 / 100C蒸氣壓力密封結構",
             "imageFileName": "id-hollowed-bamboo-condenser-pipe.jpg",
-            "hudCode": "FIG. BIO-20A // MACRO OPTIC",
-            "hudStatus": "NODE CLEAR & SEAL: VERIFIED",
             "traits": [
               {
                 "label": "貫通/HOLLOW",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr20-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
+        "HOLLOWING BAMBOO NODES & HERMETIC CLAY-RESIN SEAL",
         "用燒紅木棍打通1m竹管內部的所有竹節隔膜",
         "將竹管末端插入陶蓋中央孔洞4cm深處",
         "於接口縫隙塗抹松脂與1.5cm厚黏土完全密封",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "步驟2：在火灶陶罐內裝入三分之二海水，並將竹管向下傾斜30度架設固定",
+      "title": "在火灶陶罐內裝入三分之二海水，並將竹管向下傾斜30度架設固定",
       "description": "1. **陶罐僅裝入三分之二高度的海水**: 在[泥土火灶](/protocol-06)上的陶罐內倒入海水至**三分之二高度（頂部留一拃空間）**，避免沸騰時鹹泡沫溢入竹管污染淡水。\n2. **以黏土封死罐口邊緣並生火加熱**: 在陶罐口塗上一圈濕黏土後用力壓緊蓋子，並以[弓鑽取火法](/protocol-02)點燃火灶開始加熱。\n3. **用Y字樹枝支架將竹管向下傾斜30度**: 在距離火灶三拃處插立**Y字形樹枝支架**，使竹管末端**比陶罐低兩拃（約40cm），呈30度角向斜下方傾斜**。",
-      "actionNote": "> 在陶罐底部放入3～4顆洗淨的小鵝卵石同煮：海水沸騰時容易劇烈冒泡噴濺，在罐底放入3～4顆乾淨小石頭能使氣泡均勻細密，防止鹹水噴入竹管。",
+      "actionNote": "在陶罐底部放入3～4顆洗淨的小鵝卵石同煮：海水沸騰時容易劇烈冒泡噴濺，在罐底放入3～4顆乾淨小石頭能使氣泡均勻細密，防止鹹水噴入竹管。",
       "svgFileName": "pr20-step-02.svg",
       "svgLabels": [
         "FIG. 02 // 2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "泥灶上裝水2/3之陶罐與架於Y字支架呈30度傾斜的竹蒸餾管",
-            "scientificName": "2/3 Fill Earthen Boiling Pot on Hearth with 30-Degree Sloped Bamboo Tube",
             "categoryTag": "阻絕鹹水溢流 / 30度重力凝結水導流結構",
             "imageFileName": "id-clay-pot-angled-bamboo-still.jpg",
-            "hudCode": "FIG. BIO-20B // MACRO OPTIC",
-            "hudStatus": "30-DEG SLOPE: VERIFIED",
             "traits": [
               {
                 "label": "水位/2/3-FILL",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr20-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // 2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
+        "2/3 SEAWATER FILL & 30-DEG CONDENSER SLOPE",
         "陶罐僅裝2/3高度的海水以防止沸騰鹹泡沫溢入",
         "以黏土封死蓋緣並在罐底放入3-4顆防暴沸小石頭",
         "用Y字樹枝支架將竹管呈30度角向斜下方傾斜架設",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "步驟3：在竹管中段厚裹浸濕冷水的飽滿水苔與麻布，將水蒸氣冷卻凝結成淡水滴",
+      "title": "在竹管中段厚裹浸濕冷水的飽滿水苔與麻布，將水蒸氣冷卻凝結成淡水滴",
       "description": "1. **在竹管中段60cm處厚裹濕水苔與麻布**: 在竹管中段**三拃長（約60cm）區間**，以浸透冷水的[水苔與麻布](/protocol-18)包覆至**拳頭厚度**，再用[野生葛藤繩](/protocol-05)綁緊。\n2. **每10分鐘在外部水苔澆上冰涼海水降溫**: 舀取不能喝的冰涼海水，**每10分鐘澆在包覆竹管的水苔上**，讓竹管外壁摸起來始終保持冰涼。\n3. **在竹管末端前綁上葛藤斷水環阻絕外部鹹水**: 在水苔下方墊一片斜樹皮，並於竹管末端前綁一圈垂下繩尾的葛藤斷水環，讓**外壁流下的冷卻用鹹水提前滴落地面**，絕不流入淡水碗。",
-      "actionNote": "> 徹底隔離外部冷卻鹹水與淡水收集碗：澆在水苔上的海水若沿著竹管外壁流進淡水碗，整鍋水都會變鹹。務必確認葛藤斷水環能讓外壁鹹水在中途直接滴落地面。",
+      "actionNote": "徹底隔離外部冷卻鹹水與淡水收集碗：澆在水苔上的海水若沿著竹管外壁流進淡水碗，整鍋水都會變鹹。務必確認葛藤斷水環能讓外壁鹹水在中途直接滴落地面。",
       "svgFileName": "pr20-step-03.svg",
       "svgLabels": [
         "FIG. 03 // WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "包覆竹管中段的濕水苔麻布冷卻套與葛藤斷水環",
-            "scientificName": "Wet Sphagnum Moss & Burlap Evaporative Condenser Jacket with Drip Ring",
             "categoryTag": "蒸發潛熱急速冷卻 / 阻絕外部鹹水之斷水環",
             "imageFileName": "id-wet-moss-burlap-cooling-wrap.jpg",
-            "hudCode": "FIG. BIO-20C // MACRO OPTIC",
-            "hudStatus": "COOL CONDENSATION: VERIFIED",
             "traits": [
               {
                 "label": "冷卻套/MOSS",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr20-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
+        "WET SPHAGNUM MOSS COOLING JACKET & DRIP-RING ISOLATION",
         "於竹管中段60cm處厚裹浸濕冷水的水苔與麻布",
         "在水苔上持續澆淋冰涼海水以急速冷卻管內水蒸氣",
         "於管口前綁上葛藤斷水環將外壁鹹冷卻水導向地面",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "步驟4：倒掉最初流出的半杯水，收集純淨淡水並刮取罐底殘留的天然白海鹽",
+      "title": "倒掉最初流出的半杯水，收集純淨淡水並刮取罐底殘留的天然白海鹽",
       "description": "1. **倒掉最初滴出的前半杯水（約50ml）**: 生火約10分鐘後最初流出的半杯水含有竹管內的木屑粉塵與揮發腥味，**切勿飲用並直接澆回水苔上當冷卻水**。\n2. **以舌尖確認無鹹味後收集清澈淡水**: 接著用乾淨碗缽承接滴落的透明淡水，**用指尖沾一滴放舌尖確認100%無鹹味**，每小時可收集500ml以上。\n3. **水快煮乾前熄火並刮取罐底天然白海鹽**: 當罐底海水剩下**一指節深**時熄火，利用餘熱烘乾水分，再用木鏟**刮取罐底結晶的雪白天然海鹽**。",
-      "actionNote": "> 將罐底收穫的天然海鹽用於保存肉類與補充鹽分：蒸餾後留在罐底的白鹽在野外極為珍貴，可用乾樹葉包好，用於塗抹[野戰煙燻肉乾與魚乾](/protocol-19)防腐或流汗時補充鹽分。",
+      "actionNote": "將罐底收穫的天然海鹽用於保存肉類與補充鹽分：蒸餾後留在罐底的白鹽在野外極為珍貴，可用乾樹葉包好，用於塗抹[野戰煙燻肉乾與魚乾](/protocol-19)防腐或流汗時補充鹽分。",
       "svgFileName": "pr20-step-04.svg",
       "svgLabels": [
         "FIG. 04 // FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "竹管末端滴落的100%無鹽蒸餾飲用水與罐底天然海鹽結晶",
-            "scientificName": "Zero-Salinity Distilled Freshwater Droplets & Residual Crystalline Sea Salt",
             "categoryTag": "鹽分0%完全去除 / 飲用水與保存用天然鹽同時取得",
             "imageFileName": "id-distilled-freshwater-and-sea-salt.jpg",
-            "hudCode": "FIG. BIO-20D // MACRO OPTIC",
-            "hudStatus": "0% SALINITY WATER: VERIFIED",
             "traits": [
               {
                 "label": "排除初流/FIRST-50ML",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr20-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
+        "FIRST-RUN DISCARD, PURE FRESHWATER COLLECTION & SALT HARVEST",
         "倒掉混有竹屑與異味的最初半杯水（50ml）切勿飲用",
         "以舌尖確認零鹹味並收集100%清澈甘甜的純淨淡水",
         "蒸餾後將留在陶罐底部的雪白天然海鹽結晶刮下保存",
@@ -267,11 +255,11 @@
     ],
     "imageFileName": "pr20-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-20 OUTCOME // CLAY POT & WET MOSS BAMBOO CONDENSER DESALINATION STILL",
-      "STAGE 1: 1m竹管打通竹節＆陶蓋松脂黏土完全密封",
-      "STAGE 2: 陶罐裝入2/3海水＆30度向下傾斜架設",
-      "STAGE 3: 濕水苔麻布冷卻套＆葛藤斷水環隔離",
-      "STAGE 4: 排除初流50ml＆收集純淨淡水與罐底海鹽",
+      "CLAY POT & WET MOSS BAMBOO CONDENSER DESALINATION STILL",
+      "步驟1 · 1m竹管打通竹節＆陶蓋松脂黏土完全密封",
+      "步驟2 · 陶罐裝入2/3海水＆30度向下傾斜架設",
+      "步驟3 · 濕水苔麻布冷卻套＆葛藤斷水環隔離",
+      "步驟4 · 排除初流50ml＆收集純淨淡水與罐底海鹽",
       "SAFETY RULE: 管口嚴禁沒入水面（防倒吸）＆禁蒸餾化學污水",
       "[最終完成] 海水加熱蒸氣＋水苔冷卻＝100%純淨飲用水＆天然鹽"
     ]
@@ -289,6 +277,6 @@
     }
   ],
   "createdAt": "2026-11-02T01:10:00.000Z",
-  "updatedAt": "2026-12-13T08:02:25.133Z",
-  "contentHash": "53105840d1a159e2"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "29df57964625ffc6"
 }

@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "ステップ1：釉薬のない多孔質素焼き土器2つを選別し、底穴を松脂で密封・消毒する",
+      "title": "釉薬のない多孔質素焼き土器2つを選別し、底穴を松脂で密封・消毒する",
       "description": "1. **息をする無釉薬土器の選別**: 水分が壁面を通過して蒸発できるよう、表面に光沢のある釉薬が塗られていない**口径2スパン（約38cm）の大きい土器と、口径1スパン半（約26cm）の小さい土器**を選びます。\n2. **底の排水穴の完全密封**: 冷却水が下へ漏れるのを防ぐため、土器の底に穴がある場合は平らな石片を当て、[熱した松脂軟膏](/protocol-10)と粘土を隙間なく塗って固めます。\n3. **内部保管室の殺菌洗浄**: 食中毒菌の繁殖を根本から断つため、小さい土器の内壁を煮沸したお湯と[天然灰汁石鹸](/protocol-13)できれいに洗い、日光でしっかり乾かします。",
-      "actionNote": "> 釉薬コーティング土器の使用禁止：表面がガラスのように滑らかで光沢のある陶器やプラスチック容器は、水が壁面を通り抜けられないため気化熱冷却が全く起きません。必ず水をかけた時に表面の色が濃く濡れ広がる粗い赤褐色の素焼き土器を使ってください。",
+      "actionNote": "釉薬コーティング土器の使用禁止：表面がガラスのように滑らかで光沢のある陶器やプラスチック容器は、水が壁面を通り抜けられないため気化熱冷却が全く起きません。必ず水をかけた時に表面の色が濃く濡れ広がる粗い赤褐色の素焼き土器を使ってください。",
       "svgFileName": "pr16-step-01.svg",
       "svgLabels": [
         "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "無釉薬の多孔質赤褐色素焼き土器",
-            "scientificName": "Unglazed Porous Terracotta Earthenware",
             "categoryTag": "野戦気化熱放熱体 / 毛細管水分蒸発容器",
             "imageFileName": "id-unglazed-terracotta-clay.jpg",
-            "hudCode": "FIG. BIO-16A // MACRO OPTIC",
-            "hudStatus": "CAPILLARY POROSITY: OPTIMAL",
             "traits": [
               {
                 "label": "色合い/COLOR",
@@ -83,7 +80,7 @@
       },
       "imageFileName": "pr16-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // UNGLAZED CLAY POT SELECTION & SEALING",
+        "UNGLAZED CLAY POT SELECTION & SEALING",
         "無釉薬の多孔質大土器(38cm)＆小土器(26cm)を選別",
         "底の排水穴を平石と松脂で完全密封",
         "小土器の内壁を煮沸水と灰汁石鹸で無菌消毒",
@@ -92,9 +89,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "ステップ2：大土器の底に湿った川砂を敷き、小土器を中央に水平に据え付ける",
+      "title": "大土器の底に湿った川砂を敷き、小土器を中央に水平に据え付ける",
       "description": "1. **底面断熱砂の敷設**: 地面から上がる熱気を遮断するため、大土器の底にきれいに洗った[珪岩質の川砂](/protocol-01)を**指の関節2つ分（約4〜5cm）の厚さ**で平らに敷きます。\n2. **小土器の中央配置**: 小土器を大土器の真ん中に入れ、左右に軽く回しながらぐらつかないよう水平を合わせて据え付けます。\n3. **上部縁の高さ揃え**: 2つの土器の開口部の縁が同じ高さに揃うよう底砂の厚さを調節し、隙間の砂や水が内側の食料保管室へ溢れ込まないよう保護します。",
-      "actionNote": "> 同心円の間隔維持：小土器が片側に寄って大土器の壁面に直接触れると、その部分から外の熱気がそのまま伝導してしまいます。四方の隙間が指2本分の幅（約3〜4cm）で均一に保たれるよう真ん中に合わせてください。",
+      "actionNote": "同心円の間隔維持：小土器が片側に寄って大土器の壁面に直接触れると、その部分から外の熱気がそのまま伝導してしまいます。四方の隙間が指2本分の幅（約3〜4cm）で均一に保たれるよう真ん中に合わせてください。",
       "svgFileName": "pr16-step-02.svg",
       "svgLabels": [
         "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
@@ -105,7 +102,7 @@
       ],
       "imageFileName": "pr16-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // CONCENTRIC POT NESTING & BASE BEDDING",
+        "CONCENTRIC POT NESTING & BASE BEDDING",
         "大土器の底に洗浄川砂を4〜5cm（関節2つ分）敷設",
         "小土器を中央に同心円状・水平に据え付け",
         "四方の壁面間に指2本分(3〜4cm)の均一な隙間を確保",
@@ -114,9 +111,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "ステップ3：2つの土器の隙間に砂をぎっしり詰め、冷水を注いで完全に湿らせる",
+      "title": "2つの土器の隙間に砂をぎっしり詰め、冷水を注いで完全に湿らせる",
       "description": "1. **壁面隙間の砂充填**: 大土器と小土器の間の**指2本分の幅（3〜4cm）の隙間**に、清潔な川砂を上部の縁から指関節1つ分（2cm）下まで隙間なく詰め込みます。\n2. **冷水注入と枝での突き固め**: 隙間の砂に空洞ができないよう細い木の枝で突いて固めた後、冷たい渓流水をゆっくり注いで砂に水をたっぷり含ませます。\n3. **外壁の水分浸透確認**: 大土器の外壁全体が**濃い赤褐色にしっとりと濡れ、手の甲を当てた時に冷たい冷気**が感じられるまで十分に水を補充します。",
-      "actionNote": "> 内部保管室への浸水注意：砂の隙間に水を急いで注ぎすぎると、泥水が内側の小土器へ跳ね入って食材を汚染します。先に小土器の口を木の板や布で覆った状態で、外周の砂にだけゆっくり水を注いでください。",
+      "actionNote": "内部保管室への浸水注意：砂の隙間に水を急いで注ぎすぎると、泥水が内側の小土器へ跳ね入って食材を汚染します。先に小土器の口を木の板や布で覆った状態で、外周の砂にだけゆっくり水を注いでください。",
       "svgFileName": "pr16-step-03.svg",
       "svgLabels": [
         "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
@@ -127,7 +124,7 @@
       ],
       "imageFileName": "pr16-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // SAND CAVITY FILLING & WATER SATURATION",
+        "SAND CAVITY FILLING & WATER SATURATION",
         "2つの土器の3〜4cm隙間に川砂を密充填",
         "冷たい渓流水を注ぎ砂層を100%水分飽和させる",
         "外壁の微細気孔を通じた水分浸透と気化冷却開始",
@@ -136,9 +133,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "ステップ4：食材を葉で包んで入れ、濡れ麻布を被せて風通しの良い日陰に設置する",
+      "title": "食材を葉で包んで入れ、濡れ麻布を被せて風通しの良い日陰に設置する",
       "description": "1. **食料の衛生収納**: 小土器の内側の乾いた保管室に、狩猟した肉や[魚捕り籠で獲った魚](/protocol-11)、採集した果実を広い木の葉で包み、互いに重ならないように入れます。\n2. **濡れ麻布カバーで密閉**: 直射日光とハエの侵入を防ぐため、水をたっぷり含ませた厚手の麻布で土器の開口部全体を広く覆い、布の端が砂層に触れるようにして水分が絶えず供給されるようにします。\n3. **風通しの良い日陰の支え木に設置**: 蒸発速度を最大化するため、**風が通り抜ける木陰の腕の太さの支え木の上**に土器を乗せて底面通気を確保し、朝晩の1日2回砂に水を補充して低温状態を維持します。",
-      "actionNote": "> 密閉空間への配置禁止：湿気がこもった洞窟の奥や風が全く通らない密閉された小屋の中に置くと、水が蒸発できず冷却効果が止まります。必ず日陰でありながら乾いた風がそよぐ通気エリアに設置してください。",
+      "actionNote": "密閉空間への配置禁止：湿気がこもった洞窟の奥や風が全く通らない密閉された小屋の中に置くと、水が蒸発できず冷却効果が止まります。必ず日陰でありながら乾いた風がそよぐ通気エリアに設置してください。",
       "svgFileName": "pr16-step-04.svg",
       "svgLabels": [
         "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
@@ -154,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "水に浸した天然麻布・ジュート織りカバー",
-            "scientificName": "Water-Soaked Coarse Hemp & Burlap Fabric",
             "categoryTag": "野戦蒸発遮光膜 / 害虫物理遮断フィルター",
             "imageFileName": "id-wet-burlap-hemp-cloth.jpg",
-            "hudCode": "FIG. BIO-16B // MACRO OPTIC",
-            "hudStatus": "EVAPORATION & PEST SHIELD: HIGH",
             "traits": [
               {
                 "label": "組織/WEAVE",
@@ -179,7 +173,7 @@
       },
       "imageFileName": "pr16-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // WET BURLAP COVER & SHADED AIRFLOW SETUP",
+        "WET BURLAP COVER & SHADED AIRFLOW SETUP",
         "内部の乾燥保管室に葉で包んだ肉・食料を収納",
         "濡らした麻布カバーでハエおよび熱気を遮断",
         "日陰の通気エリアで支え木に設置（底面空気循環）",
@@ -214,7 +208,7 @@
     ],
     "imageFileName": "pr16-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-16 OUTCOME // ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
+      "ZEER POT EVAPORATIVE CLAY REFRIGERATOR",
       "外側の多孔質無釉薬土器（微細気孔水分蒸発放熱壁）",
       "水分飽和した珪岩質川砂緩衝層（厚さ3〜4cm冷却層）",
       "内部の乾燥無菌土器保管室（外気比8〜12°C低温維持）",
@@ -236,6 +230,6 @@
     }
   ],
   "createdAt": "2026-10-26T00:05:00.000Z",
-  "updatedAt": "2026-12-13T08:00:30.836Z",
-  "contentHash": "21c31d5dfc8bc4f1"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "e0f97ff646da450a"
 }

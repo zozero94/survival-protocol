@@ -5,11 +5,11 @@
 
 export const SITE_META = {
   name: '재난에서 살아남기',
-  shortName: '생존 교범',
-  description: '문명이 멈추고 전기와 수도가 끊긴 극한의 재난·전쟁·도시 마비 위기. 버려진 일상 물품과 주변 자원만으로 살아남는 실전 생존 기술 기록서 (포스트 아포칼립스 생존 아카이브)',
+  shortName: '재난에서 살아남기',
+  description: '일상에서 갑작스럽게 마주하는 정전, 단수, 침수, 화재, 고립 상황에서 주변 도구로 안전하게 버티고 대처하는 실전 재난 안전 가이드입니다. 한 번 열람한 문서는 인터넷이 끊겨도 다시 볼 수 있습니다.',
   lang: 'ko',
-  themeColor: '#050505',
-  backgroundColor: '#050505',
+  themeColor: '#111315',
+  backgroundColor: '#111315',
   siteUrl: (process.env.SITE_URL || 'https://survival-protocol.com').replace(/\/$/, ''),
 } as const;
 

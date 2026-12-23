@@ -29,35 +29,38 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
     }
   });
 
-  it('19-2: 모든 정책 페이지는 AdSense 스크립트, SEO 메타, PWA 링크 및 검색 모달을 탑재해야 한다', () => {
+  it('19-2: 모든 정책 페이지 및 404 페이지는 AdSense 스크립트를 배제하고 SEO 메타, 글로벌 네비게이션 및 검색 모달을 탑재해야 한다', () => {
     for (const p of policyPages) {
       const html = fs.readFileSync(path.join(publicDir, p.file), 'utf-8');
       assert.ok(html.includes(p.expectedKey), `${p.file}에 핵심 키워드('${p.expectedKey}')가 포함되어야 함`);
 
-      // AdSense 공식 클라이언트 ID 검증
-      assert.ok(
+      // AdSense 비콘텐츠 페이지 정책 준수: 광고 스크립트 완전 배제
+      assert.strictEqual(
         html.includes(ADSENSE_CONFIG.clientId),
-        `${p.file}에 공식 AdSense 클라이언트 ID(${ADSENSE_CONFIG.clientId})가 포함되어야 함`
+        false,
+        `${p.file}에 AdSense 클라이언트 ID가 삽입되어서는 안 됨`
       );
-      assert.ok(
+      assert.strictEqual(
         html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),
-        `${p.file}에 Google AdSense 공식 헤드 스크립트가 로드되어야 함`
+        false,
+        `${p.file}에 Google AdSense 헤드 스크립트가 로드되어서는 안 됨`
       );
 
-      // SEO & PWA (7개국어 양방향 hreflang 및 언어 전환기 포함)
       assert.ok(html.includes(`<link rel="canonical" href="${SITE_META.siteUrl}${p.path}">`), `${p.file} canonical 태그 검증`);
       assert.ok(html.includes('hreflang="ko"'), `${p.file} hreflang="ko" 포함 필수`);
-      assert.ok(html.includes('hreflang="en"'), `${p.file} hreflang="en" 포함 필수`);
-      assert.ok(html.includes('hreflang="zh-Hant"'), `${p.file} hreflang="zh-Hant" 포함 필수`);
       assert.ok(html.includes('hreflang="x-default"'), `${p.file} hreflang="x-default" 포함 필수`);
       assert.ok(html.includes('data-lang-switcher="true"'), `${p.file} 언어 전환기 포함 필수`);
       assert.ok(html.includes('rel="manifest" href="/manifest.webmanifest"'), `${p.file} manifest 링크 검증`);
       assert.ok(html.includes('id="search-modal"'), `${p.file} 인메모리 검색 모달 탑재 검증`);
-      assert.ok(html.includes('오프라인 열람 지원 · 재난 대비 공익 생존 가이드'), `${p.file} 상단 안내 스트립 검증`);
-      assert.ok(html.includes('<footer class="border-t border-neutral-800'), `${p.file} 통합 글로벌 푸터 탑재 검증`);
+      assert.ok(html.includes('href="/category/food"'), `${p.file} 글로벌 네비게이션 정적 카테고리 링크 검증`);
+      assert.ok(html.includes('<footer class="no-print border-t border-[#262b33]'), `${p.file} 통합 글로벌 푸터 탑재 검증`);
     }
 
-    // 전 58개 HTML 금지 패턴 전수 감사 (정책 4 + 인덱스 1 + 프로토콜 53편)
+    const notFoundHtml = fs.readFileSync(path.join(publicDir, '404.html'), 'utf-8');
+    assert.ok(notFoundHtml.includes('<meta name="robots" content="noindex, follow">'), '404.html noindex 필수');
+    assert.strictEqual(notFoundHtml.includes('adsbygoogle.js'), false, '404.html AdSense 미삽입 필수');
+
+    // 전 59개 루트 HTML 금지 패턴 전수 감사 (정책 4 + 인덱스 1 + 404 1 + 프로토콜 53편)
     const bannedPatterns = [
       'SYSTEM STATUS:',
       'DOC-089',
@@ -79,7 +82,7 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       '편집부는',
     ];
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
-    assert.equal(allHtmlFiles.length, 58, '전체 HTML 58개 대상 전수 감사');
+    assert.equal(allHtmlFiles.length, 59, '전체 루트 HTML 59개 대상 전수 감사');
     for (const fileName of allHtmlFiles) {
       const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
       for (const pat of bannedPatterns) {
@@ -208,8 +211,10 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
             `${relFile}#script${sIdx} 인라인 스크립트에 JS 문법 오류가 없어야 함`
           );
         }
-        assert.ok(html.includes('summary::-webkit-details-marker'), `${relFile} WebKit 마커 숨김 CSS 필수`);
-        assert.ok(html.includes('bindLangSwitcherUx'), `${relFile} 언어 스위처 UX 스크립트 필수`);
+        assert.ok(compiledCss.includes('::-webkit-details-marker'), 'tailwind.min.css WebKit 마커 숨김 CSS 필수');
+        const policyRuntimeJs = fs.readFileSync(path.join(publicDir, 'assets/policy-runtime.js'), 'utf-8');
+        assert.ok(policyRuntimeJs.includes('bindLangSwitcherUx'), '외장 policy-runtime.js에 언어 스위처 UX 스크립트 필수');
+        assert.ok(html.includes('/assets/policy-runtime.js'), `${relFile} 외장 policy-runtime.js 링크 필수`);
         assert.ok(html.includes('<meta property="og:locale"'), `${relFile} og:locale 메타 필수`);
         assert.ok(html.includes('/assets/tailwind.min.css'), `${relFile} 자체 호스팅 CSS 링크 필수`);
 
@@ -360,12 +365,13 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
           html.includes(`<link rel="canonical" href="${expectedCanonical}">`),
           `${slug}/${p.file} canonical 불일치`
         );
-        assert.ok(sitemap.includes(`<loc>${expectedCanonical}</loc>`), `sitemap.xml에 ${expectedCanonical} 등록 필수`);
+        assert.strictEqual(sitemap.includes(`<loc>${expectedCanonical}</loc>`), false, `sitemap.xml에서 noindex 외국어 정책 ${expectedCanonical} 제외 필수`);
+        assert.ok(html.includes('<meta name="robots" content="noindex, follow">'), `${slug}/${p.file} noindex 필수`);
         assert.ok(html.includes('hreflang="ko"') && html.includes('hreflang="x-default"'), `${slug}/${p.file} hreflang 필수`);
         assert.ok(html.includes(`href="/${slug}/about"`), `${slug}/${p.file} 푸터 링크 현지화 필수`);
         assert.ok(html.includes(`href="/${slug}/privacy"`), `${slug}/${p.file} 개인정보 링크 현지화 필수`);
         assert.ok(html.includes('zozero94@gmail.com'), `${slug}/${p.file} 최신 이메일 필수`);
-        assert.ok(html.includes(ADSENSE_CONFIG.clientId), `${slug}/${p.file} AdSense 클라이언트 ID 필수`);
+        assert.strictEqual(html.includes(ADSENSE_CONFIG.clientId), false, `${slug}/${p.file} AdSense 미삽입 필수`);
 
         const stripped = html
           .replace(/<script[\s\S]*?<\/script>/gi, '')

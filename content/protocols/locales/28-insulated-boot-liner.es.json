@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Cortar cartón corrugado doble y aluminio con medio dedo de margen para hacer una plantilla térmica",
+      "title": "Cortar cartón corrugado doble y aluminio con medio dedo de margen para hacer una plantilla térmica",
       "description": "1. **Trazar la Suela con 5mm de Margen**: Coloque la suela del calzado sobre el cartón corrugado y trace el contorno con una [Lámina de Piedra Afilada](/protocol-04) o bolígrafo, añadiendo **medio dedo (aprox. 5mm) de margen extra** en todo el borde para compensar el volumen del papel.\n2. **Cortar 2 Capas de Cartón y 1 de Aluminio**: Corte dos plantillas de cartón idénticas y una de papel de aluminio por la línea exterior. Si no tiene tijeras, marque una ranura profunda con la piedra y doble hasta quebrar.\n3. **Cruzar Canales de Cartón y Orientar Aluminio hacia Arriba**: Apile las dos piezas de cartón de modo que sus **canales ondulados internos queden cruzados a 90 grados** para evitar que se aplasten con el peso, y coloque encima el papel de aluminio con su **cara brillante hacia ARRIBA (hacia la planta del pie)**.\n4. **Insertar en la Bota y Comprobar Ajuste Plano**: Introduzca la plantilla de 3 capas hasta el fondo de la bota, asegurando que quede perfectamente plana sin pliegues en el talón.",
-      "actionNote": "> Por qué la cara brillante del aluminio debe mirar hacia arriba hacia la planta del pie: El aluminio refleja el calor radiante infrarrojo que viaja por el aire, no la conducción directa; apuntar la cara de espejo hacia la piel devuelve el calor del pie directamente a los dedos.",
+      "actionNote": "Por qué la cara brillante del aluminio debe mirar hacia arriba hacia la planta del pie: El aluminio refleja el calor radiante infrarrojo que viaja por el aire, no la conducción directa; apuntar la cara de espejo hacia la piel devuelve el calor del pie directamente a los dedos.",
       "svgFileName": "pr28-step-01.svg",
       "svgLabels": [
         "FIG. 01 // PLANTILLA TÉRMICA DE CARTÓN DOBLE Y ALUMINIO",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Plantilla de Cartón Cruzado con 5mm de Margen y Reflector de Aluminio",
-            "scientificName": "Cross-Corrugated & Radiant Foil Barrier Insole",
             "categoryTag": "Bloqueo de Conducción del Suelo / 95% Reflexión Radiante",
             "imageFileName": "id-cardboard-foil-insole-assembly.jpg",
-            "hudCode": "FIG. SHELTER-28A // MACRO OPTIC",
-            "hudStatus": "CONDUCTION LOSS: -90% BLOCKED",
             "traits": [
               {
                 "label": "Margen de Corte",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr28-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // PLANTILLA TÉRMICA DE CARTÓN DOBLE Y ALUMINIO",
+        "PLANTILLA TÉRMICA DE CARTÓN DOBLE Y ALUMINIO",
         "Trazar la suela con 5mm (medio dedo) de margen extra",
         "Cortar 2 capas de cartón y aluminio para formar 3 capas",
         "Colocar cara brillante hacia ARRIBA para reflejar calor",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Poner calcetines de algodón seco y envolver con periódico arrugado para crear bolsas de aire y absorción de sudor",
+      "title": "Poner calcetines de algodón seco y envolver con periódico arrugado para crear bolsas de aire y absorción de sudor",
       "description": "1. **Usar Calcetines de Algodón Seco sobre la Piel**: Coloque siempre calcetines de algodón bien secos (o paños de algodón) directamente sobre la piel para absorber el sudor que despiden los pies al caminar.\n2. **Arrugar y Desdoblar 3 a 4 Hojas de Periódico**: Apriete 3 o 4 hojas de periódico con ambas manos hasta formar bolas apretadas como pelotas de béisbol y luego desdóblelas con cuidado. Las arrugas crean miles de **microbolsas de aire estático de 1.5cm de grosor**.\n3. **Envolver Abundantemente desde los Dedos hasta el Tobillo**: Doble el periódico arrugado en doble capa sobre la puntera de los dedos donde el frío ataca primero, y cubra el empeine, talón y tendón de Aquiles. En la naturaleza, intercale briznas de hierba seca o pelusa de espadaña entre los pliegues.\n4. **Verificar la Elasticidad del Acolchado**: No apriete el papel en exceso para no aplastar las bolsas de aire; debe sentirse **esponjoso y mullido como una almohadilla suave** al presionar con la mano.",
-      "actionNote": "> Por qué el periódico liso falla y el periódico arrugado aísla magníficamente: El papel liso mide menos de 0.1mm de grosor y no retiene calor, pero al arrugarlo se crea una matriz de 15mm de 'aire estático' (Dead-Air), uno de los mejores aislantes naturales.",
+      "actionNote": "Por qué el periódico liso falla y el periódico arrugado aísla magníficamente: El papel liso mide menos de 0.1mm de grosor y no retiene calor, pero al arrugarlo se crea una matriz de 15mm de 'aire estático' (Dead-Air), uno de los mejores aislantes naturales.",
       "svgFileName": "pr28-step-02.svg",
       "svgLabels": [
         "FIG. 02 // ENVOLTURA DE CALCETÍN Y PERIÓDICO ARRUGADO",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Calcetín de Algodón Seco y Matriz de Bolsas de Aire de Celulosa de 15mm",
-            "scientificName": "Wicking Cotton & Crumpled Cellulose Dead-Air Cushion",
             "categoryTag": "Absorción Capilar de Sudor / Bolsas de Aire Estático",
             "imageFileName": "id-crumpled-paper-air-pockets.jpg",
-            "hudCode": "FIG. SHELTER-28B // MACRO OPTIC",
-            "hudStatus": "DEAD-AIR THICKNESS: 15mm SECURED",
             "traits": [
               {
                 "label": "Matriz Arrugada",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr28-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // ENVOLTURA DE CALCETÍN Y PERIÓDICO ARRUGADO",
+        "ENVOLTURA DE CALCETÍN Y PERIÓDICO ARRUGADO",
         "Usar calcetines secos contra la piel para absorber sudor",
         "Arrugar 3-4 periódicos para crear bolsas de aire de 15mm",
         "Envolver con grosor desde los dedos hasta el tobillo",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Colocar una bolsa de plástico sobre el periódico, calzar la bota y atar flojo al tobillo",
+      "title": "Colocar una bolsa de plástico sobre el periódico, calzar la bota y atar flojo al tobillo",
       "description": "1. **Cubrir el Pie Envuelto con una Bolsa de Plástico**: Introduzca el pie cubierto de papel dentro de una bolsa de plástico resistente sin agujeros. Deje holgura para que la bolsa no quede tirante sobre los dedos o el talón.\n2. **Deslizar el Pie con Cuidado en la Bota**: Introduzca lentamente el pie embolsado dentro de la bota sobre la plantilla de cartón. Si nota que aprieta y aplasta el acolchado de papel, afloje los cordones al máximo o quite una capa de cartón para que **los dedos se muevan libremente**.\n3. **Atar al Tobillo Dejando 1 Falange de Espacio**: Recoja la boca superior de la bolsa alrededor del tobillo y átela con un cordón extra o [Cuerda de Kudzu](/protocol-05). Deje siempre **espacio para introducir una falange de dedo entre la atadura y su piel**.\n4. **Verificar la Barrera contra Lodo Helado**: Aunque la bota exterior se empape de barro helado, compruebe que la bolsa de plástico mantiene el papel interior completamente seco.",
-      "actionNote": "> Por qué atar el tobillo apretado para frenar corrientes de aire provoca congelación grave: Apretar el tobillo estrangula las arterias tibiales, interrumpiendo el flujo de sangre caliente del corazón; los pies fríos sin irrigación sanguínea se congelan en menos de 1 hora.",
+      "actionNote": "Por qué atar el tobillo apretado para frenar corrientes de aire provoca congelación grave: Apretar el tobillo estrangula las arterias tibiales, interrumpiendo el flujo de sangre caliente del corazón; los pies fríos sin irrigación sanguínea se congelan en menos de 1 hora.",
       "svgFileName": "pr28-step-03.svg",
       "svgLabels": [
         "FIG. 03 // BARRERA DE VAPOR Y ATADURA FLOJA AL TOBILLO",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Barrera de Vapor Impermeable y Cierre de Tobillo con Holgura de 1 Dedo",
-            "scientificName": "Impermeable Vapor Barrier Shell & Non-Constrictive Ankle Tether",
             "categoryTag": "Aislamiento de Líquidos / Protección Vascular Periférica",
             "imageFileName": "id-vapor-barrier-boot-assembly.jpg",
-            "hudCode": "FIG. SHELTER-28C // MACRO OPTIC",
-            "hudStatus": "CIRCULATION: 100% UNCONSTRICTED",
             "traits": [
               {
                 "label": "Capa Impermeable",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr28-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // BARRERA DE VAPOR Y ATADURA FLOJA AL TOBILLO",
+        "BARRERA DE VAPOR Y ATADURA FLOJA AL TOBILLO",
         "Cubrir el papel con bolsa plástica para frenar agua exterior",
         "Deslizar el pie embolsado en la bota sobre la plantilla",
         "Atar el cuello del tobillo dejando 1 falange de holgura",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Cambiar el periódico húmedo por hojas secas cada 3-4 horas y mover los dedos para revisar la circulación",
+      "title": "Cambiar el periódico húmedo por hojas secas cada 3-4 horas y mover los dedos para revisar la circulación",
       "description": "1. **Comprobar la Humedad del Periódico cada 3 o 4 Horas**: Aunque la bolsa bloquea el agua externa, el sudor del pie se acumula. Quítese la bota **cada 3 o 4 horas (aproximadamente entre comidas)** y toque si el papel está húmedo.\n2. **Sustituir el Papel Húmedo por Hojas Secas**: Si el papel está húmedo, deséchelo de inmediato. Arrugue **3 hojas de periódico seco nuevo** y envuélvalas firmemente alrededor del pie para restaurar el aislamiento de aire.\n3. **Manejo de Calcetines Húmedos**: Si el calcetín de algodón se humedeció, cámbielo por otro seco. Seque el húmedo cerca de una [Estufa de Lata sin Humo](/protocol-21) o bajo las axilas dentro de su abrigo usando el calor corporal.\n4. **Movimiento Horario de Dedos y Prueba de Relleno Capilar**: Al caminar, **mueva los dedos arriba y abajo más de 20 veces cada hora**. Presione la yema del dedo gordo durante 3 segundos; el color rosado debe recuperarse en menos de 2 segundos.",
-      "actionNote": "> Por qué caminar con periódico empapado de sudor provoca pie de trinchera rápido: Al mojarse, las bolsas de aire colapsan y la alta conductividad del agua convierte la envoltura en un bloque de hielo que enfría los dedos 25 veces más rápido, pudriendo la piel.",
+      "actionNote": "Por qué caminar con periódico empapado de sudor provoca pie de trinchera rápido: Al mojarse, las bolsas de aire colapsan y la alta conductividad del agua convierte la envoltura en un bloque de hielo que enfría los dedos 25 veces más rápido, pudriendo la piel.",
       "svgFileName": "pr28-step-04.svg",
       "svgLabels": [
         "FIG. 04 // ROTACIÓN DE PERIÓDICO CADA 3-4H Y CONTROL DE FLUJO",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Protocolo de Rotación de Celulosa cada 3-4h y Diagnóstico Capilar de 2 Segundos",
-            "scientificName": "Moisture-Saturated Matrix Rotation & Capillary Refill Protocol",
             "categoryTag": "Prevención de Colapso por Humedad / Test Vascular Capilar",
             "imageFileName": "id-newspaper-swap-circulation-check.jpg",
-            "hudCode": "FIG. SHELTER-28D // MACRO OPTIC",
-            "hudStatus": "CAPILLARY REFILL: < 2 SEC (NORMAL)",
             "traits": [
               {
                 "label": "Intervalo Cambio",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr28-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // ROTACIÓN DE PERIÓDICO CADA 3-4H Y CONTROL DE FLUJO",
+        "ROTACIÓN DE PERIÓDICO CADA 3-4H Y CONTROL DE FLUJO",
         "Retirar papel húmedo y reemplazar por hojas secas nuevas",
         "El papel empapado de sudor conduce calor 25 veces más rápido",
         "Mover los dedos cada hora para comprobar calor y sensibilidad",
@@ -266,7 +254,7 @@
     }
   ],
   "createdAt": "2026-11-10T05:23:59.349Z",
-  "contentHash": "f7bd313c1cdb0857",
+  "contentHash": "848eabf2d9a778ef",
   "shortsScript": {
     "hook": "¡Si tus botas se mojan durante un apagón invernal o inundación, la congelación y el pie de trinchera te impedirán caminar en 2 horas! ¡Haz un forro térmico impermeable con bolsas plásticas, periódico y cartón!",
     "body": "Primero corta dos capas de cartón un poco más grandes que tu pie, envuélvelas en papel de aluminio y ponlas en la bota para bloquear el 90% del frío del suelo. Ponte calcetines secos, envuelve los dedos y la planta con 4 hojas de periódico arrugadas y estiradas para crear un colchón de aire caliente. Cubre todo con una bolsa plástica sin agujeros, átala al tobillo dejando un dedo de holgura y cálzate la bota. ¡Cambia el periódico húmedo cada 3 horas!"
@@ -290,13 +278,13 @@
     ],
     "imageFileName": "pr28-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-28 OUTCOME // SISTEMA DE FORRO TÉRMICO E IMPERMEABLE PARA BOTAS",
-      "STAGE 01: PLANTILLA DOBLE CARTÓN Y ALUMINIO — Bloquea 90%+ del Frío del Suelo",
-      "STAGE 02: CALCETÍN + AIRE EN PERIÓDICO — Absorbe Sudor y Aísla con Aire Fijo",
-      "STAGE 03: CAPA IMPERMEABLE Y ATADO — Frena Agua Externa y Cuida el Riego",
-      "STAGE 04: RECAMBIO Y CHEQUEO VASCULAR — Evita Humedad y Congelación en Dedos",
+      "SISTEMA DE FORRO TÉRMICO E IMPERMEABLE PARA BOTAS",
+      "Paso 1 · PLANTILLA DOBLE CARTÓN Y ALUMINIO — Bloquea 90%+ del Frío del Suelo",
+      "Paso 2 · CALCETÍN + AIRE EN PERIÓDICO — Absorbe Sudor y Aísla con Aire Fijo",
+      "Paso 3 · CAPA IMPERMEABLE Y ATADO — Frena Agua Externa y Cuida el Riego",
+      "Paso 4 · RECAMBIO Y CHEQUEO VASCULAR — Evita Humedad y Congelación en Dedos",
       "[PRINCIPIO CLAVE] Escudo Basal + Aire Absorbente + Barrera Impermeable Triple"
     ]
   },
-  "updatedAt": "2026-12-14T00:37:16.867Z"
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

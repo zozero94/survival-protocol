@@ -1,4 +1,5 @@
 import type { Protocol, ProtocolFaqItem } from '../types/index.ts';
+import { PROTOCOL_CATEGORIES, CATEGORY_SLUG_MAP } from '../types/index.ts';
 import type { SupportedLocale } from '../i18n/locales.ts';
 import {
   SUPPORTED_LOCALES,
@@ -9,6 +10,13 @@ import {
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
 import { SITE_META, ADSENSE_CONFIG, SEO_CONFIG } from '../site.config.ts';
 import { escapeHtml, escapeJsonForScript } from '../utils/sanitize.util.ts';
+
+/**
+ * [AdSense Review Phase Switch]
+ * Google AdSense 승인 완료 시까지 6개 외국어 페이지(en, ja, es, de, pt, zh-TW)는 noindex 처리하고
+ * sitemap.xml에서는 한국어 본진 URL(홈 + 5개 정적 카테고리 + 전체 문서 + 4대 정책)만 제출한다.
+ */
+export const FOREIGN_LOCALES_INDEXABLE = false;
 
 /**
  * EEA/UK 기본 거부(Consent Mode v2 opt-in) 대상 시간대 정규식 리터럴 (SSOT)
@@ -22,10 +30,26 @@ export const EEA_TIMEZONE_REGEX_LITERAL =
  */
 export class SeoService {
   /**
-   * 특정 경로에 대한 7개국어 양방향 <link rel="alternate" hreflang="..."> 및 x-default 태그 생성
+   * 비한국어(noindex) 또는 404 페이지에 <meta name="robots" content="noindex, follow"> 태그를 반환한다.
+   */
+  public static renderRobotsMetaTag(locale: SupportedLocale = 'ko', forceNoindex: boolean = false): string {
+    if (forceNoindex || (locale !== 'ko' && !FOREIGN_LOCALES_INDEXABLE)) {
+      return '<meta name="robots" content="noindex, follow">';
+    }
+    return '';
+  }
+
+  /**
+   * hreflang 태그 생성
+   * - FOREIGN_LOCALES_INDEXABLE = false 기간에는 noindex 대상 외국어 URL을 hreflang으로 가리키지 않는다.
    */
   public static renderHreflangTags(pagePath: string = '/', siteUrl: string = SITE_META.siteUrl): string {
     const cleanBase = stripLocalePrefix(pagePath).basePath;
+
+    if (!FOREIGN_LOCALES_INDEXABLE) {
+      const koUrl = escapeHtml(`${siteUrl}${getLocalizedPath(cleanBase, 'ko')}`);
+      return `<link rel="alternate" hreflang="ko" href="${koUrl}">\n  <link rel="alternate" hreflang="x-default" href="${koUrl}">`;
+    }
 
     const tags = (Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]).map((loc) => {
       const hreflang = LOCALE_HREFLANG[loc];
@@ -73,14 +97,70 @@ export class SeoService {
   }
 
   /**
-   * Google / Naver / Bing 표준 다국어 XML 사이트맵 생성
-   * - 7개국어 인덱스(7) + 7개국어 프로토콜(38×7=266) + 7개국어 정책 페이지(4×7=28) = 총 301개 클린 URL 및 xhtml:link 상호 참조
+   * Google / Naver / Bing 표준 XML 사이트맵 생성
+   * - FOREIGN_LOCALES_INDEXABLE = false 기간에는 한국어(ko) 정본 URL만 포함:
+   *   홈(1) + 5대 정적 카테고리 아카이브(5) + 전체 프로토콜(N) + 4대 정책 페이지(4)
    */
   public static generateSitemap(protocols: Protocol[], siteUrl: string = SITE_META.siteUrl): string {
     const today = new Date().toISOString().split('T')[0];
-    const locales = Object.keys(SUPPORTED_LOCALES) as SupportedLocale[];
     const entries: string[] = [];
 
+    if (!FOREIGN_LOCALES_INDEXABLE) {
+      entries.push(`  <url>
+    <loc>${escapeHtml(`${siteUrl}/`)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>`);
+
+      for (const cat of PROTOCOL_CATEGORIES) {
+        const slug = CATEGORY_SLUG_MAP[cat];
+        const catProtocols = protocols.filter((p) => p.category === cat);
+        const latestCatDate = catProtocols
+          .map((p) => (p.updatedAt || p.createdAt || today).slice(0, 10))
+          .sort()
+          .pop() || today;
+        entries.push(`  <url>
+    <loc>${escapeHtml(`${siteUrl}/category/${slug}`)}</loc>
+    <lastmod>${latestCatDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>`);
+      }
+
+      for (const p of protocols) {
+        const num = p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0');
+        const lastmodDate = (p.updatedAt || p.createdAt || today).slice(0, 10);
+        entries.push(`  <url>
+    <loc>${escapeHtml(`${siteUrl}/protocol-${num}`)}</loc>
+    <lastmod>${lastmodDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+      }
+
+      const policyPages = [
+        { path: '/about', priority: '0.7', changefreq: 'monthly' },
+        { path: '/privacy', priority: '0.6', changefreq: 'monthly' },
+        { path: '/terms', priority: '0.6', changefreq: 'monthly' },
+        { path: '/contact', priority: '0.6', changefreq: 'monthly' },
+      ];
+      for (const pol of policyPages) {
+        entries.push(`  <url>
+    <loc>${escapeHtml(`${siteUrl}${pol.path}`)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${pol.changefreq}</changefreq>
+    <priority>${pol.priority}</priority>
+  </url>`);
+      }
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
+</urlset>`.trim();
+    }
+
+    const locales = Object.keys(SUPPORTED_LOCALES) as SupportedLocale[];
     const indexAlternates = this.renderXhtmlAlternates('/', siteUrl);
     for (const loc of locales) {
       const indexUrl = escapeHtml(`${siteUrl}${getLocalizedPath('/', loc)}`);

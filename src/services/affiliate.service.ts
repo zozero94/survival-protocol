@@ -3,6 +3,12 @@ import path from 'node:path';
 import type { Protocol, ProtocolCategory } from '../types/index.ts';
 import type { SupportedLocale } from '../i18n/locales.ts';
 
+/**
+ * [Master Switch]
+ * Google AdSense 승인 완료 전까지 쿠팡 파트너스 제휴 영역(상단 고지 + 하단 상품 카드)을 완전 비활성화한다.
+ */
+export const AFFILIATE_ENABLED = false;
+
 export interface AffiliateGearItem {
   id: string;
   name: string;
@@ -48,13 +54,11 @@ export const DEFAULT_FTC_COUPANG_DISCLOSURE =
 
 /**
  * [Service Layer]
- * 한국어 페이지(`ko`) 전용 비상용품 완제품 추천 및 쿠팡 파트너스 자동 매칭 서비스
+ * 한국어 페이지(`ko`) 전용 제휴 비상용품 서비스
+ * - AFFILIATE_ENABLED = false 동안 전 페이지 완전 비노출
+ * - 향후 재활성화 시에도 자동 키워드 억지 매칭 금지: 명시적 `recommendedGearIds` 수동 지정 항목만 허용
  */
 export class AffiliateService {
-  /**
-   * 쿠팡 파트너스 공식 추적 도메인(link.coupang.com, coupa.ng)만 허용한다.
-   * 미인증 일반 쿠팡 URL(www.coupang.com)이나 XSS 스킴(javascript:)을 차단한다.
-   */
   public static isValidCoupangAffiliateUrl(url?: string | null): boolean {
     if (!url || typeof url !== 'string') return false;
     const trimmed = url.trim();
@@ -69,9 +73,6 @@ export class AffiliateService {
     }
   }
 
-  /**
-   * 쿠팡 CDN 공식 상품 이미지 URL만 허용한다.
-   */
   public static isValidCoupangProductImageUrl(url?: string | null): boolean {
     if (!url || typeof url !== 'string') return false;
     const trimmed = url.trim();
@@ -86,9 +87,6 @@ export class AffiliateService {
     }
   }
 
-  /**
-   * 쿠팡 다이나믹 배너 위젯 설정을 검증·정규화한다.
-   */
   public static sanitizeDynamicBannerConfig(
     raw?: Partial<AffiliateDynamicBannerConfig>,
     env: NodeJS.ProcessEnv = process.env
@@ -120,9 +118,6 @@ export class AffiliateService {
     };
   }
 
-  /**
-   * 한국어 제휴 카탈로그 JSON을 로드한다.
-   */
   public static loadKoreanCatalog(
     catalogPath: string = path.resolve(process.cwd(), 'content/affiliates/coupang-ko.json')
   ): KoreanAffiliateCatalog {
@@ -160,74 +155,9 @@ export class AffiliateService {
     }
   }
 
-  private static scoreGearForProtocol(
-    item: AffiliateGearItem,
-    titleLower: string,
-    summaryAndMatsLower: string,
-    detailLower: string,
-    category: ProtocolCategory
-  ): number {
-    let score = 0;
-    const seen = new Set<string>();
-    const kwList = Array.isArray(item.keywords) ? item.keywords : [];
-    for (const rawKw of kwList) {
-      const kw = String(rawKw || '').trim().toLowerCase();
-      if (!kw || seen.has(kw)) continue;
-      seen.add(kw);
-      if (titleLower.includes(kw)) {
-        score += 45;
-      } else if (summaryAndMatsLower.includes(kw)) {
-        score += 15;
-      } else if (detailLower.includes(kw)) {
-        score += 8;
-      }
-    }
-    if (Array.isArray(item.categories) && item.categories.includes(category)) {
-      score += 10;
-    }
-    return score;
-  }
-
-  private static buildProtocolCorpus(protocol: Protocol): {
-    titleLower: string;
-    summaryAndMatsLower: string;
-    detailLower: string;
-  } {
-    const titleLower = (protocol.title || '').toLowerCase();
-    const summaryAndMatsLower = [
-      protocol.summary || '',
-      ...(protocol.materials || []).map((m) => `${m.name || ''} ${m.desc || ''}`),
-      ...(Array.isArray(protocol.readyMadeKeywords) ? protocol.readyMadeKeywords : []),
-    ]
-      .join(' ')
-      .toLowerCase();
-    const detailLower = [
-      protocol.threatLevelText || '',
-      ...(protocol.steps || []).map((s) => `${s.title || ''} ${s.description || ''}`),
-    ]
-      .join(' ')
-      .toLowerCase();
-    return { titleLower, summaryAndMatsLower, detailLower };
-  }
-
-  private static rankCatalogItems(
-    items: AffiliateGearItem[],
-    protocol: Protocol,
-    excludedIds: Set<string>
-  ): Array<{ item: AffiliateGearItem; idx: number; score: number }> {
-    const { titleLower, summaryAndMatsLower, detailLower } = this.buildProtocolCorpus(protocol);
-    return items
-      .filter((item) => item && item.id && !excludedIds.has(item.id))
-      .map((item, idx) => ({
-        item,
-        idx,
-        score: this.scoreGearForProtocol(item, titleLower, summaryAndMatsLower, detailLower, protocol.category),
-      }))
-      .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
-  }
-
   /**
-   * 프로토콜의 명시적 `recommendedGearIds` 또는 제목·본문·카테고리 적합도를 바탕으로 1~2종 대안 장비를 선별한다.
+   * 100% 직접 수동 지정(`protocol.recommendedGearIds`)만 허용한다.
+   * 키워드/카테고리 자동 억지 매칭은 영구 제거되었다.
    */
   public static selectMatchedGearItems(
     protocol: Protocol,
@@ -235,6 +165,9 @@ export class AffiliateService {
     maxItems: number = 2
   ): AffiliateGearItem[] {
     if (!catalog.items || catalog.items.length === 0 || maxItems <= 0) return [];
+    if (!Array.isArray(protocol.recommendedGearIds) || protocol.recommendedGearIds.length === 0) {
+      return [];
+    }
 
     const byId = new Map<string, AffiliateGearItem>();
     for (const item of catalog.items) {
@@ -243,45 +176,27 @@ export class AffiliateService {
 
     const selected: AffiliateGearItem[] = [];
     const selectedIds = new Set<string>();
-
-    if (Array.isArray(protocol.recommendedGearIds)) {
-      for (const id of protocol.recommendedGearIds) {
-        const hit = byId.get(id);
-        if (hit && !selectedIds.has(hit.id)) {
-          selected.push(hit);
-          selectedIds.add(hit.id);
-          if (selected.length >= maxItems) return selected;
-        }
+    for (const id of protocol.recommendedGearIds) {
+      const hit = byId.get(id);
+      if (hit && !selectedIds.has(hit.id)) {
+        selected.push(hit);
+        selectedIds.add(hit.id);
+        if (selected.length >= maxItems) break;
       }
     }
-
-    const ranked = this.rankCatalogItems(catalog.items, protocol, selectedIds);
-    // 키워드/제목 적합도가 충분한 항목(score >= 15) 우선 선별 후, 부족 시 카테고리·양수 점수 순으로 보충한다.
-    const highRelevance = ranked.filter((entry) => entry.score >= 15);
-    const positiveScore = ranked.filter((entry) => entry.score > 0 && entry.score < 15);
-    const fallbackPool = ranked.filter((entry) => entry.score <= 0);
-
-    for (const entry of [...highRelevance, ...positiveScore, ...fallbackPool]) {
-      if (selected.length >= maxItems) break;
-      selected.push(entry.item);
-      selectedIds.add(entry.item.id);
-    }
-
     return selected;
   }
 
-  /**
-   * 한국어(`ko`) 상세 페이지 전용 제휴 추천 및 공정위 고지 정보를 계산한다.
-   * 비한국어(`en`, `ja`, `es`, `de`, `pt`, `zh-TW`)에서는 무조건 빈 결과를 반환한다.
-   */
   public static resolveProtocolAffiliateGear(
     protocol: Protocol,
     catalog: KoreanAffiliateCatalog,
     locale: SupportedLocale = 'ko',
     maxItems: number = 2,
-    env: NodeJS.ProcessEnv = process.env
+    _env: NodeJS.ProcessEnv = process.env,
+    options?: { forceEnable?: boolean }
   ): ProtocolAffiliateResolution {
-    if (locale !== 'ko') {
+    const enabled = options?.forceEnable === true ? true : AFFILIATE_ENABLED;
+    if (!enabled || locale !== 'ko') {
       return {
         locale,
         matchedItems: [],
@@ -303,32 +218,13 @@ export class AffiliateService {
       }
     }
 
-    // matchedItems 중 쿠팡 URL이 아직 미등록인 슬롯이 남아 있을 때만 유효 URL 보유 후보로 보충한다.
-    if (activeItems.length < maxItems) {
-      const validPool = catalog.items.filter((item) => item && this.isValidCoupangAffiliateUrl(item.coupangUrl));
-      const additionalActive = this.rankCatalogItems(validPool, protocol, seenActive).filter(
-        (entry) => entry.score > 0
-      );
-
-      for (const entry of additionalActive) {
-        if (activeItems.length >= maxItems) break;
-        activeItems.push(entry.item);
-        seenActive.add(entry.item.id);
-      }
-    }
-
-    const dynamicBanner =
-      activeItems.length === 0 ? this.sanitizeDynamicBannerConfig(catalog.dynamicBanner, env) : null;
-
-    const hasAffiliateContent = activeItems.length > 0 || dynamicBanner !== null;
-
     return {
       locale,
       matchedItems,
       activeItems,
-      dynamicBanner,
+      dynamicBanner: null,
       disclosureNotice: catalog.disclosureNotice || DEFAULT_FTC_COUPANG_DISCLOSURE,
-      hasAffiliateContent,
+      hasAffiliateContent: activeItems.length > 0,
     };
   }
 }

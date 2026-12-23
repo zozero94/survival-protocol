@@ -1,7 +1,6 @@
 import type { Protocol } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
 import {
-  CLIENT_LOCALE_DETECTOR_BODY,
   LOCALE_OG_CODE,
   getLocalizedPath,
 } from './i18n/locales.ts';
@@ -30,20 +29,12 @@ import type { ProtocolAffiliateResolution } from './services/affiliate.service.t
 import { escapeHtml, escapeJsonForScript, isSafeAssetFileName } from './utils/sanitize.util.ts';
 import { PROTOCOL_FAQS } from './content/protocol-faqs.ts';
 import type { SearchDocument } from './services/search.service.ts';
-import {
-  getThemeRuntimeScript,
-  getChecklistRuntimeScript,
-  getLocaleRuntimeScript,
-  getPwaRuntimeScript,
-  getSearchRuntimeScript,
-  getCrosslinkRuntimeScript,
-  getFirebaseRuntimeScript,
-  getCommentRuntimeScript,
-} from './state/index.ts';
 
 /**
- * [Subdirectory SSG Protocol Page Renderer]
- * 7개국어 하위 경로별 독립 정적 HTML 상세 교범 컴파일러 (Single Locale Embedding)
+ * [Editorial Protocol Page Renderer]
+ * Stitch Screen 2 1:1 이식 상세 페이지 컴파일러
+ * - 대용량 인라인 런타임 스크립트는 /assets/protocol-runtime.js 로 분리
+ * - 비한국어 페이지는 noindex, follow 및 AdSense 미삽입
  */
 export function renderCanonicalProtocolPage(
   protocolsMap: Partial<Record<SupportedLocale, Protocol>>,
@@ -64,36 +55,9 @@ export function renderCanonicalProtocolPage(
     steps: Array.isArray(rawMaster.steps) ? rawMaster.steps.map((s) => ({ ...s })) : rawMaster.steps,
   };
 
-  // 마스터 프로토콜의 FAQ 기본값(PROTOCOL_FAQS)을 master.faqs에 확정 연결
   const defaultFaqs = master.faqs || PROTOCOL_FAQS[master.protocolId] || [];
   if (!master.faqs && defaultFaqs.length > 0) {
     master.faqs = defaultFaqs;
-  }
-
-  // svgLabels가 비어있는 스텝은 원본 SVG <text>에서 자동 추출·보강
-  if (Array.isArray(master.steps)) {
-    for (const step of master.steps) {
-      if (!Array.isArray(step.svgLabels) || step.svgLabels.length === 0) {
-        const rawSvg = (step.svgFileName ? svgsMap[step.svgFileName] : '') || step.svgCode || '';
-        if (rawSvg) {
-          const extracted: string[] = [];
-          const regex = /<text\b[^>]*>([\s\S]*?)<\/text>/gi;
-          let m: RegExpExecArray | null;
-          while ((m = regex.exec(rawSvg)) !== null) {
-            extracted.push(
-              m[1]
-                .replace(/<[^>]+>/g, '')
-                .replace(/&amp;/g, '&')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&quot;/g, '"')
-                .trim()
-            );
-          }
-          step.svgLabels = extracted;
-        }
-      }
-    }
   }
 
   const locale: SupportedLocale = defaultLocale;
@@ -140,25 +104,10 @@ export function renderCanonicalProtocolPage(
     locale === 'ko'
       ? SITE_META.name
       : (ui.brandShort || SITE_META.shortName).replace(/^\[|\]$/g, '').trim();
-  const brandLongClean =
-    locale === 'ko'
-      ? SITE_META.name
-      : (ui.brandLong || SITE_META.name).replace(/^\[|\]$/g, '').trim();
   const safeTitleTag = `${master.title} | ${brandTitleSuffix}`;
-  const metaKeywords =
-    locale === 'ko'
-      ? `${master.title}, 재난에서 살아남기, 비상대처, 비상사태, ${master.category}, survival protocol`
-      : `${master.title}, ${ui.brandArchive}, ${master.category}, survival protocol`;
   const ogLocale = LOCALE_OG_CODE[locale] || 'ko_KR';
-
-  const themeScript = getThemeRuntimeScript();
-  const checklistScript = getChecklistRuntimeScript();
-  const localeScript = getLocaleRuntimeScript();
-  const pwaScript = getPwaRuntimeScript();
-  const searchScript = getSearchRuntimeScript();
-  const crosslinkScript = getCrosslinkRuntimeScript();
-  const firebaseScript = getFirebaseRuntimeScript('protocol');
-  const commentScript = getCommentRuntimeScript();
+  const robotsMeta = SeoService.renderRobotsMetaTag(locale);
+  const adsenseHead = locale === 'ko' ? SeoService.renderAdsenseHeadScript() : '';
 
   return `<!DOCTYPE html>
 <html class="dark" lang="${escapeHtml(locale)}">
@@ -167,8 +116,8 @@ export function renderCanonicalProtocolPage(
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
   <title data-proto="title">${escapeHtml(safeTitleTag)}</title>
   <meta name="description" content="${escapeHtml(metaDesc)}">
-  <meta name="keywords" content="${escapeHtml(metaKeywords)}">
   <meta name="theme-color" content="${escapeHtml(SITE_META.themeColor)}">
+  ${robotsMeta}
   <link rel="canonical" href="${escapeHtml(cleanProtoUrl)}">
   ${SeoService.renderHreflangTags(basePath)}
   ${SeoService.renderRssAlternateLink(locale, SITE_META.siteUrl)}
@@ -177,9 +126,8 @@ export function renderCanonicalProtocolPage(
   <link rel="icon" type="image/svg+xml" href="${PWA_PATHS.icon}">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
 
-  <!-- Open Graph & Social Cards -->
   <meta property="og:locale" content="${escapeHtml(ogLocale)}">
-  <meta property="og:site_name" content="${escapeHtml(brandLongClean)}">
+  <meta property="og:site_name" content="${escapeHtml(brandTitleSuffix)}">
   <meta property="og:title" content="${escapeHtml(safeTitleTag)}">
   <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:type" content="article">
@@ -192,81 +140,42 @@ ${isDefaultOg ? `  <meta property="og:image:width" content="1200">\n  <meta prop
   <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
   <meta name="twitter:image" content="${escapeHtml(fullOgImageUrl)}">
 
-  <!-- Search Engine Verifications -->
   ${SeoService.renderVerificationMetaTags()}
+  ${adsenseHead}
 
-  <!-- Google AdSense Official Script -->
-  ${SeoService.renderAdsenseHeadScript()}
-
-  <!-- Schema.org JSON-LD HowTo Structured Data -->
   <script type="application/ld+json">
 ${SeoService.generateJsonLd(master, SITE_META.siteUrl, fullOgImageUrl, locale)}
   </script>
-  <!-- Schema.org JSON-LD TechArticle Structured Data -->
   <script type="application/ld+json" id="article-json-ld">
 ${articleJsonLd}
   </script>
-${faqJsonLd ? `  <!-- Schema.org JSON-LD FAQPage Structured Data -->
-  <script type="application/ld+json" id="faq-json-ld">
+${faqJsonLd ? `  <script type="application/ld+json" id="faq-json-ld">
 ${faqJsonLd}
   </script>` : ''}
 
-  <!-- FOUC(Flash of Untranslated Content) 방지 쉴드 스타일 및 동기 판별 스크립트 -->
-  <style id="fouc-shield">
-    html[data-fouc="true"] body { opacity: 0 !important; }
-    body { transition: opacity 0.08s ease-in; }
-    #offline-banner { display: none; }
-    html[data-network="offline"] #offline-banner { display: block !important; }
-  </style>
-  <script>
-    (function() {
-      ${CLIENT_LOCALE_DETECTOR_BODY}
-      if (lang && lang !== '${defaultLocale}') {
-        document.documentElement.setAttribute('data-fouc', 'true');
-      }
-      document.documentElement.lang = lang || '${defaultLocale}';
-    })();
-  </script>
-
   <link rel="stylesheet" href="${PWA_PATHS.tailwindCss}">
-  <script defer src="/assets/fuse.basic.min.js"></script>
-  <script defer src="/assets/search-index.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link href="${EXTERNAL_RUNTIME_ASSETS.googleFontsCss}" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; border-radius: 0px !important; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-    summary::-webkit-details-marker { display: none; }
-    body { background-color: #131313; color: #F5F5F5; font-family: 'Chivo', 'Noto Sans KR', sans-serif; line-height: 1.7; }
     @media print {
       .no-print { display: none !important; }
-      body, main, section, article { background: white !important; color: black !important; border-color: #444 !important; }
-      article, details, section { break-inside: avoid; page-break-inside: avoid; }
+      body, main, section, article { background: white !important; color: #111 !important; border-color: #d4d4d4 !important; }
       h1, h2, h3, p, li, span, div { color: #111 !important; }
-      details { display: block !important; }
-      details > div { display: block !important; background: transparent !important; color: black !important; }
-      details summary [data-i18n="faqExpandText"],
-      details summary [data-i18n="faqCollapseText"] { display: none !important; }
-      #reference-safety-section,
-      #reference-safety-section > div { background: transparent !important; border-color: #333 !important; color: #000 !important; }
-      #reference-safety-section h2,
-      #reference-safety-section h3,
-      #reference-safety-section p,
-      #reference-safety-section li,
-      #reference-safety-section span { background: transparent !important; color: #000 !important; border-color: #333 !important; }
+      details > div { display: block !important; background: transparent !important; }
     }
   </style>
 </head>
-<body class="bg-[#131313] text-[#F5F5F5] min-h-screen overflow-x-clip selection:bg-white selection:text-black antialiased flex flex-col justify-between pb-24">
-  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-bold">${escapeHtml((UI_STRINGS[defaultLocale] || UI_STRINGS.ko).skipToContent)}</a>
-  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-red-950/90 border-b-2 border-red-600 text-red-200 text-center font-mono text-xs py-1.5 px-4 tracking-wider uppercase font-bold relative z-50">
-    ${escapeHtml((UI_STRINGS[defaultLocale] || UI_STRINGS.ko).offlineBanner)}
+<body class="bg-[#111315] text-[#d1d5db] min-h-screen overflow-x-clip flex flex-col justify-between">
+  <a href="#main-content" data-i18n="skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-amber-400 focus:text-[#111315] focus:px-3 focus:py-2 focus:rounded-md focus:text-xs focus:font-semibold">${escapeHtml(ui.skipToContent)}</a>
+  <div id="offline-banner" data-i18n="offlineBanner" class="no-print bg-amber-950/90 border-b border-amber-500/40 text-amber-200 text-center text-xs py-2 px-4 font-medium">
+    ${escapeHtml(ui.offlineBanner)}
   </div>
   ${headerHtml}
   ${searchModalHtml}
   ${crosslinkPopoverHtml}
 
-  <main id="main-content" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-5 space-y-6 flex-1 pb-16">
+  <main id="main-content" class="max-w-[820px] mx-auto w-full px-4 sm:px-6 pt-4 pb-12 flex-1">
     ${heroHtml}
     ${affiliateDisclosureHtml}
     ${outcomeHtml}
@@ -275,112 +184,21 @@ ${faqJsonLd}
     ${fatalHtml}
     ${faqHtml}
     ${affiliateGearHtml}
-    ${relatedHtml}
     ${referenceSafetyHtml}
+    ${actionHtml}
+    ${relatedHtml}
     ${commentSectionHtml}
   </main>
 
   ${renderFooter('protocol', locale, basePath)}
 
-  ${actionHtml}
+  <div class="no-print fixed top-16 right-4 z-50 bg-amber-400 text-[#111315] text-xs font-semibold px-4 py-2.5 rounded-lg hidden shadow-lg" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="no-print fixed top-16 right-4 z-50 bg-white text-black font-mono text-xs font-bold px-4 py-2 border-2 border-black hidden shadow-lg" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/assets/ui-strings.js"></script>
-  <script>
-    // 1. 해당 언어 데이터셋 인메모리 임베딩 (Subdirectory SSG 경량 SSOT)
-    window.__PROTOCOLS__ = ${escapeJsonForScript({ [locale]: master })};
-    window.__PROTOCOL_ID__ = ${escapeJsonForScript(master.protocolId)};
-    window.__PROTOCOL_LOCALE__ = ${escapeJsonForScript(locale)};
-    window.__PROTOCOL_BASE_PATH__ = ${escapeJsonForScript(basePath)};
-
-    // 2. State Layer 직렬화 런타임 스크립트 실행
-    ${themeScript}
-    ${checklistScript}
-    ${localeScript}
-    ${pwaScript}
-    ${searchScript}
-    ${crosslinkScript}
-    ${firebaseScript}
-    ${commentScript}
-
-    // 3. 선언적 이벤트 위임 (Event Delegation)
-    document.addEventListener('click', function(e) {
-      var target = e.target.closest('[data-action]');
-      if (!target) return;
-      var action = target.getAttribute('data-action');
-
-      if (action === 'toggle-theme') {
-        toggleTheme();
-      } else if (action === 'save-offline') {
-        saveOfflineManual();
-      } else if (action === 'share-protocol') {
-        shareProtocol();
-      }
-    });
-
-    document.addEventListener('change', function(e) {
-      if (e.target && e.target.hasAttribute('data-material')) {
-        updateChecklist();
-      }
-    });
-
-    // 4. 초기 언어 자동 감지 및 핫스왑 실행 (FOUC 쉴드 영구 차단 방지 방어 코드 완비)
-    function initLocale() {
-      try {
-        var initialLang = (typeof detectInitialLocale === 'function') ? detectInitialLocale() : '${defaultLocale}';
-        if (initialLang && initialLang !== '${defaultLocale}' && typeof switchLocale === 'function') {
-          switchLocale(initialLang);
-        }
-      } catch (err) {
-        console.error('[i18n] Init error:', err);
-      } finally {
-        // 어떤 예외나 지연이 발생해도 화면이 100% 렌더링되도록 FOUC 쉴드 해제
-        document.documentElement.removeAttribute('data-fouc');
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initLocale);
-    } else {
-      initLocale();
-    }
-
-    // 비상 안전 타이머: 150ms 초과 시 강제 해제
-    setTimeout(function() {
-      document.documentElement.removeAttribute('data-fouc');
-    }, 150);
-
-    function showToast(msg) {
-      var toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      if (window.__toastTimer__) clearTimeout(window.__toastTimer__);
-      window.__toastTimer__ = setTimeout(function() { toast.classList.add('hidden'); }, 2500);
-    }
-
-    function getActiveUiStrings() {
-      var activeLang = document.documentElement.lang || '${defaultLocale}';
-      return (window.__UI_STRINGS__ && window.__UI_STRINGS__[activeLang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-    }
-
-    function saveOfflineManual() {
-      var ui = getActiveUiStrings();
-      showToast(ui.toastOfflineSaved || 'Downloading offline manual (A4/PDF).');
-      window.print();
-    }
-
-    function shareProtocol() {
-      var ui = getActiveUiStrings();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href);
-        showToast(ui.toastCopied || 'Protocol link copied to clipboard.');
-      } else {
-        showToast(ui.toastCopied || 'Protocol link copied to clipboard.');
-      }
-    }
-  </script>
+  <script>window.__PROTOCOL_ID__=${escapeJsonForScript(master.protocolId)};window.__PROTOCOL_LOCALE__=${escapeJsonForScript(locale)};window.__PROTOCOL_BASE_PATH__=${escapeJsonForScript(basePath)};</script>
+  <script defer src="/assets/fuse.basic.min.js"></script>
+  <script defer src="/assets/search-index.js"></script>
+  <script defer src="/assets/ui-strings.js"></script>
+  <script defer src="/assets/protocol-runtime.js"></script>
 </body>
 </html>`;
 }

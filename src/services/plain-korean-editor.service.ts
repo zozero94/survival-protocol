@@ -147,6 +147,48 @@ export class PlainKoreanEditorService {
       word: '폴리페놀',
       suggestion: '식물이 세균을 막기 위해 만드는 떫은 방부 성분',
       reason: '일반인이 직관적으로 이해하기 어려운 생화학 용어입니다.'
+    },
+    {
+      regex: /[가-힣A-Za-z0-9]+공학|공학\s*원리/g,
+      word: '~ 공학 / 공학 원리',
+      suggestion: '생활 속 쉬운 원리 설명',
+      reason: 'AI 생성 문투의 대표적 억지 조어로 가독성과 신뢰도를 해칩니다.'
+    },
+    {
+      regex: /무전력/g,
+      word: '무전력',
+      suggestion: '전기 없이 / 정전 시',
+      reason: '일상에서 자연스럽게 쓰는 표현으로 풀어써야 합니다.'
+    },
+    {
+      regex: /열용량\s*덩어리화/g,
+      word: '열용량 덩어리화',
+      suggestion: '냉동 식품을 한데 모아 냉기 유지',
+      reason: 'AI식 억지 명사 나열 표현입니다.'
+    },
+    {
+      regex: /차폐/g,
+      word: '차폐',
+      suggestion: '가리기 / 막기',
+      reason: '일상어로 쉽게 풀어야 합니다.'
+    },
+    {
+      regex: /충진/g,
+      word: '충진',
+      suggestion: '채워 넣기',
+      reason: '일상어로 쉽게 풀어야 합니다.'
+    },
+    {
+      regex: /적층/g,
+      word: '적층',
+      suggestion: '층층이 쌓기',
+      reason: '일상어로 쉽게 풀어야 합니다.'
+    },
+    {
+      regex: /결속/g,
+      word: '결속',
+      suggestion: '단단히 묶기 / 고정',
+      reason: '일상어로 쉽게 풀어야 합니다.'
     }
   ];
 
@@ -182,8 +224,8 @@ export class PlainKoreanEditorService {
     const allIssues: JargonIssue[] = [];
     const feedback: string[] = [];
 
-    // 1. Title & Summary
-    const titleAudit = this.auditText(protocol.title);
+    // 1. Title, ThreatLevelText & Summary
+    const titleAudit = this.auditText(`${protocol.title} ${protocol.threatLevelText || ''}`);
     allIssues.push(...titleAudit.issues);
     const summaryAudit = this.auditText(protocol.summary);
     allIssues.push(...summaryAudit.issues);
@@ -197,14 +239,21 @@ export class PlainKoreanEditorService {
       }
     });
 
-    // 3. Steps
+    // 3. Steps (including deepDive)
     protocol.steps.forEach((s) => {
-      const stepAudit = this.auditText(`${s.title} ${s.description} ${s.actionNote}`);
+      const deepDiveStr = s.deepDive ? `${s.deepDive.title || ''} ${s.deepDive.text || ''}` : '';
+      const stepAudit = this.auditText(`${s.title} ${s.description} ${s.actionNote} ${deepDiveStr}`);
       if (!stepAudit.passed) {
         stepAudit.issues.forEach(i => (i.contextSnippet = `[Step ${s.stepNumber}] ${i.contextSnippet || ''}`));
         allIssues.push(...stepAudit.issues);
       }
     });
+
+    // 3-2. Outcome
+    if (protocol.outcome) {
+      const outcomeAudit = this.auditText(`${protocol.outcome.title || ''} ${protocol.outcome.description || ''}`);
+      allIssues.push(...outcomeAudit.issues);
+    }
 
     // 4. Fatal Mistake
     if (protocol.fatalMistake) {

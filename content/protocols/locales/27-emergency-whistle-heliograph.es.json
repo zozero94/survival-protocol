@@ -30,9 +30,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Cortar el cuerpo de la lata en una tira del ancho de un dedo y una placa en T, y lijar los bordes con piedra",
+      "title": "Cortar el cuerpo de la lata en una tira del ancho de un dedo y una placa en T, y lijar los bordes con piedra",
       "description": "1. **Retirar la parte superior e inferior y aplanar la lata**: Perfore alrededor del borde superior y la base de una lata vacía con una [Lasca de Piedra Afilada](/protocol-04) o punta de cuchillo, corte el cilindro verticalmente y aplánelo contra el suelo con la palma de la mano.\n2. **Cortar una tira de 1.5cm de ancho y una placa con alas en T**: Marque líneas sobre la lámina plana para cortar **una tira recta del ancho de un nudillo (1.5cm) por tres nudillos de largo (6cm)**, y **una placa en forma de T con alas laterales del tamaño de una uña (1cm)**.\n3. **Técnica de corte sin herramientas por fatiga metálica**: Si corta sin tijeras, no intente rebanar de un tajo; marque un surco profundo con piedra y **doble la lámina hacia adelante y atrás 3–4 veces** sobre la línea hasta que la fatiga del metal la parta recta.\n4. **Lijar todos los bordes cortados contra una piedra áspera**: Los bordes recién cortados tienen rebabas afiladas como navajas, así que **frote cada borde en diagonal contra una piedra áspera o bloque de hormigón más de 20 veces** hasta que al tocarlo con la yema del dedo esté totalmente liso.",
-      "actionNote": "> Por qué nunca debe llevarse a la boca la lámina metálica recién cortada sin antes lijar los bordes con piedra: El borde cortado de una lata fina actúa como una cuchilla de afeitar; soplar o inhalar con prisa cortará profundamente sus labios y lengua, provocando hemorragia e infección.",
+      "actionNote": "Por qué nunca debe llevarse a la boca la lámina metálica recién cortada sin antes lijar los bordes con piedra: El borde cortado de una lata fina actúa como una cuchilla de afeitar; soplar o inhalar con prisa cortará profundamente sus labios y lengua, provocando hemorragia e infección.",
       "svgFileName": "pr27-step-01.svg",
       "svgLabels": [
         "FIG. 01 // CORTE EN T Y LIJADO EN PIEDRA",
@@ -48,11 +48,8 @@
         "fieldSpecs": [
           {
             "name": "Tira recta de 1.5cm y lámina en T cortadas de lata de bebida junto con piedra de lijado",
-            "scientificName": "Deburred T-Wing & Linear Metal Strip Whistle Blank",
             "categoryTag": "Corte por fatiga sin tijeras / Lijado seguro de bordes",
             "imageFileName": "id-tin-can-t-strip-cutout.jpg",
-            "hudCode": "FIG. TOOL-27A // MACRO OPTIC",
-            "hudStatus": "EDGE BURR: 0.0mm SMOOTHED",
             "traits": [
               {
                 "label": "Medida/Proporción",
@@ -73,7 +70,7 @@
       },
       "imageFileName": "pr27-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // CORTE EN T Y LIJADO EN PIEDRA",
+        "CORTE EN T Y LIJADO EN PIEDRA",
         "Abrir lata, aplanar pared y cortar 2 tiras",
         "Tira de 1.5cm x 6cm y lámina con alas en T",
         "Lijar bordes en piedra para cuidar labios",
@@ -82,9 +79,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Doblar la parte superior en un canal de aire plano (boquilla) y enrollar la inferior en un cilindro resonador",
+      "title": "Doblar la parte superior en un canal de aire plano (boquilla) y enrollar la inferior en un cilindro resonador",
       "description": "1. **Doblar la parte superior plana para formar un canal de aire de 1mm**: Doble hacia adentro el tramo superior (o las alas laterales de la placa en T) para crear **un conducto de aire plano del grosor de una uña (aprox. 1mm)** que concentre su soplo.\n2. **Enrollar la parte inferior en una ramita del grosor de un lápiz**: Coloque una ramita recta **del grosor de un lápiz o dedo meñique (8–10mm de diámetro)** sobre la cola inferior de la tira y enrolle el metal alrededor para formar una cámara cilíndrica hueca.\n3. **Dejar una ventana de sonido de 2–3mm**: Ajuste la distancia entre la salida del conducto plano superior y el borde del cilindro inferior para que quede **una abertura rectangular del largo de un grano de arroz (2–3mm)**.\n4. **Alinear el filo metálico con el chorro de aire**: Presione suavemente con la yema del dedo la boquilla superior para que el chorro de aire que sale de la ranura de 1mm **golpee exactamente el centro del filo metálico del cilindro**, dividiendo el aire en dos.",
-      "actionNote": "> Por qué el silbato solo emite un soplido sordo en lugar de un pitido agudo al soplar: O bien la ranura de la boquilla es demasiado ancha y el aire se dispersa, o el chorro de aire no golpea de frente el filo metálico del cilindro.",
+      "actionNote": "Por qué el silbato solo emite un soplido sordo en lugar de un pitido agudo al soplar: O bien la ranura de la boquilla es demasiado ancha y el aire se dispersa, o el chorro de aire no golpea de frente el filo metálico del cilindro.",
       "svgFileName": "pr27-step-02.svg",
       "svgLabels": [
         "FIG. 02 // CANAL DE 1MM Y CILINDRO SONORO",
@@ -100,11 +97,8 @@
         "fieldSpecs": [
           {
             "name": "Silbato metálico moldeado con boquilla plana de 1mm, ventana de 2-3mm y cámara cilíndrica",
-            "scientificName": "Hand-Formed Fipple Windway & Cylindrical Helmholtz Resonator",
             "categoryTag": "Chorro de ranura de 1mm / Alineación de ventana de 2-3mm",
             "imageFileName": "id-folded-fipple-whistle-chamber.jpg",
-            "hudCode": "FIG. TOOL-27B // MACRO OPTIC",
-            "hudStatus": "RESONANCE FREQ: 3,000 Hz LOCKED",
             "traits": [
               {
                 "label": "Ranura/Grosor",
@@ -125,7 +119,7 @@
       },
       "imageFileName": "pr27-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // CANAL DE 1MM Y CILINDRO SONORO",
+        "CANAL DE 1MM Y CILINDRO SONORO",
         "Doblar parte superior en ranura de 1mm",
         "Enrollar cola en ramita gruesa como lápiz",
         "Dejar ventana de 2-3mm frente al cilindro",
@@ -134,9 +128,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Sellar ambos agujeros laterales con pulgar e índice y tocar la señal internacional de socorro de 120dB (3 pitidos)",
+      "title": "Sellar ambos agujeros laterales con pulgar e índice y tocar la señal internacional de socorro de 120dB (3 pitidos)",
       "description": "1. **Sellar por completo ambos extremos del cilindro con pulgar e índice**: Al sujetar el silbato, presione las yemas del **pulgar y del dedo índice firmemente contra las dos aberturas laterales** del cilindro enrollado para que no escape nada de aire por los lados.\n2. **Sellado permanente opcional con resina de pino o arcilla**: Si solo puede usar una mano o hace mucho frío, tapone ambos lados del cilindro con trocitos de madera y séllelos con [Pegamento Impermeable de Resina de Pino](/protocol-10) o barro húmedo.\n3. **Soplar corto y fuerte para emitir pitidos agudos de 120dB**: Coloque los labios en la boquilla plana y sople un golpe seco **'¡TU!'**; la cámara sellada emitirá un **agudo silbido de 115–120dB** capaz de escucharse a 1.5–2km de distancia.\n4. **Seguir la regla internacional de socorro (3 pitidos cortos y 1 minuto de pausa)**: Para ahorrar oxígeno y diferenciar su alerta del ruido ambiental, repita el código internacional: **'3 pitidos cortos de 1 segundo ➔ 1 minuto en silencio escuchando a los rescatistas'**.",
-      "actionNote": "> Por qué no suena fuerte el silbato si deja abiertos los agujeros laterales del cilindro: Si ambos extremos del cilindro quedan abiertos, la presión del aire y las ondas sonoras se escapan por los lados sin rebotar dentro de la cámara para crear resonancia.",
+      "actionNote": "Por qué no suena fuerte el silbato si deja abiertos los agujeros laterales del cilindro: Si ambos extremos del cilindro quedan abiertos, la presión del aire y las ondas sonoras se escapan por los lados sin rebotar dentro de la cámara para crear resonancia.",
       "svgFileName": "pr27-step-03.svg",
       "svgLabels": [
         "FIG. 03 // SELLO LATERAL Y SOS DE 120DB",
@@ -152,11 +146,8 @@
         "fieldSpecs": [
           {
             "name": "Silbato de rescate metálico de 120dB sellado lateralmente con pulgar e índice",
-            "scientificName": "Finger-Sealed Closed-Chamber 120dB Acoustic Distress Whistle",
             "categoryTag": "Sellado lateral hermético / 3 pitidos de socorro internacional",
             "imageFileName": "id-finger-sealed-120db-whistle-blast.jpg",
-            "hudCode": "FIG. TOOL-27C // MACRO OPTIC",
-            "hudStatus": "OUTPUT: 120 dB @ 1.8 KM RANGE",
             "traits": [
               {
                 "label": "Sello/Lateral",
@@ -177,7 +168,7 @@
       },
       "imageFileName": "pr27-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // SELLO LATERAL Y SOS DE 120DB",
+        "SELLO LATERAL Y SOS DE 120DB",
         "Tapar ambos lados con pulgar e índice",
         "Soplar corto y fuerte (3,000Hz) en ruinas",
         "3 pitidos cortos + 1 minuto de escucha",
@@ -186,9 +177,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Apuntar destellos solares SOS a 10km de día usando un espejo o pantalla de móvil y mira en V con los dedos",
+      "title": "Apuntar destellos solares SOS a 10km de día usando un espejo o pantalla de móvil y mira en V con los dedos",
       "description": "1. **Sostener el espejo, pantalla negra de móvil o placa de papel metálico junto al ojo**: De día, al divisar un helicóptero, barco o patrulla a lo lejos, sostenga un **espejo pequeño (o pantalla negra de móvil apagado / placa lisa de papel metálico)** en una mano pegado a su mejilla, justo al lado del ojo.\n2. **Estirar el otro brazo y formar una mira en V con dos dedos**: Extienda el brazo opuesto hacia adelante, separe los **dedos índice y medio formando una letra V**, y coloque el **objetivo lejano (helicóptero, barco o cresta)** justo en el centro de la V.\n3. **Superponer el punto de sol reflejado sobre sus dedos en V**: Incline levemente el espejo hasta que **el punto brillante de luz solar reflejada caiga justo sobre las puntas internas de sus dedos en V**; así alineará ojo, mira en V y objetivo en línea recta para clavar el destello a 10km.\n4. **Mover el haz en código Morse SOS (3 cortos · 3 largos · 3 cortos)**: Manteniendo el punto luminoso sobre sus dedos en V, mueva ligeramente la muñeca del espejo para lanzar **3 destellos cortos, 3 largos y 3 cortos (··· --- ···)**, y barra el horizonte periódicamente aunque no vea aeronaves.",
-      "actionNote": "> Por qué agitar un espejo al azar hacia el cielo no sirve ni aunque el helicóptero pase justo encima: El haz solar reflejado tiene apenas 0.5 grados de ancho, por lo que sin línea de mira se desvía cientos de metros del objetivo; debe alinear el punto de luz sobre sus dedos en V con el blanco.",
+      "actionNote": "Por qué agitar un espejo al azar hacia el cielo no sirve ni aunque el helicóptero pase justo encima: El haz solar reflejado tiene apenas 0.5 grados de ancho, por lo que sin línea de mira se desvía cientos de metros del objetivo; debe alinear el punto de luz sobre sus dedos en V con el blanco.",
       "svgFileName": "pr27-step-04.svg",
       "svgLabels": [
         "FIG. 04 // ESPEJO Y MIRA EN V A 10KM",
@@ -204,11 +195,8 @@
         "fieldSpecs": [
           {
             "name": "Heliógrafo solar de 10km alineando espejo junto al ojo y mira en V de los dedos extendidos",
-            "scientificName": "V-Finger Collimated Solar Specular Heliograph Reflector",
             "categoryTag": "Colimación óptica de 3 puntos / Destello SOS diurno de 10-15km",
             "imageFileName": "id-v-finger-heliograph-sun-mirror.jpg",
-            "hudCode": "FIG. TOOL-27D // MACRO OPTIC",
-            "hudStatus": "OPTICAL RANGE: 10~15 KM LOCKED",
             "traits": [
               {
                 "label": "3 Puntos/Mira",
@@ -229,7 +217,7 @@
       },
       "imageFileName": "pr27-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // ESPEJO Y MIRA EN V A 10KM",
+        "ESPEJO Y MIRA EN V A 10KM",
         "Poner espejo, móvil o lámina junto al ojo",
         "Encuadrar objetivo entre dos dedos en V",
         "Poner sol en la V y lanzar destellos SOS",
@@ -238,7 +226,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Nunca se lleve a la boca bordes de lata cortantes sin lijar en piedra, ni mantenga el reflejo del espejo fijo durante decenas de segundos sobre la cabina de una aeronave",
+    "title": "Nunca se lleve a la boca bordes de lata cortantes sin lijar en piedra, ni mantenga el reflejo del espejo fijo durante decenas de segundos sobre la cabina de una aeronave",
     "description": "Los bordes recién cortados de una lata son tan afilados como una navaja y cortarán profundamente sus labios y lengua si sopla sin antes lijarlos contra una piedra. Si se corta la mano durante la fabricación, lave la herida de inmediato con [Suero Oral y Solución Salina al 0.9%](/protocol-24) y detenga el sangrado mediante [Entablillado con Ramas y Hemostasia con Arpillera Hervida](/protocol-18). En escombros con polvo, cúbrase la nariz con una [Máscara Antigás de Carbón y Arena](/protocol-15) o tela húmeda y toque el silbato en vez de gritar. Al enviar destellos a un helicóptero, no mantenga el haz fijo en la cabina para no deslumbrar al piloto; envíe ráfagas cortas de 3 destellos y haga pausas.",
     "consequence": "Cumpla siempre las 4 reglas: Lijar bordes metálicos en piedra + Sellar ambos lados con los dedos + Tocar 3 pitidos y escuchar 1 min + Enviar destellos SOS intermitentes con mira en V."
   },
@@ -277,15 +265,15 @@
     ],
     "imageFileName": "pr27-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-27 OUTCOME // SILBATO 120dB Y HELIÓGRAFO SOLAR 10KM",
-      "STAGE 01: CORTE LÁMINA EN T — Tira 1.5cm + Lijado en Piedra",
-      "STAGE 02: BOQUILLA Y CÁMARA — Ranura 1mm + Cilindro Lápiz",
-      "STAGE 03: SELLO LATERAL 120dB — Pulgar-Índice + 3 Pitidos SOS",
-      "STAGE 04: ESPEJO CON MIRA EN V — Mira de Dedos + Destello SOS",
+      "SILBATO 120dB Y HELIÓGRAFO SOLAR 10KM",
+      "Paso 1 · CORTE LÁMINA EN T — Tira 1.5cm + Lijado en Piedra",
+      "Paso 2 · BOQUILLA Y CÁMARA — Ranura 1mm + Cilindro Lápiz",
+      "Paso 3 · SELLO LATERAL 120dB — Pulgar-Índice + 3 Pitidos SOS",
+      "Paso 4 · ESPEJO CON MIRA EN V — Mira de Dedos + Destello SOS",
       "VERIFICADO // Ahorra 80% de Aliento · Alcance Óptico 10km"
     ]
   },
   "createdAt": "2026-11-10T04:10:00.000Z",
-  "updatedAt": "2026-12-14T00:36:46.880Z",
-  "contentHash": "72a483e6f38c22ae"
+  "updatedAt": "2026-12-23T03:35:00.000Z",
+  "contentHash": "de00e76ed4e7ccdf"
 }

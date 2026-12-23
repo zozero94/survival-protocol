@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Seleccionar carbón blanco de roble y triturar en mortero a grano de sal gruesa",
+      "title": "Seleccionar carbón blanco de roble y triturar en mortero a grano de sal gruesa",
       "description": "1. **Seleccionar carbón denso**: Escoge 2–3 trozos de carbón de roble del [horno de fosa](/protocol-09) que emitan un **tintineo metálico claro** al golpearse entre sí, no un sonido sordo.\n2. **Triturar a 1–2mm**: Coloca el carbón sobre una piedra plana y aplástalo suavemente con un [hacha de piedra o canto rodado](/protocol-04) hasta lograr **granos del tamaño de sal gruesa (1–2mm)**, evitando polvo fino.\n3. **Lavar polvo fino con agua**: Vierte agua limpia sobre el carbón triturado para purgar cenizas flotantes y escurre el exceso, obteniendo **partículas húmedas de carbón activado**.",
-      "actionNote": "> Peligro de polvo: Moler el carbón hasta convertirlo en harina hace que el polvo penetre en los alvéolos pulmonares al inhalar con fuerza. Mantén siempre grano de 1–2mm y enjuaga con agua para eliminar partículas volátiles.",
+      "actionNote": "Peligro de polvo: Moler el carbón hasta convertirlo en harina hace que el polvo penetre en los alvéolos pulmonares al inhalar con fuerza. Mantén siempre grano de 1–2mm y enjuaga con agua para eliminar partículas volátiles.",
       "svgFileName": "pr15-step-01.svg",
       "svgLabels": [
         "FIG. 01 // ACTIVATED CHARCOAL CRUSHING & SIZING",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "Carbón blanco de roble de alta densidad",
-            "scientificName": "Quercus Variabilis High-Temp Charcoal",
             "categoryTag": "Material adsorbente de campo / Trampa molecular de gases tóxicos",
             "imageFileName": "id-oak-white-charcoal.jpg",
-            "hudCode": "FIG. BIO-15A // MACRO OPTIC",
-            "hudStatus": "ADSORPTION CAPACITY: MAXIMUM",
             "traits": [
               {
                 "label": "COLOR",
@@ -81,11 +78,8 @@
           },
           {
             "name": "Arena cuarcítica de río lavada",
-            "scientificName": "Rinsed Quartzite River Sand",
             "categoryTag": "Amortiguador térmico de campo / Trampa física de cenizas",
             "imageFileName": "id-quartz-river-sand.jpg",
-            "hudCode": "FIG. BIO-15B // MACRO OPTIC",
-            "hudStatus": "THERMAL BUFFER & FILTRATION: OPTIMAL",
             "traits": [
               {
                 "label": "COLOR",
@@ -106,7 +100,7 @@
       },
       "imageFileName": "pr15-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // CHARCOAL CRUSHING: Elegir carbón de roble que suena metálico · Triturar en mortero de piedra · Tamaño sal gruesa · Enjuagar el polvo flotante",
+        "CHARCOAL CRUSHING: Elegir carbón de roble que suena metálico · Triturar en mortero de piedra · Tamaño sal gruesa · Enjuagar el polvo flotante",
         "Chocar dos trozos para elegir buen carbón — quedarse solo con carbón de roble duro que da un 'clinc' metálico y claro, no un golpe sordo",
         "Machacar suavemente en un mortero de piedra con un canto rodado — poner el carbón en un hueco de roca y triturarlo parejo con presiones ligeras",
         "Tamaño de grano de sal gruesa (lupa) — gránulos parejos del tamaño de sal gruesa (1–2mm) junto a la yema del dedo, nunca como harina",
@@ -116,9 +110,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Lavar arena de río para preparar matriz de enfriamiento y trampa de cenizas",
+      "title": "Lavar arena de río para preparar matriz de enfriamiento y trampa de cenizas",
       "description": "1. **Recolectar arena cuarcítica limpia**: Toma **1–2 tazas de arena limpia** del lecho de rápidos claros, evitando fango.\n2. **Enjuagar y decantar agua turbia**: Coloca la arena en un [cuenco de arcilla](/protocol-06), vierte agua, revuelve y decanta el lodo turbio en suspensión al menos 3 veces hasta que el agua salga clara.\n3. **Lograr humedad óptima**: Escurre la arena hasta que al apretarla con la mano se compacte manteniendo **humedad palpable sin gotear agua**.",
-      "actionNote": "> Peligro de lodo: La arcilla no lavada se apelmaza en los poros de la tela durante la inhalación, causando asfixia en segundos. Enjuaga con agua limpia 3 o más veces hasta retirar todo el sedimento turbio.",
+      "actionNote": "Peligro de lodo: La arcilla no lavada se apelmaza en los poros de la tela durante la inhalación, causando asfixia en segundos. Enjuaga con agua limpia 3 o más veces hasta retirar todo el sedimento turbio.",
       "svgFileName": "pr15-step-02.svg",
       "svgLabels": [
         "FIG. 02 // RIVER SAND WASHING & COOLING MATRIX",
@@ -129,7 +123,7 @@
       ],
       "imageFileName": "pr15-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // RIVER SAND WASHING: Recoger arena limpia del arroyo · Lavar removiendo en una vasija · Tirar el agua turbia 3 veces · Prueba de apretar",
+        "RIVER SAND WASHING: Recoger arena limpia del arroyo · Lavar removiendo en una vasija · Tirar el agua turbia 3 veces · Prueba de apretar",
         "Recoger arena del lecho de un arroyo claro — tomar a mano 1–2 tazas de arena limpia de un rápido claro sin lodo",
         "Lavar removiendo en una vasija de barro — verter agua limpia sobre la arena y remover con la mano para soltar el barro fino",
         "Tirar el agua turbia, repetir 3 veces — inclinar la vasija para verter solo el agua turbia mientras la arena pesada queda en el fondo",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Estratificar arena-carbón-arena en sándwich de 3 capas y plegar bolsa de filtro",
+      "title": "Estratificar arena-carbón-arena en sándwich de 3 capas y plegar bolsa de filtro",
       "description": "1. **Extender tela húmeda**: Coloca una tela húmeda de 30×30cm en orientación de rombo sobre una piedra plana.\n2. **Estratificar sándwich de 3 capas**: En el **área central del tamaño de la palma (10×10cm)**, deposita **1cm de arena húmeda ➔ 2cm de carbón triturado ➔ 1cm de arena húmeda** en capas ordenadas.\n3. **Plegar en sobre y coser bordes**: Pliega las cuatro esquinas de la tela hacia el centro envolviendo el material, y cose los bordes en 3–4 puntos con [aguja de hueso e hilo de tendón](/protocol-14) para crear un **paquete de filtro rectangular firme**.",
-      "actionNote": "> Secuencia estricta de capas: El carbón en contacto directo con la boca provoca tragar gránulos. El carbón expuesto hacia afuera puede arder con las chispas. Mantén siempre el carbón en el centro protegido por la arena húmeda.",
+      "actionNote": "Secuencia estricta de capas: El carbón en contacto directo con la boca provoca tragar gránulos. El carbón expuesto hacia afuera puede arder con las chispas. Mantén siempre el carbón en el centro protegido por la arena húmeda.",
       "svgFileName": "pr15-step-03.svg",
       "svgLabels": [
         "FIG. 03 // 3-TIER SANDWICH POUCH ENCAPSULATION",
@@ -152,7 +146,7 @@
       ],
       "imageFileName": "pr15-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 3-LAYER FILTER POUCH: Extender tela húmeda · Apilar arena-carbón-arena · Doblar como sobre · Hilvanar con aguja de hueso",
+        "3-LAYER FILTER POUCH: Extender tela húmeda · Apilar arena-carbón-arena · Doblar como sobre · Hilvanar con aguja de hueso",
         "Tela húmeda en rombo sobre una roca plana — tela de algodón o cáñamo escurrida, de unos 30cm por lado (un antebrazo)",
         "Corte de las capas arena-carbón-arena (lupa) — sobre un área del tamaño de la palma apilar arena húmeda 1cm, carbón 2cm, arena húmeda 1cm (media, una y media falange)",
         "Doblar las cuatro puntas como un sobre — llevar las cuatro esquinas al centro y envolver bien para que nada se salga",
@@ -162,9 +156,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Moldear sobre nariz y boca, asegurar correas dobles y probar presión negativa",
+      "title": "Moldear sobre nariz y boca, asegurar correas dobles y probar presión negativa",
       "description": "1. **Moldear contorno facial**: Presiona firmemente el centro de la máscara contra la nariz, boca y barbilla, moldeando con los dedos para ajustar los bordes a la cara.\n2. **Atar correas de arnés**: Ajusta las dos [cuerdas de kudzu](/protocol-05); ata la superior **sobre las orejas alrededor de la coronilla**, y la inferior **bajo las orejas alrededor de la nuca**.\n3. **Probar presión negativa y evacuar**: Cubre la tela exterior con las palmas e inhala hondo; verifica que no entre aire por los bordes y que **el aire fresco y filtrado fluya a través del filtro**, luego mantente agachado y evacúa la zona en 15 minutos.",
-      "actionNote": "> Control de fugas: Si entra olor acre o caliente por el puente nasal al inhalar, aprieta las correas de inmediato o aplica arcilla húmeda o brea de pino en el contorno para garantizar el sellado hermético.",
+      "actionNote": "Control de fugas: Si entra olor acre o caliente por el puente nasal al inhalar, aprieta las correas de inmediato o aplica arcilla húmeda o brea de pino en el contorno para garantizar el sellado hermético.",
       "svgFileName": "pr15-step-04.svg",
       "svgLabels": [
         "FIG. 04 // FACIAL SEALING & DUAL-CORD HARNESS",
@@ -175,7 +169,7 @@
       ],
       "imageFileName": "pr15-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // FACE SEAL & DUAL CORD: Moldear sobre nariz y boca · Cuerda superior tras la coronilla · Cuerda inferior en la nuca · Prueba de inhalar con las palmas",
+        "FACE SEAL & DUAL CORD: Moldear sobre nariz y boca · Cuerda superior tras la coronilla · Cuerda inferior en la nuca · Prueba de inhalar con las palmas",
         "Moldear la bolsa sobre nariz y boca — presionar con los dedos a lo largo del puente nasal, las mejillas y bajo el mentón para cerrar todo hueco",
         "Cuerda superior sobre las orejas, atada tras la coronilla — pasar la cuerda de fibra de kudzu por encima de las orejas y tensarla en la parte trasera de la cabeza",
         "Cuerda inferior bajo las orejas, atada en la nuca — atar la cuerda inferior detrás del cuello para que la máscara no se mueva al correr",
@@ -211,7 +205,7 @@
     ],
     "imageFileName": "pr15-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-15 OUTCOME // Corte de la máscara de campaña de carbón de 3 capas y ajuste sellado al rostro",
+      "Corte de la máscara de campaña de carbón de 3 capas y ajuste sellado al rostro",
       "Capa central de gránulos de carbón de roble — carbón del tamaño de sal gruesa (1–2mm) de una falange (unos 2cm) de grosor, la capa núcleo que atrapa los tóxicos del humo",
       "Capa exterior de arena de río húmeda — amortiguador de media falange (1cm) que primero enfría el humo caliente y retiene la ceniza grande para que el carbón no se encienda",
       "Capa de arena de río húmeda del lado de la boca — amortiguador interior que impide que los granos de carbón lleguen a la boca y vuelve a enfriar el aire",
@@ -221,6 +215,6 @@
     ]
   },
   "createdAt": "2026-10-23T06:15:00.000Z",
-  "updatedAt": "2026-12-11T04:36:07.434Z",
-  "contentHash": "ed39b24f6ad70a3a"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "4a889cb214211e41"
 }

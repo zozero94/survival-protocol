@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Schritt 1: Eichen-Weißkohle selektieren und im Steinmörser auf grobe Meersalzgröße zerkleinern",
+      "title": "Eichen-Weißkohle selektieren und im Steinmörser auf grobe Meersalzgröße zerkleinern",
       "description": "1. **Dichte Weißkohle prüfen**: Wähle 2–3 Stücke Eichenkohle aus dem [Kohlenmeiler](/protocol-09), die beim Anschlagen einen **klaren metallischen Klang** anstelle eines dumpfen Schlags erzeugen.\n2. **Auf 1–2mm Körnung stoßen**: Lege die Kohle auf eine flache Steinunterlage und zerkleinere sie mit einer [Steinaxt oder einem Geröllstein](/protocol-04) gleichmäßig auf **grobes Meersalzkorn (1–2mm)**, ohne mehligen Staub zu erzeugen.\n3. **Schwebstaub mit Wasser abspülen**: Gieße klares Wasser über das Granulat, um aufschwimmenden feinen Rußstaub abzuspülen, und lasse das Wasser abtropfen, sodass **feuchte Aktivkohlepartikel** verbleiben.",
-      "actionNote": "> Feinstaub-Gefahr: Kohlemehl dringt beim tiefen Einatmen bis in die Lungenbläschen vor und führt zu Hustenkrämpfen. Halte zwingend 1–2mm Körnung ein und spüle Feinstaub mit Wasser aus.",
+      "actionNote": "Feinstaub-Gefahr: Kohlemehl dringt beim tiefen Einatmen bis in die Lungenbläschen vor und führt zu Hustenkrämpfen. Halte zwingend 1–2mm Körnung ein und spüle Feinstaub mit Wasser aus.",
       "svgFileName": "pr15-step-01.svg",
       "svgLabels": [
         "FIG. 01 // ACTIVATED CHARCOAL CRUSHING & SIZING",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "Hochdichte Eichen-Weißkohle",
-            "scientificName": "Quercus Variabilis High-Temp Charcoal",
             "categoryTag": "Feldadsorptionsmittel / Molekularfalle für Giftgase",
             "imageFileName": "id-oak-white-charcoal.jpg",
-            "hudCode": "FIG. BIO-15A // MACRO OPTIC",
-            "hudStatus": "ADSORPTION CAPACITY: MAXIMUM",
             "traits": [
               {
                 "label": "FARBE/COLOR",
@@ -81,11 +78,8 @@
           },
           {
             "name": "Gewaschener Quarzit-Flusssand",
-            "scientificName": "Rinsed Quartzite River Sand",
             "categoryTag": "Thermischer Feldpuffer / Physische Flugaschefalle",
             "imageFileName": "id-quartz-river-sand.jpg",
-            "hudCode": "FIG. BIO-15B // MACRO OPTIC",
-            "hudStatus": "THERMAL BUFFER & FILTRATION: OPTIMAL",
             "traits": [
               {
                 "label": "FARBE/COLOR",
@@ -106,7 +100,7 @@
       },
       "imageFileName": "pr15-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // CHARCOAL CRUSHING: Klingende Eichenkohle wählen · Im Steinmörser zerkleinern · Auf Grobsalzgröße bringen · Schwebstaub abspülen",
+        "CHARCOAL CRUSHING: Klingende Eichenkohle wählen · Im Steinmörser zerkleinern · Auf Grobsalzgröße bringen · Schwebstaub abspülen",
         "Zwei Stücke aneinanderschlagen und gute Kohle wählen — nur harte Eichenkohle behalten, die hell metallisch 'klingt' statt dumpf zu poltern",
         "Im Steinmörser mit einem Flussstein sanft zerstoßen — die Kohle in eine Felsmulde legen und mit leichtem Druck eines runden Steins gleichmäßig zerkleinern",
         "Grobsalzkorngröße (Lupe) — gleichmäßige Kohlekörner etwa so groß wie Grobsalz (1–2mm) neben einer Fingerkuppe, niemals mehlfein",
@@ -116,9 +110,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Schritt 2: Flusssand waschen und thermische Kühl- und Flugasche-Puffermatrix vorbereiten",
+      "title": "Flusssand waschen und thermische Kühl- und Flugasche-Puffermatrix vorbereiten",
       "description": "1. **Quarzitsand sammeln**: Schöpfe **1–2 Tassen sauberen Flusssand** aus klaren Stromschnellen, meide Schlammufer.\n2. **Trübschlamm auswaschen**: Gib den Sand in eine [Tonschale](/protocol-06), gieße Wasser nach, rühre kräftig um und dekantiere das trübe Schlammwasser mindestens 3-mal, bis der Ablauf klar ist.\n3. **Optimalen Feuchtigkeitsgrad einstellen**: Drücke den Sand mit der Hand aus, bis er zusammenhält und **feucht bleibt, ohne Wasser abzutropfen**.",
-      "actionNote": "> Schlamm-Gefahr: Ungewaschener Lehm setzt beim Einatmen die Poren des Tuches zu und führt binnen Sekunden zum Ersticken. Wasche den Sand mindestens dreimal gründlich aus.",
+      "actionNote": "Schlamm-Gefahr: Ungewaschener Lehm setzt beim Einatmen die Poren des Tuches zu und führt binnen Sekunden zum Ersticken. Wasche den Sand mindestens dreimal gründlich aus.",
       "svgFileName": "pr15-step-02.svg",
       "svgLabels": [
         "FIG. 02 // RIVER SAND WASHING & COOLING MATRIX",
@@ -129,7 +123,7 @@
       ],
       "imageFileName": "pr15-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // RIVER SAND WASHING: Sauberen Bachsand schöpfen · Im Topf schwenkend waschen · Trübes Wasser 3× abgießen · Drücktest",
+        "RIVER SAND WASHING: Sauberen Bachsand schöpfen · Im Topf schwenkend waschen · Trübes Wasser 3× abgießen · Drücktest",
         "Sand aus klarem Bachbett schöpfen — 1–2 Tassen sauberen Flusssand von Hand aus einer klaren Furt ohne Schlamm holen",
         "Im Tontopf schwenkend waschen — sauberes Wasser über den Sand gießen und mit der Hand umrühren, um feinen Schlamm zu lösen",
         "Trübes Wasser abgießen, dreimal wiederholen — den Topf kippen und nur das trübe Wasser abgießen, während der schwere Sand unten bleibt",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Schritt 3: Sand-Kohle-Sand als 3-Lagen-Sandwich aufschichten und zur Filtertasche falten",
+      "title": "Sand-Kohle-Sand als 3-Lagen-Sandwich aufschichten und zur Filtertasche falten",
       "description": "1. **Feuchtes Tuch ausbreiten**: Lege ein feuchtes 30×30cm Baumwoll- oder Leinentuch rautenförmig auf einer ebenen Felsplatte aus.\n2. **3-Lagen-Schichtung auftragen**: Schichte im **handtellergroßen Zentrum (10×10cm)** geordnet auf: **1cm feuchter Sand ➔ 2cm Kohlegranulat ➔ 1cm feuchter Sand**.\n3. **Briefumschlag-Faltung & Nahtsicherung**: Schlage alle vier Tuchecken fest über der Schichtung zur Mitte ein und vernähe die Kanten an 3–4 Stellen mit [Knochennadel und Sehnenfaden](/protocol-14) zu einem **kompakten Filterkissen**.",
-      "actionNote": "> Schichtfolge einhalten: Kohle direkt am Mund führt zum Verschlucken von Partikeln. Außenliegende Kohle kann durch Glutpartikel entzünden. Schließe die Kohle immer beidseitig fest in nassen Sand ein.",
+      "actionNote": "Schichtfolge einhalten: Kohle direkt am Mund führt zum Verschlucken von Partikeln. Außenliegende Kohle kann durch Glutpartikel entzünden. Schließe die Kohle immer beidseitig fest in nassen Sand ein.",
       "svgFileName": "pr15-step-03.svg",
       "svgLabels": [
         "FIG. 03 // 3-TIER SANDWICH POUCH ENCAPSULATION",
@@ -152,7 +146,7 @@
       ],
       "imageFileName": "pr15-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 3-LAYER FILTER POUCH: Feuchtes Tuch ausbreiten · Sand-Kohle-Sand schichten · Briefumschlag-Faltung · Mit Knochennadel heften",
+        "3-LAYER FILTER POUCH: Feuchtes Tuch ausbreiten · Sand-Kohle-Sand schichten · Briefumschlag-Faltung · Mit Knochennadel heften",
         "Feuchtes Tuch als Raute auf flachem Fels — ausgewrungenes Baumwoll- oder Hanftuch, etwa 30cm im Quadrat (eine Unterarmlänge)",
         "Querschnitt Sand-Kohle-Sand (Lupe) — auf handtellergroßer Fläche feuchten Sand 1cm, Kohle 2cm, feuchten Sand 1cm schichten (halbes, ganzes, halbes Fingerglied)",
         "Die vier Ecken wie einen Briefumschlag falten — alle vier Ecken zur Mitte führen und fest einschlagen, damit nichts herausrieselt",
@@ -162,9 +156,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Schritt 4: Auf Nase und Mund anformen, Doppelriemen fixieren und Unterdrucktest durchführen",
+      "title": "Auf Nase und Mund anformen, Doppelriemen fixieren und Unterdrucktest durchführen",
       "description": "1. **Gesichtskonturen anformen**: Drücke die Maske fest auf Nase, Lippen und Kinn und modelliere die Ränder mit den Fingern lückenlos an die Gesichtszüge an.\n2. **Doppelriemen verschnüren**: Binde die zwei [Kudzukordeln](/protocol-05); führe das obere Band **über die Ohren um den Scheitel**, das untere **unter den Ohren um den Nacken** stramm zusammen.\n3. **Unterdrucktest & Notflucht**: Umschließe das Tuch mit beiden Handflächen und atme kräftig ein; stelle sicher, dass keine Falschluft einbricht und **gekühlte, saubere Luft durch den Filter strömt**, halte dich gebückt und verlasse die Brandzone innerhalb von 15 Minuten.",
-      "actionNote": "> Dichtigkeitsprüfung: Dringt beim Einatmen beißender Rauchgeruch am Nasenrücken ein, ziehe die Riemen sofort fester oder dichte die Ränder mit nassem Ton oder Kiefernharz ab.",
+      "actionNote": "Dichtigkeitsprüfung: Dringt beim Einatmen beißender Rauchgeruch am Nasenrücken ein, ziehe die Riemen sofort fester oder dichte die Ränder mit nassem Ton oder Kiefernharz ab.",
       "svgFileName": "pr15-step-04.svg",
       "svgLabels": [
         "FIG. 04 // FACIAL SEALING & DUAL-CORD HARNESS",
@@ -175,7 +169,7 @@
       ],
       "imageFileName": "pr15-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // FACE SEAL & DUAL CORD: Über Nase & Mund anformen · Oberes Band hinter dem Scheitel · Unteres Band im Nacken · Handflächen-Einatemtest",
+        "FACE SEAL & DUAL CORD: Über Nase & Mund anformen · Oberes Band hinter dem Scheitel · Unteres Band im Nacken · Handflächen-Einatemtest",
         "Tasche über Nase und Mund anformen — mit den Fingern entlang Nasenrücken, Wangen und unter dem Kinn andrücken, bis keine Lücke bleibt",
         "Oberes Band über den Ohren, hinter dem Scheitel geknotet — das obere Kudzu-Faserband über die Ohren führen und am Hinterkopf straff binden",
         "Unteres Band unter den Ohren, im Nacken geknotet — das untere Band hinter dem Hals binden, damit die Maske auch beim Laufen sitzt",
@@ -211,7 +205,7 @@
     ],
     "imageFileName": "pr15-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-15 OUTCOME // Querschnitt der 3-lagigen Feld-Kohlefiltermaske & abgedichteter Gesichtssitz",
+      "Querschnitt der 3-lagigen Feld-Kohlefiltermaske & abgedichteter Gesichtssitz",
       "Mittlere Eichenkohle-Körnerschicht — grobsalzgroße (1–2mm) Kohle, ein Fingerglied (etwa 2cm) dick gefüllt: die Kernschicht, die Giftstoffe im Rauch bindet",
       "Äußere feuchte Flusssandschicht — ein halbes Fingerglied (1cm) dicker Puffer, der heißen Rauch zuerst kühlt und grobe Asche abfängt, damit die Kohle nicht glüht",
       "Mundseitige feuchte Flusssandschicht — der innere Puffer, der Kohlekörner vom Mund fernhält und die Luft nochmals kühlt",
@@ -221,6 +215,6 @@
     ]
   },
   "createdAt": "2026-10-23T06:15:00.000Z",
-  "updatedAt": "2026-12-11T04:36:07.434Z",
-  "contentHash": "ed39b24f6ad70a3a"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "4a889cb214211e41"
 }

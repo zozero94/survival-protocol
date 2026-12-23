@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { PostingReviewService } from '../src/services/posting-review.service.ts';
+import { PlainKoreanEditorService } from '../src/services/plain-korean-editor.service.ts';
 import { CrossLinkerService, ContentEnrichmentService } from '../src/services/content-enrichment.service.ts';
 import { SearchService } from '../src/services/search.service.ts';
 import { getCrosslinkRuntimeScript } from '../src/state/crosslink.state.ts';
@@ -233,6 +234,16 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
       `비-WebP 또는 unsafe 파일명은 차단되고 SVG 폴백이어야 함 (실제: ${unsafeDoc.thumbnailUrl})`
     );
 
+    const protocolRuntimeJs = fs.readFileSync(path.join(PUBLIC_DIR, 'assets/protocol-runtime.js'), 'utf-8');
+    assert.ok(
+      protocolRuntimeJs.includes('showPopoverForAnchor') && protocolRuntimeJs.includes('extractProtocolNum'),
+      '외장 런타임(/assets/protocol-runtime.js)에 크로스링크 호버 프리뷰 스크립트가 탑재되어야 함'
+    );
+    assert.doesNotThrow(
+      () => new vm.Script(protocolRuntimeJs, { filename: 'public/assets/protocol-runtime.js' }),
+      'public/assets/protocol-runtime.js에 JS 문법 오류가 없어야 함'
+    );
+
     for (const proto of allMasterProtocols) {
       const num = proto.protocolId.replace(/\D/g, '').padStart(2, '0');
       const htmlPath = path.join(PUBLIC_DIR, `protocol-${num}.html`);
@@ -242,8 +253,8 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
         `protocol-${num}.html에 #tactical-crosslink-popover 싱글톤 DOM이 자동 주입되어야 함`
       );
       assert.ok(
-        html.includes('showPopoverForAnchor') && html.includes('extractProtocolNum'),
-        `protocol-${num}.html에 크로스링크 호버 프리뷰 런타임 스크립트가 자동 주입되어야 함`
+        html.includes('/assets/protocol-runtime.js'),
+        `protocol-${num}.html에 외장 런타임 번들이 연결되어야 함`
       );
 
       // 모든 인라인 <script> 블록의 JS 문법 무결성 검증 (정규식 이스케이프 누락 등 SyntaxError 원천 차단)
@@ -410,11 +421,14 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
       );
     }
 
+    const protocolRuntimeJs = fs.readFileSync(path.join(PUBLIC_DIR, 'assets/protocol-runtime.js'), 'utf-8');
+    assert.ok(protocolRuntimeJs.includes('VALID_PID_RE = /^PR-[0-9]{2,4}$/'), '프로토콜 ID 정규식 화이트리스트 검증이 포함되어야 함');
+    assert.ok(protocolRuntimeJs.includes('CLICK_COOLDOWN_MS') && protocolRuntimeJs.includes('MAX_TOGGLES_PER_SESSION'), '좋아요 매크로 클릭 쿨다운 및 세션당 토글 제한이 포함되어야 함');
+    assert.ok(protocolRuntimeJs.includes('onlyOnce: true'), 'Realtime Database 스냅샷 조회에 onlyOnce: true가 적용되어야 함');
+
     const html01 = fs.readFileSync(path.join(PUBLIC_DIR, 'protocol-01.html'), 'utf-8');
-    assert.ok(html01.includes('VALID_PID_RE = /^PR-[0-9]{2,4}$/'), '프로토콜 ID 정규식 화이트리스트 검증이 포함되어야 함');
-    assert.ok(html01.includes('CLICK_COOLDOWN_MS') && html01.includes('MAX_TOGGLES_PER_SESSION'), '좋아요 매크로 클릭 쿨다운 및 세션당 토글 제한이 포함되어야 함');
-    assert.ok(html01.includes('onlyOnce: true'), 'Realtime Database 스냅샷 조회에 onlyOnce: true가 적용되어야 함');
-    assert.ok(html01.includes('<aside class="no-print fixed bottom-0'), 'StickyActionBar에 인쇄 시 숨김(.no-print) 클래스가 포함되어야 함');
+    assert.ok(html01.includes('<aside id="article-action-bar" class="no-print'), '인플로우 하단 액션 바에 인쇄 시 숨김(.no-print) 클래스가 포함되어야 함');
+    assert.equal(html01.includes('<aside class="no-print fixed bottom-0'), false, '도면을 가리는 fixed bottom-0 고정 바가 제거되어야 함');
 
     const swCode = fs.readFileSync(path.join(PUBLIC_DIR, 'sw.js'), 'utf-8');
     assert.ok(
@@ -463,21 +477,15 @@ test('Suite 16: PostingReviewService, CrossLinkerService & ContentEnrichmentServ
         0,
         `[${file}] 본문 DOM 내에 마크다운 링크 문법이 평문으로 노출됨: ${unparsedMatches.map(m => m[0]).join(', ')}`
       );
+    }
+  });
 
-      // protocol-21과 protocol-22는 fatalMistake에 인라인 링크가 반드시 <a data-proto="crosslink">로 렌더링되어야 함
-      if (file === 'protocol-21.html') {
-        assert.ok(
-          (content.includes('href="/protocol-15"') || content.includes('href="/protocol-15.html"')) && content.includes('data-proto="crosslink"'),
-          'protocol-21.html의 fatalMistake 섹션에 protocol-15 링크가 a 태그로 렌더링되어야 함'
-        );
-      }
-      if (file === 'protocol-22.html') {
-        assert.ok(
-          (content.includes('href="/protocol-21"') || content.includes('href="/protocol-21.html"')) &&
-          (content.includes('href="/protocol-06"') || content.includes('href="/protocol-06.html"')),
-          'protocol-22.html의 fatalMistake 섹션에 protocol-21 및 protocol-06 링크가 a 태그로 렌더링되어야 함'
-        );
-      }
+  await t.test('16-14: 전 53편 마스터 프로토콜이 AI 조어·가짜 영문 학명·HUD 스탬프 0건 및 링크 0~2개 에디토리얼 기준을 충족해야 한다', () => {
+    for (const proto of allMasterProtocols) {
+      const plain = PlainKoreanEditorService.auditProtocol(proto);
+      assert.equal(plain.passed, true, `[${proto.protocolId}] 쉬운 한국어 감수 실패: ${plain.issues.map((i) => i.word).join(', ')}`);
+      const xlinks = CrossLinkerService.auditCrossLinks(proto, allMasterProtocols);
+      assert.ok(xlinks.existingLinksCount <= 2, `[${proto.protocolId}] 내부 링크는 2개 이하여야 함 (실제: ${xlinks.existingLinksCount})`);
     }
   });
 

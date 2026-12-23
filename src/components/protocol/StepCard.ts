@@ -5,94 +5,120 @@ import { UI_STRINGS } from '../../i18n/ui-strings.ts';
 import { escapeHtml, isSafeAssetFileName, isSafeHref } from '../../utils/sanitize.util.ts';
 
 /**
- * 인라인 볼드(**...**), 중요 수치, 및 프로토콜 간 하이퍼텍스트 링크([텍스트](/protocol-XX))를
- * XSS 안전하게 하이라이트/크로스링크 HTML로 변환합니다.
+ * 중복 단계 접두어 제거 ("Step 1: ...", "1단계: ...", "Schritt 1: ..." 등)
+ */
+export function stripRedundantStepPrefix(title: string): string {
+  return String(title || '')
+    .replace(/^(?:step\s*\d+\s*[:.\-·]|\d+\s*단계\s*[:.\-·]|schritt\s*\d+\s*[:.\-·]|paso\s*\d+\s*[:.\-·]|passo\s*\d+\s*[:.\-·]|ステップ\s*\d+\s*[:.：\-]|步驟\s*\d+\s*[:.：\-]|第\s*\d+\s*步\s*[:.：\-])\s*/i, '')
+    .trim();
+}
+
+/**
+ * actionNote 선두의 마크다운 인용 기호(>) 제거
+ */
+export function cleanActionNoteText(note: string): string {
+  return String(note || '')
+    .replace(/^\s*>\s*/gm, '')
+    .trim();
+}
+
+/**
+ * 가짜 영문 프롬프트 학명 걸러내기:
+ * 순수 2~3단어 라틴 이명만 허용하고, 동작 설명 영문 프롬프트 문장은 모두 차단한다.
+ */
+const FAKE_SCI_WORD_RE = /\b(?:with|across|placed|from|into|under|check|seal|jugs|meat|fridge|tape|hand|door|top|shelf|water|stone|fire|smoke|rope|bark|basket|phone|battery|power|line|river|weir|stairs|floor|wall|rust|label|wrap|frozen|thawed|warm|cool|dark|dry|wet|clean|cloth|bottle|blanket|cardboard|newspaper|mode|zone|safe|block|warn|call)\b/i;
+
+export function isGenuineScientificName(val?: string): boolean {
+  if (!val) return false;
+  const trimmed = String(val).trim();
+  if (!/^[A-Z][a-z]+\s+[a-z]+(?:\s+(?:var\.|subsp\.)?\s*[a-z]+)?$/.test(trimmed)) return false;
+  if (FAKE_SCI_WORD_RE.test(trimmed)) return false;
+  return true;
+}
+
+/**
+ * 범례 텍스트 내 레거시 HUD 접두어(FIG. 01 //, STAGE 01:, [핵심], [공학 원리]) 정리
+ */
+export function cleanLegendLine(raw: string): string {
+  return String(raw || '')
+    .replace(/^(?:FIG\.?\s*\d+|PR-\d+\s*(?:OUTCOME|완성체))\s*\/\/\s*/i, '')
+    .replace(/^STAGE\s*0?(\d+)\s*:\s*/i, '$1단계 · ')
+    .replace(/^\[(?:핵심|공학 원리|과학 원리|원리)\]\s*/g, '')
+    .trim();
+}
+
+/**
+ * 인라인 볼드(**...**) 및 내부 링크([텍스트](/protocol-XX))를 편안한 산세리프 에디토리얼 HTML로 변환한다.
  */
 export function highlightTechnicalTerms(text: string, locale: SupportedLocale = 'ko'): string {
   if (!text) return '';
   const safe = escapeHtml(text);
-  // 1. [링크 텍스트](/protocol-XX) 인라인 하이퍼텍스트 크로스링크 변환
   const withLinks = safe.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, url) => {
     const safeUrl = isSafeHref(url) ? localizeInternalHref(url, locale) : '#';
-    return `<a data-proto="crosslink" href="${safeUrl}" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">${label} ↗</a>`;
+    return `<a data-proto="crosslink" href="${safeUrl}" class="text-amber-300 hover:text-amber-200 underline decoration-amber-400/50 underline-offset-4 font-medium transition-colors">${label}</a>`;
   });
-
-  // 2. **...** 마크다운 볼드 파싱
   return withLinks.replace(/\*\*(.*?)\*\*/g, (_match, p1) => {
-    // 숫자나 측정 단위(cm, mm, 분, 방울, kg, ℃, 리터, 컵 등)가 포함된 경우 테크니컬 옐로우(#fde68a) 하이라이트 (L은 대문자 단독 단위만 매칭)
-    const isMetric = /\d+|cm|mm|kg|℃|도|분|초|방울|리터|ml|컵/i.test(p1) || /(?:^|[^a-zA-Z])L(?:$|[^a-zA-Z])/.test(p1);
-    if (isMetric) {
-      return `<strong data-proto="highlight" class="text-[#fde68a] font-mono font-bold bg-[#221f14] px-1 py-0.5 border border-[#4a3b1a] select-text">${p1}</strong>`;
-    }
-    return `<strong data-proto="highlight" class="text-white font-bold bg-[#262626] px-1 py-0.5 border border-[#383838] select-text">${p1}</strong>`;
+    return `<strong class="text-[#f3f4f6] font-semibold">${p1}</strong>`;
   });
 }
 
 /**
- * 스텝 설명(description)을 감지하여,
- * 번호형 리스트(1. 2. 3...)인 경우 Stitch 다크 브루탈리즘 마이크로 액션 체크리스트 카드로,
- * 일반 서술형인 경우 하이라이트 문단으로 변환합니다.
+ * 단계별 설명문 렌더링 (번호형 목록 → 깔끔한 산세리프 에디토리얼 리스트 / 일반 → 문단)
  */
 export function formatStepDescription(
   description: string,
   stepIdx: number,
   locale: SupportedLocale = 'ko'
 ): string {
-  const lines = description
+  const lines = String(description || '')
     .split(/\r?\n/)
-    .map(l => l.trim())
+    .map((l) => l.trim())
     .filter(Boolean);
 
-  const isNumbered = lines.some(l => /^(?:\d+[\.\)]|\(\d+\))\s+/.test(l));
+  const isNumbered = lines.some((l) => /^(?:\d+[\.\)]|\(\d+\))\s+/.test(l));
 
   if (!isNumbered) {
     return `
-      <p id="step-desc-${stepIdx}" data-proto-item="steps" data-proto-prop="description" data-index="${stepIdx}" class="text-sm sm:text-base text-[#d1d1d1] leading-[1.75] font-body">
+      <p id="step-desc-${stepIdx}" data-proto-item="steps" data-proto-prop="description" data-index="${stepIdx}" class="text-[15.5px] sm:text-base text-[#d1d5db] leading-[1.85]">
         ${highlightTechnicalTerms(description, locale)}
       </p>
     `.trim();
   }
 
-  // 번호형 체크리스트 아이템 렌더링
   let currentNum = 1;
-  const itemsHtml = lines.map((line) => {
-    const match = line.match(/^(?:\d+[\.\)]|\(\d+\))\s+(.*)$/);
-    const content = match ? match[1] : line;
+  const itemsHtml = lines
+    .map((line) => {
+      const match = line.match(/^(?:\d+[\.\)]|\(\d+\))\s+(.*)$/);
+      const content = match ? match[1] : line;
+      const num = currentNum++;
+      let actionTitle = '';
+      let actionDetail = content;
+      const titleMatch = content.match(/^\*\*([^*]+)\*\*:\s*(.*)$/);
+      if (titleMatch) {
+        actionTitle = titleMatch[1];
+        actionDetail = titleMatch[2];
+      }
 
-    // "01", "02" 2자리 모노스페이스 인덱스
-    const numStr = String(currentNum++).padStart(2, '0');
-
-    // **타이틀**: 상세 내용 분리 시도
-    let actionTitle = '';
-    let actionDetail = content;
-    const titleMatch = content.match(/^\*\*([^*]+)\*\*:\s*(.*)$/);
-    if (titleMatch) {
-      actionTitle = titleMatch[1];
-      actionDetail = titleMatch[2];
-    }
-
-    return `
-      <div class="bg-[#121212] border border-[#262626] hover:border-[#383838] p-3 sm:p-3.5 flex items-start space-x-3 transition-colors">
-        <span class="text-[#fde68a] font-mono font-bold text-xs bg-[#080808] px-2 py-0.5 border border-[#383838] select-none flex-shrink-0 mt-0.5">
-          ${numStr}
-        </span>
-        <div class="flex-1 text-xs sm:text-sm leading-relaxed space-y-0.5">
-          ${actionTitle ? `<div data-proto-item="steps" data-proto-prop="actionTitle" class="text-white font-bold tracking-tight font-sans">${escapeHtml(actionTitle)}</div>` : ''}
-          <div data-proto-item="steps" data-proto-prop="actionDetail" class="text-[#cfcfcf] font-sans leading-relaxed">${highlightTechnicalTerms(actionDetail, locale)}</div>
+      return `
+      <li class="flex items-start gap-3">
+        <span class="shrink-0 w-6 h-6 rounded-full bg-[#13161a] border border-[#2f3640] text-amber-300 text-xs font-bold flex items-center justify-center mt-0.5 tabular-nums">${num}</span>
+        <div class="flex-1 text-[15px] sm:text-[15.5px] text-[#d1d5db] leading-[1.8]">
+          ${actionTitle ? `<span class="font-semibold text-[#f3f4f6]">${escapeHtml(actionTitle)}:</span> ` : ''}
+          <span>${highlightTechnicalTerms(actionDetail, locale)}</span>
         </div>
-      </div>
-    `.trim();
-  }).join('\n');
+      </li>`.trim();
+    })
+    .join('\n');
 
   return `
-    <div id="step-desc-${stepIdx}" data-proto-item="steps" data-proto-prop="description" data-index="${stepIdx}" class="space-y-2.5 font-mono">
+    <ol id="step-desc-${stepIdx}" data-proto-item="steps" data-proto-prop="description" data-index="${stepIdx}" class="space-y-3.5">
       ${itemsHtml}
-    </div>
+    </ol>
   `.trim();
 }
 
 /**
- * 야전 수종/자원 육안 식별 스펙 모듈 렌더링
+ * 현장 확인 사진 카드 렌더링 (가짜 영문 scientificName 및 HUD 라벨 완전 제외)
  */
 export function renderFieldSpecsHtml(
   fieldSpecs: FieldIdentificationSpec[],
@@ -101,81 +127,48 @@ export function renderFieldSpecsHtml(
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const gridCols = fieldSpecs.length > 1 ? 'md:grid-cols-2' : '';
   const cards = fieldSpecs
-    .map((spec, sIdx) => {
-      const dotColor = sIdx % 2 === 0 ? 'bg-[#f59e0b]' : 'bg-[#22c55e]';
+    .map((spec) => {
+      const showSci = isGenuineScientificName(spec.scientificName);
       const traitsHtml = (spec.traits || [])
         .map(
           (t) => `
-            <div class="border border-[#262626] bg-[#0f0f0f] p-2 flex items-start gap-2">
-              <div data-proto="fieldSpec" class="min-w-[68px] text-[10px] font-bold font-mono text-[#fde68a] bg-[#1a1a1a] px-1.5 py-0.5 border border-[#333] text-center shrink-0">
-                ${escapeHtml(t.label)}
-              </div>
-              <div data-proto="fieldSpec" class="text-[11px] sm:text-xs text-[#dedede] leading-snug font-sans">
-                ${highlightTechnicalTerms(t.value, locale)}
-              </div>
-            </div>
-          `.trim()
+            <div class="flex items-start gap-3 py-2 border-b border-[#1f242c] last:border-b-0 text-xs sm:text-[13px]">
+              <span class="min-w-[76px] font-semibold text-amber-300 shrink-0">${escapeHtml(String(t.label || '').replace(/\//g, '·'))}</span>
+              <span class="text-[#d1d5db] leading-relaxed">${highlightTechnicalTerms(t.value, locale)}</span>
+            </div>`.trim()
         )
         .join('\n');
-
-      const useBlock = spec.fieldUse
-        ? `
-        <div class="mx-2.5 mb-2.5 p-2 bg-[#121212] border border-[#262626] text-[11px] text-[#aaa] font-mono flex items-center justify-between gap-2 flex-wrap">
-          <span data-i18n="fieldSpecUseLabel" class="text-[#fde68a] font-bold shrink-0">${escapeHtml(ui.fieldSpecUseLabel)}</span>
-          <span data-proto="fieldSpec" class="text-white font-semibold font-sans text-[11px]">${escapeHtml(spec.fieldUse)}</span>
-        </div>
-        `.trim()
-        : '';
 
       const safeImgSrc = isSafeAssetFileName(spec.imageFileName) ? `/images/${spec.imageFileName}` : '';
 
       return `
-        <article class="bg-[#0b0b0b] border border-[#333] flex flex-col justify-between">
-          <div>
-            <div class="bg-[#141414] px-3 py-2 border-b border-[#2e2e2e] flex items-center justify-between flex-wrap gap-1">
-              <div class="flex items-center gap-2">
-                <span aria-hidden="true" class="w-2 h-2 ${dotColor} inline-block"></span>
-                <span data-proto="fieldSpec" class="text-white font-bold text-xs sm:text-sm tracking-wide font-sans">${escapeHtml(spec.name)}</span>
-                ${spec.scientificName ? `<span class="text-[11px] text-[#fde68a] font-mono font-normal">(${escapeHtml(spec.scientificName)})</span>` : ''}
+        <figure class="rounded-lg bg-[#111315] border border-[#262b33] overflow-hidden flex flex-col">
+          ${safeImgSrc ? `<div class="aspect-[16/9] w-full bg-[#0b0d10] overflow-hidden border-b border-[#262b33]"><img src="${safeImgSrc}" alt="${escapeHtml(spec.name)}" class="w-full h-full object-cover block select-none" loading="lazy" onerror="this.parentElement.style.display='none';" /></div>` : ''}
+          <figcaption class="p-4 space-y-2.5 flex-1">
+            <div class="flex items-baseline justify-between gap-2 flex-wrap">
+              <div class="text-sm font-semibold text-[#f3f4f6]">
+                ${escapeHtml(spec.name)}${showSci ? ` <span class="text-xs text-[#9ca3af] font-normal italic">(${escapeHtml(spec.scientificName!)})</span>` : ''}
               </div>
-              ${spec.categoryTag ? `<span data-proto="fieldSpec" class="text-[10px] bg-[#222] text-[#bbb] px-1.5 py-0.5 border border-[#444] font-mono">${escapeHtml(spec.categoryTag)}</span>` : ''}
+              ${spec.categoryTag ? `<span class="text-[11px] text-[#9ca3af] bg-[#181b20] border border-[#262b33] rounded-full px-2 py-0.5">${escapeHtml(spec.categoryTag)}</span>` : ''}
             </div>
-
-            <div class="p-2.5 bg-[#080808] border-b border-[#222]">
-              <div class="relative border border-[#383838] aspect-[16/9] w-full bg-black overflow-hidden">
-                ${safeImgSrc ? `<img src="${safeImgSrc}" alt="${escapeHtml(spec.name)}" class="w-full h-full object-cover contrast-110 select-none" loading="lazy" onerror="this.parentElement.parentElement.style.display='none';" />` : ''}
-              </div>
-            </div>
-
-            <div class="p-2.5 space-y-1.5">
-              <div data-i18n="fieldSpecGridTitle" class="text-[10px] text-neutral-400 font-bold tracking-wider mb-1 font-mono">${escapeHtml(ui.fieldSpecGridTitle)}</div>
-              ${traitsHtml}
-            </div>
-          </div>
-          ${useBlock}
-        </article>
+            <div class="divide-y divide-[#1f242c]">${traitsHtml}</div>
+            ${spec.fieldUse ? `<p class="text-xs text-[#9ca3af] pt-1"><span class="text-amber-300 font-semibold">${escapeHtml(ui.fieldSpecUseLabel)}:</span> ${escapeHtml(spec.fieldUse)}</p>` : ''}
+          </figcaption>
+        </figure>
       `.trim();
     })
     .join('\n');
 
   return `
-    <div class="flex items-center justify-between mb-2.5 font-mono text-[10px] text-neutral-400">
-      <span data-i18n="fieldSpecHeader" class="bg-[#1f1f1f] text-[#fde68a] border border-[#fde68a]/40 px-2 py-0.5 font-bold tracking-wider">${escapeHtml(ui.fieldSpecHeader)}</span>
-    </div>
-    <div class="grid grid-cols-1 ${gridCols} gap-3.5">
-      ${cards}
+    <div class="space-y-3 pt-4 border-t border-[#222730]">
+      <div data-i18n="fieldSpecHeader" class="text-xs font-semibold text-[#9ca3af]">${escapeHtml(ui.fieldSpecHeader)}</div>
+      <div class="grid grid-cols-1 ${gridCols} gap-3.5">${cards}</div>
     </div>
   `.trim();
 }
 
 /**
- * [Presentational Component]
- * 단계별 도면(1:1 SVG Blueprint) 및 실행 지침 카드 컴포넌트 (Stitch Technical Blueprint Card)
- * 선언적 data-proto-item 및 data-i18n 속성 100% 탑재
- */
-/**
- * Option A 도면 하단 7개국어 HTML 범례 컨테이너 생성 공용 헬퍼
- * 인덱스 0(헤더), 중간(원형 넘버링 1..N 호출 배지), 마지막(핵심 요약 앰버 배지)을 일관되게 렌더링
+ * 도면 하단 번호형 범례 (Stitch Screen 2)
  */
 export function renderDiagramLegendHtml(
   labels: string[] | undefined,
@@ -184,21 +177,24 @@ export function renderDiagramLegendHtml(
 ): string {
   const safeLabels = Array.isArray(labels) ? labels : [];
   if (safeLabels.length === 0) return '';
-  return `<div class="${maxWidthClass} w-full space-y-1.5 font-mono text-left">${safeLabels
-    .map((lbl, lIdx) => {
-      const escaped = String(lbl)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      if (lIdx === 0) {
-        return `<div class="px-2.5 py-1.5 bg-[#18181b] border border-[#3f3f46] text-[#f4f4f5] text-[11px] font-bold" ${attrBuilder(0)}>${escaped}</div>`;
-      }
-      if (safeLabels.length > 1 && lIdx === safeLabels.length - 1) {
-        return `<div class="px-2.5 py-1.5 bg-[#1b160a] border border-[#f59e0b]/45 text-[#fde68a] text-[11px] font-bold" ${attrBuilder(lIdx)}>${escaped}</div>`;
-      }
-      return `<div class="px-2.5 py-1.5 bg-[#141414] border border-[#2a2a2a] flex items-start gap-2 text-[11px] text-[#cbd5e1] leading-snug"><span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#22d3ee]/80 bg-[#22d3ee]/15 text-[#22d3ee] text-[10px] font-bold shrink-0 mt-0.5">${lIdx}</span><span ${attrBuilder(lIdx)}>${escaped}</span></div>`;
-    })
-    .join('')}</div>`;
+
+  const rows: string[] = [];
+  for (let lIdx = 0; lIdx < safeLabels.length; lIdx++) {
+    const cleaned = cleanLegendLine(String(safeLabels[lIdx] || ''));
+    if (!cleaned) continue;
+    const escaped = escapeHtml(cleaned);
+    if (lIdx === 0) {
+      rows.push(`<div class="text-xs font-semibold text-[#f3f4f6] pb-1" ${attrBuilder(0)}>${escaped}</div>`);
+    } else if (safeLabels.length > 1 && lIdx === safeLabels.length - 1) {
+      rows.push(`<div class="rounded-lg bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-xs text-amber-200 leading-relaxed" ${attrBuilder(lIdx)}>${escaped}</div>`);
+    } else {
+      rows.push(
+        `<div class="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#d1d5db] leading-snug"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-bold shrink-0 mt-0.5 tabular-nums">${lIdx}</span><span ${attrBuilder(lIdx)}>${escaped}</span></div>`
+      );
+    }
+  }
+  if (rows.length === 0) return '';
+  return `<div class="${maxWidthClass} w-full rounded-lg bg-[#13161a] border border-[#222730] p-3.5 sm:p-4 space-y-2 text-left">${rows.join('')}</div>`;
 }
 
 export function renderStepCards(
@@ -209,6 +205,10 @@ export function renderStepCards(
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
   const cardsHtml = steps
     .map((step, idx) => {
+      const stepNumInt = parseInt(String(step.stepNumber || idx + 1), 10) || idx + 1;
+      const stepBadgeText = locale === 'ko' ? `${stepNumInt}단계` : `Step ${stepNumInt}`;
+      const cleanTitle = stripRedundantStepPrefix(step.title);
+
       const rawSvg = (step.svgFileName && svgsMap[step.svgFileName]) || step.svgCode || '';
       const stepLabels = Array.isArray(step.svgLabels) ? step.svgLabels : [];
       let labelCounter = 0;
@@ -226,100 +226,79 @@ export function renderStepCards(
         const legendHtml = renderDiagramLegendHtml(
           step.diagramLegend || step.svgLabels,
           (lIdx) => `data-svg-legend-step="${idx}" data-svg-legend-idx="${lIdx}"`,
-          'max-w-[460px]'
+          'w-full'
         );
         visualContent = `
-          <div class="w-full flex flex-col items-center gap-3">
-            <img src="/images/${step.imageFileName}" width="800" height="800" alt="STEP ${escapeHtml(step.stepNumber)}: ${escapeHtml(String(step.title || ''))}" class="max-w-[460px] w-full aspect-square border border-[#333] bg-[#0b0d10] shadow-md object-contain select-none" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';} if(this.nextElementSibling && this.nextElementSibling.nextElementSibling){this.nextElementSibling.nextElementSibling.style.display='none';}" />
-            ${processedSvg ? `<div style="display:none;" class="w-full items-center justify-center [&>svg]:max-w-[420px] [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>` : '<div style="display:none;"></div>'}
+          <div class="w-full flex flex-col items-center gap-3.5">
+            <div class="w-full max-w-[460px] rounded-lg overflow-hidden border border-[#262b33] bg-[#0b0d10]">
+              <img src="/images/${step.imageFileName}" width="800" height="800" alt="${escapeHtml(stepBadgeText)}: ${escapeHtml(cleanTitle)}" class="w-full aspect-square object-contain block select-none" loading="lazy" onerror="this.parentElement.style.display='none';" />
+            </div>
             ${legendHtml}
           </div>
         `.trim();
-      } else {
-        visualContent = processedSvg;
+      } else if (processedSvg) {
+        visualContent = `<div class="w-full max-w-[420px] mx-auto [&>svg]:w-full [&>svg]:h-auto">${processedSvg}</div>`;
       }
 
-      // Stitch 자문 기반: TECHNICAL DEEP DIVE // FIELD PRINCIPLE 추가 정보란 + 야전 수종/자원 육안 식별 스펙 모듈
+      const cleanNote = cleanActionNoteText(step.actionNote);
       let deepDiveHtml = '';
       if (step.deepDive) {
         const hasFieldSpecs = Array.isArray(step.deepDive.fieldSpecs) && step.deepDive.fieldSpecs.length > 0;
         const fieldSpecsBlock = hasFieldSpecs
-          ? `
-          <div id="step-fieldspecs-${idx}" data-proto-item="steps" data-proto-prop="fieldSpecs" data-index="${idx}" class="mt-3.5 pt-3 border-t border-[#262626]">
-            ${renderFieldSpecsHtml(step.deepDive.fieldSpecs!, locale)}
-          </div>
-          `.trim()
+          ? `<div id="step-fieldspecs-${idx}">${renderFieldSpecsHtml(step.deepDive.fieldSpecs!, locale)}</div>`
           : '';
 
+        const rawBadge = String(step.deepDive.badge || '').trim();
+        const isAsciiUpperBadge = /^[A-Z0-9\s&/_\-:]+$/.test(rawBadge);
+        const displayBadge =
+          locale === 'ko' && (!rawBadge || isAsciiUpperBadge) ? ui.deepDiveFallbackBadge : rawBadge || ui.deepDiveFallbackBadge;
+
         deepDiveHtml = `
-        <section class="border border-[#383838] bg-[#0a0a0a] p-3.5 sm:p-4 font-mono text-xs mt-3 relative">
-          <div class="flex items-center justify-between border-b border-[#262626] pb-2 mb-2.5">
-            <div class="flex items-center space-x-2">
-              <span aria-hidden="true" class="w-1.5 h-3.5 bg-[#fde68a] inline-block"></span>
-              <span data-i18n="fieldDeepDiveHeader" class="font-bold text-[#fde68a] tracking-wider text-[11px] sm:text-xs">
-                ${escapeHtml(ui.fieldDeepDiveHeader)}
-              </span>
-            </div>
-            <span data-proto-item="steps" data-proto-prop="deepDiveBadge" data-index="${idx}" class="text-[10px] text-neutral-400 bg-[#141414] px-1.5 py-0.5 border border-[#262626]">
-              ${escapeHtml(step.deepDive.badge || ui.deepDiveFallbackBadge)}
-            </span>
+        <div class="rounded-lg bg-[#13161a] border border-[#262b33] p-4 sm:p-5 space-y-3 mt-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/25">${escapeHtml(displayBadge)}</span>
+            <span class="text-sm font-semibold text-[#f3f4f6]">${escapeHtml(step.deepDive.title)}</span>
           </div>
-          <div class="space-y-1 font-sans">
-            <div data-proto-item="steps" data-proto-prop="deepDiveTitle" data-index="${idx}" class="text-white font-bold text-xs sm:text-sm mb-1">${escapeHtml(step.deepDive.title)}</div>
-            <p data-proto-item="steps" data-proto-prop="deepDiveText" data-index="${idx}" class="text-[#a3a3a3] text-xs leading-relaxed font-sans">${highlightTechnicalTerms(step.deepDive.text, locale)}</p>
-          </div>
+          <p class="text-sm text-[#d1d5db] leading-[1.82]">${highlightTechnicalTerms(step.deepDive.text, locale)}</p>
           ${fieldSpecsBlock}
-        </section>
+        </div>
         `.trim();
       }
 
       return `
-    <article id="step-${escapeHtml(step.stepNumber)}" class="border border-[#333] bg-[#1c1b1b] overflow-hidden mb-6 scroll-mt-16">
-      <!-- 1. Technical Vector Blueprint / Visual Frame (FIG 01~03) -->
-      <div class="bg-[#111111] border-b border-[#2d2d2d] p-4 text-white">
-        <div class="flex items-center justify-between font-mono text-[10px] text-[#a3a3a3] mb-2">
-          <span class="border border-[#444] px-1.5 py-0.5 text-white bg-black">
-            <span data-i18n="figurePrefix">${escapeHtml(ui.figurePrefix)}</span>. ${escapeHtml(step.stepNumber)} // ${step.imageFileName ? 'TECHNICAL DIAGRAM' : `<span data-i18n="diagramLabel">${escapeHtml(ui.diagramLabel)}</span>`}
-          </span>
-        </div>
-        <div class="w-full flex items-center justify-center py-3 min-h-[190px] [&>svg]:max-w-[420px] [&>svg]:w-full [&>svg]:h-auto">
-          ${visualContent}
-        </div>
+    <article id="step-${escapeHtml(step.stepNumber)}" class="rounded-xl border border-[#262b33] bg-[#181b20] p-6 sm:p-7 space-y-5 scroll-mt-20">
+      <div class="flex items-start gap-3">
+        <span class="shrink-0 mt-0.5 px-2.5 py-1 rounded-md bg-amber-400 text-[#111315] font-bold text-xs whitespace-nowrap">${escapeHtml(stepBadgeText)}</span>
+        <h3 id="step-title-${idx}" data-proto-item="steps" data-proto-prop="title" data-index="${idx}" class="text-lg sm:text-xl font-bold text-[#f3f4f6] leading-snug">
+          ${escapeHtml(cleanTitle)}
+        </h3>
       </div>
 
-      <!-- 2. Step Instructions & Field Callout -->
-      <div class="p-5 sm:p-6 space-y-3">
-        <div class="flex items-center gap-2.5">
-          <span class="bg-white text-black font-mono font-bold text-xs px-2 py-0.5 tracking-wider">STEP ${step.stepNumber}</span>
-          <h3 id="step-title-${idx}" data-proto-item="steps" data-proto-prop="title" data-index="${idx}" class="font-title font-bold text-base sm:text-xl text-white tracking-tight">
-            ${escapeHtml(step.title)}
-          </h3>
-        </div>
-        
-        ${formatStepDescription(step.description, idx, locale)}
+      ${visualContent ? `<div class="space-y-2"><div class="text-xs text-[#9ca3af] font-medium">${escapeHtml(ui.figurePrefix)} ${stepNumInt}</div>${visualContent}</div>` : ''}
 
-        <!-- Monospace Field Note Callout -->
-        <div class="border border-[#383838] bg-[#141414] p-3 sm:p-3.5 font-mono text-xs sm:text-sm text-[#bbb] flex gap-2.5 items-start mt-2">
-          <span class="text-white font-bold select-none shrink-0">[<span data-i18n="stepNoteLabel">${escapeHtml(ui.stepNoteLabel)}</span>]</span>
-          <div id="step-note-${idx}" data-proto-item="steps" data-proto-prop="actionNote" data-index="${idx}" class="flex-1 leading-relaxed">
-            ${highlightTechnicalTerms(step.actionNote, locale)}
-          </div>
-        </div>
+      ${formatStepDescription(step.description, idx, locale)}
 
-        ${deepDiveHtml}
-      </div>
+      ${cleanNote ? `
+      <div class="rounded-r-lg border-l-2 border-amber-400 bg-[#13161a] px-4 py-3.5 space-y-1">
+        <div data-i18n="stepNoteLabel" class="text-xs font-semibold text-amber-300">${escapeHtml(ui.stepNoteLabel)}</div>
+        <div id="step-note-${idx}" data-proto-item="steps" data-proto-prop="actionNote" data-index="${idx}" class="text-sm text-[#d1d5db] leading-[1.78]">
+          ${highlightTechnicalTerms(cleanNote, locale)}
+        </div>
+      </div>` : ''}
+
+      ${deepDiveHtml}
     </article>
       `.trim();
     })
     .join('\n');
 
   return `
-<section class="mb-6 space-y-4">
-  <div class="flex items-center justify-between border-b border-[#333] pb-2 font-mono text-xs">
-    <h2 id="ui-procedure-title" data-i18n="procedureTitle" class="text-white font-bold tracking-wider">${escapeHtml(ui.procedureTitle)}</h2>
-    <span class="text-[11px] text-[#a3a3a3]">1 ~ ${steps.length} <span data-i18n="stepsFlow">${escapeHtml(ui.stepsFlow)}</span></span>
+<section class="mb-6 space-y-5">
+  <div class="flex items-center justify-between border-b border-[#262b33] pb-3">
+    <h2 id="ui-procedure-title" data-i18n="procedureTitle" class="text-xl font-bold text-[#f3f4f6]">${escapeHtml(ui.procedureTitle)}</h2>
+    <span class="text-xs text-[#9ca3af]">${locale === 'ko' ? `총 ${steps.length}단계` : `${steps.length} steps`}</span>
   </div>
-  <div>
+  <div class="space-y-5">
     ${cardsHtml}
   </div>
 </section>

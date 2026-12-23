@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Seleccionar Latas de Acero, Pelar el Cable y Quemar el Revestimiento Epoxi Interior",
+      "title": "Seleccionar Latas de Acero, Pelar el Cable y Quemar el Revestimiento Epoxi Interior",
       "description": "1. **Seleccionar Latas de Acero Estriado**: Elija dos latas rígidas de conserva con estrías horizontales de refuerzo que no se doblen al apretarlas. Al colocar la pequeña dentro de la grande debe quedar un canal de aire del **ancho de un nudillo (1.5–2cm)** alrededor.\n2. **Pelar el Cable Eléctrico**: Corte longitudinalmente el aislamiento del cable con una [laja de piedra afilada](/protocol-04) y extraiga **50cm de alambre metálico desnudo** de cobre o acero.\n3. **Quema Previa de 5 Minutos**: Antes de hacer agujeros, llene ambas latas vacías con hojas y ramitas secas y **quémelas al aire libre durante 5 minutos** para carbonizar el barniz epoxi interior y la pintura.\n4. **Verificar el Acero Gris Mate**: Cuando desaparezca el olor químico y el interior luzca **gris oscuro mate**, deje enfriar las latas a la sombra.",
-      "actionNote": "> Control de Toxicidad y Metal: Omitir la quema previa contamina el agua con vapores tóxicos. Las latas blandas de bebida se derriten rápido; guíese por las fotos reales de abajo para elegir latas de acero estriado y alambre pelado.",
+      "actionNote": "Control de Toxicidad y Metal: Omitir la quema previa contamina el agua con vapores tóxicos. Las latas blandas de bebida se derriten rápido; guíese por las fotos reales de abajo para elegir latas de acero estriado y alambre pelado.",
       "svgFileName": "pr12-step-01.svg",
       "svgLabels": [
         "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Lata de Acero Estriado de Alta Resistencia",
-            "scientificName": "Tin-Coated Corrugated Carbon Steel",
             "categoryTag": "Chatarra Metálica Urbana / Cuerpo del Hornillo",
             "imageFileName": "id-steel-tin-can.jpg",
-            "hudCode": "FIG. SALV-12A // MACRO OPTIC",
-            "hudStatus": "MELT POINT 1500C: VERIFIED",
             "traits": [
               {
                 "label": "ESTRÍAS",
@@ -76,11 +73,8 @@
           },
           {
             "name": "Alambre Pelado y Ramitas Secas",
-            "scientificName": "Stripped Copper/Steel Core & Dry Hardwood",
             "categoryTag": "Híbrido Urbano-Natural / Fijación y Combustible",
             "imageFileName": "id-salvage-wire-twigs.jpg",
-            "hudCode": "FIG. SALV-12B // MACRO OPTIC",
-            "hudStatus": "INSULATION STRIPPED: VERIFIED",
             "traits": [
               {
                 "label": "NÚCLEO",
@@ -101,7 +95,7 @@
       },
       "imageFileName": "pr12-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // STEEL CAN SELECTION & LINER BURN-OFF: Latas de Acero, Alambre Pelado y Quemado de Epoxi",
+        "STEEL CAN SELECTION & LINER BURN-OFF: Latas de Acero, Alambre Pelado y Quemado de Epoxi",
         "Lata exterior grande de acero corrugado — cuerpo rígido con nervaduras horizontales y borde grueso capaz de resistir hasta 1.500 °C sin deformarse",
         "Espacio anular entre paredes — holgura de un dedo (1,5–2 cm) entre la pared exterior y la cámara interior para el flujo de aire ascendente",
         "Alambre recuperado y cuchilla de piedra — núcleo metálico de cobre y acero libre de plástico tras retirar el aislante con filo de piedra",
@@ -111,9 +105,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Perforar los Orificios Primarios y las Toberas Secundarias en la Lata Interior",
+      "title": "Perforar los Orificios Primarios y las Toberas Secundarias en la Lata Interior",
       "description": "1. **Calzar la Lata Pequeña**: Rellene el interior de la lata pequeña con un taco de madera o tierra firme para no abollarla al golpear.\n2. **Perforar el Fondo Primario**: Con el clavo puntiagudo o punzón y la piedra martillo, abra **12–15 agujeros del grosor del meñique (8mm)** repartidos por el fondo de la lata pequeña.\n3. **Perforar las Toberas Superiores de Gas**: A **un nudillo (1.5cm) por debajo del borde superior** de la lata pequeña, perfore **8–10 agujeros del grosor del pulgar (10–12mm)** alrededor de toda la circunferencia.\n4. **Aplanar las Rebabas Cortantes**: Golpee con el canto de la piedra las rebabas metálicas internas para aplanarlas y evitar cortes.",
-      "actionNote": "> Función de las Toberas Superiores: Los 8–10 agujeros grandes bajo el borde superior actúan como los quemadores de una cocina de gas, inyectando oxígeno caliente al humo. Hágalos del grosor del pulgar para lograr chorros potentes.",
+      "actionNote": "Función de las Toberas Superiores: Los 8–10 agujeros grandes bajo el borde superior actúan como los quemadores de una cocina de gas, inyectando oxígeno caliente al humo. Hágalos del grosor del pulgar para lograr chorros potentes.",
       "svgFileName": "pr12-step-02.svg",
       "svgLabels": [
         "FIG. 02 // INNER BURN CHAMBER PERFORATION",
@@ -129,7 +123,7 @@
       },
       "imageFileName": "pr12-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // INNER CHAMBER PERFORATION: Rejilla Primaria Inferior y Toberas Secundarias Superiores",
+        "INNER CHAMBER PERFORATION: Rejilla Primaria Inferior y Toberas Secundarias Superiores",
         "Orificios primarios en la base — 12 a 15 perforaciones del grosor de un meñique (8 mm) para entrada de aire primario y caída de ceniza",
         "Anillo superior de toberas secundarias — 8 a 10 orificios de ancho de pulgar (10–12 mm) a un dedo (1,5 cm) bajo el borde superior",
         "Clavo recuperado y piedra martillo — un bloque de madera y tierra compactada sujetan la lata por dentro para evitar abolladuras al perforar",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Abrir la Tapa Exterior, Encajar la Cámara Interna y Atar con Alambre Pelado",
+      "title": "Abrir la Tapa Exterior, Encajar la Cámara Interna y Atar con Alambre Pelado",
       "description": "1. **Perforar Tomas Inferiores en la Lata Grande**: Alrededor de la base de la lata exterior, **1.5cm por encima del suelo**, perfore **8–10 agujeros del grosor del pulgar (12mm)** para la entrada de aire frío.\n2. **Recortar la Boca Superior Exterior**: Cincele una abertura circular en la tapa superior de la lata grande para que la lata pequeña entre ajustada hasta su reborde.\n3. **Fijar Ambas Latas con Alambre**: Pase el **alambre desnudo de cobre o acero** por los agujeros enfrentados del borde superior y retuérzalo con un palo para que la lata interna quede suspendida **2cm por encima del fondo exterior**.\n4. **Armar el Soporte Cruzado (Trébede)**: Doble el resto del alambre grueso sobre la boca formando una **parrilla cruzada de 2–3cm de altura** para apoyar la olla sin ahogar el fuego.",
-      "actionNote": "> Espacio de Escape Vital: ¡Nunca apoye una olla directamente pegada al borde de la lata! Sin esos 2–3cm de separación del soporte de alambre, la llama se ahoga al instante y sale humo negro.",
+      "actionNote": "Espacio de Escape Vital: ¡Nunca apoye una olla directamente pegada al borde de la lata! Sin esos 2–3cm de separación del soporte de alambre, la llama se ahoga al instante y sale humo negro.",
       "svgFileName": "pr12-step-03.svg",
       "svgLabels": [
         "FIG. 03 // DOUBLE-WALL NESTING & WIRE BINDING",
@@ -157,7 +151,7 @@
       },
       "imageFileName": "pr12-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // DOUBLE-WALL COAXIAL ASSEMBLY: Toma Inferior Exterior, Encaje Coaxial y Trébede de Alambre",
+        "DOUBLE-WALL COAXIAL ASSEMBLY: Toma Inferior Exterior, Encaje Coaxial y Trébede de Alambre",
         "Anillo inferior de admisión fría — 8 a 10 orificios de ancho de pulgar (12 mm) perforados alrededor de la base de la lata exterior",
         "Abertura superior y sellado perimetral — borde interno encajado en la tapa recortada exterior y sellado con arcilla o resina sin fugas",
         "Cámara inferior suspendida y canal anular — fondo interior suspendido 3–4 cm sobre el suelo exterior creando cámara de tiro ascendente",
@@ -167,9 +161,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Cargar Ramitas en Vertical, Encender desde Arriba y Hervir Agua Sin Humo",
+      "title": "Cargar Ramitas en Vertical, Encender desde Arriba y Hervir Agua Sin Humo",
       "description": "1. **Carga Vertical de Ramitas**: Parta ramitas secas del grosor de un dedo al largo del pulgar y colóquelas **de pie en vertical** dentro de la lata interna hasta **justo debajo de las toberas superiores**.\n2. **Encendido Invertido (Arriba hacia Abajo)**: Coloque corteza seca y [yesca de resina de pino](/protocol-10) **encima de las ramitas verticales** y préndalas desde arriba con una brasa de [arco de fricción](/protocol-02).\n3. **Verificar los Chorros de Gas de Leña**: En 2–3 minutos, al calentarse la doble pared, verá salir **chorros de llama amarillo-azulada** por las toberas superiores mientras el humo desaparece por completo.\n4. **Hervir Agua y Recoger Biocarbón**: Coloque su recipiente con [agua filtrada](/protocol-01) sobre el soporte de alambre para hervir en 7–8 minutos; al terminar, cubra las brasas rojas con tierra para obtener [carbón vegetal limpio](/protocol-09).",
-      "actionNote": "> ¿Por qué encender desde arriba?: Si enciende por debajo, toda la madera humea a la vez. Al encender por arriba como una vela, el humo que sube desde abajo tiene que atravesar el anillo de fuego superior y se quema sin dejar rastro.",
+      "actionNote": "¿Por qué encender desde arriba?: Si enciende por debajo, toda la madera humea a la vez. Al encender por arriba como una vela, el humo que sube desde abajo tiene que atravesar el anillo de fuego superior y se quema sin dejar rastro.",
       "svgFileName": "pr12-step-04.svg",
       "svgLabels": [
         "FIG. 04 // TOP-DOWN PYROLYSIS & SECONDARY JETS",
@@ -185,7 +179,7 @@
       },
       "imageFileName": "pr12-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // TOP-DOWN IGNITION & WOOD GAS JET: Carga Vertical, Encendido Superior y Ebullición Sin Humo",
+        "TOP-DOWN IGNITION & WOOD GAS JET: Carga Vertical, Encendido Superior y Ebullición Sin Humo",
         "Ramitas secas empacadas en vertical — leña seca del largo de un pulgar apilada firmemente justo por debajo del anillo de toberas superiores",
         "Encendido de arriba hacia abajo — resina de pino y corteza seca ardiendo exclusivamente en la cima para pirolizar la madera en descenso",
         "Chorro secundario de gas sin humo — aire recalentado que sube por la doble pared y sale hacia dentro quemando el humo en llamas azul-doradas",
@@ -210,7 +204,7 @@
     "description": "Construida con dos latas de acero recuperadas y alambre pelado, con canal de precalentamiento de 1.5–2cm, tomas inferiores de aire frío, toberas superiores de oxígeno secundario y soporte cruzado de alambre para combustión limpia a 850°C.",
     "imageFileName": "pr12-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-12 OUTCOME // Sección Termodinámica de la Estufa de Gas de Leña de Doble Lata",
+      "Sección Termodinámica de la Estufa de Gas de Leña de Doble Lata",
       "Cuerpo exterior de acero y tomas inferiores: cilindro corrugado resistente a 1.500 °C con 8–10 orificios basales de aire frío",
       "Canal anular precalentador y cámara inferior: espacio basal de 3–4 cm y hueco anular de 1,5–2 cm que generan tiro ascendente natural",
       "Carga vertical de ramitas y lecho de biocarbón: pila que piroliza de arriba abajo liberando gas combustible sin ahogar el fuego",
@@ -220,6 +214,6 @@
     ]
   },
   "createdAt": "2026-10-17T10:12:00.000Z",
-  "contentHash": "1495bb2185e4c8cf",
-  "updatedAt": "2026-12-04T05:22:22.491Z"
+  "contentHash": "4d8a824514eb2959",
+  "updatedAt": "2026-12-14T17:15:54+09:00"
 }

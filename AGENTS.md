@@ -5,9 +5,9 @@
 
 ## 🧭 1. 프로젝트 개요 & 기술 스택
 - **사이트명**: 재난에서 살아남기 (`survival-protocol.com`)
-- **미션**: 재난·생존 상황에서 주변 폐자재와 자연물을 활용해 생명을 유지하는 실전 생존 기술을 흑백 브루탈리즘 야전 교본 스타일로 디지털 아카이빙.
-- **기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (완전 오프라인 캐시), Fuse.js (초성 검색), Tailwind CSS (Brutalist Dark HUD).
-- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`), 전 언어 양방향 `hreflang` 및 단일 홉 301 정규화.
+- **미션**: 정전·단수·화재·침수·야외 고립 상황에서 주변 생활 도구와 자연물을 활용해 생명을 지키는 실전 재난 안전 가이드를 읽기 쉬운 에디토리얼 웹진 형태로 아카이빙.
+- **기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (완전 오프라인 캐시), Fuse.js (초성 검색), Tailwind CSS + Google Stitch `"Korean Safety Editorial System"` (`projectId: 13694637465817419411`, `designSystemId: assets/17016213740634252121`).
+- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`), 단일 홉 301 정규화. (AdSense 승인 전까지 `FOREIGN_LOCALES_INDEXABLE = false`로 6개 외국어는 `noindex, follow` 및 `sitemap.xml` 제외, 한국어 63개 URL 집중 색인)
 
 ---
 
@@ -49,3 +49,5 @@ npm run gen:image -- --help      # Option A+ 도면/실사 이미지 생성 CLI
 3. **5대 SSOT 카테고리 강타입 준수**: `FOOD`, `SHELTER`, `TOOLS`, `MATERIALS`, `MEDICINE` 외 임의 카테고리는 허용되지 않습니다.
 4. **신규 프로토콜 발행·도면·문체·서브에이전트 절차 분리**: 포스팅 발행(매듭 제외, 초등학생 눈높이·무도구 원칙, 완제품 우선, 방안 A+ 도면/`diagramLegend`, 폴더 네이밍, 7개국어 번역)과 전문 서브에이전트(`.agents/agents/`) 호출 규칙은 [.agents/skills/publish-protocol/SKILL.md](.agents/skills/publish-protocol/SKILL.md) 및 [PROJECT_SPEC.md](PROJECT_SPEC.md)를 따릅니다.
 5. **한국어 응답 원칙**: 모든 에이전트 대화, 진행 요약, 검수 보고, 자동화 실행 결과 및 오류 안내는 반드시 자연스러운 한국어로 작성하십시오 (명령어·코드·파일 경로·다국어 번역 산출물 제외).
+6. **Stitch MCP 1:1 디자인 원칙**: UI 레이아웃과 스타일은 자의적 코딩 대신 반드시 Google Stitch MCP(`src/config.ts`의 `projectId` / `designSystemId`)에서 화면을 수령·검수한 뒤 컴포넌트에 1:1 반영하십시오.
+7. **자연스러운 에디토리얼 문체 & 링크 절제 원칙**: AI 조어(`~ 공학`, `무전력`, `차폐`, `충진`, `적층`, `결속`), 가짜 영문 `scientificName`, `Step N:` 중복 접두사, 선두 `>` 문자, 근거 없는 외부 링크를 금지합니다. 본문 내부 링크는 실제 연속 동작상 꼭 필요한 경우에만 편당 `0~2`개 이하로 제한하며, 쿠팡 제휴는 AdSense 승인 전까지 `AFFILIATE_ENABLED = false`를 유지합니다.

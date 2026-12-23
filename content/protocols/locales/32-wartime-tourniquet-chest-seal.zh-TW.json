@@ -57,11 +57,8 @@
         "fieldSpecs": [
           {
             "name": "寬幅皮帶與棉布止血帶",
-            "scientificName": "Wide Circumferential Arterial Compression Band",
             "categoryTag": "戰時大出血止血",
             "imageFileName": "id-leather-belt-tourniquet-band.jpg",
-            "hudCode": "TQ-BAND-01",
-            "hudStatus": "WIDTH >= 4CM VERIFIED",
             "traits": [
               {
                 "label": "綁紮位置",
@@ -82,7 +79,7 @@
       },
       "imageFileName": "pr32-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // 於出血傷口上方5～7公分（心臟側）綁紮4公分以上寬皮帶",
+        "於出血傷口上方5～7公分（心臟側）綁紮4公分以上寬皮帶",
         "避開關節部位，在傷口上方三指寬（5～7公分）肌肉處緊密纏繞兩圈",
         "確保壓迫帶寬度至少4公分（兩指寬）以上，防止皮膚與肌肉撕裂損傷",
         "嚴禁使用電線或細繩：會割斷神經與血管，且無法阻斷深層動脈出血",
@@ -109,11 +106,8 @@
         "fieldSpecs": [
           {
             "name": "絞棒旋轉壓迫桿",
-            "scientificName": "High-Torque Windlass Torsion Rod",
             "categoryTag": "槓桿動脈壓迫",
             "imageFileName": "id-windlass-rod-twist.jpg",
-            "hudCode": "TQ-ROD-02",
-            "hudStatus": "PULSE OCCLUDED",
             "traits": [
               {
                 "label": "建議材質",
@@ -134,7 +128,7 @@
       },
       "imageFileName": "pr32-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // 於繩結中間穿入絞棒（湯匙／樹枝）並360度旋轉壓迫動脈",
+        "於繩結中間穿入絞棒（湯匙／樹枝）並360度旋轉壓迫動脈",
         "將一拃（15公分）長的堅固金屬湯匙柄或橡木枝穿入繩結並旋轉",
         "用力轉緊2～3圈，直到鮮紅出血完全停止且手腕／腳踝脈搏消失",
         "禁止半途而廢：僅壓住靜脈而動脈未關會造成充血，使出血更加惡化",
@@ -161,11 +155,8 @@
         "fieldSpecs": [
           {
             "name": "絞棒防鬆鎖定與止血時間標記",
-            "scientificName": "Windlass Keeper Lock & Tourniquet Time Stamp",
             "categoryTag": "預防壞死時間管理",
             "imageFileName": "id-tourniquet-time-mark.jpg",
-            "hudCode": "TQ-TIME-03",
-            "hudStatus": "TIME LOGGED (<=2H)",
             "traits": [
               {
                 "label": "標記格式",
@@ -186,7 +177,7 @@
       },
       "imageFileName": "pr32-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 綁死旋轉絞棒兩端防鬆脫並記錄止血開始時間（T）",
+        "綁死旋轉絞棒兩端防鬆脫並記錄止血開始時間（T）",
         "用皮帶尾端或輔助繩綁緊絞棒末端，於額頭與綁帶標記時間（T）",
         "切勿用衣物或毛毯蓋住止血帶，務必明顯外露並交接給醫護人員",
         "嚴禁於現場擅自鬆開止血帶：會引發再出血休克與毒素回流心臟驟停",
@@ -213,11 +204,8 @@
         "fieldSpecs": [
           {
             "name": "三面膠帶密封塑膠胸部單向閥",
-            "scientificName": "Three-Sided Occlusive Flutter Valve Dressing",
             "categoryTag": "胸部氣胸急救",
             "imageFileName": "id-three-sided-chest-seal.jpg",
-            "hudCode": "CHEST-SEAL-04",
-            "hudStatus": "1-WAY VALVE ACTIVE",
             "traits": [
               {
                 "label": "塑膠片規格",
@@ -238,7 +226,7 @@
       },
       "imageFileName": "pr32-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 胸部穿刺傷覆蓋方形塑膠片並以3面膠帶密封單向閥",
+        "胸部穿刺傷覆蓋方形塑膠片並以3面膠帶密封單向閥",
         "請傷患吐氣後蓋上手掌大塑膠片，僅用膠帶密封上、左、右3面",
         "吐氣時胸腔空氣與血水從下方縫隙排出，吸氣時塑膠片貼合阻擋外氣",
         "切勿4面全封：內部空氣無法排出會壓扁肺部與心臟導致窒息",
@@ -286,11 +274,11 @@
     ],
     "imageFileName": "pr32-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-32 OUTCOME // 戰時大出血絞棒止血帶(Windlass)與胸部三面單向閥密封敷料",
-      "STAGE 01: 傷口上方5公分寬皮帶綁紮 — 三指寬上方緊密纏繞4公分以上寬皮帶",
-      "STAGE 02: 絞棒360度旋轉壓迫動脈 — 扭轉堅固絞棒以100%阻斷動脈出血",
-      "STAGE 03: 鎖定絞棒與記錄時間(T) — 防鬆固定後標記止血時間(T 14:30)",
-      "STAGE 04: 胸部穿刺傷三面單向閥密封 — 密封上／左／右3面並由下方排出空氣",
+      "戰時大出血絞棒止血帶(Windlass)與胸部三面單向閥密封敷料",
+      "步驟1 · 傷口上方5公分寬皮帶綁紮 — 三指寬上方緊密纏繞4公分以上寬皮帶",
+      "步驟2 · 絞棒360度旋轉壓迫動脈 — 扭轉堅固絞棒以100%阻斷動脈出血",
+      "步驟3 · 鎖定絞棒與記錄時間(T) — 防鬆固定後標記止血時間(T 14:30)",
+      "步驟4 · 胸部穿刺傷三面單向閥密封 — 密封上／左／右3面並由下方排出空氣",
       "[救護原理] 絞棒槓桿扭力壓迫阻斷四肢動脈，三面塑膠單向閥預防張力性氣胸"
     ]
   },
@@ -299,6 +287,6 @@
     "body": "當手腳噴出鮮紅色血液時，只用毛巾按壓是止不住的。第一，在傷口朝心臟方向往上三指寬的肌肉處，緊緊綁上寬4公分以上的皮帶或折疊布條。第二，在繩結中間穿入堅固的湯匙柄或橡木枝，用力轉兩三圈直到完全止血。第三，把棒子兩端綁死防止鬆開，並在額頭大大寫上T與時間。如果胸口被刺穿發出吸氣聲，蓋上乾淨塑膠片只用膠帶貼住上、左、右三面，讓空氣從下方排出就能保住呼吸！"
   },
   "createdAt": "2026-11-16T03:34:15.333Z",
-  "contentHash": "c3fced771809da8e",
-  "updatedAt": "2026-12-14T00:56:15.399Z"
+  "contentHash": "cb9c9ce628a08a66",
+  "updatedAt": "2026-12-23T03:35:00.000Z"
 }

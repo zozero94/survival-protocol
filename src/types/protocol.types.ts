@@ -78,6 +78,24 @@ export const PROTOCOL_CATEGORIES = [
 
 export type ProtocolCategory = (typeof PROTOCOL_CATEGORIES)[number];
 
+export const CATEGORY_SLUG_MAP: Record<ProtocolCategory, string> = {
+  FOOD: 'food',
+  SHELTER: 'shelter',
+  TOOLS: 'tools',
+  MATERIALS: 'materials',
+  MEDICINE: 'medicine',
+};
+
+export const SLUG_TO_CATEGORY: Record<string, ProtocolCategory> = {
+  food: 'FOOD',
+  shelter: 'SHELTER',
+  tools: 'TOOLS',
+  materials: 'MATERIALS',
+  medicine: 'MEDICINE',
+};
+
+export const STATIC_FEED_PAGE_SIZE = 10;
+
 export const FEED_CATEGORY_KEYS = ['ALL', ...PROTOCOL_CATEGORIES] as const;
 export type FeedCategoryKey = (typeof FEED_CATEGORY_KEYS)[number];
 

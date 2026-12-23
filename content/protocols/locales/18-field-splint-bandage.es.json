@@ -40,9 +40,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Paso 1: Lavar alrededor de la herida con agua hervida y presionar 10 minutos con tela hervida",
+      "title": "Lavar alrededor de la herida con agua hervida y presionar 10 minutos con tela hervida",
       "description": "1. **Lavar Manos y Limpiar Tierra Alrededor**: Lávese bien las manos con [Jabón Natural de Ceniza](/protocol-13) y vierta suavemente [Agua Filtrada Hervida](/protocol-01) tibia de arriba hacia abajo alrededor de la herida para arrastrar tierra y arena, previniendo el tétanos.\n2. **Presionar 10 Minutos con Almohadilla de 8 Capas**: Doble una tela de arpillera hervida en **8 capas del tamaño de la palma**, colóquela sobre el punto de sangrado y **presione con firmeza constante durante 10 minutos completos** sin levantarla.\n3. **No Forzar el Hueso a su Sitio**: Aunque el hueso esté torcido o asome, nunca tire ni lo empuje hacia adentro porque cortaría arterias profundas; **sostenga el miembro tal como está**.",
-      "actionNote": "> Nunca retire la primera almohadilla empapada: Si levanta la tela para mirar, arrancará el coágulo recién formado y volverá a sangrar con fuerza. Si la primera tela se empapa de sangre, déjela puesta y coloque otra almohadilla limpia justo encima.",
+      "actionNote": "Nunca retire la primera almohadilla empapada: Si levanta la tela para mirar, arrancará el coágulo recién formado y volverá a sangrar con fuerza. Si la primera tela se empapa de sangre, déjela puesta y coloque otra almohadilla limpia justo encima.",
       "svgFileName": "pr18-step-01.svg",
       "svgLabels": [
         "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
@@ -58,11 +58,8 @@
         "fieldSpecs": [
           {
             "name": "Almohadilla hemostática de arpillera de 8 capas lavada con jabón de ceniza y hervida",
-            "scientificName": "Boiled 8-Layer Coarse Hemp Direct-Pressure Pad",
             "categoryTag": "Lavado de Heridas / Compresión Directa de 10 Minutos",
             "imageFileName": "id-boiled-burlap-wound-pad.jpg",
-            "hudCode": "FIG. BIO-18A // MACRO OPTIC",
-            "hudStatus": "BOILED STERILE PAD: VERIFIED",
             "traits": [
               {
                 "label": "HIGIENE",
@@ -83,7 +80,7 @@
       },
       "imageFileName": "pr18-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
+        "WOUND WASH & DIRECT PRESSURE HEMOSTASIS",
         "Lavar tierra alrededor con agua hervida tibia y jabón de ceniza",
         "Presionar almohadilla hervida de 8 capas por 10 min continuos",
         "Si se empapa, no quitar; superponer otra tela limpia encima",
@@ -92,9 +89,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Paso 2: Elegir 2 ramas rectas que cubran ambas articulaciones y forrarlas con musgo y cuero",
+      "title": "Elegir 2 ramas rectas que cubran ambas articulaciones y forrarlas con musgo y cuero",
       "description": "1. **Cortar 2 Ramas Más Largas que Ambas Articulaciones**: Elija dos ramas rectas del grosor del pulgar que **cubran desde la articulación superior (codo/rodilla) hasta pasar la articulación inferior (muñeca/tobillo)—unos 45-50 cm**—y raspe los nudos con una [Lascas de Piedra Afilada](/protocol-04).\n2. **Forrar el Interior con Musgo y Cuero Suave**: Para que la madera dura no dañe la piel inflamada, cubra toda la cara interna de las ramas con **musgo limpio u hojas suaves de 2 cm de grosor** y envuélvalas con [Cuero Natural Suave](/protocol-17).\n3. **Colocar un Rollo de Musgo en la Palma**: Si el antebrazo o la muñeca están rotos, ponga un **rollo de musgo del tamaño de un huevo en la palma** para que los dedos descansen ligeramente curvados.",
-      "actionNote": "> Prohibido usar palos cortos que solo cubran la fractura: Si ata palos cortos solo en el centro del hueso roto, cada giro del codo o la muñeca retorcerá los extremos rotos del hueso. Use siempre ramas largas que bloqueen tanto la articulación superior como la inferior.",
+      "actionNote": "Prohibido usar palos cortos que solo cubran la fractura: Si ata palos cortos solo en el centro del hueso roto, cada giro del codo o la muñeca retorcerá los extremos rotos del hueso. Use siempre ramas largas que bloqueen tanto la articulación superior como la inferior.",
       "svgFileName": "pr18-step-02.svg",
       "svgLabels": [
         "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
@@ -110,11 +107,8 @@
         "fieldSpecs": [
           {
             "name": "Par de ramas rígidas acolchadas en su interior con musgo esfagno y cuero suave",
-            "scientificName": "Moss-and-Buckskin Padded Dual Hardwood Splint Sticks",
             "categoryTag": "Soporte de Dos Articulaciones / Acolchado Antinecrosis",
             "imageFileName": "id-padded-hardwood-splint-sticks.jpg",
-            "hudCode": "FIG. BIO-18B // MACRO OPTIC",
-            "hudStatus": "DUAL SPLINT PADDING: VERIFIED",
             "traits": [
               {
                 "label": "RIGIDEZ",
@@ -135,7 +129,7 @@
       },
       "imageFileName": "pr18-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // TWO-JOINT SPLINT SIZING & MOSS PADDING",
+        "TWO-JOINT SPLINT SIZING & MOSS PADDING",
         "2 ramas largas desde articulación superior (codo) a inferior (muñeca)",
         "Forrar cara interna con musgo (2 cm) y cuero suave acolchado",
         "Colocar rollo de musgo en la palma para curvar los dedos",
@@ -144,9 +138,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Paso 3: Colocar las férulas a ambos lados y atar en 4 puntos evitando el centro de la herida",
+      "title": "Colocar las férulas a ambos lados y atar en 4 puntos evitando el centro de la herida",
       "description": "1. **Colocar las 2 Férulas Acolchadas a Ambos Lados**: Mientras un ayudante sostiene suavemente las articulaciones superior e inferior, coloque las dos ramas acolchadas **en paralelo a ambos lados (interior y exterior) de la extremidad**.\n2. **Atar en 4 Puntos (2 Arriba y 2 Abajo) Evitando la Fractura**: Nunca ate justo encima del hueso roto. Envuelva tiras anchas de tela en **dos puntos arriba de la fractura y dos puntos abajo (4 en total)** y asegúrelas con [Cuerda de Liana Silvestre](/protocol-05).\n3. **Dejar Espacio para 1 Dedo Bajo Cada Amarre**: Verifique que **quepa un dedo meñique ajustado bajo cada tira** para no cortar la sangre, y haga los nudos sobre la madera exterior.",
-      "actionNote": "> Prohibido atar sobre la fractura o usar cuerda fina sola: Atar encima del hueso roto hunde las astillas óseas en la carne. Tampoco ate cuerda fina directo sobre la piel; envuelva primero tiras de tela de dos dedos de ancho.",
+      "actionNote": "Prohibido atar sobre la fractura o usar cuerda fina sola: Atar encima del hueso roto hunde las astillas óseas en la carne. Tampoco ate cuerda fina directo sobre la piel; envuelva primero tiras de tela de dos dedos de ancho.",
       "svgFileName": "pr18-step-03.svg",
       "svgLabels": [
         "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
@@ -162,11 +156,8 @@
         "fieldSpecs": [
           {
             "name": "Férula fijada en 4 puntos con bandas anchas de tela y liana (zona central libre)",
-            "scientificName": "Four-Point Broad-Cloth & Vine Lashing Splint Assembly",
             "categoryTag": "Protección sin Contacto en Fractura / Amarre en 4 Puntos",
             "imageFileName": "id-four-point-splint-lashing.jpg",
-            "hudCode": "FIG. BIO-18C // MACRO OPTIC",
-            "hudStatus": "4-POINT LASHING: VERIFIED",
             "traits": [
               {
                 "label": "4 PUNTOS",
@@ -187,7 +178,7 @@
       },
       "imageFileName": "pr18-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // 4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
+        "4-POINT SPLIT LASHING (AVOID FRACTURE ZONE)",
         "Colocar 2 ramas acolchadas con musgo a ambos lados del brazo",
         "Dejar libre la herida; atar 2 puntos arriba y 2 abajo (4 total)",
         "Dejar holgura de 1 dedo bajo la tira y anudar sobre la madera",
@@ -196,9 +187,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Paso 4: Comprobar el color rosado de la uña en 2 segundos y elevar a la altura del corazón",
+      "title": "Comprobar el color rosado de la uña en 2 segundos y elevar a la altura del corazón",
       "description": "1. **Comprobar Retorno Rosado en 2 Segundos en la Uña**: Justo después de atar y cada 30 minutos, **presione la uña del pulgar o del pie lesionado hasta que se ponga blanca, suelte y confirme que el color rosado cálido regresa en menos de 2 segundos**.\n2. **Aflojar Nudos si se Enfría o Entumece**: Si las puntas de los dedos se sienten frías como el hielo, pálidas o moradas, o con hormigueo, la hinchazón está apretando las bandas; **afloje de inmediato los 4 nudos medio dedo**.\n3. **Sostener a la Altura del Corazón con Cabestrillo de Cuero**: Cuelgue un **cabestrillo triangular ancho de [Cuero Natural Suave](/protocol-17) al cuello para mantener la mano ligeramente más alta que el codo (altura del corazón)** y reducir la hinchazón.",
-      "actionNote": "> Control obligatorio cada 30 minutos del color de la uña: Aunque al principio quepa un dedo bajo las tiras, la hinchazón interna de la fractura aumenta con las horas y puede estrangular la sangre causando necrosis. Revise las uñas cada 30 minutos.",
+      "actionNote": "Control obligatorio cada 30 minutos del color de la uña: Aunque al principio quepa un dedo bajo las tiras, la hinchazón interna de la fractura aumenta con las horas y puede estrangular la sangre causando necrosis. Revise las uñas cada 30 minutos.",
       "svgFileName": "pr18-step-04.svg",
       "svgLabels": [
         "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
@@ -214,11 +205,8 @@
         "fieldSpecs": [
           {
             "name": "Cabestrillo de cuero a la altura del corazón y prueba de retorno rosado en uña en 2 s",
-            "scientificName": "Heart-Level Buckskin Arm Sling & 2-Second Nail-Bed Blanch Check",
             "categoryTag": "Elevación Antiinflamatoria / Control de Circulación Distal",
             "imageFileName": "id-capillary-nail-blanch-sling.jpg",
-            "hudCode": "FIG. BIO-18D // MACRO OPTIC",
-            "hudStatus": "2-SEC PINK REFILL: VERIFIED",
             "traits": [
               {
                 "label": "UÑA 2 SEG",
@@ -239,7 +227,7 @@
       },
       "imageFileName": "pr18-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // 2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
+        "2-SECOND NAIL CIRCULATION CHECK & ELEVATED SLING",
         "Presionar uña y soltar: ver retorno rosado en menos de 2 seg",
         "Colgar cabestrillo ancho de cuero manteniendo mano al corazón",
         "Si los dedos están fríos o morados, aflojar los 4 nudos",
@@ -272,11 +260,11 @@
     ],
     "imageFileName": "pr18-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-18 OUTCOME // FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
-      "STAGE 1: Almohadilla Hervida 8 Capas Presión 10 Min",
-      "STAGE 2: Ramas de 2 Articulaciones + Cojín Musgo y Cuero",
-      "STAGE 3: Evitar Herida; Atar 2 Arriba y 2 Abajo (4 Total)",
-      "STAGE 4: Cabestrillo al Corazón y Uña Rosada en 2 Seg",
+      "FIELD FRACTURE SPLINT & HEMOSTASIS SYSTEM",
+      "Paso 1 · Almohadilla Hervida 8 Capas Presión 10 Min",
+      "Paso 2 · Ramas de 2 Articulaciones + Cojín Musgo y Cuero",
+      "Paso 3 · Evitar Herida; Atar 2 Arriba y 2 Abajo (4 Total)",
+      "Paso 4 · Cabestrillo al Corazón y Uña Rosada en 2 Seg",
       "SAFETY RULE: Holgura de 1 Dedo Bajo Tiras y No Forzar Hueso",
       "[FINAL] Almohadilla + Férula Acolchada 2 Articulaciones + Uña 2 Seg = 0% Daño Secundario"
     ]
@@ -294,6 +282,6 @@
     }
   ],
   "createdAt": "2026-10-28T09:00:00+09:00",
-  "updatedAt": "2026-12-13T08:01:35.710Z",
-  "contentHash": "b2bec4a500c6a098"
+  "updatedAt": "2026-12-23T03:45:00.000Z",
+  "contentHash": "9efa8692481d31ce"
 }

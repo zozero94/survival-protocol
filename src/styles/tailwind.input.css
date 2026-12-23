@@ -1,3 +1,58 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #111315;
+    color: #f3f4f6;
+    font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    background-color: #111315;
+    color: #d1d5db;
+    line-height: 1.75;
+    overflow-x: clip;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+#offline-banner {
+  display: none;
+}
+html[data-network="offline"] #offline-banner {
+  display: block !important;
+}
+
+/* Native accordion gentle transition (progressive enhancement) */
+details.editorial-faq > summary::after {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: auto;
+  border-right: 1.75px solid #9ca3af;
+  border-bottom: 1.75px solid #9ca3af;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+details.editorial-faq[open] > summary::after {
+  transform: rotate(225deg);
+  border-color: #fbbf24;
+}

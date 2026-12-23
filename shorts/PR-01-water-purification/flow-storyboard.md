@@ -1,4 +1,4 @@
-# 🎬 [Google Flow / Veo] 45초 쇼츠 스토리보드: 흙탕물 걸러 먹는 자연 정수기 만드는 법
+# 🎬 [Google Flow / Veo] 45초 쇼츠 스토리보드: 흙탕물 걸러 끓여 마시는 자연 정수기
 - **프로토콜 ID**: `PR-01`
 - **화면 비율**: `9:16 세로 (Shorts / Reels / TikTok)`
 - **총 러닝타임**: `45초`
@@ -31,7 +31,7 @@ Vertical 9:16 eye-level knolling layout shot, smooth camera slide from left to r
 * **Google Flow 투입 이미지**: `pr01-step-01.png` (원천 벡터: `pr01-step-01.svg`)
 * **구글 플로우 프롬프트**:
 ```text
-Vertical 9:16 medium close-up shot, slow downward tilt following hands. Gritty authentic survival documentary style. Directional morning side-lighting. Hands carefully executing step 1: Step 1: Tie a triangular cross-brace cradle on the tripod, seat the cone, and pack the moss plug. (no subtitles). Audio: tactile craft foley, wood clicking, cordage binding | Background music: focused rhythmic pacing.
+Vertical 9:16 medium close-up shot, slow downward tilt following hands. Gritty authentic survival documentary style. Directional morning side-lighting. Hands carefully executing step 1: Tie a triangular cross-brace cradle on the tripod, seat the cone, and pack the moss plug. (no subtitles). Audio: tactile craft foley, wood clicking, cordage binding | Background music: focused rhythmic pacing.
 ```
 
 ---
@@ -40,7 +40,7 @@ Vertical 9:16 medium close-up shot, slow downward tilt following hands. Gritty a
 * **Google Flow 투입 이미지**: `pr01-step-02.png` (원천 벡터: `pr01-step-02.svg`)
 * **구글 플로우 프롬프트**:
 ```text
-Vertical 9:16 dynamic 45-degree angle shot, subtle upward pedestal camera movement. Hyper-realistic tactile manual aesthetic. Warm directional sunlight. Hands assembling step 2: Step 2: Crush charcoal to pea size and pack an 8cm active bed. (no subtitles). Audio: friction scraping, crisp material layering sound | Background music: confident problem-solving melody.
+Vertical 9:16 dynamic 45-degree angle shot, subtle upward pedestal camera movement. Hyper-realistic tactile manual aesthetic. Warm directional sunlight. Hands assembling step 2: Crush charcoal to pea size and pack an 8cm active bed. (no subtitles). Audio: friction scraping, crisp material layering sound | Background music: confident problem-solving melody.
 ```
 
 ---
@@ -49,7 +49,7 @@ Vertical 9:16 dynamic 45-degree angle shot, subtle upward pedestal camera moveme
 * **Google Flow 투입 이미지**: `pr01-step-03.png` (원천 벡터: `pr01-step-03.svg`)
 * **구글 플로우 프롬프트**:
 ```text
-Vertical 9:16 close-up tracking shot, steady camera tracking physical transformation. Tactical documentary visual. Golden hour warm glow. Key mechanical operation in progress: Step 3: Layer clean rinsed river sand to a flat 6cm barrier. Clear visible functional result emerging. (no subtitles). Audio: satisfying mechanical lock, flow of air or liquid | Background music: triumphant tactical swell.
+Vertical 9:16 close-up tracking shot, steady camera tracking physical transformation. Tactical documentary visual. Golden hour warm glow. Key mechanical operation in progress: Layer clean rinsed river sand to a flat 6cm barrier. Clear visible functional result emerging. (no subtitles). Audio: satisfying mechanical lock, flow of air or liquid | Background music: triumphant tactical swell.
 ```
 
 ---

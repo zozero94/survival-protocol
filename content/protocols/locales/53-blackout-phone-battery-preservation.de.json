@@ -35,9 +35,9 @@
   "steps": [
     {
       "stepNumber": "01",
-      "title": "Step 1: Helligkeit auf Minimum stellen und Ultra-Sparmodus aktivieren",
+      "title": "Helligkeit auf Minimum stellen und Ultra-Sparmodus aktivieren",
       "description": "1. **Display bis zur Lesbarkeitsgrenze dimmen und Display-Sperre verkürzen**: Licht braucht am meisten Strom; ziehe im Dunkeln den **Regler ganz nach links**.\n2. **Ultra-Energiesparmodus einschalten und Hintergrund-Apps schließen**: Karten, soziale Medien, Nachrichten und Videos laufen sonst weiter; **alles schließen, nur Anruf und SMS behalten**.\n3. **Vibration, Bluetooth, WLAN, GPS und Auto-Sync abschalten**: Tote Netze zu suchen und den Vibrationsmotor zu starten frisst Reserve; **alle unnötigen Funkmodule und automatische Drehung aus**.",
-      "actionNote": "> Ist Minimum nicht zu dunkel? Im dunklen Zimmer gewöhnen sich die Augen rasch, sodass **die niedrigste Stufe** klar lesbar bleibt. Schon halbe Helligkeit vervielfacht den Verbrauch — ganz nach links ziehen und Timeout auf 15–30 Sekunden setzen.",
+      "actionNote": "Ist Minimum nicht zu dunkel? Im dunklen Zimmer gewöhnen sich die Augen rasch, sodass **die niedrigste Stufe** klar lesbar bleibt. Schon halbe Helligkeit vervielfacht den Verbrauch — ganz nach links ziehen und Timeout auf 15–30 Sekunden setzen.",
       "svgFileName": "pr53-step-01.svg",
       "svgLabels": [
         "FIG. 01 // Dimmen + Sparmodus",
@@ -53,11 +53,8 @@
         "fieldSpecs": [
           {
             "name": "Stark abgedunkeltes Smartphone in dunkler Wohnung bei Stromausfall",
-            "scientificName": "Dimmed Matte-Black Smartphone Held In Dark Power-Outage Apartment With Brightness Slider Lowest",
             "categoryTag": "Erstsparen / Display & Funk aus",
             "imageFileName": "id-phone-battery-dim-powersave-mode.jpg",
-            "hudCode": "FIG. TOOLS-53A // MACRO OPTIC",
-            "hudStatus": "LOWEST BRIGHTNESS · POWER SAVE ON",
             "traits": [
               {
                 "label": "Licht/Min.",
@@ -78,7 +75,7 @@
       },
       "imageFileName": "pr53-step-01-diagram.webp",
       "diagramLegend": [
-        "FIG. 01 // Minimalhelligkeit · Ultra-Sparbildschirm · Funk, GPS & Vibration aus",
+        "Minimalhelligkeit · Ultra-Sparbildschirm · Funk, GPS & Vibration aus",
         "Im dunklen Raum den Helligkeitsregler ganz nach links ziehen und automatische Sperre kurz wählen",
         "Ultra-Energiesparmodus einschalten und Karten, soziale Medien sowie Video-Apps im Hintergrund schließen",
         "Lupe: WLAN, GPS-Ortung und Vibration abschalten, um sinnlose Netzsuche und Motorverbrauch zu stoppen",
@@ -87,9 +84,9 @@
     },
     {
       "stepNumber": "02",
-      "title": "Step 2: Flugmodus einschalten und nur zu festen Zeiten kurz prüfen",
+      "title": "Flugmodus einschalten und nur zu festen Zeiten kurz prüfen",
       "description": "1. **Bei schwachem Signal oder Funkloch sofort den Flugmodus aktivieren**: Ausgefallene Funkmasten zwingen das Handy zu maximaler Sendeleistung und Wärme; **im Ruhezustand Flugmodus halten**.\n2. **Alle 2–3 Stunden nur 1–2 Minuten deaktivieren, um Warnungen abzurufen**: Statt Dauerverbindung **nach Uhr oder Tageslicht kurz öffnen** und Warnmeldungen sowie Familieninfos gesammelt empfangen.\n3. **Kurze SMS statt langer Sprachanrufe senden**: Gespräche verbrauchen viel Energie und belasten das Netz; **nur Ort, Sicherheit und Restladung kurz notieren**.",
-      "actionNote": "> Verpasse ich im Flugmodus Warnungen? Bei schwachem Signal saugt die Netzsuche das Handy in Stunden leer — dann bleibt kein Strom für den echten Notruf. Offizielle Warnungen per Radio hören und das Handy nur **alle 2–3 Stunden für 1–2 Minuten** entsperren.",
+      "actionNote": "Verpasse ich im Flugmodus Warnungen? Bei schwachem Signal saugt die Netzsuche das Handy in Stunden leer — dann bleibt kein Strom für den echten Notruf. Offizielle Warnungen per Radio hören und das Handy nur **alle 2–3 Stunden für 1–2 Minuten** entsperren.",
       "svgFileName": "pr53-step-02.svg",
       "svgLabels": [
         "FIG. 02 // Flugmodus + Takt",
@@ -105,11 +102,8 @@
         "fieldSpecs": [
           {
             "name": "Smartphone im Flugmodus neben analoger Armbanduhr am dunklen Fenster",
-            "scientificName": "Smartphone Showing Airplane Icon Beside Analog Wristwatch On Dark Table Overlooking Blackout City",
             "categoryTag": "Flugmodus / Geplante SMS",
             "imageFileName": "id-phone-battery-airplane-scheduled-check.jpg",
-            "hudCode": "FIG. TOOLS-53B // MACRO OPTIC",
-            "hudStatus": "AIRPLANE MODE · SMS CHECK ONLY",
             "traits": [
               {
                 "label": "Stopp/Funk",
@@ -130,7 +124,7 @@
       },
       "imageFileName": "pr53-step-02-diagram.webp",
       "diagramLegend": [
-        "FIG. 02 // Flugmodus · Kurzes Prüffenster · Kurze SMS statt Telefonat",
+        "Flugmodus · Kurzes Prüffenster · Kurze SMS statt Telefonat",
         "Wird das Handy bei schwachem Mast warm, Flugmodus aktivieren und die Sendeleistungs-Suche stoppen",
         "Nur alle 2–3 Stunden für 1–2 Minuten öffnen, um gesammelte Warnmeldungen und SMS zu laden",
         "Lupe: kurze Textnachrichten mit Ort und Sicherheit statt stromintensiver langer Sprachanrufe nutzen",
@@ -139,9 +133,9 @@
     },
     {
       "stepNumber": "03",
-      "title": "Step 3: Kontakte auf Papier notieren und Gerät körpernah wärmen",
+      "title": "Kontakte auf Papier notieren und Gerät körpernah wärmen",
       "description": "1. **Familiennummern, Unterkunft und Medikamente zuerst auf Papier schreiben**: So kannst du **selbst bei totem Display** von einem Festnetz- oder Leihgerät Hilfe rufen.\n2. **Handy in trockenes Tuch wickeln und in die Jacken-Innentasche stecken**: Kälte schaltet Zellen weit vor echter Leere ab; **nicht auf kalte Tische oder Fensterbänke legen**.\n3. **Nässe, feuchte Hände, Heizgeräte und direkte Wärmepads meiden**: Direkte Hitze birgt Überhitzungs- und Blähgefahr, **Kondenswasser** schädigt Ladebuchsen — nur trockene, sanfte Körperwärme zulassen.",
-      "actionNote": "> Darf ich das Handy auf ein Wärmepad oder neben einen Ofen legen? Auf keinen Fall! Zu hohe Hitze schädigt und bläht die Zelle mit Brandrisiko. Ein **trockenes Baumwolltuch** in der Jacken-Innentasche liefert genau die sichere natürliche Körperwärme.",
+      "actionNote": "Darf ich das Handy auf ein Wärmepad oder neben einen Ofen legen? Auf keinen Fall! Zu hohe Hitze schädigt und bläht die Zelle mit Brandrisiko. Ein **trockenes Baumwolltuch** in der Jacken-Innentasche liefert genau die sichere natürliche Körperwärme.",
       "svgFileName": "pr53-step-03.svg",
       "svgLabels": [
         "FIG. 03 // Papier + Körperwärme",
@@ -157,11 +151,8 @@
         "fieldSpecs": [
           {
             "name": "Person steckt in Tuch gewickeltes Handy in Jacken-Brusttasche neben Notizblock",
-            "scientificName": "Adult Sliding Dry Cloth-Wrapped Smartphone Into Inner Winter Coat Pocket Beside Blurred Paper Notepad",
             "categoryTag": "Papier-Backup / Wärmeschutz",
             "imageFileName": "id-phone-battery-write-contacts-thermal-keep.jpg",
-            "hudCode": "FIG. TOOLS-53C // MACRO OPTIC",
-            "hudStatus": "PAPER BACKUP · INNER POCKET WARMTH",
             "traits": [
               {
                 "label": "Notiz/Papier",
@@ -182,7 +173,7 @@
       },
       "imageFileName": "pr53-step-03-diagram.webp",
       "diagramLegend": [
-        "FIG. 03 // Papier-Kontakte · Innentaschen-Wärme · Keine Nässe oder Direkthitze",
+        "Papier-Kontakte · Innentaschen-Wärme · Keine Nässe oder Direkthitze",
         "Familiennummern, Unterkunftsadressen und Medikamente auf Papier notieren, solange das Display läuft",
         "Kalte Fenster meiden und das trocken eingewickelte Handy in die warme Jacken-Innentasche stecken",
         "Lupe: Abstand zu Wassertropfen, feuchten Händen, Heizgeräten und direkten Wärmepads halten",
@@ -191,9 +182,9 @@
     },
     {
       "stepNumber": "04",
-      "title": "Step 4: Bei wenig Reserve abschalten, separate Lampe und sicheres Laden nutzen",
+      "title": "Bei wenig Reserve abschalten, separate Lampe und sicheres Laden nutzen",
       "description": "1. **Ab etwa einem Restbalken das Handy komplett ausschalten**: Ohne Standby-Verlust bleibt **die letzte Reserve ausschließlich für den Notruf (112)** erhalten.\n2. **Separate LED-Taschenlampe oder Tageslicht statt Handy-Blitz nutzen**: Der Kamerablitz saugt das Gerät schnell leer; nur **unter 10 Sekunden** zum kurzen Ausleuchten nutzen.\n3. **Vor Auto- oder Reserveladung Kohlenmonoxid und Nässe prüfen**: Laufende Automotoren in Garagen oder Tiefgaragen verursachen **tödliche unsichtbare Vergiftung** — nur im Freien laden und **niemals nasse Kabel oder defekte Dosen einstecken**.",
-      "actionNote": "> Kostet Aus- und Einschalten nicht mehr Strom? Für wenige Minuten lohnt Flugmodus. Über Nacht, bei halbtägigem Warten oder **dem letzten Balken** hält **komplettes Abschalten weitaus länger**. Niemals ein Auto in geschlossener Garage zum Laden starten.",
+      "actionNote": "Kostet Aus- und Einschalten nicht mehr Strom? Für wenige Minuten lohnt Flugmodus. Über Nacht, bei halbtägigem Warten oder **dem letzten Balken** hält **komplettes Abschalten weitaus länger**. Niemals ein Auto in geschlossener Garage zum Laden starten.",
       "svgFileName": "pr53-step-04.svg",
       "svgLabels": [
         "FIG. 04 // Aus + Sicheres Laden",
@@ -209,11 +200,8 @@
         "fieldSpecs": [
           {
             "name": "Ausgeschaltetes Smartphone neben aktiver LED-Lampe und trockenem Ladekabel",
-            "scientificName": "Powered-Off Smartphone Next To Active Standalone LED Flashlight And Dry Cable Away From Water Bottle",
             "categoryTag": "Endreserve / Sicheres Laden",
             "imageFileName": "id-phone-battery-emergency-119-last-reserve.jpg",
-            "hudCode": "FIG. TOOLS-53D // MACRO OPTIC",
-            "hudStatus": "POWER OFF RESERVE · SAFE CHARGING",
             "traits": [
               {
                 "label": "Reserve/Aus",
@@ -234,7 +222,7 @@
       },
       "imageFileName": "pr53-step-04-diagram.webp",
       "diagramLegend": [
-        "FIG. 04 // Abschalten bei 1 Balken · Separate Lampe · Keine Garage / nassen Kabel",
+        "Abschalten bei 1 Balken · Separate Lampe · Keine Garage / nassen Kabel",
         "Beim letzten Balken vollständig ausschalten, um den letzten Strom für lebensrettende Notrufe zu sichern",
         "Eine getrennte LED-Taschenlampe oder Tageslicht statt des energiehungrigen Handy-Blitzes nutzen",
         "Lupe: niemals im geschlossenen Raum am Auto laden (Abgasgefahr) oder nasse Ladekabel verwenden",
@@ -243,7 +231,7 @@
     }
   ],
   "fatalMistake": {
-    "title": "FATAL // Helles Display, Netzsuche, Direkthitze, Laden in Garagen und nasse Kabel vermeiden",
+    "title": "Helles Display, Netzsuche, Direkthitze, Laden in Garagen und nasse Kabel vermeiden",
     "description": "Nachrichten, Karten, helles Display oder Dauerblitz leeren das Gerät in Stunden und kappen die Notrufverbindung. Direkter Kontakt mit Öfen oder Wärmepads führt zu Überhitzung und Blähung, während laufende Motoren in geschlossenen Garagen oder Tiefgaragen tödliches geruchloses Kohlenmonoxid freisetzen. Bei Flut- oder Stromschäden keine feuchten Kabel nutzen — siehe [Abstand zu herabgefallenen Stromleitungen im Wasser](/protocol-52) und [Gas- und Stromsicherheit nach einem Erdbeben](/protocol-47).",
     "consequence": "Verlust der Notrufverbindung, Überhitzung und Zellschäden, tödliche Kohlenmonoxidvergiftung in Garagen sowie Stromschlag oder Kurzschlussbrand."
   },
@@ -283,11 +271,11 @@
     ],
     "imageFileName": "pr53-outcome-diagram.webp",
     "diagramLegend": [
-      "PR-53 OUTCOME // Minimalhelligkeit · Flugmodus-Takt · Papier & Wärme · Notruf-Reserve",
-      "STAGE 01: Dimmen & Sparen — Minimum-Helligkeit, Ultra-Sparen, Apps schließen, Vibration/Bluetooth/WLAN/GPS aus",
-      "STAGE 02: Flugmodus & SMS — Flugmodus bei schwachem Netz, alle 2–3h kurz 1–2 Min. prüfen, kurze SMS senden",
-      "STAGE 03: Papier & Wärme — Kontakte abschreiben, trocken verpackt in Innentasche, keine Nässe oder Ofennähe",
-      "STAGE 04: Reserve & Laden — Bei 1 Balken aus, separate Lampe, keine Garage und keine nassen Ladekabel",
+      "Minimalhelligkeit · Flugmodus-Takt · Papier & Wärme · Notruf-Reserve",
+      "Schritt 1 · Dimmen & Sparen — Minimum-Helligkeit, Ultra-Sparen, Apps schließen, Vibration/Bluetooth/WLAN/GPS aus",
+      "Schritt 2 · Flugmodus & SMS — Flugmodus bei schwachem Netz, alle 2–3h kurz 1–2 Min. prüfen, kurze SMS senden",
+      "Schritt 3 · Papier & Wärme — Kontakte abschreiben, trocken verpackt in Innentasche, keine Nässe oder Ofennähe",
+      "Schritt 4 · Reserve & Laden — Bei 1 Balken aus, separate Lampe, keine Garage und keine nassen Ladekabel",
       "[PRINZIP] Weniger Licht, Netzsuche, Kälteverlust und Standby verlängert Notruf-Erreichbarkeit über Tage"
     ]
   },
@@ -296,6 +284,6 @@
     "body": "Nutze zuerst Powerbank und Notfallradio! Bleibt nur das Handy: Erstens, Helligkeit ganz runter, Ultra-Sparmodus an, Apps, Vibration, Bluetooth, WLAN und GPS aus! Zweitens, bei schwachem Netz Flugmodus an und alle 2 bis 3 Stunden nur 1 bis 2 Minuten für kurze SMS öffnen! Drittens, wichtige Nummern auf Papier notieren und das Gerät im trockenen Tuch in der Innentasche wärmen — nie auf Öfen oder Wärmepads! Viertens, beim letzten Balken ganz abschalten für Notrufe, eigene Taschenlampe nutzen und niemals in geschlossener Garage oder mit nassem Kabel laden!"
   },
   "createdAt": "2026-12-22T00:00:00.000Z",
-  "updatedAt": "2026-12-22T00:03:17.707Z",
-  "contentHash": "e314489d6a32b3ff"
+  "updatedAt": "2026-12-23T03:40:00.000Z",
+  "contentHash": "7b0e12a88d8bf5e0"
 }
