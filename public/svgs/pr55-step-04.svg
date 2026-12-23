@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg55s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid55s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg55s4)"/>
+  <rect width="400" height="400" fill="url(#grid55s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 04 // 녹물 배출·끓임·거름망</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 재통수 후 붉은 첫 물 흘려보내기</text>
+
+  <!-- Faucet flushing rusty then clear -->
+  <path d="M 52 146 L 52 122 Q 52 110 66 110 L 92 110" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <line x1="92" y1="114" x2="92" y2="196" stroke="#b45309" stroke-width="5" stroke-dasharray="6,3"/>
+  <polygon points="118,154 142,154 134,146 142,154 134,162" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="164" y1="114" x2="164" y2="196" stroke="#38bdf8" stroke-width="5"/>
+
+  <!-- Boiling pot -->
+  <rect x="218" y="138" width="112" height="72" rx="6" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="226" y="154" width="96" height="48" rx="2" fill="#0284c7" fill-opacity="0.55"/>
+  <circle cx="250" cy="178" r="5" fill="#e0f2fe"/>
+  <circle cx="274" cy="168" r="6" fill="#e0f2fe"/>
+  <circle cx="298" cy="180" r="4" fill="#e0f2fe"/>
+  <path d="M 248 128 Q 244 114 252 104" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 274 128 Q 270 112 278 100" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 300 128 Q 296 114 304 104" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 242 228 Q 254 212 266 228 Q 274 208 286 228 Q 298 214 306 228" fill="#f59e0b"/>
+
+  <!-- Aerator mesh zoom circle -->
+  <circle cx="116" cy="246" r="28" fill="#0f172a" stroke="#fde68a" stroke-width="1.8"/>
+  <line x1="96" y1="246" x2="136" y2="246" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="116" y1="226" x2="116" y2="266" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="102" y1="232" x2="130" y2="260" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="130" y1="232" x2="102" y2="260" stroke="#94a3b8" stroke-width="1"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 보관 물은 펄펄 끓여 식혀 마시기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 거름망·필터 찌꺼기 씻어 내기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 맑고 냄새 없을 때까지 배출 필수</text>
+</svg>

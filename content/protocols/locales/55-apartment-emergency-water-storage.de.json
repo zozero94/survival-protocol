@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-55",
+  "category": "FOOD",
+  "title": "Leitungswasser vor einem Ausfall sicher speichern und einteilen",
+  "iconFileName": "pr55-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[WASSERAUSFALL STADT · TRENNUNG TRINK-/BRAUCHWASSER · VERSIEGELTE LAGERUNG · RATIONIERUNG & ROSTSPÜLUNG]",
+  "summary": "Wenn originalversiegeltes Flaschenwasser und lebensmittelechte Reservekanister vorhanden sind, verbrauchen Sie stets zuerst das abgefüllte Kaufwasser nach Mindesthaltbarkeitsdatum. Stoppt ein Rohrbruch, Erdbeben oder Stromausfall die Hauspumpen und droht ein Wasserausfall (oder sinkt der Druck), sichern vier Schritte die Versorgung: Trinkwasser strikt vom Brauchwasser in der Badewanne trennen, Deckel fest verschließen und kühl-dunkel mit Datum lagern, hygienisch per Kelle entnehmen und Trinkwasser priorisieren sowie nach Wiederherstellung Rostwasser ablassen und abkochen. Bei parallelen Ausfällen oder Lecks helfen zudem [Kühlschrankkälte bei Stromausfall halten](/protocol-44), [Rohrbruch-Lecks und Überschwemmungen stoppen](/protocol-41) und [Nottoilette ohne Wasser bauen](/protocol-25).",
+  "timeRequired": "Ca. 10-15 Min. zum Abfüllen und Versiegeln (laufende Kontrolle während des Ausfalls)",
+  "successRate": "95 % (bei sauberer Trennung, dunkler Lagerung, hygienischer Entnahme, Rostspülung und Abkochen)",
+  "difficulty": "Einsteiger (benötigt nur saubere Behälter, Töpfe mit Deckel, Badewanne und Kreppband)",
+  "outputPerHour": "Sichert in rund 10 Minuten vor Abschaltung mehrtägiges Trinkwasser plus Wasch- und Spülreserven",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Saubere lebensmittelechte Wasserkanister und große Töpfe mit Deckel",
+      "desc": "Nur Gefäße für Lebensmittel oder Edelstahl-Töpfe verwenden. Niemals Shampoo-, Reiniger- oder rostige Eimer nutzen, da Chemiereste verbleiben."
+    },
+    {
+      "id": "mat-02",
+      "name": "Badewanne mit dichtem Stöpsel und große Waschschüssel",
+      "desc": "Ausschließlich für Brauchwasser zum Waschen, Putzen und für die Toilettenspülung, strikt getrennt vom Trinkwasser."
+    },
+    {
+      "id": "mat-03",
+      "name": "Kreppband und wasserfester Stift für Datum und Zweck",
+      "desc": "Datum und 'TRINKWASSER' in daumengroßen Buchstaben notieren, damit ältere Vorräte zuerst verbraucht werden."
+    },
+    {
+      "id": "mat-04",
+      "name": "Saubere Schöpfkelle, Trinkbecher und ein eigener Brauchwassereimer",
+      "desc": "Schöpfen verhindert Verkeimung durch Mundkontakt binnen eines Tages; der Eimer dosiert das Spülwasser sparsam."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Schritt 1: Trinkwasser in saubere Kanister, Brauchwasser in die Wanne füllen",
+      "description": "1. **Zuerst gespülte lebensmittelechte Gefäße und Deckeltöpfe bis zum Rand füllen**: Reiniger- oder Bleichekanister bergen Chemiereste; **nur Trinkwassergefäße wählen, randvoll füllen** und fest verschließen.\n2. **Badewanne und Waschschüsseln nur für Brauchwasser reservieren**: Ablauf fest zustöpseln und **strikt vom Trinkwasser trennen**. Badezimmertür schließen, damit Kinder oder Haustiere nicht hineinfallen und ertrinken.\n3. **Vor dem Abfüllen kurz kaltes Wasser laufen lassen**: Erst abfüllen, wenn der Strahl auf dem Handrücken **kühl und glasklar** wirkt.",
+      "actionNote": "> Darf ich im Notfall einen gespülten Waschmittelkanister nutzen oder Wannenwasser trinken? Auf keinen Fall. Reinigergefäße behalten selbst nach mehrfachem Spülen **Chemierückstände**, und Badewannen tragen Seifenreste. Muss jemals unsicheres Wasser verwendet werden, folgen Sie vorab [Verunreinigtes Wasser bei Ausfall filtern und entkeimen](/protocol-23).",
+      "svgFileName": "pr55-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // TRINK- & BRAUCHWASSER TRENNEN",
+        "1. Trinkgefäße randvoll füllen",
+        "2. Badewanne nur für Brauchwasser",
+        "3. Erst klares Kaltwasser ablassen",
+        "[KERN] Nie Reinigerkanister nutzen"
+      ],
+      "deepDive": {
+        "badge": "DRINKING VS UTILITY SEPARATION",
+        "title": "Warum Vorlaufspülung und Gefäßtrennung die Wasserqualität schützen",
+        "text": "Lauwarmes Standwasser in Hausleitungen verliert Restchlor und löst feine Ablagerungen. Lassen Sie **kaltes Wasser laufen, bis es auf dem Handrücken kühl und klar wirkt**. Weil eine gefüllte **Badewanne erhebliche Ertrinkungsgefahr für Kleinkinder und Haustiere** birgt, bleibt die Tür geschlossen. Bei Rohrbruch zuerst absperren gemäß [Rohrbruch-Lecks und Überschwemmungen stoppen](/protocol-41).",
+        "fieldSpecs": [
+          {
+            "name": "Saubere Trinkwasserkanister und Deckeltopf getrennt von gefüllter Badewanne",
+            "scientificName": "Clean Lidded Drinking Water Jugs And Stainless Pot On Kitchen Counter Separated From Filled White Bathtub",
+            "categoryTag": "Erstbefüllung / Trennung",
+            "imageFileName": "id-water-storage-separate-drink-utility.jpg",
+            "hudCode": "FIG. FOOD-55A // MACRO OPTIC",
+            "hudStatus": "SEPARATE POTABLE & UTILITY WATER",
+            "traits": [
+              {
+                "label": "Trinkwasser",
+                "value": "**Saubere lebensmittelechte Kanister und Deckeltöpfe** randvoll füllen und fest schließen."
+              },
+              {
+                "label": "Brauchwasser",
+                "value": "**Badewanne und Schüsseln** strikt für Waschen und Spülen reservieren; Tür schließen."
+              },
+              {
+                "label": "Vorlauf",
+                "value": "Kaltes Wasser laufen lassen, bis es **kühl und klar auf dem Handrücken** ankommt."
+              }
+            ],
+            "fieldUse": "Sichert in 10 Minuten maximale Trink- und Brauchwasserreserven ohne Kreuzkontamination"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Trinkwasser-Gefäße · Brauchwasser-Wanne getrennt · Kalter Vorlauf",
+        "Lebensmittelechte Kanister und großen Deckeltopf randvoll mit Trinkwasser füllen und fest verschließen",
+        "Badewanne sicher zustöpseln und Brauchwasser für Waschen und Spülen getrennt lagern (Tür geschlossen halten)",
+        "Detailansicht: vor dem Abfüllen kaltes Wasser laufen lassen, bis es kühl und klar aus dem Hahn fließt",
+        "[KERN] Niemals Chemie- oder Reinigergefäße für Trinkwasser verwenden; beide Wasserarten sofort trennen"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Schritt 2: Datum beschriften und Gefäße kühl und dunkel lagern",
+      "description": "1. **Deckel fest zudrehen und Datum plus 'TRINKWASSER' aufs Kreppband schreiben**: Große Schrift verhindert Verwechslungen und sichert die richtige Verbrauchsreihenfolge.\n2. **Gefäße vor Sonne und Herdwärme geschützt im Schatten lagern**: Licht fördert **Algen und Keime**; lagern Sie sie auf einer niedrigen Unterlage im **dunklen Schrank unter der Spüle oder im Flur**.\n3. **Bei Platz 2-3 verschlossene Flaschen im Gefrierfach einfrieren**: Bei zusätzlichem Stromausfall halten sie die Kälte und schmelzen später zu kühlem Trinkwasser.",
+      "actionNote": "> Ist es nicht praktisch, klare Kanister ins Sonnenlicht am Fenster zu stellen? Nein. Direktes Licht lässt **grüne Algen und Bakterien** rasch wachsen und verdirbt den Geschmack. Immer dunkel lagern und Wasser nach **3-4 Tagen** vor dem Trinken abkochen.",
+      "svgFileName": "pr55-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // SIEGEL, SCHATTEN & EIS",
+        "1. Fest schließen & Datum kleben",
+        "2. Kühl und dunkel ohne Sonne",
+        "3. 2-3 Flaschen einfrieren",
+        "[KERN] Dunkelheit bremst Algenbildung"
+      ],
+      "deepDive": {
+        "badge": "SEALED DARK STORAGE & COOLING BACKUP",
+        "title": "Wie Licht- und Wärmeschutz das Restchlor länger wirksam hält",
+        "text": "Leitungswasser enthält Restchlor gegen Keimwachstum; **offene Deckel, Sonne und Wärme** treiben es jedoch rasch aus. Deutliches **Kreppband-Datum** und ein erhöhter Standort im dunklen Schrank schützen vor Staub und Temperaturschwankungen. Gefrorene Flaschen ergänzen den Kälteschutz aus [Kühlschrankkälte bei Stromausfall halten](/protocol-44).",
+        "fieldSpecs": [
+          {
+            "name": "Fest verschlossene Kanister mit Band auf Holzrost im schattigen Schrank",
+            "scientificName": "Tightly Capped Clear Water Jugs With Blank Cream Tape Stored On Low Wooden Rack In Shaded Cabinet",
+            "categoryTag": "Dunkellagerung / Verschluss",
+            "imageFileName": "id-water-storage-seal-label-cool-dark.jpg",
+            "hudCode": "FIG. FOOD-55B // MACRO OPTIC",
+            "hudStatus": "SEALED · SHADED · DATE MARKED",
+            "traits": [
+              {
+                "label": "Siegel/Datum",
+                "value": "Deckel fest anziehen und **Datum samt 'TRINKWASSER'** groß auf Kreppband notieren."
+              },
+              {
+                "label": "Schatten",
+                "value": "Fern von **Fenstern und Herd** auf niedriger Unterlage lagern, um Algen zu bremsen."
+              },
+              {
+                "label": "Gefrierfach",
+                "value": "**2-3 verschlossene Flaschen** einfrieren als Kältereserve und späteres Trinkwasser."
+              }
+            ],
+            "fieldUse": "Verlängert die Haltbarkeit von gespeichertem Leitungswasser durch Licht- und Hitzeschutz"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Fester Deckel & Band · Dunkler Schrank · Eisflaschen im Gefrierfach",
+        "Detailansicht: Deckel fest zudrehen und Kreppband mit Datum sowie Trinkwasser-Vermerk anbringen",
+        "Kanister aufrecht auf niedrigem Holzrost in einem kühlen, dunklen Schrank fern von Sonne lagern",
+        "2-3 verschlossene Flaschen im Gefrierfach als Stromausfall-Kältereserve einfrieren",
+        "[KERN] Licht- und Hitzeschutz erhält das Restchlor und verlangsamt Algen- und Keimwachstum"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Schritt 3: Mit sauberem Becher schöpfen und Trinkwasser priorisieren",
+      "description": "1. **Nicht direkt aus dem Gefäß trinken; nur mit sauberer Kelle und Becher entnehmen**: Mundbakterien verderben den gesamten Vorrat in **einem Tag**.\n2. **Mindestens 8 große Gläser (ca. 2 Liter) pro Person und Tag für Trinken reservieren**: Bei Hitze erhöhen und Waschen oder Geschirr mit **Feuchttüchern** minimieren.\n3. **Wiederholtes Spülen stoppen und Nottoilette oder einen Brauchwassereimer nutzen**: Häufiges Spülen verschwendet knappe Reserven vor Druckrückkehr.",
+      "actionNote": "> Darf ich durstig kurz direkt aus dem Kanister trinken? Niemals. Speichelkeime breiten sich schnell aus, sodass das Wasser bei Raumtemperatur **binnen 24 Stunden schmierig und muffig** wird. Stets in einen Becher füllen. Bei Dehydrierung siehe [Elektrolytlösung und Kochsalzlösung herstellen](/protocol-24).",
+      "svgFileName": "pr55-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // HYGIENISCH SCHÖPFEN",
+        "1. Mit Kelle in Becher füllen",
+        "2. 8 Gläser (2L) Trinkpriorität",
+        "3. Toilette mit Brauchwasser",
+        "[KERN] Direktrinken verdirbt Vorrat"
+      ],
+      "deepDive": {
+        "badge": "HYGIENIC DIPPING & WATER RATIONING",
+        "title": "Vermeidung von Sekundärkontamination und klare Verbrauchspriorität",
+        "text": "Bei langen Ausfällen geht sicheres Wasser meist durch **Hand- oder Mundkontakt** verloren, nicht durch Mangel allein. Entnehmen Sie stets mit sauberer Kelle und verschließen Sie sofort wieder. Planen Sie **mindestens 8 Gläser (~2 L) pro Person täglich** vorrangig zum Trinken und Kochen ein und sparen Sie Spülwasser über [Nottoilette ohne Wasser bauen](/protocol-25).",
+        "fieldSpecs": [
+          {
+            "name": "Hände schöpfen klares Trinkwasser mit sauberer Kelle in aufgereihte Gläser",
+            "scientificName": "Hands Using Clean Stainless Ladle To Scoop Drinking Water From Lidded Pot Into Clear Glass Cups",
+            "categoryTag": "Rationierung / Saubere Kelle",
+            "imageFileName": "id-water-storage-ration-clean-dip.jpg",
+            "hudCode": "FIG. FOOD-55C // MACRO OPTIC",
+            "hudStatus": "CLEAN LADLE · DRINKING FIRST",
+            "traits": [
+              {
+                "label": "Hygiene",
+                "value": "Kein Mundkontakt; mit **sauberer Kelle und Becher** entnehmen und sofort schließen."
+              },
+              {
+                "label": "Tagesration",
+                "value": "Täglich **mindestens 8 große Gläser (~2 L) pro Person** vorrangig für Trinken und Kochen."
+              },
+              {
+                "label": "Einsparung",
+                "value": "Körperpflege mit Tüchern und Toilette mit **Nottoilette oder einem Brauchwassereimer**."
+              }
+            ],
+            "fieldUse": "Verhindert Sekundärkontamination und sichert die tägliche Flüssigkeitsversorgung"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Saubere Kelle · 8-Gläser-Priorität · Eimer für Toilettenspülung",
+        "Nicht direkt trinken; mit sauberer Kelle in ein fest stehendes Glas füllen und Topf wieder abdecken",
+        "Mindestens 8 große Gläser (ca. 2 Liter) pro Person täglich für Trinken und Kochen reservieren",
+        "Detailansicht: Toilettendeckel schließen und Spülung über eigenen Eimer aus der Wanne dosieren",
+        "[KERN] Mundkeime verderben sauberes Wasser an einem Tag; immer sauber schöpfen und Trinkwasser schützen"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Schritt 4: Nach Wiederherstellung Rostwasser spülen und abkochen",
+      "description": "1. **Den ersten Strahl nicht trinken; rötliches Rostwasser und Luftblasen ablassen**: Druckstöße lösen Ablagerungen; laufen lassen, bis das Wasser **völlig klar und geruchlos** ist.\n2. **Mehrere Tage gelagertes Wasser sprudelnd abkochen**: Erst bei **starker Blasenbildung** vom Herd nehmen, vollständig abkühlen lassen und dann nutzen.\n3. **Strahlregler-Sieb am Hahn abschrauben sowie Sand und Rostpartikel ausspülen**: Eine kurze Reinigung verhindert Druckverlust und Schäden.",
+      "actionNote": "> Kann man sofort trinken, sobald der Hahn wieder läuft? Nein. Leere Rohre geben beim Wiederbefüllen **rötlichen Rost und trübe Luftblasen** ab. Prüfen Sie ein Glas auf völlige Klarheit ohne Metallgeruch und **kochen Sie älteres Vorratswasser** stets ab.",
+      "svgFileName": "pr55-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // ROSTSPÜLUNG & ABKOCHEN",
+        "1. Rötliches Erstwasser ablassen",
+        "2. Vorratswasser sprudelnd kochen",
+        "3. Hahnsieb von Rost reinigen",
+        "[KERN] Klarheit vor dem Trinken prüfen"
+      ],
+      "deepDive": {
+        "badge": "POST-OUTAGE FLUSH & BOILING CHECK",
+        "title": "Ursache für Rostwasser nach Ausfällen und Pflege des Strahlreglers",
+        "text": "Wenn entleerte Leitungen unter Druck neu gefüllt werden, lösen sich Rostpartikel und feiner Sand. Wasser, das **länger als 3-4 Tage** lagerte, sollte **sprudelnd abgekocht und abgekühlt** werden. Reinigen Sie das abgeschraubte Metall-Sieb am Wasserhahn für vollen Durchfluss; bei anhaltend trübem Zulauf zuerst per [Schmutzwasser mit Naturfilter klären](/protocol-01) filtern.",
+        "fieldSpecs": [
+          {
+            "name": "Ausspülen eines Metall-Strahlreglersiebs neben einem Glas Rostwasser",
+            "scientificName": "Hands Rinsing Metal Faucet Aerator Mesh Screen Under Clear Water Beside Glass Of Rusty First-Flush Water",
+            "categoryTag": "Wiederherstellung / Spülung & Sieb",
+            "imageFileName": "id-water-storage-flush-rust-boil-check.jpg",
+            "hudCode": "FIG. FOOD-55D // MACRO OPTIC",
+            "hudStatus": "FLUSH CLEAR · BOIL · CLEAN MESH",
+            "traits": [
+              {
+                "label": "Rostspülung",
+                "value": "**Rötliches Erstwasser und Luftblasen** ablassen, bis es klar und geruchlos fließt."
+              },
+              {
+                "label": "Abkochen",
+                "value": "Älteres oder unsicheres Vorratswasser **sprudelnd abkochen und abkühlen**."
+              },
+              {
+                "label": "Siebpflege",
+                "value": "Abgeschraubtes **Hahnsieb und Filter von Sand und Rost** befreien."
+              }
+            ],
+            "fieldUse": "Verhindert Verschlucken von Rohrablagerungen und Verstopfungen an Armaturen"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Rostwasser-Spülung · Sprudelndes Abkochen · Strahlregler-Sieb reinigen",
+        "Nach Rückkehr der Versorgung rötliches Wasser und Luftblasen bis zu völliger Klarheit ablassen",
+        "3-4 Tage oder länger gelagertes Wasser sprudelnd abkochen und vor dem Trinken abkühlen lassen",
+        "Detailansicht: das Strahlregler-Sieb am Hahn abschrauben und Rostflocken sowie Sand klar abspülen",
+        "[KERN] Nach Ausfall stets Klarheit und Geruch prüfen und das Sieb vor normalem Betrieb reinigen"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Keine Reinigergefäße, keine offene Wanne, kein Direkttrinken und kein Rostwasser",
+    "description": "Das Abfüllen von Trinkwasser in ehemalige Shampoo-, Waschmittel- oder Bleichekanister führt zu chemischen Reizungen oder Vergiftungen. Eine offene Badezimmertür bei voller Wanne stellt eine tödliche Ertrinkungsgefahr für Kinder und Haustiere dar. Direktes Trinken aus dem Vorratsgefäß verkeimt das gesamte Wasser binnen eines Tages. Trinken Sie nach Wiederherstellung niemals das erste rötliche Rostwasser oder tagelang gelagertes ungekochtes Wasser. Bei Rohrschäden zuerst absperren per [Rohrbruch-Lecks und Überschwemmungen stoppen](/protocol-41).",
+    "consequence": "Chemische Vergiftung, Magen-Darm-Infekte, Ertrinkungsunfälle in der Badewanne, Verlust der Trinkreserve und Schäden an Armaturen oder Filtern."
+  },
+  "faqs": [
+    {
+      "question": "Wie viele Tage ist gespeichertes Leitungswasser trinkbar?",
+      "causeDiagnostic": "Das schützende Restchlor baut sich durch Zeit, Licht, Wärme und Luftkontakt allmählich ab.",
+      "resolution": "In **fest verschlossenen Lebensmittelgefäßen im dunklen Schatten** bleibt Leitungswasser meist **etwa 3 Tage** zuverlässig. Nach **3-4 Tagen** oder häufigem Öffnen bitte **sprudelnd abkochen und abkühlen**. Bei Geruch oder Schmierigkeit nur noch zum Putzen oder Spülen nutzen."
+    },
+    {
+      "question": "Darf man Wasser aus der Badewanne trinken?",
+      "causeDiagnostic": "Offene Wannen nehmen Staub, Insekten sowie Seifen- und Reinigerreste leicht auf.",
+      "resolution": "Wannenwasser ist **ausschließlich Brauchwasser** zum Waschen und Spülen. Trinkwasser gehört getrennt in **Deckelkanister oder Töpfe**, und die **Badezimmertür muss geschlossen** bleiben."
+    },
+    {
+      "question": "Kann man bei langem Ausfall Restwasser aus Wasserfilter oder Waschmaschine nutzen?",
+      "causeDiagnostic": "Auch ohne Strom oder Druck verbleibt oft sauberes Wasser im internen Filtertank und Eiswürfelfach.",
+      "resolution": "Trinken Sie zuerst **Tankwasser aus dem Wasserfilter und Eis aus dem Gefrierfach**. Wasser aus Waschmaschinenschläuchen oder Heizkesseln **niemals trinken**, sondern nur zum Spülen verwenden. Für unsicheres Fremdwasser siehe [Verunreinigtes Wasser bei Ausfall filtern und entkeimen](/protocol-23)."
+    }
+  ],
+  "outcome": {
+    "title": "Trennung · Dunkle Lagerung · Saubere Ration · Rostspülung & Abkochen",
+    "badge": "TARGET OUTCOME // 4-Stufen-System zur Notwasserversorgung in Wohnungen",
+    "description": "Praxisnahes 4-Stufen-System für Wasserausfälle in Mehrfamilienhäusern: zuerst versiegeltes Kaufwasser nutzen, dann Trink- und Wannen-Brauchwasser trennen, datiert im dunklen Schatten mit Eisflaschen lagern, sauber per Kelle schöpfen (8 Gläser / ca. 2 L pro Person täglich) und nach Rückkehr Rostwasser ablassen, ältere Vorräte abkochen sowie Hahnsiebe reinigen.",
+    "svgFileName": "pr55-outcome.svg",
+    "svgLabels": [
+      "PR-55 ERGEBNIS // 4-Stufen-Wasserschutz",
+      "STUFE 01: Trennen",
+      "Trinkgefäße & Brauchwanne",
+      "STUFE 02: Lagern",
+      "Datum, Schatten & Eis",
+      "STUFE 03: Einteilen",
+      "Kelle & 8 Gläser täglich",
+      "STUFE 04: Spülen",
+      "Rost raus, kochen & Sieb",
+      "[PRINZIP] Trennen, abdunkeln und abkochen"
+    ],
+    "imageFileName": "pr55-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-55 OUTCOME // Trennung · Dunkle Lagerung · Saubere Ration · Spülen & Abkochen",
+      "STAGE 01: Trennen — saubere Trinkgefäße randvoll füllen, Badewanne separat (Tür zu), kalt vorspülen",
+      "STAGE 02: Versiegeln — Deckel fest mit Datum, schattig auf Rost lagern, 2-3 Eisflaschen einfrieren",
+      "STAGE 03: Rationieren — sauber mit Kelle schöpfen, 8 Gläser (~2 L) täglich priorisieren, Eimer für Toilette",
+      "STAGE 04: Prüfen — Rostwasser klar ablaufen lassen, älteres Wasser abkochen und Hahnsieb spülen",
+      "[PRINZIP] Trink- und Brauchwasser trennen sowie Licht, Keime und Rost fernhalten sichert tagelange Versorgung"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Nur die Badewanne zu füllen ist bei Wasserausfall ein großer Fehler! So bleibt Trinkwasser tagelang sicher:",
+    "body": "Zuerst versiegeltes Kaufwasser trinken! Bei Leitungswasser: 1) Saubere Deckelgefäße zum Trinken, Badewanne nur als Brauchwasser mit geschlossener Tür füllen und kalt vorspülen. 2) Fest schließen, Datum kleben, dunkel lagern und 2-3 Flaschen einfrieren. 3) Mit sauberer Kelle schöpfen und täglich 8 Gläser (2 L) priorisieren. 4) Nach Rückkehr Rostwasser klar ablaufen lassen, älteres Wasser abkochen und das Hahnsieb spülen."
+  },
+  "createdAt": "2026-12-23T00:00:00.000Z",
+  "updatedAt": "2026-12-23T00:03:30.974Z",
+  "contentHash": "1e175f797752e5ff"
+}
