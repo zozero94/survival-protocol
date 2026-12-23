@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-56",
+  "category": "SHELTER",
+  "title": "Escape Falling Signs and Glass Debris in High Winds",
+  "iconFileName": "pr56-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Avoiding falling signs, broken glass, and downed wires during urban typhoons and severe windstorms",
+  "summary": "When a severe windstorm or typhoon warning is issued, stopping travel and staying inside a sturdy building far from windows is always the safest choice. If going outside is unavoidable, wear a safety helmet, windproof outerwear, and sturdy thick-soled sneakers first.\n\nIf sudden gusts and flying debris catch you outdoors while commuting or moving, do not panic or run blindly. Follow four clear steps: fold your umbrella and shield your head with a bag, detour well around wall signs, glass facades, large trees, and downed wires, hold a low braced stance against corner wind tunnels, and shelter inside the nearest windowless concrete interior until the official warning is lifted.",
+  "timeRequired": "About 5-15 minutes to clear street hazards and reach sturdy indoor shelter",
+  "successRate": "Requires detouring away from walls and wires, bracing low in gusts, and staying inside a windowless concrete shelter",
+  "difficulty": "Beginner (requires only a backpack or folded coat, sturdy shoes, and a phone)",
+  "outputPerHour": "Reduces overhead strike, gust fall, and electrocution risks while reaching safe indoor shelter quickly",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Thick backpack or folded windproof coat",
+      "desc": "Shields the top of your head and back of the neck against small glass splinters and windblown twigs."
+    },
+    {
+      "id": "mat-02",
+      "name": "Sturdy thick-soled lace-up sneakers and long sleeves",
+      "desc": "Protects feet and skin from shattered glass and slick wet pavement; tie laces tightly before moving."
+    },
+    {
+      "id": "mat-03",
+      "name": "Folded closed umbrella and jacket hood",
+      "desc": "High winds invert umbrellas, block vision, and drag you toward traffic. Fold it closed against your side and wear your hood."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mobile phone for brief safety check-ins",
+      "desc": "Once inside sturdy shelter, send a short status message to family and monitor official weather-warning cancellations."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Fold Your Umbrella Immediately and Shield Your Head",
+      "description": "1. Open umbrellas invert in strong gusts, block your line of sight, and pull you toward roadways. Fold your umbrella tightly against your side or stow it safely, and pull your jacket hood securely over your head.\n2. Grip the short top straps of a thick backpack or folded outer coat and hold it directly above your head and back of the neck. Keep the height manageable for your wrists while maintaining clear forward vision.\n3. Check that thick-soled sneakers are laced tight instead of sandals or smooth dress shoes to prevent glass punctures and slips on wet sidewalks.",
+      "actionNote": "Holding an open umbrella in typhoon winds turns it into a sail that twists your wrist or pushes you into moving traffic. Even if you get soaked, fold the umbrella right away and prioritize clear vision and head protection.",
+      "svgFileName": "pr56-step-01.svg",
+      "svgLabels": [
+        "Fold Umbrella & Shield Head",
+        "1. Fold umbrella close to side",
+        "2. Hold bag or coat over head",
+        "3. Wear tight thick-soled shoes",
+        "Fold umbrellas and guard your head"
+      ],
+      "deepDive": {
+        "badge": "Initial Head Shielding",
+        "title": "Why Closing Your Umbrella Makes You Safer",
+        "text": "Umbrella fabric catches gusts like a wide sail and shoves pedestrians off balance. Broken umbrella ribs can also injure eyes or faces. Even in heavy rain, fold the umbrella, raise a padded bag overhead, and keep both eyes clear to watch for shattered glass underfoot.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestrian holding a folded umbrella close at side, lifting one bag overhead in sturdy sneakers",
+            "categoryTag": "Head Shield",
+            "imageFileName": "id-typhoon-drop-umbrella-protect-head.jpg",
+            "traits": [
+              {
+                "label": "Umbrella",
+                "value": "Fold inverting umbrellas immediately, strap them shut, and wear a snug jacket hood."
+              },
+              {
+                "label": "Head Cover",
+                "value": "Grip a thick bag by short straps so wrists stay steady while shielding your head and neck."
+              },
+              {
+                "label": "Footwear",
+                "value": "Tie thick-soled sneakers tightly to protect against wet glass shards and slippery tiles."
+              }
+            ],
+            "fieldUse": "The first protective reflex to preserve balance, sight, and head safety during sudden gusts"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-01-diagram.webp",
+      "diagramLegend": [
+        "Folded Umbrella · Overhead Bag Shield · Sturdy Laced Sneakers",
+        "Fold inverting umbrellas shut immediately, carry close against your side, and wear your jacket hood",
+        "Lift one thick backpack or folded coat overhead by short straps to shield your head and neck",
+        "Zoom inset: tie thick-soled athletic or hiking sneakers tightly to avoid wet glass shards on pavement",
+        "Prioritize sight and head protection over staying dry—keep the umbrella folded closed."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Detour Wide Around Wall Signs, Trees, and Downed Wires",
+      "description": "1. Never walk directly beneath projecting wall signs, large glass windows, or outdoor AC units. Glance briefly upward for swaying frames or metallic creaking sounds, and widen your gap away from building facades.\n2. Route well around leaning construction scaffolding, loose fencing panels, and tall street trees whose thick branches can snap in gusts.\n3. If you spot a downed power cable or leaning streetlamp near a rain puddle, keep at least ten paces (about 30 feet / 9 m) away immediately following [Escape Downed Power Lines in Flooded Streets](/protocol-52).",
+      "actionNote": "Pausing beneath shop awnings, overhanging signs, or large street trees to dodge rain places you straight inside the fall zone for metal sheets, glass panes, and snapping limbs. Keep moving toward open paths clear of overhead hazards.",
+      "svgFileName": "pr56-step-02.svg",
+      "svgLabels": [
+        "Bypass Signs, Trees & Wires",
+        "1. Stay clear of wall signs & glass",
+        "2. Detour around trees & fences",
+        "3. Keep away from downed cables",
+        "Watch overhead hazards & puddles"
+      ],
+      "deepDive": {
+        "badge": "Overhead & Ground Hazards",
+        "title": "Watching Both Overhead Structures and Wet Ground Wires",
+        "text": "The most severe storm injuries happen when pedestrians get hit by falling signs or glass, or accidentally step near live cables touching rainwater. Creaking brackets and cracking wood signal imminent drops—widen your distance immediately and never approach puddles with downed wires.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestrian curving safely around swaying signs, street trees, and a downed wire puddle",
+            "categoryTag": "Hazard Bypass",
+            "imageFileName": "id-typhoon-avoid-signs-glass-trees.jpg",
+            "traits": [
+              {
+                "label": "Facade Gap",
+                "value": "Stay well out from building walls, hanging signs, AC brackets, and glass storefronts."
+              },
+              {
+                "label": "Trees/Sites",
+                "value": "Give wide clearance around swaying scaffolding sheets and large trees dropping branches."
+              },
+              {
+                "label": "Wire Safety",
+                "value": "Keep at least ten paces (about 30 ft / 9 m) clear of downed power lines and wet lampposts."
+              }
+            ],
+            "fieldUse": "Routing safely around both overhead debris drop zones and energized rainwater hazards"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-02-diagram.webp",
+      "diagramLegend": [
+        "Shaking Wall Sign · Construction Tarp & Tree · Downed Cable Puddle",
+        "Stay clear of the drop zone beneath shaking wall signs, glass facades, and outdoor AC units",
+        "Detour widely around leaning construction scaffolding panels and swaying street trees",
+        "Never approach puddles containing snapped black power cables or tilted streetlamps",
+        "Listen for creaking metal and cracking branches while steering along an open clear route."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Avoid Corner Wind Tunnels and Brace Low Through Gusts",
+      "description": "1. Narrow gaps and corners between tall buildings funnel air into sudden violent gusts. Avoid lingering right at building corners and choose wider, less constricted routes toward solid doorways.\n2. When a fierce gust threatens to knock you off balance, stop walking, bend both knees slightly, plant your feet wider than shoulder width, lower your torso, and shield your head with your bag until the gust eases.\n3. Never dart into the roadway to dodge blowing cardboard or sign scraps. Wet vehicles require much longer stopping distances—stay safely behind the raised sidewalk curb and move only during brief lulls.",
+      "actionNote": "Running during a sudden gust makes you slip on wet pavement or stumble sideways into oncoming cars. As soon as wind noise roars louder, bend your knees and hold steady until you hear and feel the gust slacken.",
+      "svgFileName": "pr56-step-03.svg",
+      "svgLabels": [
+        "Corner Gusts & Low Stance",
+        "1. Skip narrow tower wind gaps",
+        "2. Bend knees & plant feet wide",
+        "3. Stay behind the sidewalk curb",
+        "Move in short lulls between gusts"
+      ],
+      "deepDive": {
+        "badge": "Gust Stability",
+        "title": "Why Building Corners Amplify Storm Winds",
+        "text": "Air squeezed between two tall buildings accelerates sharply at the corner edge, surprising pedestrians with sideways blasts. Lowering your center of gravity with bent knees and wide-planted sneakers presses your full soles firmly into the ground, while staying behind the curb keeps you clear of wet traffic.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestrian holding a backpack overhead in a wide low stance behind a wet sidewalk curb",
+            "categoryTag": "Low Brace",
+            "imageFileName": "id-typhoon-wind-tunnel-low-stance.jpg",
+            "traits": [
+              {
+                "label": "Wind Gaps",
+                "value": "Avoid narrow alleys and corners between tall towers where wind speeds spike abruptly."
+              },
+              {
+                "label": "Low Stance",
+                "value": "Bend both knees slightly and plant feet wider than shoulder width to stabilize your weight."
+              },
+              {
+                "label": "Curb Rule",
+                "value": "Stay safely behind the raised sidewalk curb away from blowing debris in wet traffic lanes."
+              }
+            ],
+            "fieldUse": "Preventing wind-driven falls and sideways stumbles into wet roadways"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-03-diagram.webp",
+      "diagramLegend": [
+        "Corner Wind Tunnel · Bent-Knee Low Stance · Raised Curb Safety",
+        "Avoid narrow passages and sharp corners between tall buildings where gusts intensify",
+        "Bend both knees, plant feet wide apart, and brace low with your bag held overhead",
+        "Stay safely back behind the raised sidewalk curb away from wet cars and tumbling scraps",
+        "Stop and brace low whenever gusts roar, then move short distances only during lulls."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Shelter Inside a Windowless Concrete Building and Wait",
+      "description": "1. Enter the nearest sturdy reinforced concrete building and move to an interior ground-floor lobby or windowless hallway. Avoid tents, greenhouses, flimsy bus-stop shelters, and flood-prone basement levels.\n2. Wind pressure or flying stones can shatter entrance glass and large windows—step at least two paces (about 6 feet / 1.8 m) away toward an inner solid wall. If you must reinforce home windows beforehand, review [Shield Windows and Build a Safe Zone for Blasts or Quakes](/protocol-31).\n3. Close outer doors firmly, set wet umbrellas and coats aside, send a quick safety check-in text to family, and wait indoors until official forecasts confirm the warning has ended. Recheck the ground for glass and wires when exiting.",
+      "actionNote": "A brief calm sky does not mean the storm is over—it may be the eye or a temporary lull followed by stronger reverse winds. Remain inside until official weather alerts confirm the warning is completely lifted.",
+      "svgFileName": "pr56-step-04.svg",
+      "svgLabels": [
+        "Sturdy Shelter & Wait Out",
+        "1. Use windowless concrete hall",
+        "2. Step two paces off glass doors",
+        "3. Close door & wait for all-clear",
+        "Avoid tents & flooded basements"
+      ],
+      "deepDive": {
+        "badge": "Indoor Waiting",
+        "title": "Why You Must Stay Indoors Even During Brief Calm",
+        "text": "When a typhoon center passes nearby, rain and wind can abruptly quiet down before roaring back from the opposite direction even harder. Waiting two paces (about 6 feet / 1.8 m) away from glass inside a solid ground-floor concrete hall protects you from delayed flying shards and flash flooding underground.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestrian seated calmly against a windowless concrete inner wall far from glass entrance doors",
+            "categoryTag": "Safe Shelter",
+            "imageFileName": "id-typhoon-shelter-solid-building-wait.jpg",
+            "traits": [
+              {
+                "label": "Structure",
+                "value": "Choose sturdy above-ground concrete halls over lightweight tents or flood-prone basements."
+              },
+              {
+                "label": "Glass Gap",
+                "value": "Move at least two paces (about 6 ft / 1.8 m) away from glass entrance doors and windows."
+              },
+              {
+                "label": "All-Clear",
+                "value": "Keep doors shut, text family your location, and wait for official warning cancellation."
+              }
+            ],
+            "fieldUse": "Shielding against late wind reversals, glass breakage, and sudden storm flooding"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-04-diagram.webp",
+      "diagramLegend": [
+        "Concrete Interior · Glass Setback Distance · Wait for Official All-Clear",
+        "Shelter inside a sturdy ground-floor windowless concrete hallway—avoid tents and basements",
+        "Keep a clear setback of at least two paces (6 ft / 1.8 m) away from glass doors and windows",
+        "Sit calmly beside the closed inner wall, set wet gear aside, and text family your status",
+        "Even if the sky clears briefly, stay indoors until official alerts cancel the warning."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Keeping umbrellas open, standing under signs or trees, nearing downed wires, or entering basements",
+    "description": "Walking with an open umbrella in severe gusts blocks vision and drags you toward traffic. Waiting under shop signs or big street trees invites direct overhead strikes, and approaching puddles near downed wires risks lethal electrocution. Sheltering in weak tents, greenhouses, or flood-prone basements also leads to deadly collapses or rapid trapping.",
+    "consequence": "Head injuries from falling signs and glass, wind-driven falls into traffic, fatal electrocution, and basement flood entrapment."
+  },
+  "faqs": [
+    {
+      "question": "Is it safe to shelter under a shop awning or bus-stop canopy while the wind eases?",
+      "causeDiagnostic": "Shop awnings sit directly beneath hanging signs and glass panes, and bus canopies use thin glass and light frames that shatter or lift in strong gusts.",
+      "resolution": "Even for a short rest, avoid outdoor canopies or awnings. Move straight into the interior lobby or windowless hallway of the nearest solid concrete building above ground."
+    },
+    {
+      "question": "Wouldn't a deep subway level or underground parking garage block wind better?",
+      "causeDiagnostic": "Typhoons combine severe winds with intense rainfall that can rush down stairs and ramps into low underground rooms within minutes.",
+      "resolution": "Avoid flood-prone basement spaces. During combined high wind and heavy rain, choose a ground-floor or higher windowless interior room inside a solid concrete building."
+    },
+    {
+      "question": "Should I move fallen sign scraps or downed wires lying across the sidewalk myself?",
+      "causeDiagnostic": "Broken metal sign edges cut deeply, and downed power cables may still carry lethal voltage even when they appear quiet or damaged.",
+      "resolution": "Never touch fallen wires or debris with bare hands, umbrellas, or sticks. Step at least ten paces (30 ft / 9 m) away, call emergency services or the power utility, and loudly warn passersby away."
+    }
+  ],
+  "outcome": {
+    "title": "Four-Step Escape from Typhoon Debris and High Winds",
+    "description": "Fold your umbrella and shield your head with a bag, route far around wall signs, trees, and downed wires, hold a low braced stance behind the curb during corner gusts, and shelter inside a windowless concrete ground-floor space until the warning ends.",
+    "svgFileName": "pr56-outcome.svg",
+    "svgLabels": [
+      "Typhoon Debris Escape Summary",
+      "Step 1 · Head Shield",
+      "Fold umbrella · bag overhead",
+      "Step 2 · Hazard Bypass",
+      "Signs · trees · downed wires",
+      "Step 3 · Low Brace",
+      "Avoid gusts · behind curb",
+      "Step 4 · Indoor Shelter",
+      "Windowless concrete wait",
+      "Bypass debris and shelter safely indoors"
+    ],
+    "imageFileName": "pr56-outcome-diagram.webp",
+    "diagramLegend": [
+      "Four-Step Urban Typhoon Debris Escape Summary",
+      "Step 1 · Fold umbrella close, lift one bag overhead, lace sturdy sneakers tightly",
+      "Step 2 · Bypass shaking wall signs, swaying trees, and downed cable puddles widely",
+      "Step 3 · Avoid corner wind tunnels, bend knees low, stay behind the raised curb",
+      "Step 4 · Enter windowless concrete shelter, sit far from glass, wait for all-clear",
+      "Combining head cover, hazard detours, low bracing, and indoor shelter prevents storm injuries."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Walking with an open umbrella and hiding under shop signs during a typhoon causes serious injuries. Follow these four steps outdoors.",
+    "body": "Staying indoors away from windows is safest. If caught outside, first fold your umbrella tightly and lift a thick backpack or coat overhead while wearing laced sneakers. Second, steer at least ten paces wide around hanging wall signs, swaying trees, construction panels, and puddles holding downed wires. Third, near tall building corners, never dart into traffic—stay behind the curb, bend your knees wide and low, and move only during brief wind lulls. Fourth, skip flimsy tents and basements—enter a sturdy ground-floor concrete building, stay two paces away from glass, and wait for the official warning to end."
+  },
+  "createdAt": "2026-12-23T12:15:00.000Z",
+  "updatedAt": "2026-12-23T12:15:00.000Z",
+  "contentHash": "aa371ca69a6d1790"
+}

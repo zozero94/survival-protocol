@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-56",
+  "category": "SHELTER",
+  "title": "Bei Sturm fallenden Schildern und Glas sicher ausweichen",
+  "iconFileName": "pr56-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Ausweichen von herabfallenden Schildern, Glas und Stromleitungen bei Sturm in der Stadt",
+  "summary": "Bei einer Unwetter- oder Sturmwarnung ist es am sichersten, unterwegs zu stoppen und in einem stabilen Gebäude fernab von Fenstern zu bleiben. Wenn Sie unbedingt hinausgehen müssen, tragen Sie zuerst Schutzhelm, winddichte Oberbekleidung und feste Schuhe mit dicker Sohle.\n\nÜberraschen Sie plötzliche Böen und umherfliegende Teile im Freien, laufen Sie nicht kopflos los, sondern handeln Sie in vier Schritten: Schirm sofort schließen und Kopf mit einer Tasche schützen, Fassadenschilder, Glasfenster, große Bäume und abgerissene Kabel weiträumig umgehen, bei Eckböen in tiefer Haltung hinter dem Bordstein bleiben und im nächsten fensterlosen Betongebäude bis zur Entwarnung warten.",
+  "timeRequired": "Etwa 5–15 Minuten bis zum Verlassen der Gefahrenzone und Erreichen eines festen Innenraums",
+  "successRate": "Erfordert Abstand zu Fassaden und Kabeln, tiefe Haltung bei Böen und Warten in einem fensterlosen Betonraum",
+  "difficulty": "Für alle geeignet",
+  "outputPerHour": "Senkt das Risiko durch herabfallende Teile, Windstürze und Stromschläge auf dem Weg nach drinnen",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Dicker Rucksack oder gefalteter Mantel",
+      "desc": "Schützt Kopf und Nacken vor kleinen Glassplittern und herabfallenden Zweigen."
+    },
+    {
+      "id": "mat-02",
+      "name": "Feste Schuhe mit dicker Sohle und lange Ärmel",
+      "desc": "Bewahrt Füße und Haut vor Scherben und Rutschgefahr auf nassem Pflaster; Schnürsenkel fest binden."
+    },
+    {
+      "id": "mat-03",
+      "name": "Zusammengeklappter Schirm und Jackenkapuze",
+      "desc": "Starke Böen klappen Schirme um, versperren die Sicht und ziehen Sie zur Fahrbahn. Sofort schließen und Kapuze aufsetzen."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mobiltelefon für kurze Sicherheitsmeldung",
+      "desc": "Im sicheren Gebäude kurz die Familie informieren und auf die offizielle Entwarnung achten."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Schirm sofort schließen und den Kopf mit einer Tasche schützen",
+      "description": "1. Offene Schirme schlagen bei starkem Wind um, nehmen die Sicht und ziehen Sie Richtung Fahrbahn. Klappen Sie den Schirm sofort eng zusammen und ziehen Sie die Kapuze tief über den Kopf.\n2. Heben Sie einen dicken Rucksack oder gefalteten Mantel an den kurzen Riemen über Kopf und Nacken, ohne die Sicht nach vorn zu versperren.\n3. Prüfen Sie statt Sandalen oder glatter Schuhe fest geschnürte, dickschichtige Turn- oder Wanderschuhe, um Schnittverletzungen durch Glas und Ausrutschen zu verhindern.",
+      "actionNote": "Ein offener Schirm wirkt im Sturm wie ein Segel, verdreht das Handgelenk oder reißt Sie Richtung Verkehr. Auch wenn Sie nass werden, schließen Sie ihn sofort und sichern Sie freie Sicht und Kopfschutz.",
+      "svgFileName": "pr56-step-01.svg",
+      "svgLabels": [
+        "Schirm zu, Kopf schützen, feste Schuhe",
+        "1. Schirm eng an Seite schließen",
+        "2. Tasche über Kopf halten",
+        "3. Feste Schuhe fest schnüren",
+        "Schirm schließen und Kopf schützen"
+      ],
+      "deepDive": {
+        "badge": "Erster Kopfschutz",
+        "title": "Warum ein geschlossener Schirm sicherer ist",
+        "text": "Das Schirmtuch fängt Windböen wie ein breites Segel auf und wirft Fußgänger aus dem Gleichgewicht. Gebrochene Streben können zudem Gesicht oder Augen verletzen. Klappen Sie den Schirm auch bei Starkregen zu, heben Sie eine gepolsterte Tasche über den Kopf und behalten Sie den Boden im Blick.",
+        "fieldSpecs": [
+          {
+            "name": "Fußgänger mit geschlossenem Schirm an der Seite, einer Tasche über dem Kopf und festen Schuhen",
+            "categoryTag": "Kopfschutz",
+            "imageFileName": "id-typhoon-drop-umbrella-protect-head.jpg",
+            "traits": [
+              {
+                "label": "Schirm",
+                "value": "Umschlagende Schirme sofort zuklappen, eng tragen und die Kapuze aufsetzen."
+              },
+              {
+                "label": "Kopfschutz",
+                "value": "Eine dicke Tasche an kurzen Riemen ruhig über Kopf und Nacken halten."
+              },
+              {
+                "label": "Schuhwerk",
+                "value": "Dicke Sohlen fest schnüren, um nasse Glassplitter und Glätte abzuwehren."
+              }
+            ],
+            "fieldUse": "Erste Schutzmaßnahme für Gleichgewicht, freie Sicht und Kopfsicherheit im Sturm"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-01-diagram.webp",
+      "diagramLegend": [
+        "Schritt 1 · Geschlossener Schirm · Taschen-Kopfschutz · Feste Schuhe",
+        "Schirm sofort fest zuklappen, eng an der Seite tragen und Kapuze aufsetzen",
+        "Einen dicken Rucksack oder gefalteten Mantel über Kopf und Nacken halten",
+        "Detailansicht: Fest geschnürte, dickschichtige Schuhe neben nassen Glassplittern",
+        "Freie Sicht und Kopfschutz gehen vor Trockenheit – Schirm geschlossen lassen."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Weiten Bogen um Schilder, Glas, Baustellen und Bäume machen",
+      "description": "1. Gehen Sie niemals direkt unter Ausleger-Schildern, großen Fenstern oder Außengeräten entlang. Prüfen Sie kurz Schwankungen oder metallisches Knarren oben und halten Sie Abstand zur Fassade.\n2. Umgehen Sie schiefe Baustellen-Absperrungen, Gerüstplanen und große Straßenbäume mit bruchgefährdeten Ästen weiträumig.\n3. Liegen abgerissene Stromleitungen oder schiefe Laternen nahe einer Pfütze, halten Sie sofort mindestens zehn Schritte (etwa 9 m) Abstand gemäß [Bei Überflutung vor abgerissenen Stromleitungen fliehen](/protocol-52).",
+      "actionNote": "Wer sich unter Ladenvordächern, Schildern oder Bäumen unterstellt, steht genau im Fallbereich von Blechen, Glas und abgebrochenen Ästen. Weichen Sie stattdessen auf einen freien Weg ohne Überkopf-Gefahr aus.",
+      "svgFileName": "pr56-step-02.svg",
+      "svgLabels": [
+        "Schilder, Bäume und Kabel meiden",
+        "1. Nicht unter Schildern und Glas",
+        "2. Baustellen und Bäume umgehen",
+        "3. Kabel in Pfützen weit meiden",
+        "Auf Dachbereich und Kabel achten"
+      ],
+      "deepDive": {
+        "badge": "Gefahren weiträumig umgehen",
+        "title": "Warum zugleich nach oben und auf den Boden geschaut werden muss",
+        "text": "Schwere Sturmverletzungen entstehen meist durch herabstürzende Schilder und Scheiben oder durch Schritte nahe unter Strom stehender Pfützen. Knarrende Halterungen und knackende Äste warnen vor Abstürzen – Abstand sofort vergrößern und nasse Kabelstellen strikt meiden.",
+        "fieldSpecs": [
+          {
+            "name": "Fußgänger umgeht wackelnde Fassadenschilder, Bäume und Kabel in einer Regenpfütze",
+            "categoryTag": "Umgehung",
+            "imageFileName": "id-typhoon-avoid-signs-glass-trees.jpg",
+            "traits": [
+              {
+                "label": "Fassade",
+                "value": "Großen Abstand zu Außenwänden, hängenden Schildern und Glasfronten halten."
+              },
+              {
+                "label": "Bäume/Bau",
+                "value": "Schiefe Baustellen-Planen und schwankende Großbäume weiträumig umlaufen."
+              },
+              {
+                "label": "Stromkabel",
+                "value": "Mindestens zehn Schritte Abstand zu abgerissenen Kabeln und Pfützen halten."
+              }
+            ],
+            "fieldUse": "Sichere Route abseits von Fallzonen und elektrischen Wassergefahren"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-02-diagram.webp",
+      "diagramLegend": [
+        "Schritt 2 · Wackelndes Schild · Gerüst & Baum · Stromkabel in Pfütze",
+        "Fallzone unter wackelnden Schildern, Glasfassaden und Außengeräten meiden",
+        "Schiefe Baustellen-Gerüste und schwankende Straßenbäume weiträumig umgehen",
+        "Pfützen mit abgerissenen schwarzen Kabeln und schiefen Laternen niemals betreten",
+        "Auf Knarren über Kopf und Kabel am Boden achten und den offenen Weg wählen."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Windkanäle an Hausecken meiden und tief abstützen",
+      "description": "1. Enge Durchgänge und Ecken zwischen Hochhäusern bündeln den Wind zu plötzlichen Orkanböen. Bleiben Sie dort nicht stehen und weichen Sie auf breitere, geschützte Zugänge aus.\n2. Drückt eine starke Böe gegen Ihren Körper, stoppen Sie, beugen Sie die Knie leicht, stellen Sie die Füße breiter als schulterbreit auf und schützen Sie den Kopf tief geduckt mit Ihrer Tasche.\n3. Springen Sie wegen fliegender Kartons oder Schilderteile nicht auf die Fahrbahn. Nasse Autos haben einen langen Bremsweg – bleiben Sie hinter dem hohen Bordstein und bewegen Sie sich nur in Windpausen.",
+      "actionNote": "Wer bei einer plötzlichen Böe losrennt, rutscht auf nassem Asphalt aus oder stürzt seitlich in den Verkehr. Sobald der Wind laut aufheult, sofort die Knie beugen und ruhig abwarten, bis er nachlässt.",
+      "svgFileName": "pr56-step-03.svg",
+      "svgLabels": [
+        "Eckböen meiden und tief stehen",
+        "1. Enge Windlücken umgehen",
+        "2. Knie beugen und breit stehen",
+        "3. Hinter dem Bordstein warten",
+        "Nur in ruhigen Pausen bewegen"
+      ],
+      "deepDive": {
+        "badge": "Standfestigkeit bei Böen",
+        "title": "Warum der Wind an Gebäudeecken stärker wird",
+        "text": "Luft, die zwischen zwei hohen Gebäuden zusammengepresst wird, beschleunigt an den Ecken schlagartig. Gebeugte Knie und breiter Stand senken den Schwerpunkt und pressen beide Sohlen auf den Boden, während der Abstand zum Bordstein Sie vor dem Verkehr schützt.",
+        "fieldSpecs": [
+          {
+            "name": "Fußgänger in tiefer breiter Haltung mit Tasche über dem Kopf hinter dem Bordstein",
+            "categoryTag": "Tiefe Haltung",
+            "imageFileName": "id-typhoon-wind-tunnel-low-stance.jpg",
+            "traits": [
+              {
+                "label": "Windlücken",
+                "value": "Enge Gassen und Ecken zwischen Hochhäusern wegen extremer Böen meiden."
+              },
+              {
+                "label": "Haltung",
+                "value": "Beide Knie leicht beugen und Füße breiter als schulterbreit sicher aufsetzen."
+              },
+              {
+                "label": "Bordstein",
+                "value": "Hinter der erhöhten Gehwegkante fernab der nassen Fahrbahn bleiben."
+              }
+            ],
+            "fieldUse": "Verhindert Windstürze und seitliches Abdrängen auf die Fahrbahn"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-03-diagram.webp",
+      "diagramLegend": [
+        "Schritt 3 · Eck-Windkanal · Tiefe gebeugte Haltung · Gehwegkante",
+        "Enge Durchgänge und Ecken zwischen Hochhäusern mit starken Böen meiden",
+        "Knie beugen, Füße breit aufstellen und Kopf tief geduckt mit der Tasche schützen",
+        "Nicht auf die nasse Straße treten; hinter der Gehwegkante warten und beobachten",
+        "Bei starken Böen sofort stehen bleiben und erst in ruhigen Pausen kurz weitergehen."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "In einem fensterlosen Betongebäude bis zur Entwarnung warten",
+      "description": "1. Betreten Sie das nächste stabile Stahlbetongebäude und gehen Sie im Erdgeschoss in einen fensterlosen Innenflur oder Vorraum. Meiden Sie Zelte, Gewächshäuser, leichte Wartehäuschen und überflutungsgefährdete Keller.\n2. Winddruck oder aufgewirbelte Steine können Glastüren und Fenster zerbrechen – gehen Sie mindestens zwei Schritte (etwa 1,8 m) zurück an eine feste Innenwand. Für Fensterschutz zu Hause siehe [Fenstersplitter abwehren und Schutzzone bei Druckwellen sichern](/protocol-31).\n3. Schließen Sie die Außentür, stellen Sie den nassen Schirm beiseite, schreiben Sie der Familie kurz Ihren Standort und warten Sie bis zur offiziellen Entwarnung. Prüfen Sie beim Hinausgehen erneut Scherben und Kabel.",
+      "actionNote": "Eine kurze Windstille kann das Sturmauge oder nur eine Pause vor noch stärkeren Rückseitenböen sein. Bleiben Sie drinnen, bis offizielle Stellen die Warnung vollständig aufheben.",
+      "svgFileName": "pr56-step-04.svg",
+      "svgLabels": [
+        "Fester Schutzraum bis Entwarnung",
+        "1. Fensterlosen Betonflur nutzen",
+        "2. Zwei Schritte vom Glas weg",
+        "3. Tür schließen und abwarten",
+        "Zelte und nasse Keller meiden"
+      ],
+      "deepDive": {
+        "badge": "Warten im Innenraum",
+        "title": "Warum Sie auch bei kurzer Ruhe drinnen bleiben müssen",
+        "text": "Zieht ein Sturmzentrum vorbei, kann es kurz still werden, bevor der Wind aus der Gegenrichtung noch heftiger zurückkehrt. Zwei Schritte Abstand zu Glas in einem stabilen Erdgeschoss-Flur schützen vor späten Splittern und schnellen Kellereinflutungen.",
+        "fieldSpecs": [
+          {
+            "name": "Person sitzt ruhig an einer fensterlosen Betonwand weit weg von der Glastür",
+            "categoryTag": "Innenraumschutz",
+            "imageFileName": "id-typhoon-shelter-solid-building-wait.jpg",
+            "traits": [
+              {
+                "label": "Gebäude",
+                "value": "Stabiles Erdgeschoss aus Beton statt leichter Zelte oder Keller wählen."
+              },
+              {
+                "label": "Glasabstand",
+                "value": "Mindestens zwei Schritte Abstand zu Glastüren und großen Fenstern halten."
+              },
+              {
+                "label": "Entwarnung",
+                "value": "Tür schließen, Familie informieren und die offizielle Aufhebung abwarten."
+              }
+            ],
+            "fieldUse": "Schutz vor Rückseitenböen, Glasbruch und plötzlicher Kellerflut"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-04-diagram.webp",
+      "diagramLegend": [
+        "Schritt 4 · Beton-Innenraum · Glas-Sicherheitsabstand · Warten auf Entwarnung",
+        "In einen fensterlosen Betonflur im Erdgeschoss gehen; Zelte und Keller meiden",
+        "Mindestens zwei Schritte Abstand zu bruchgefährdeten Glastüren und Fenstern halten",
+        "Außentür schließen, nasse Sachen ablegen und die Familie ruhig informieren",
+        "Auch bei kurzer Windstille bis zur offiziellen Entwarnung im Gebäude bleiben."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Offenen Schirm tragen, unter Schildern oder Bäumen warten, Kabeln nähern oder Keller betreten",
+    "description": "Ein offener Schirm im Sturm nimmt die Sicht und drückt Sie auf die Fahrbahn. Unter Schildern oder Bäumen drohen direkte Treffer, und Pfützen neben abgerissenen Kabeln bergen tödliche Stromschlaggefahr. Auch Zelte, Gewächshäuser und schnell volllaufende Keller sind lebensgefährlich.",
+    "consequence": "Kopfverletzungen durch Schilder oder Glas, Verkehrsunfälle durch Böen, Stromschlag und Einschließung in überfluteten Kellern."
+  },
+  "faqs": [
+    {
+      "question": "Ist es sicher, kurz unter einem Markisendach oder einer Bushaltestelle zu warten?",
+      "causeDiagnostic": "Über Ladendächern hängen Schilder und Fenster, und Haltestellen bestehen oft aus dünnem Glas und leichten Rahmen, die im Sturm brechen oder wegfliegen.",
+      "resolution": "Vermeiden Sie selbst kurze Pausen unter Außendächern. Gehen Sie direkt in den fensterlosen Vorraum oder Flur des nächsten stabilen Betongebäudes."
+    },
+    {
+      "question": "Schützt eine tiefe U-Bahn-Ebene oder Tiefgarage nicht besser vor dem Wind?",
+      "causeDiagnostic": "Starke Stürme bringen oft heftigen Starkregen mit, der Treppen und Rampen in Minuten hinunterströmen und Untergeschosse fluten kann.",
+      "resolution": "Meiden Sie überflutungsgefährdete Untergeschosse. Wählen Sie bei Sturm und Starkregen besser einen fensterlosen Innenraum ab dem Erdgeschoss aus festem Beton."
+    },
+    {
+      "question": "Soll ich abgerissene Schilder oder Kabel auf dem Gehweg selbst wegräumen?",
+      "causeDiagnostic": "Scharfe Metallkanten schneiden tief, und liegende Stromleitungen können trotz ruhigem Anschein gefährliche Spannung führen.",
+      "resolution": "Berühren Sie Kabel oder Trümmer niemals mit Händen, Schirmen oder Stöcken. Halten Sie zehn Schritte Abstand, rufen Sie Notruf oder Stromversorger an und warnen Sie Passanten laut."
+    }
+  ],
+  "outcome": {
+    "title": "Vier Schritte gegen herabfallende Schilder und Glas bei Sturm",
+    "description": "Schirm schließen und Kopf mit einer Tasche schützen, Schilder, Bäume und Kabel weiträumig umgehen, bei Eckböen tief hinter dem Bordstein bleiben und in einem fensterlosen Betonraum auf die Entwarnung warten.",
+    "svgFileName": "pr56-outcome.svg",
+    "svgLabels": [
+      "Sturm-Schutz in vier Schritten",
+      "Schritt 1 · Kopfschutz",
+      "Schirm zu · Tasche hoch",
+      "Schritt 2 · Gefahren meiden",
+      "Schilder · Bäume · Kabel",
+      "Schritt 3 · Tiefe Haltung",
+      "Böen · hinter Bordstein",
+      "Schritt 4 · Innenraum",
+      "Fensterlos im Beton warten",
+      "Gefahren meiden und sicher warten"
+    ],
+    "imageFileName": "pr56-outcome-diagram.webp",
+    "diagramLegend": [
+      "Vier-Schritte-Übersicht zum Ausweichen bei Sturm und Trümmerfall",
+      "Schritt 1 · Schirm sofort schließen, Tasche über Kopf heben, Schuhe fest schnüren",
+      "Schritt 2 · Wackelnde Schilder, Bäume und Kabel-Pfützen weiträumig umgehen",
+      "Schritt 3 · Eckböen meiden, Knie beugen und hinter dem Bordstein bleiben",
+      "Schritt 4 · Fensterlosen Betonraum nutzen, Abstand zum Glas, Entwarnung abwarten",
+      "Kopfschutz, Umgehung, tiefe Haltung und fester Schutzraum verhindern Verletzungen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Wer im Sturm mit offenem Schirm unter Schildern wartet, riskiert schwere Verletzungen. Diese vier Schritte schützen draußen.",
+    "body": "Am sichersten bleiben Sie drinnen fernab von Fenstern. Wenn Sie draußen sind: Erstens den Schirm sofort zuklappen und den Kopf mit einer Tasche oder Jacke schützen. Zweitens mindestens zehn Schritte Abstand zu Schildern, Glas, Bäumen und Pfützen mit Kabeln halten. Drittens an Hochhausecken nicht auf die Straße springen, sondern hinter dem Bordstein in die Knie gehen und Windpausen abwarten. Viertens Zelte und Keller meiden und in einem fensterlosen Betongebäude im Erdgeschoss auf die Entwarnung warten."
+  },
+  "createdAt": "2026-12-23T12:15:00.000Z",
+  "updatedAt": "2026-12-23T12:15:00.000Z",
+  "contentHash": "aa371ca69a6d1790"
+}
