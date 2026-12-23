@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg56s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid56s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg56s3)"/>
+  <rect width="400" height="400" fill="url(#grid56s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9" font-weight="bold">빌딩 돌풍 회피 · 낮은 자세 이동</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 높은 건물 사이 돌풍 모퉁이 피하기</text>
+
+  <!-- Two tall buildings wind tunnel -->
+  <rect x="34" y="96" width="54" height="108" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="122" y="96" width="54" height="108" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 105 90 L 105 186 Q 105 212 138 214" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="6,3"/>
+
+  <!-- Low braced stance pedestrian -->
+  <rect x="192" y="176" width="44" height="22" rx="5" fill="#334155" stroke="#fde68a" stroke-width="1.8"/>
+  <circle cx="214" cy="212" r="11" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <path d="M 214 223 L 214 248 L 194 274 M 214 248 L 234 274" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Curb and roadway -->
+  <rect x="268" y="252" width="110" height="24" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="268" y1="252" x2="268" y2="278" stroke="#fde68a" stroke-width="3"/>
+  <rect x="296" y="220" width="66" height="30" rx="6" fill="#334155" stroke="#cbd5e1" stroke-width="1.8"/>
+  <circle cx="312" cy="250" r="6" fill="#0b0d10" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="348" cy="250" r="6" fill="#0b0d10" stroke="#94a3b8" stroke-width="2"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 돌풍 때는 무릎 굽히고 낮게 버티기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 차도로 뛰지 말고 인도 안쪽 대기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">바람이 잦아든 틈에 짧게 움직이세요</text>
+</svg>

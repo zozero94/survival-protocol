@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg56s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid56s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg56s1)"/>
+  <rect width="400" height="400" fill="url(#grid56s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9" font-weight="bold">우산 접기 · 머리 보호 · 단단한 신발</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 우산은 바로 접어 몸 옆에 두기</text>
+
+  <!-- Rain gusts -->
+  <line x1="60" y1="92" x2="108" y2="136" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="120" y1="88" x2="168" y2="132" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Person bracing with bag over head and folded umbrella -->
+  <rect x="150" y="128" width="52" height="28" rx="6" fill="#334155" stroke="#fde68a" stroke-width="2"/>
+  <circle cx="176" cy="176" r="16" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <path d="M 150 202 Q 176 194 202 202 L 210 256 L 142 256 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <!-- Folded umbrella -->
+  <rect x="128" y="196" width="10" height="72" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <path d="M 133 196 L 133 186" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Sturdy shoe zoom inset -->
+  <circle cx="298" cy="204" r="52" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+  <path d="M 268 214 L 278 192 L 304 196 L 324 212 L 324 224 L 268 224 Z" fill="#334155" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="266" y="222" width="60" height="8" rx="2" fill="#94a3b8"/>
+  <line x1="204" y1="256" x2="256" y2="232" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 가방·겉옷을 머리 위로 올려 가리기</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 밑창 단단한 운동화 끈 단단히 묶기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">시야를 가리는 우산은 접고 머리를 보호하세요</text>
+</svg>

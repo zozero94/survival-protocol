@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-56",
+  "category": "SHELTER",
+  "title": "Cómo evitar carteles y vidrios al huir del viento fuerte",
+  "iconFileName": "pr56-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Evasión de objetos que caen, letreros y cables caídos durante temporales y tifones urbanos",
+  "summary": "Cuando se emite una alerta por viento intenso o tifón, detener los traslados y permanecer en un edificio sólido lejos de las ventanas siempre es la opción más segura. Si salir resulta inevitable, ponte primero un casco protector, chaqueta cortavientos y zapatillas firmes de suela gruesa.\n\nSi una ráfaga repentina o restos volando te sorprenden en la calle, no corras sin control y sigue cuatro pasos claros: cierra el paraguas y protege la cabeza con tu mochila, rodea ampliamente carteles, vidrios, árboles y cables caídos, agáchate con postura firme lejos de la calzada ante rachas de esquina y refúgiate en un interior de hormigón sin ventanas hasta que levanten la alerta.",
+  "timeRequired": "Unos 5 a 15 minutos para salir de zonas peligrosas y llegar a un refugio interior sólido",
+  "successRate": "Requiere rodear fachadas y cables, agacharse durante rachas y esperar en un edificio firme sin ventanas",
+  "difficulty": "Apto para cualquiera",
+  "outputPerHour": "Reduce golpes por caída de objetos, caídas por viento y descargas eléctricas camino a un lugar seguro",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Mochila gruesa o chaqueta doblada",
+      "desc": "Amortigua y protege la cabeza y la nuca frente a pequeños fragmentos de vidrio o ramas rotas."
+    },
+    {
+      "id": "mat-02",
+      "name": "Zapatillas de suela gruesa y manga larga",
+      "desc": "Evita cortes en los pies por vidrios rotos y resbalones sobre la acera mojada; ata bien los cordones."
+    },
+    {
+      "id": "mat-03",
+      "name": "Paraguas cerrado y capucha ajustada",
+      "desc": "El viento fuerte voltea los paraguas, tapa la vista y te arrastra hacia los autos. Ciérralo de inmediato y usa la capucha."
+    },
+    {
+      "id": "mat-04",
+      "name": "Teléfono móvil para aviso breve",
+      "desc": "Al llegar a un edificio seguro, envía un mensaje corto a tu familia y revisa el fin oficial de la alerta."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Cierra el paraguas y cubre la cabeza con tu mochila",
+      "description": "1. Con viento intenso, un paraguas abierto se voltea, bloquea la vista y te jala hacia la calle. Ciérralo al instante junto a tu cuerpo o guárdalo, y ajusta bien la capucha.\n2. Levanta una mochila gruesa o tu abrigo doblado sobre la cabeza y la nuca sujetando las asas cortas a una altura cómoda para ver siempre hacia adelante.\n3. Comprueba que llevas zapatillas de suela gruesa bien atadas en lugar de sandalias o zapatos lisos para evitar cortes con vidrios y resbalones.",
+      "actionNote": "Sostener un paraguas abierto bajo rachas violentas funciona como una vela que dobla la muñeca y te empuja hacia los vehículos. Aunque te mojes, ciérralo primero y protege vista y cabeza.",
+      "svgFileName": "pr56-step-01.svg",
+      "svgLabels": [
+        "Cerrar paraguas y cubrir cabeza",
+        "1. Cierra el paraguas al costado",
+        "2. Cubre cabeza con mochila",
+        "3. Usa zapatillas bien atadas",
+        "Cierra el paraguas y protege cabeza"
+      ],
+      "deepDive": {
+        "badge": "Protección inicial",
+        "title": "Por qué cerrar el paraguas aumenta tu seguridad",
+        "text": "La tela del paraguas atrapa las ráfagas y empuja el cuerpo fuera de equilibrio; además sus varillas rotas pueden herir los ojos o la cara. Aunque llueva fuerte, prioriza la vista libre y la cobertura de la cabeza vigilando posibles vidrios en el suelo.",
+        "fieldSpecs": [
+          {
+            "name": "Peatón con paraguas cerrado al costado, una sola mochila sobre la cabeza y calzado firme",
+            "categoryTag": "Protección",
+            "imageFileName": "id-typhoon-drop-umbrella-protect-head.jpg",
+            "traits": [
+              {
+                "label": "Paraguas",
+                "value": "Ciérralo enseguida, sujétalo pegado al costado y ponte la capucha de la chaqueta."
+              },
+              {
+                "label": "Cabeza",
+                "value": "Sujeta una mochila gruesa con asas cortas sobre la cabeza y la nuca sin perder visión."
+              },
+              {
+                "label": "Calzado",
+                "value": "Asegura zapatillas de suela gruesa y cordones atados frente a vidrios y charcos."
+              }
+            ],
+            "fieldUse": "Primera reacción clave para mantener equilibrio, visión y cabeza protegida ante rachas"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-01-diagram.webp",
+      "diagramLegend": [
+        "Paso 1 · Paraguas cerrado · Mochila sobre la cabeza · Calzado firme",
+        "Cierra enseguida el paraguas, llévalo pegado al costado y usa la capucha",
+        "Levanta una sola mochila gruesa o abrigo corto sobre la cabeza y la nuca",
+        "Detalle: zapatillas de suela gruesa bien atadas frente a restos de vidrio húmedos",
+        "Prioriza ver con claridad y proteger la cabeza antes que evitar la lluvia."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Aléjate de carteles, vidrios, obras y árboles grandes",
+      "description": "1. Nunca camines bajo letreros salientes, ventanales grandes ni equipos exteriores de aire acondicionado. Observa brevemente si se sacuden o chirrían arriba y sepárate bien de la fachada.\n2. Rodea ampliamente vallas de obra, andamios inestables y árboles grandes cuyas ramas pueden partirse con el viento.\n3. Si ves un cable caído o un poste inclinado cerca de un charco, mantén al menos diez pasos (unos 9 m) de distancia siguiendo [Escapar de cables caídos en calles inundadas](/protocol-52).",
+      "actionNote": "Detenerte bajo toldos de tiendas, carteles o árboles para resguardarte de la lluvia te coloca justo en la zona donde caen chapas, vidrios y ramas rotas. Sigue avanzando por un trayecto despejado lejos de esas estructuras.",
+      "svgFileName": "pr56-step-02.svg",
+      "svgLabels": [
+        "Evitar carteles, árboles y cables",
+        "1. Evita carteles y vidrios arriba",
+        "2. Rodea obras y árboles grandes",
+        "3. Aléjate de cables en charcos",
+        "Vigila arriba y cables en el suelo"
+      ],
+      "deepDive": {
+        "badge": "Rodeo de peligros",
+        "title": "Por qué vigilar altura y suelo a la vez",
+        "text": "Las lesiones más graves en tormentas se producen por carteles o vidrios que caen desde arriba y por pisar charcos energizados cerca de cables caídos. Si escuchas crujidos metálicos o ramas partiéndose, amplía el desvío al instante y nunca te acerques a cables húmedos.",
+        "fieldSpecs": [
+          {
+            "name": "Peatón rodeando ampliamente carteles sueltos, árboles agitados y un cable caído en charco",
+            "categoryTag": "Desvío seguro",
+            "imageFileName": "id-typhoon-avoid-signs-glass-trees.jpg",
+            "traits": [
+              {
+                "label": "Fachadas",
+                "value": "Aléjate de muros con letreros salientes, ventanales y unidades exteriores."
+              },
+              {
+                "label": "Obras/Árboles",
+                "value": "Rodea ampliamente vallas de obra, lonas sueltas y árboles con ramas frágiles."
+              },
+              {
+                "label": "Cables",
+                "value": "Conserva diez pasos de distancia lejos de cables caídos y charcos junto a postes."
+              }
+            ],
+            "fieldUse": "Ruta segura que esquiva tanto objetos que caen como riesgo eléctrico en el agua"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-02-diagram.webp",
+      "diagramLegend": [
+        "Paso 2 · Cartel suelto · Obra y árbol · Cable caído en charco",
+        "Sepárate de la zona de caída bajo carteles vibrando, vidrios y aires exteriores",
+        "Rodea ampliamente paneles de obra inclinados y árboles cuyas ramas pueden quebrarse",
+        "Nunca te acerques a charcos con cables negros caídos ni postes inclinados",
+        "Escucha crujidos arriba y vigila el agua abajo mientras tomas un camino despejado."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Esquiva rachas de esquina y agáchate al avanzar",
+      "description": "1. Los pasillos estrechos y esquinas entre edificios altos concentran y aceleran el viento de golpe. No te detengas justo en la esquina y busca un costado más abierto hacia una entrada segura.\n2. Si una ráfaga te desestabiliza, detente, flexiona ligeramente las rodillas, separa los pies más que el ancho de hombros, baja el torso y cubre tu cabeza con la mochila hasta que afloje.\n3. No saltes hacia la calzada para esquivar cajas o restos volando. Bajo lluvia los autos frenan más lejos: espera detrás del bordillo y avanza solo en breves pausas.",
+      "actionNote": "Correr durante una ráfaga fuerte facilita resbalar sobre la acera húmeda o caer de lado hacia los vehículos. Cuando el rugido del viento suba, flexiona las rodillas y resiste firme hasta que baje.",
+      "svgFileName": "pr56-step-03.svg",
+      "svgLabels": [
+        "Esquivar rachas y bajar postura",
+        "1. Evita esquinas entre torres",
+        "2. Flexiona rodillas y aguanta bajo",
+        "3. Quédate atrás del bordillo",
+        "Avanza solo en pausas del viento"
+      ],
+      "deepDive": {
+        "badge": "Postura estable",
+        "title": "Por qué se acelera el viento en las esquinas",
+        "text": "Cuando el viento se encajona entre dos edificios altos, se comprime y sale mucho más rápido por las esquinas. Flexionar las rodillas y separar bien los pies baja tu centro de gravedad para apoyar toda la suela, mientras el bordillo te mantiene apartado del tráfico.",
+        "fieldSpecs": [
+          {
+            "name": "Peatón agachado con piernas separadas y mochila sobre la cabeza detrás del bordillo",
+            "categoryTag": "Postura baja",
+            "imageFileName": "id-typhoon-wind-tunnel-low-stance.jpg",
+            "traits": [
+              {
+                "label": "Esquinas",
+                "value": "Evita pasos estrechos y esquinas de edificios altos donde el viento se dispara."
+              },
+              {
+                "label": "Equilibrio",
+                "value": "Flexiona ambas rodillas y separa los pies más que tus hombros para afirmar el paso."
+              },
+              {
+                "label": "Bordillo",
+                "value": "Permanece detrás del bordillo elevado de la acera lejos de la calzada mojada."
+              }
+            ],
+            "fieldUse": "Evita caídas por rachas laterales y desplazamientos peligrosos hacia el tráfico"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-03-diagram.webp",
+      "diagramLegend": [
+        "Paso 3 · Racha de esquina · Postura baja firme · Detrás del bordillo",
+        "Evita corredores estrechos y esquinas entre edificios altos donde el viento acelera",
+        "Flexiona rodillas, separa bien los pies y cubre tu cabeza con la mochila",
+        "No bajes a la calzada mojada: quédate tras el bordillo vigilando entorno y arriba",
+        "Detente y aguanta bajo cuando ruja la racha; avanza solo en las breves pausas."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Refúgiate en un edificio sólido sin ventanas y espera",
+      "description": "1. Entra al edificio sólido de hormigón más cercano y dirígete a un pasillo o vestíbulo interior en planta baja sin ventanas. Evita carpas, invernaderos, paradas ligeras y sótanos propensos a inundación.\n2. La presión del viento o piedras lanzadas pueden romper puertas y ventanales: retrocede al menos dos pasos (unos 1,8 m) hacia una pared interior. Si necesitas reforzar cristales en casa, consulta [Proteger ventanas y crear zona segura ante ondas o sismos](/protocol-31).\n3. Cierra la puerta exterior, deja aparte el paraguas mojado, envía un aviso breve a tu familia y espera adentro hasta que las autoridades levanten la alerta. Al salir, vuelve a revisar vidrios y cables en el suelo.",
+      "actionNote": "Una calma repentina y cielo algo claro pueden indicar el ojo del tifón o una tregua breve antes de vientos opuestos más fuertes. Permanece bajo techo hasta el anuncio oficial de fin de alerta.",
+      "svgFileName": "pr56-step-04.svg",
+      "svgLabels": [
+        "Refugio sólido hasta la calma",
+        "1. Entra a pasillo de hormigón",
+        "2. Aléjate dos pasos del vidrio",
+        "3. Cierra puerta y espera aviso",
+        "Evita carpas y sótanos inundables"
+      ],
+      "deepDive": {
+        "badge": "Espera interior",
+        "title": "Por qué esperar aunque parezca haber calma",
+        "text": "Cuando pasa el centro de un temporal, el viento puede detenerse brevemente antes de regresar con más fuerza desde el lado contrario. Esperar dos pasos lejos del vidrio dentro de un pasillo firme sobre el nivel de la calle te protege frente a esquirlas e inundaciones.",
+        "fieldSpecs": [
+          {
+            "name": "Persona sentada con calma junto a una pared interior de hormigón lejos de puertas de vidrio",
+            "categoryTag": "Refugio interior",
+            "imageFileName": "id-typhoon-shelter-solid-building-wait.jpg",
+            "traits": [
+              {
+                "label": "Estructura",
+                "value": "Elige hormigón sólido en planta baja antes que carpas o sótanos con riesgo de agua."
+              },
+              {
+                "label": "Distancia",
+                "value": "Colócate al menos dos pasos lejos de puertas de vidrio y ventanales exteriores."
+              },
+              {
+                "label": "Confirmación",
+                "value": "Cierra la puerta, avisa a tu familia y espera el levantamiento oficial de la alerta."
+              }
+            ],
+            "fieldUse": "Protección frente a rachas de retorno, rotura de cristales y crecidas repentinas"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-04-diagram.webp",
+      "diagramLegend": [
+        "Paso 4 · Interior de hormigón · Distancia del vidrio · Espera oficial",
+        "Entra a un pasillo interior sólido en planta baja; evita carpas y sótanos",
+        "Aléjate al menos dos pasos de puertas y ventanales que podrían estallar",
+        "Cierra la puerta, guarda el equipo húmedo y avisa a tu familia mientras esperas",
+        "Aunque el viento ceda un instante, espera adentro hasta el aviso oficial de fin."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Mantener el paraguas abierto, esperar bajo carteles o árboles, acercarse a cables o bajar a sótanos",
+    "description": "Caminar con paraguas abierto bloquea la vista y te arrastra hacia los autos. Pararte bajo carteles o árboles grandes te expone a impactos directos, y acercarse a charcos con cables caídos conlleva riesgo mortal de electrocución. Refugiarse en carpas, invernaderos o sótanos inundables también resulta extremadamente peligroso.",
+    "consequence": "Lesiones en la cabeza por carteles o vidrio, accidentes viales por racha, electrocución y atrapamiento por inundación subterránea."
+  },
+  "faqs": [
+    {
+      "question": "¿Es seguro esperar bajo el toldo de una tienda o una parada de autobús?",
+      "causeDiagnostic": "Sobre los toldos hay carteles y ventanas, y las paradas usan vidrios finos y marcos ligeros que se rompen o vuelan fácilmente con rachas fuertes.",
+      "resolution": "Incluso para una pausa breve, evita toldos o paradas abiertas. Entra directamente al vestíbulo o pasillo interior sin ventanas del edificio de hormigón más cercano."
+    },
+    {
+      "question": "¿No protege mejor del viento bajar al metro profundo o a un garaje subterráneo?",
+      "causeDiagnostic": "Los tifones traen viento intenso y lluvia torrencial que pueden bajar muy rápido por escaleras y rampas inundando espacios bajo tierra.",
+      "resolution": "Evita sótanos y niveles inundables. Cuando se combinan viento fuerte y mucha lluvia, elige un espacio interior sin ventanas en planta baja o superior de hormigón sólido."
+    },
+    {
+      "question": "¿Debo apartar yo mismo restos de carteles o cables caídos en la acera?",
+      "causeDiagnostic": "Los bordes rotos de metal cortan con facilidad y un cable aparentemente inactivo puede seguir llevando voltaje peligroso.",
+      "resolution": "Nunca toques cables ni restos con las manos, paraguas o palos. Aléjate diez pasos, llama a emergencias o a la compañía eléctrica y advierte a viva voz a otros peatones."
+    }
+  ],
+  "outcome": {
+    "title": "Cuatro pasos para escapar de carteles y vidrios en temporales",
+    "description": "Cierra el paraguas y cubre la cabeza con tu mochila, rodea carteles, árboles y cables caídos, mantén postura baja tras el bordillo ante rachas y espera en un edificio sólido sin ventanas hasta el fin de la alerta.",
+    "svgFileName": "pr56-outcome.svg",
+    "svgLabels": [
+      "Resumen: fuga ante temporal",
+      "Paso 1 · Proteger cabeza",
+      "Paraguas cerrado · mochila",
+      "Paso 2 · Rodear peligros",
+      "Carteles · árboles · cables",
+      "Paso 3 · Postura baja",
+      "Evitar racha · tras bordillo",
+      "Paso 4 · Refugio interior",
+      "Hormigón sin ventanas",
+      "Esquiva peligros y espera adentro"
+    ],
+    "imageFileName": "pr56-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en cuatro pasos para evitar caída de carteles y vidrios",
+      "Paso 1 · Cierra el paraguas, levanta la mochila y asegura zapatillas firmes",
+      "Paso 2 · Rodea ampliamente carteles, árboles sacudidos y charcos con cables",
+      "Paso 3 · Evita rachas de esquina, flexiona rodillas y permanece tras el bordillo",
+      "Paso 4 · Entra a hormigón sin ventanas, lejos del vidrio, hasta fin de alerta",
+      "Proteger la cabeza, rodear peligros y esperar bajo techo firme evita lesiones graves."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Caminar con paraguas abierto y refugiarse bajo carteles durante un tifón provoca lesiones graves. Sigue estos cuatro pasos.",
+    "body": "Quedarte adentro lejos de las ventanas es lo más seguro. Si te sorprende afuera, primero cierra el paraguas y cubre tu cabeza con la mochila usando zapatillas firmes. Segundo, rodea al menos diez pasos los carteles de fachada, árboles grandes, vallas y charcos con cables caídos. Tercero, en esquinas con viento fuerte no bajes a la calzada: flexiona las rodillas detrás del bordillo y avanza en pausas. Cuarto, evita carpas y sótanos: entra a un edificio sólido de hormigón en planta baja, aléjate del vidrio y espera el fin oficial de la alerta."
+  },
+  "createdAt": "2026-12-23T12:15:00.000Z",
+  "updatedAt": "2026-12-23T12:15:00.000Z",
+  "contentHash": "aa371ca69a6d1790"
+}

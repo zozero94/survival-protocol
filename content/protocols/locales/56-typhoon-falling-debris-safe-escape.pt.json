@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-56",
+  "category": "SHELTER",
+  "title": "Como evitar placas e vidros ao fugir de vento forte",
+  "iconFileName": "pr56-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Como evitar queda de placas, vidros e fios caídos durante ventanias e tufões urbanos",
+  "summary": "Diante de alerta de vento forte ou tufão, parar os deslocamentos e ficar dentro de um prédio firme longe das janelas é sempre o mais seguro. Se precisar sair de qualquer jeito, use primeiro capacete, casaco corta-vento e tênis firme de sola grossa.\n\nSe rajadas súbitas e destroços surpreenderem você na rua, não corra sem rumo e siga quatro passos claros: feche o guarda-chuva e proteja a cabeça com a mochila, contorne bem placas, vitrines, árvores e fios caídos, mantenha postura baixa atrás do meio-fio em esquinas ventosas e abrigue-se em um interior de concreto sem janelas até o fim do alerta.",
+  "timeRequired": "Cerca de 5 a 15 minutos para sair da área de risco e alcançar um prédio seguro",
+  "successRate": "Exige contornar fachadas e fios, agachar nas rajadas e aguardar em interior de concreto sem janelas",
+  "difficulty": "Qualquer pessoa consegue",
+  "outputPerHour": "Reduz riscos de impacto na cabeça, queda pelo vento e choque elétrico até entrar em local seguro",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Mochila grossa ou casaco dobrado",
+      "desc": "Amortece e protege a cabeça e a nuca contra pequenos cacos de vidro e galhos quebrados."
+    },
+    {
+      "id": "mat-02",
+      "name": "Tênis de sola grossa e manga comprida",
+      "desc": "Protege pés e pele contra vidros quebrados e calçada escorregadia; amarre bem os cadarços."
+    },
+    {
+      "id": "mat-03",
+      "name": "Guarda-chuva fechado e capuz",
+      "desc": "Rajadas viram o guarda-chuva, tampam a visão e puxam você para a pista. Feche logo e use o capuz."
+    },
+    {
+      "id": "mat-04",
+      "name": "Celular para aviso rápido",
+      "desc": "Dentro do abrigo seguro, avise a família em mensagem curta e acompanhe o fim oficial do alerta."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Feche o guarda-chuva e proteja a cabeça com a mochila",
+      "description": "1. No vento forte, o guarda-chuva vira ao contrário, bloqueia a visão e arrasta você para a pista. Feche imediatamente junto ao corpo ou guarde e vista bem o capuz.\n2. Levante uma mochila grossa ou casaco dobrado sobre a cabeça e a nuca segurando as alças curtas para enxergar bem à frente.\n3. Confira se está usando tênis de sola grossa bem amarrado em vez de chinelos ou sapatos lisos para evitar cortes com vidro e escorregões.",
+      "actionNote": "Segurar o guarda-chuva aberto no vendaval funciona como uma vela que torce o pulso e empurra você para os carros. Mesmo que se molhe, feche logo e garanta visão e proteção da cabeça.",
+      "svgFileName": "pr56-step-01.svg",
+      "svgLabels": [
+        "Fechar guarda-chuva e proteger cabeça",
+        "1. Feche o guarda-chuva ao lado",
+        "2. Erga a mochila sobre a cabeça",
+        "3. Amarre bem tênis de sola grossa",
+        "Feche o guarda-chuva e proteja cabeça"
+      ],
+      "deepDive": {
+        "badge": "Proteção inicial",
+        "title": "Por que fechar o guarda-chuva aumenta a segurança",
+        "text": "O tecido aberto segura a rajada como uma vela e derruba o pedestre. Hastes quebradas ainda podem ferir olhos e rosto. Mesmo sob chuva forte, mantenha o guarda-chuva fechado, proteja a cabeça com a mochila e vigie cacos no chão.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestre segurando guarda-chuva fechado ao lado, uma mochila sobre a cabeça e tênis firme",
+            "categoryTag": "Proteção",
+            "imageFileName": "id-typhoon-drop-umbrella-protect-head.jpg",
+            "traits": [
+              {
+                "label": "Guarda-chuva",
+                "value": "Feche logo o que estiver virando, prenda junto ao corpo e use o capuz."
+              },
+              {
+                "label": "Cabeça",
+                "value": "Segure uma mochila grossa pelas alças curtas cobrindo cabeça e nuca."
+              },
+              {
+                "label": "Calçado",
+                "value": "Amarre firme tênis de sola grossa contra vidros úmidos e pisos lisos."
+              }
+            ],
+            "fieldUse": "Primeira reação para manter equilíbrio, visão limpa e cabeça protegida"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-01-diagram.webp",
+      "diagramLegend": [
+        "Passo 1 · Guarda-chuva fechado · Mochila na cabeça · Tênis firme",
+        "Feche imediatamente o guarda-chuva, leve rente ao corpo e use o capuz",
+        "Levante uma mochila grossa ou casaco curto sobre a cabeça e a nuca",
+        "Detalhe: tênis de sola grossa bem amarrado longe de cacos na calçada molhada",
+        "Priorize visão livre e proteção da cabeça antes de evitar a chuva."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Afaste-se de placas, vidros, obras e árvores grandes",
+      "description": "1. Nunca ande logo abaixo de letreiros salientes, janelões ou aparelhos externos de ar-condicionado. Observe rapidamente se tremem ou rangem em cima e aumente a distância da fachada.\n2. Contorne bem tapumes de obra, andaimes soltos e árvores grandes com galhos prontos a quebrar.\n3. Ao avistar fio caído ou poste inclinado perto de poça d'água, mantenha no mínimo dez passos (cerca de 9 m) de distância seguindo [Escapar de fios caídos em ruas alagadas](/protocol-52).",
+      "actionNote": "Parar embaixo de toldos, placas ou árvores para escapar da chuva coloca você exatamente onde caem chapas, vidros e galhos pesados. Siga por um trecho aberto sem riscos acima.",
+      "svgFileName": "pr56-step-02.svg",
+      "svgLabels": [
+        "Desviar de placas, árvores e fios",
+        "1. Evite placas e vidros acima",
+        "2. Contorne obras e árvores grandes",
+        "3. Afaste-se de fios em poças",
+        "Vigie o alto e fios no chão"
+      ],
+      "deepDive": {
+        "badge": "Desvio de riscos",
+        "title": "Por que olhar para cima e para o chão juntos",
+        "text": "Os ferimentos mais graves em vendavais ocorrem por placas ou vidros que despencam e por pisar perto de fios energizados em poças. Rangidos metálicos e estalos de madeira avisam que algo vai cair—afaste-se na hora e nunca chegue perto de água com fio caído.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestre contornando placas trêmulas, árvores e fio caído em poça de chuva",
+            "categoryTag": "Desvio seguro",
+            "imageFileName": "id-typhoon-avoid-signs-glass-trees.jpg",
+            "traits": [
+              {
+                "label": "Fachada",
+                "value": "Mantenha folga longe de paredes, letreiros pendentes e vitrines."
+              },
+              {
+                "label": "Obras/Árvores",
+                "value": "Dê volta ampla em tapumes instáveis e árvores com galhos pesados."
+              },
+              {
+                "label": "Fios",
+                "value": "Fique pelo menos dez passos longe de fios caídos e postes inclinados."
+              }
+            ],
+            "fieldUse": "Rota segura contra quedas do alto e risco elétrico em poças"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-02-diagram.webp",
+      "diagramLegend": [
+        "Passo 2 · Placa balançando · Obra e árvore · Fio na poça",
+        "Saia da faixa de queda abaixo de placas trêmulas, vidros e condensadoras",
+        "Contorne bem longe andaimes inclinados e árvores com galhos quebrando",
+        "Nunca se aproxime de poças com cabos pretos caídos ou postes tortos",
+        "Escute rangidos acima e observe poças abaixo enquanto segue área aberta."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Evite rajadas de esquina e agache para seguir com calma",
+      "description": "1. Passagens estreitas e esquinas entre prédios altos afunilam e disparam rajadas violentas. Não pare ali e procure uma entrada firme em trecho mais largo.\n2. Se uma rajada desequilibrar você, pare, flexione os joelhos, separe os pés além da largura dos ombros, baixe o tronco e cubra a cabeça com a mochila até o vento ceder.\n3. Não corra para a pista para fugir de caixas ou pedaços voando. Na chuva os carros demoram mais para frear: espere atrás do meio-fio e avance apenas nas pausas.",
+      "actionNote": "Correr no pico da rajada faz escorregar na calçada molhada ou cair direto na pista dos carros. Quando o vento rugir mais alto, flexione os joelhos e segure firme até enfraquecer.",
+      "svgFileName": "pr56-step-03.svg",
+      "svgLabels": [
+        "Evitar rajadas e baixar postura",
+        "1. Evite esquinas entre prédios",
+        "2. Dobre joelhos e firme os pés",
+        "3. Fique atrás do meio-fio",
+        "Avance só nas pausas do vento"
+      ],
+      "deepDive": {
+        "badge": "Estabilidade nas rajadas",
+        "title": "Por que o vento fica mais forte nas esquinas",
+        "text": "Quando o ar se aperta entre dois prédios altos, acelera bruscamente na saída da esquina. Dobrar os joelhos e abrir os pés baixa o centro de gravidade para apoiar toda a sola no chão, enquanto o meio-fio afasta você dos carros.",
+        "fieldSpecs": [
+          {
+            "name": "Pedestre agachado com pés afastados e mochila sobre a cabeça atrás do meio-fio",
+            "categoryTag": "Postura baixa",
+            "imageFileName": "id-typhoon-wind-tunnel-low-stance.jpg",
+            "traits": [
+              {
+                "label": "Esquinas",
+                "value": "Evite corredores estreitos e quinas de prédios onde o vento acelera."
+              },
+              {
+                "label": "Postura",
+                "value": "Flexione os joelhos e afaste os pés além dos ombros para travar o peso."
+              },
+              {
+                "label": "Meio-fio",
+                "value": "Fique seguro atrás da guia alta da calçada longe dos carros molhados."
+              }
+            ],
+            "fieldUse": "Evita quedas por vento lateral e avanços acidentais para a pista"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-03-diagram.webp",
+      "diagramLegend": [
+        "Passo 3 · Rajada de esquina · Postura baixa firme · Atrás do meio-fio",
+        "Evite passagens estreitas e esquinas entre prédios onde a rajada acelera",
+        "Flexione os joelhos, afaste bem os pés e proteja a cabeça com a mochila",
+        "Não pule para a pista molhada; aguarde atrás do meio-fio atento ao redor",
+        "Pare firme durante rajadas fortes e caminhe trechos curtos só nas pausas."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Abrigue-se em prédio firme sem janelas e espere",
+      "description": "1. Entre no prédio de concreto armado mais próximo e siga para um corredor interno ou saguão térreo sem janelas. Evite barracas, estufas, pontos leves de ônibus e subsolos sujeitos a alagamento.\n2. A pressão do vento ou pedras podem quebrar portas e vidraças: recue pelo menos dois passos (cerca de 1,8 m) para uma parede interna sólida. Se precisar reforçar janelas em casa, veja [Proteger janelas e montar zona segura contra ondas e tremores](/protocol-31).\n3. Feche a porta externa, separe o guarda-chuva molhado, envie mensagem curta à família e aguarde até o fim oficial do alerta. Ao sair, confira de novo cacos e fios no chão.",
+      "actionNote": "Céu momentaneamente calmo pode ser o olho do tufão ou breve pausa antes de ventos ainda mais fortes na direção oposta. Fique lá dentro até a confirmação oficial do fim do alerta.",
+      "svgFileName": "pr56-step-04.svg",
+      "svgLabels": [
+        "Abrigo firme até fim do alerta",
+        "1. Entre em corredor de concreto",
+        "2. Fique dois passos longe do vidro",
+        "3. Feche a porta e aguarde",
+        "Evite tendas e subsolos alagáveis"
+      ],
+      "deepDive": {
+        "badge": "Espera segura",
+        "title": "Por que esperar mesmo se o vento parecer calmo",
+        "text": "Quando o centro da tempestade cruza perto, a chuva pode diminuir por instantes e logo voltar com muito mais força pelo lado contrário. Esperar dois passos longe do vidro no térreo firme protege contra estilhaços e enxurradas em subsolos.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa sentada calma junto a parede interna de concreto longe das portas de vidro",
+            "categoryTag": "Abrigo interno",
+            "imageFileName": "id-typhoon-shelter-solid-building-wait.jpg",
+            "traits": [
+              {
+                "label": "Estrutura",
+                "value": "Prefira concreto sólido no térreo em vez de tendas ou subsolos baixos."
+              },
+              {
+                "label": "Distância",
+                "value": "Fique pelo menos dois passos longe de portas de vidro e janelões."
+              },
+              {
+                "label": "Liberação",
+                "value": "Feche a porta, avise a família e espere o cancelamento oficial do alerta."
+              }
+            ],
+            "fieldUse": "Proteção contra rajadas de retorno, estilhaços e alagamento súbito"
+          }
+        ]
+      },
+      "imageFileName": "pr56-step-04-diagram.webp",
+      "diagramLegend": [
+        "Passo 4 · Interior de concreto · Folga do vidro · Espera oficial",
+        "Entre em corredor interno térreo de concreto; evite tendas e subsolos",
+        "Mantenha dois passos de folga longe de portas de vidro e janelões",
+        "Feche a porta, apoie o item molhado e avise a família enquanto espera",
+        "Mesmo com calmaria breve, fique dentro até o fim oficial do alerta."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Andar de guarda-chuva aberto, ficar sob placas ou árvores, chegar perto de fios ou descer a subsolos",
+    "description": "Guarda-chuva aberto no vendaval tira a visão e arrasta para os carros. Esperar sob placas ou árvores traz impacto direto, e poças perto de fios caídos causam choque fatal. Tendas fracas, estufas e subsolos sujeitos a enxurrada também são extremamente perigosos.",
+    "consequence": "Traumas na cabeça por placas ou vidros, atropelamento por rajada, choque elétrico e aprisionamento em subsolo alagado."
+  },
+  "faqs": [
+    {
+      "question": "É seguro descansar embaixo do toldo de uma loja ou parada de ônibus?",
+      "causeDiagnostic": "Acima dos toldos ficam placas e janelas, e paradas têm vidro fino e armação leve que quebram ou voam fácil em rajadas fortes.",
+      "resolution": "Mesmo para uma pausa rápida, evite toldos e abrigos abertos. Entre logo no saguão ou corredor interno sem janelas do prédio de concreto mais próximo."
+    },
+    {
+      "question": "Descer para o metrô fundo ou garagem subterrânea não barra melhor o vento?",
+      "causeDiagnostic": "Tufões unem vento forte e chuva pesada que desce rápido por escadas e rampas, alagando áreas subterrâneas em minutos.",
+      "resolution": "Evite subsolos alagáveis. Com vento forte e chuva intensa juntos, prefira um espaço interno sem janelas no térreo ou acima em prédio de concreto."
+    },
+    {
+      "question": "Devo tirar por conta própria restos de placas ou fios caídos na calçada?",
+      "causeDiagnostic": "Bordas metálicas cortam fundo e fios caídos podem seguir com alta tensão mesmo parecendo desligados.",
+      "resolution": "Nunca toque fios ou destroços com mãos, guarda-chuva ou varas. Afaste-se dez passos, ligue para emergência ou energia e avise quem passar por perto."
+    }
+  ],
+  "outcome": {
+    "title": "Quatro passos para escapar de placas e vidros em vendavais",
+    "description": "Feche o guarda-chuva e cubra a cabeça com a mochila, contorne placas, árvores e fios caídos, fique baixo atrás do meio-fio durante rajadas e aguarde em prédio firme sem janelas até o fim do alerta.",
+    "svgFileName": "pr56-outcome.svg",
+    "svgLabels": [
+      "Fuga de vendaval em 4 passos",
+      "Passo 1 · Cabeça protegida",
+      "Guarda-chuva fechado · mochila",
+      "Passo 2 · Desviar riscos",
+      "Placas · árvores · fios",
+      "Passo 3 · Postura baixa",
+      "Rajada · atrás meio-fio",
+      "Passo 4 · Abrigo interno",
+      "Concreto sem janelas",
+      "Evite riscos e aguarde seguro"
+    ],
+    "imageFileName": "pr56-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em quatro passos contra queda de placas e vidros no vendaval",
+      "Passo 1 · Feche o guarda-chuva, erga a mochila e amarre bem o tênis firme",
+      "Passo 2 · Contorne placas trêmulas, árvores e poças com fios caídos",
+      "Passo 3 · Evite esquinas ventosas, dobre joelhos e fique atrás do meio-fio",
+      "Passo 4 · Entre em concreto sem janelas, longe do vidro, até fim do alerta",
+      "Proteger a cabeça, desviar riscos e aguardar dentro evita ferimentos graves."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Andar de guarda-chuva aberto e se esconder sob placas no tufão causa ferimentos graves. Siga estes quatro passos na rua.",
+    "body": "Ficar dentro longe de janelas é mais seguro. Se estiver na rua, primeiro feche o guarda-chuva e cubra a cabeça com a mochila usando tênis firme. Segundo, contorne por pelo menos dez passos placas, árvores grandes, obras e poças com fios caídos. Terceiro, nas esquinas não desça para a pista: dobre os joelhos atrás do meio-fio e avance nas pausas. Quarto, evite tendas e subsolos: entre em prédio firme de concreto no térreo, fique longe do vidro e aguarde o fim oficial do alerta."
+  },
+  "createdAt": "2026-12-23T12:15:00.000Z",
+  "updatedAt": "2026-12-23T12:15:00.000Z",
+  "contentHash": "aa371ca69a6d1790"
+}
