@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-55",
+  "category": "FOOD",
+  "title": "Como guardar e racionar água antes da falta d'água no apartamento",
+  "iconFileName": "pr55-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[FALTA D'ÁGUA URBANA · SEPARAÇÃO POTÁVEL E USO GERAL · VEDAÇÃO ESCURA · RACIONAMENTO E DESCARGA DE FERRUGEM]",
+  "summary": "Se você já mantém fardos de água mineral lacrados e galões alimentícios, beba primeiro a água lacrada girando pela validade — essa é sempre a opção mais segura. Quando um cano rompido, terremoto ou queda de energia parar as bombas e houver aviso de corte (ou queda de pressão), proteja a família em quatro passos: separe água potável da banheira de uso geral, vede e date em local fresco e escuro, pegue com concha limpa priorizando o consumo e descarte a água avermelhada antes de ferver quando voltar. Em casos combinados, consulte também [Manter a geladeira fria durante apagão](/protocol-44), [Conter vazamentos e alagamento de cano rompido](/protocol-41) e [Fazer um banheiro seco de emergência sem água](/protocol-25).",
+  "timeRequired": "Cerca de 10-15 min para encher e vedar (monitoramento contínuo durante o corte)",
+  "successRate": "95% (com separação correta, abrigo da luz, uso de concha limpa, descarte da ferrugem e fervura)",
+  "difficulty": "Fácil (usa apenas galões limpos, panelas com tampa, banheira e fita crepe)",
+  "outputPerHour": "Garante água potável por vários dias e reserva mínima de higiene em apenas 10 minutos antes do corte",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Galões alimentícios vedados e panelas grandes com tampa",
+      "desc": "Use somente recipientes limpos próprios para bebida ou panelas de inox. Jamais use frascos de detergente, xampu ou baldes enferrujados."
+    },
+    {
+      "id": "mat-02",
+      "name": "Banheira com tampão firme e bacias grandes",
+      "desc": "Reservadas apenas para água de uso geral (banho, limpeza e descarga do vaso), totalmente separadas da água de beber."
+    },
+    {
+      "id": "mat-03",
+      "name": "Fita crepe e caneta permanente para data e uso",
+      "desc": "Escreva a data e 'BEBER' em letras grandes para consumir sempre a água mais antiga primeiro."
+    },
+    {
+      "id": "mat-04",
+      "name": "Concha limpa, copos e balde exclusivo para o vaso",
+      "desc": "Servir com utensílios limpos impede que bactérias da boca estraguem a água em um dia, e o balde evita desperdício na descarga."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Passo 1: Separe água potável em galões limpos e uso geral na banheira",
+      "description": "1. **Encha primeiro galões alimentícios lavados e panelas com tampa até a boca**: Frascos de sabão ou água sanitária retêm químicos; **use apenas recipientes seguros para bebida** e feche bem.\n2. **Reserve a banheira e bacias só para limpeza e descarga**: Trave bem o tampão e **separe totalmente da água de beber**. Feche a porta do banheiro para evitar afogamentos de crianças ou animais.\n3. **Deixe a água fria correr um pouco antes de encher**: Comece a recolher quando sentir o jato **frio e transparente nas costas da mão**.",
+      "actionNote": "> Posso lavar um galão de amaciante ou beber água da banheira em emergência? Nunca. Frascos de limpeza guardam **resíduos químicos** mesmo após vários enxágues, e a banheira acumula restos de sabão. Se só houver água duvidosa, siga primeiro [Filtrar e desinfetar água contaminada sem rede](/protocol-23).",
+      "svgFileName": "pr55-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // POTÁVEL E USO SEPARADOS",
+        "1. Encha galões potáveis até o topo",
+        "2. Banheira só para uso geral",
+        "3. Deixe correr água fria antes",
+        "[CHAVE] Nunca misture usos da água"
+      ],
+      "deepDive": {
+        "badge": "DRINKING VS UTILITY SEPARATION",
+        "title": "Por que descartar o primeiro jato e separar recipientes protege a água",
+        "text": "Água parada nos canos perde cloro residual e solta pequenas partículas. Deixe correr **água fria até sentir frescor e transparência nas costas da mão**. Como a **banheira cheia traz sério risco de afogamento para crianças e pets**, deixe a porta fechada; se houver cano rompido, feche antes o registro conforme [Conter vazamentos e alagamento de cano rompido](/protocol-41).",
+        "fieldSpecs": [
+          {
+            "name": "Galões e panela tampada de água potável separados de uma banheira cheia",
+            "scientificName": "Clean Lidded Drinking Water Jugs And Stainless Pot On Kitchen Counter Separated From Filled White Bathtub",
+            "categoryTag": "Captação inicial / Separação",
+            "imageFileName": "id-water-storage-separate-drink-utility.jpg",
+            "hudCode": "FIG. FOOD-55A // MACRO OPTIC",
+            "hudStatus": "SEPARATE POTABLE & UTILITY WATER",
+            "traits": [
+              {
+                "label": "Potável",
+                "value": "Encha **galões alimentícios e panelas com tampa** até a boca e vede firme."
+              },
+              {
+                "label": "Uso geral",
+                "value": "Deixe a **banheira e bacias** só para limpeza e vaso com a porta fechada."
+              },
+              {
+                "label": "Purga fria",
+                "value": "Deixe correr até sentir **água fria e limpa nas costas da mão** antes de recolher."
+              }
+            ],
+            "fieldUse": "Garante em 10 minutos água limpa para beber e água doméstica antes do corte"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Galões potáveis · Banheira separada · Purga inicial fria",
+        "Encha até a boca galões alimentícios vedados e uma panela grande com tampa para água de beber",
+        "Feche o tampão da banheira para guardar água de limpeza e vaso separada (mantenha a porta fechada)",
+        "Zoom: abra a torneira fria antes para descartar a água morna parada até correr limpa e fria",
+        "[CHAVE] Jamais use recipientes químicos para beber; separe água potável e de uso geral desde o início"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Passo 2: Anote a data e guarde vedado em sombra fresca",
+      "description": "1. **Aperte bem as tampas e marque a data e 'BEBER' na fita crepe**: Use **letras grandes** para consumir primeiro o lote mais antigo.\n2. **Guarde longe do sol direto e do calor do fogão**: A luz acelera **algas e bactérias**; apoie sobre uma base baixa sob a pia ou em corredor sombreado.\n3. **Congele 2-3 garrafas vedadas se sobrar espaço no freezer**: Em caso de apagão junto, mantêm a geladeira fria e derretem como água gelada para beber.",
+      "actionNote": "> Não ajuda deixar os galões transparentes no sol da janela? Não. O sol multiplica **algas verdes e bactérias** e altera o cheiro bem rápido. Mantenha sempre na sombra e ferva água guardada há **3-4 dias ou mais**.",
+      "svgFileName": "pr55-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // VEDAÇÃO, SOMBRA E GELO",
+        "1. Trave tampas e anote a data",
+        "2. Sombra fresca longe do sol",
+        "3. Congele 2-3 garrafas reservas",
+        "[CHAVE] Bloquear luz reduz algas"
+      ],
+      "deepDive": {
+        "badge": "SEALED DARK STORAGE & COOLING BACKUP",
+        "title": "Por que bloquear luz e calor preserva o cloro protetor por mais tempo",
+        "text": "A água da rede carrega cloro residual contra micróbios, mas **tampas abertas, sol e calor** evaporam essa proteção rapidamente. A **data em fita crepe** e o apoio longe do chão em armário escuro reduzem poeira e calor. Garrafas congeladas apoiam também [Manter a geladeira fria durante apagão](/protocol-44).",
+        "fieldSpecs": [
+          {
+            "name": "Galões vedados com fita em suporte baixo dentro de armário escuro",
+            "scientificName": "Tightly Capped Clear Water Jugs With Blank Cream Tape Stored On Low Wooden Rack In Shaded Cabinet",
+            "categoryTag": "Armazenamento / Sombra e data",
+            "imageFileName": "id-water-storage-seal-label-cool-dark.jpg",
+            "hudCode": "FIG. FOOD-55B // MACRO OPTIC",
+            "hudStatus": "SEALED · SHADED · DATE MARKED",
+            "traits": [
+              {
+                "label": "Selo/Data",
+                "value": "Feche bem e escreva **data e 'BEBER'** na fita crepe em letras bem visíveis."
+              },
+              {
+                "label": "Sombra",
+                "value": "Deixe longe de **janelas e fogão**, apoiado em base baixa no escuro."
+              },
+              {
+                "label": "Freezer",
+                "value": "Congele **2-3 garrafas** para segurar o frio no apagão e beber ao descongelar."
+              }
+            ],
+            "fieldUse": "Prolonga a qualidade da água da rede evitando sol, calor e poeira"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Tampa vedada e fita · Armário sombreado · Garrafas no freezer",
+        "Zoom: rosqueie bem a tampa e aplique fita crepe marcando a data e uso potável",
+        "Guarde em pé sobre estrados baixos dentro de armário escuro longe de sol e calor",
+        "Congele 2-3 garrafas vedadas para reforçar o frio no apagão e virar reserva potável",
+        "[CHAVE] Cortar luz e calor segura o cloro residual e retarda algas e bactérias"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Passo 3: Pegue com copo limpo e racione priorizando água de beber",
+      "description": "1. **Não beba direto no galão; pegue com concha e copo limpos**: Bactérias da boca estragam o recipiente inteiro em **um único dia**.\n2. **Separe no mínimo 8 copos grandes (cerca de 2 litros) por pessoa ao dia**: Aumente no calor e reduza banhos e louça usando **lenços umedecidos**.\n3. **Evite descargas repetidas usando banheiro seco ou balde da banheira**: Acionar a descarga toda hora esgota a reserva antes da água voltar.",
+      "actionNote": "> Posso dar só um gole direto no galão? Não. Saliva e bactérias contaminam tudo e em **um dia dentro de casa a água fica viscosa e com mau cheiro**. Sirva sempre no copo. Se houver sinais de desidratação, siga [Preparar soro caseiro e solução salina](/protocol-24).",
+      "svgFileName": "pr55-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // CONCHA LIMPA E RACIONAMENTO",
+        "1. Sirva com concha e copo",
+        "2. 8 copos (2L) beber primeiro",
+        "3. Vaso só com balde doméstico",
+        "[CHAVE] Beber direto estraga rápido"
+      ],
+      "deepDive": {
+        "badge": "HYGIENIC DIPPING & WATER RATIONING",
+        "title": "Bloqueio de contaminação secundária e ordem de prioridade diária",
+        "text": "Nos cortes longos, a perda mais rápida vem de **contaminar a água com mãos ou boca**. Retire apenas a dose necessária com concha limpa e tampe na hora. Reserve **pelo menos 8 copos grandes (~2 L) por pessoa/dia** para beber e cozinhar, combinando a descarga econômica com [Fazer um banheiro seco de emergência sem água](/protocol-25).",
+        "fieldSpecs": [
+          {
+            "name": "Mãos servindo água potável com concha limpa em copos alinhados",
+            "scientificName": "Hands Using Clean Stainless Ladle To Scoop Drinking Water From Lidded Pot Into Clear Glass Cups",
+            "categoryTag": "Racionamento / Concha limpa",
+            "imageFileName": "id-water-storage-ration-clean-dip.jpg",
+            "hudCode": "FIG. FOOD-55C // MACRO OPTIC",
+            "hudStatus": "CLEAN LADLE · DRINKING FIRST",
+            "traits": [
+              {
+                "label": "Higiene",
+                "value": "Evite encostar a boca; use **concha e copo limpos** e feche logo depois."
+              },
+              {
+                "label": "Cota diária",
+                "value": "Reserve **8 copos grandes (~2 L) por pessoa** ao dia para beber e cozinhar."
+              },
+              {
+                "label": "Economia",
+                "value": "Use lenços para higiene e **banheiro seco ou um balde** no vaso."
+              }
+            ],
+            "fieldUse": "Evita contaminação cruzada e protege a hidratação diária da família"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Concha limpa · Prioridade de 8 copos · Balde para o vaso",
+        "Não beba direto no recipiente; sirva com concha limpa no copo apoiado e tampe a panela",
+        "Reserve ao menos 8 copos grandes (cerca de 2 litros) por pessoa ao dia para beber e cozinhar",
+        "Zoom: deixe a tampa do vaso fechada e controle a descarga usando um balde com água da banheira",
+        "[CHAVE] Bactérias bucais estragam a água em um dia; sirva sempre limpo e proteja a reserva potável"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Passo 4: Quando a água voltar, descarte a ferrugem e ferva antes de usar",
+      "description": "1. **Não beba o primeiro jato no retorno; deixe sair ferrugem e bolhas**: A pressão solta crostas dos canos; espere ficar **totalmente transparente e sem cheiro**.\n2. **Ferva bem a água armazenada há dias antes de beber**: Deixe formar **bolhas grandes**, espere esfriar e só então beba ou escove os dentes.\n3. **Desrosqueie e lave a telinha da torneira e confira filtros do purificador**: Tirar areia e ferrugem evita pressão baixa e entupimentos.",
+      "actionNote": "> Voltou a água — já dá para beber direto? Jamais. Os canos vazios soltam **água avermelhada e bolhas turvas**. Observe em um copo transparente até sair **limpa e sem cheiro metálico** e ferva reservas antigas.",
+      "svgFileName": "pr55-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // PURGA, FERVURA E TELINHA",
+        "1. Descarte água avermelhada",
+        "2. Ferva bem reservas antigas",
+        "3. Lave a telinha da torneira",
+        "[CHAVE] Confira clareza antes de beber"
+      ],
+      "deepDive": {
+        "badge": "POST-OUTAGE FLUSH & BOILING CHECK",
+        "title": "Por que sai água com ferrugem no retorno e como limpar a telinha",
+        "text": "Quando canos secos enchem de repente, o fluxo arranca ferrugem e areia fina das paredes internas. Água guardada por **mais de 3-4 dias** deve ser **fervida fortemente e resfriada**. Lavar o arejador metálico da torneira devolve a pressão; se a rede seguir turva, filtre antes conforme [Fazer filtro natural para água barrenta](/protocol-01).",
+        "fieldSpecs": [
+          {
+            "name": "Lavagem da telinha metálica da torneira ao lado de copo com água enferrujada",
+            "scientificName": "Hands Rinsing Metal Faucet Aerator Mesh Screen Under Clear Water Beside Glass Of Rusty First-Flush Water",
+            "categoryTag": "Retorno / Descarga e telinha",
+            "imageFileName": "id-water-storage-flush-rust-boil-check.jpg",
+            "hudCode": "FIG. FOOD-55D // MACRO OPTIC",
+            "hudStatus": "FLUSH CLEAR · BOIL · CLEAN MESH",
+            "traits": [
+              {
+                "label": "Descarga",
+                "value": "Solte **água avermelhada e bolhas** até correr transparente e sem cheiro."
+              },
+              {
+                "label": "Fervura",
+                "value": "Ferva a **bolhas grandes** reservas antigas ou duvidosas e deixe esfriar."
+              },
+              {
+                "label": "Telinha",
+                "value": "Lave **areia e ferrugem do arejador da torneira** e cheque o purificador."
+              }
+            ],
+            "fieldUse": "Evita beber sedimentos de cano e impede entupimento de torneiras e filtros"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Descarte de ferrugem · Fervura forte · Limpeza da telinha",
+        "Quando voltar, deixe correr a água avermelhada e turva até ficar transparente e sem cheiro",
+        "Ferva vigorosamente a água guardada 3-4 dias ou suspeita e resfrie antes de beber",
+        "Zoom: desenrosque a telinha da torneira e enxágue ferrugem e areia sob água limpa",
+        "[CHAVE] Sempre confirme transparência e odor após o corte e limpe a telinha antes do uso normal"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Proibido usar frasco químico, deixar banheira aberta, beber direto ou tomar ferrugem",
+    "description": "Guardar água potável em embalagens de detergente, xampu ou água sanitária traz risco de irritação e intoxicação química. Deixar a porta aberta com a banheira cheia cria perigo grave de afogamento para crianças e pets. Beber direto no galão espalha bactérias que estragam o estoque em um dia. No retorno da rede, nunca tome o primeiro jato avermelhado nem água parada sem ferver. Se houver cano quebrado, feche antes seguindo [Conter vazamentos e alagamento de cano rompido](/protocol-41).",
+    "consequence": "Intoxicação química, diarreia aguda, acidente por afogamento na banheira, perda da reserva potável e danos em torneiras ou purificadores."
+  },
+  "faqs": [
+    {
+      "question": "Por quantos dias a água da torneira guardada continua segura?",
+      "causeDiagnostic": "O cloro residual diminui aos poucos com o tempo, luz, calor e abertura da tampa.",
+      "resolution": "Em **recipientes alimentícios bem vedados na sombra**, costuma durar **cerca de 3 dias**. Passando de **3-4 dias** ou se abrir muito, **ferva a bolhas grandes e esfrie** antes de beber. Com cheiro estranho ou aspecto viscoso, use só na limpeza."
+    },
+    {
+      "question": "Posso beber água guardada na banheira?",
+      "causeDiagnostic": "A banheira é aberta e recebe poeira, insetos e restos de sabão.",
+      "resolution": "Água da banheira é **apenas para uso geral e descarga**. Guarde água de beber em **galões ou panelas com tampa** e mantenha **a porta do banheiro fechada**."
+    },
+    {
+      "question": "Dá para usar água parada no purificador ou na máquina de lavar?",
+      "causeDiagnostic": "Sem luz ou pressão o purificador para, mas o tanque interno ainda pode ter água limpa.",
+      "resolution": "Use primeiro o **tanque interno do purificador e gelo do freezer**. Nunca beba água de mangueira de máquina de lavar ou aquecedor; destine **só para limpeza**. Para água externa duvidosa, siga [Filtrar e desinfetar água contaminada sem rede](/protocol-23)."
+    }
+  ],
+  "outcome": {
+    "title": "Separação · Sombra vedada · Ração limpa · Purga e fervura",
+    "badge": "TARGET OUTCOME // Sistema de 4 passos para reserva d'água em apartamentos",
+    "description": "Sistema prático em 4 etapas para falta d'água: priorize água mineral lacrada primeiro, depois separe galões potáveis da banheira, vede com data na sombra com garrafas congeladas, sirva com concha limpa (8 copos / ~2 L por pessoa ao dia) e no retorno descarte ferrugem, ferva reservas e limpe a telinha.",
+    "svgFileName": "pr55-outcome.svg",
+    "svgLabels": [
+      "PR-55 RESULTADO // Reserva de água em 4 fases",
+      "FASE 01: Separar",
+      "Galões potáveis e banheira",
+      "FASE 02: Vedar",
+      "Data, sombra e gelo",
+      "FASE 03: Racionar",
+      "Concha e 8 copos/dia",
+      "FASE 04: Purgar",
+      "Ferrugem fora, ferver e tela",
+      "[PRINCÍPIO] Separar, vedar e ferver protege"
+    ],
+    "imageFileName": "pr55-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-55 OUTCOME // Separação · Sombra vedada · Ração limpa · Purga e fervura",
+      "STAGE 01: Separar — encher galões potáveis e panelas com tampa, banheira separada (porta fechada), purga fria",
+      "STAGE 02: Vedar — tampa firme com data, base baixa na sombra, congelar 2-3 garrafas",
+      "STAGE 03: Racionar — concha e copo limpos, 8 copos (~2 L) por pessoa ao dia, descarga com balde",
+      "STAGE 04: Retorno — escoar ferrugem até clarear, ferver água antiga e lavar telinha da torneira",
+      "[PRINCÍPIO] Separar beber de limpar e barrar luz, boca e ferrugem preserva água segura por dias"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Encher só a banheira na falta d'água é um erro sério! Garanta água segura em 4 passos:",
+    "body": "Beba primeiro água mineral lacrada! Da torneira: 1) galões limpos e panelas tampadas para beber, banheira só para uso geral com porta fechada e purga fria. 2) Feche firme, date na sombra e congele 2-3 garrafas. 3) Pegue com concha limpa e priorize 8 copos (2 L) por pessoa/dia. 4) Ao voltar, solte a ferrugem até clarear, ferva a guardada e limpe a telinha da torneira!"
+  },
+  "createdAt": "2026-12-23T00:00:00.000Z",
+  "updatedAt": "2026-12-23T00:03:30.974Z",
+  "contentHash": "1e175f797752e5ff"
+}

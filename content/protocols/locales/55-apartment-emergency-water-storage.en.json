@@ -1,0 +1,301 @@
+{
+  "protocolId": "PR-55",
+  "category": "FOOD",
+  "title": "Store and Ration Apartment Tap Water Before a Water Outage",
+  "iconFileName": "pr55-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "[URBAN WATER OUTAGE · SEPARATE POTABLE & UTILITY WATER · SEALED STORAGE · DAILY RATIONING & POST-OUTAGE RUST FLUSH]",
+  "summary": "If you already keep factory-sealed bottled water cases and food-grade emergency water jugs (jerrycans), drink the sealed bottled water first and rotate stock by expiration date—that is always the safest baseline. When a pipe break, earthquake, or power outage stops building water pumps and an outage warning arrives (or pressure drops), preserve safe hydration across four steps: separate drinking water from bathtub utility water, seal and label containers in cool dark shade, scoop hygienically and ration drinking water first, then flush rusty first-draw water and boil stored reserves after service returns. If power loss or leaks occur simultaneously, also review [Keep Fridge Food Cold During a Power Outage](/protocol-44), [Stop Pipe Burst Leaks and Indoor Flooding](/protocol-41), and [Build an Emergency Dry Toilet During Water Outages](/protocol-25).",
+  "timeRequired": "About 10-15 min for initial filling and sealing (ongoing checks during outage)",
+  "successRate": "95% (when potable/utility separation, dark sealed storage, hygienic scooping, and post-outage flushing & boiling are followed)",
+  "difficulty": "Beginner (requires only clean home water jugs, lidded pots, a bathtub, and masking tape)",
+  "outputPerHour": "Secures multi-day drinking water plus essential washing and flushing reserves in about 10 minutes before shutoff",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Clean food-grade sealed water jugs and a large lidded pot",
+      "desc": "Use only food-safe beverage containers or stainless steel pots. Never store drinking water in shampoo, detergent, or rusty buckets that leave chemical residue."
+    },
+    {
+      "id": "mat-02",
+      "name": "Apartment bathtub with tight stopper and large wash basin",
+      "desc": "Dedicated strictly to household utility water for washing, cleaning, and toilet flushing, kept completely separate from drinking water."
+    },
+    {
+      "id": "mat-03",
+      "name": "Masking tape and permanent marker for date labeling",
+      "desc": "Write the fill date and 'DRINKING' in large thumb-joint-sized letters so older stored water is used first."
+    },
+    {
+      "id": "mat-04",
+      "name": "Clean ladle, drinking cups, and a separate utility bucket",
+      "desc": "Scooping with clean tools prevents spoiling an entire jug in a single day from mouth bacteria, while a bucket regulates utility flushing."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Step 1: Separate Clean Drinking Containers from Bathtub Utility Water",
+      "description": "1. **Fill rinsed food-grade sealed jugs and large lidded pots first for drinking**: Because detergent, bleach, or rusty containers carry lingering chemicals, **choose only food-safe potable vessels, fill them to the brim**, and lock the lids tight.\n2. **Fill the rinsed bathtub and wash basins strictly for utility and toilet flushing**: Plug the drain tightly and keep **utility water completely separated from drinking supplies**. Close the bathroom door and monitor water depth to prevent child or pet drowning hazards.\n3. **Run cold tap water briefly before filling to clear lukewarm standing water**: Wait until the stream feels **cool and crystal clear on the back of your hand** before filling potable jugs.",
+      "actionNote": "> Can I rinse out a laundry detergent jug or drink from the bathtub in an emergency? Never. Soap and bleach jugs retain **trace chemical residues** even after multiple rinses, and bathtubs easily carry cleaner residue and wash grime, making them **unsafe for drinking**. Store drinking water strictly in clean food-grade vessels. If you are ever forced to rely on questionable water, follow [Filter and Disinfect Contaminated Water During Outages](/protocol-23) first.",
+      "svgFileName": "pr55-step-01.svg",
+      "svgLabels": [
+        "FIG. 01 // SEPARATE DRINKING & UTILITY",
+        "1. Fill clean potable jugs to brim",
+        "2. Bathtub strictly for utility use",
+        "3. Flush cool clear water first",
+        "[KEY] Never mix potable & wash water"
+      ],
+      "deepDive": {
+        "badge": "DRINKING VS UTILITY SEPARATION",
+        "title": "Why Flushing Standing Water and Separating Vessels Protects Potable Quality",
+        "text": "Lukewarm water sitting inside apartment pipes loses residual disinfectant chlorine and may pick up tiny inner-wall particles. Run **cold tap water briefly until the back of your hand feels cool clarity** before filling drinking containers. Because an open filled **bathtub poses a serious drowning hazard for young children and pets**, always keep the bathroom door closed, and if a pipe leak triggers the outage, shut off the line first per [Stop Pipe Burst Leaks and Indoor Flooding](/protocol-41).",
+        "fieldSpecs": [
+          {
+            "name": "Clean kitchen potable water jugs and lidded pot separated from a filled bathroom tub",
+            "scientificName": "Clean Lidded Drinking Water Jugs And Stainless Pot On Kitchen Counter Separated From Filled White Bathtub",
+            "categoryTag": "Initial Fill / Potable vs Utility",
+            "imageFileName": "id-water-storage-separate-drink-utility.jpg",
+            "hudCode": "FIG. FOOD-55A // MACRO OPTIC",
+            "hudStatus": "SEPARATE POTABLE & UTILITY WATER",
+            "traits": [
+              {
+                "label": "Potable",
+                "value": "Fill **clean food-grade sealed jugs and lidded stainless pots** to the brim and close lids tightly."
+              },
+              {
+                "label": "Utility",
+                "value": "Reserve the **bathtub and wash basins** strictly for washing and flushing, with the bathroom door closed."
+              },
+              {
+                "label": "Pre-Flush",
+                "value": "Let cold tap water run until it feels **cool and clear on the back of your hand** before filling."
+              }
+            ],
+            "fieldUse": "Maximizes both safe drinking reserves and household utility water in 10 minutes before shutoff"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-01-diagram.webp",
+      "diagramLegend": [
+        "FIG. 01 // Potable Container Fill · Bathtub Utility Separation · Cold Pre-Flush",
+        "Fill rinsed food-grade sealed jugs and a large lidded stainless pot to the brim with drinking water and close tightly",
+        "Plug the bathtub drain tightly to store utility water for washing and flushing, strictly separated (keep bathroom door closed)",
+        "Zoom inset: run cold tap water briefly until it feels cool and clear on the back of your hand before filling containers",
+        "[KEY] Never use detergent or chemical containers for drinking water; separate potable and utility water from the very start"
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Step 2: Label the Date and Store Sealed Jugs in Cool Dark Shade",
+      "description": "1. **Tighten caps completely and mark the date and 'DRINKING' on masking tape**: Write in **thumb-joint-sized letters** so you always consume older water first without mix-ups.\n2. **Place containers in cool dark shade away from sunlight and stove heat**: Direct sun triggers fast **algae and bacterial growth**, so keep jugs raised slightly on a low rack inside a **shaded hallway alcove, under-sink cabinet, or shaded corner**.\n3. **Freeze 2-3 sealed water jugs in the freezer if space permits**: If power also fails, frozen jugs preserve cold temperatures inside the fridge and later melt into cool drinking water.",
+      "actionNote": "> Isn't it handy to leave clear jugs by a sunny window so the water stays warm? No. Direct sunlight speeds up **green algae and bacterial blooms** and spoils the taste quickly. Always store sealed containers in dark shade away from stoves, and boil water stored for **3-4 days or longer** before drinking.",
+      "svgFileName": "pr55-step-02.svg",
+      "svgLabels": [
+        "FIG. 02 // SEAL, SHADE & ICE BACKUP",
+        "1. Lock caps & mark fill date",
+        "2. Keep in cool dark shade",
+        "3. Freeze 2-3 jugs for cooling",
+        "[KEY] Block light to curb algae growth"
+      ],
+      "deepDive": {
+        "badge": "SEALED DARK STORAGE & COOLING BACKUP",
+        "title": "Blocking Light and Heat Preserves Residual Disinfectant Longer",
+        "text": "Municipal tap water carries mild residual chlorine that slows microbes, but **open lids, sunlight, and stove heat** drive it off rapidly and accelerate algae growth. Writing dates in **thumb-joint-sized letters** on masking tape and placing jugs on a raised slat board inside a dark cabinet cuts dust and temperature swings. Freezing 2-3 backup jugs doubles as thermal ballast during blackouts—pair with [Keep Fridge Food Cold During a Power Outage](/protocol-44).",
+        "fieldSpecs": [
+          {
+            "name": "Tightly capped water jugs with blank date tape resting on a low rack in a shaded cabinet",
+            "scientificName": "Tightly Capped Clear Water Jugs With Blank Cream Tape Stored On Low Wooden Rack In Shaded Cabinet",
+            "categoryTag": "Sealed Storage / Shade & Labeling",
+            "imageFileName": "id-water-storage-seal-label-cool-dark.jpg",
+            "hudCode": "FIG. FOOD-55B // MACRO OPTIC",
+            "hudStatus": "SEALED · SHADED · DATE MARKED",
+            "traits": [
+              {
+                "label": "Seal/Label",
+                "value": "Close caps tight and mark **fill date and 'DRINKING'** on masking tape in large legible letters."
+              },
+              {
+                "label": "Dark Spot",
+                "value": "Keep off bare floor in **cool shade away from windows and stove heat** to slow algae and bacteria."
+              },
+              {
+                "label": "Freezer",
+                "value": "Freeze **2-3 sealed jugs** to hold refrigerator cold during blackouts and melt as drinking water later."
+              }
+            ],
+            "fieldUse": "Extends freshness of stored municipal tap water by blocking light, heat, and airborne dust"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-02-diagram.webp",
+      "diagramLegend": [
+        "FIG. 02 // Tight Seal & Tape Label · Cool Shaded Cabinet · Freezer Ice Jugs",
+        "Zoom inset: screw the cap shut completely and apply masking tape marked with the date and drinking-water purpose",
+        "Store jugs upright on a raised wooden pallet pad inside a cool shaded cabinet away from direct sunlight and heat",
+        "Place 2-3 sealed water jugs in the freezer corner for dual blackout cooling and emergency drinking reserves",
+        "[KEY] Blocking light and heat preserves residual disinfectant and slows algae and bacterial growth inside stored jugs"
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Step 3: Scoop With Clean Cups and Ration Drinking Water First",
+      "description": "1. **Never drink straight from the jug—scoop with a clean ladle and cup**: Mouth bacteria can spoil an entire container in **a single day**, so wash hands first and dip only clean tools.\n2. **Prioritize at least 8 large cups (about 2 liters / half a gallon) per person daily**: Increase intake in hot weather, and cut bathing or dishwashing water using **wet wipes and dry wiping**.\n3. **Stop repeated toilet flushes and use an emergency toilet or one utility bucket**: Unnecessary tank flushing wastes scarce reserves before pressure returns.",
+      "actionNote": "> What if I am thirsty and take a quick sip straight from the storage jug? Bacteria from lips and saliva spread rapidly through the entire jug, making it **slimy and foul-smelling within 24 hours** indoors. Always pour or ladle into a clean cup. If heat or diarrhea causes dehydration signs, review [Make Emergency Oral Rehydration Solution and Saline](/protocol-24).",
+      "svgFileName": "pr55-step-03.svg",
+      "svgLabels": [
+        "FIG. 03 // CLEAN SCOOP & RATIONING",
+        "1. Dip with clean ladle & cup",
+        "2. 8 cups (2L) drinking priority",
+        "3. Flush toilets with utility water",
+        "[KEY] Direct sips spoil water fast"
+      ],
+      "deepDive": {
+        "badge": "HYGIENIC DIPPING & WATER RATIONING",
+        "title": "Preventing Secondary Contamination and Prioritizing Hydration",
+        "text": "The fastest way households fail during long outages is losing safe water to **hand- or mouth-contact contamination**. Always ladle needed amounts into a clean cup and re-seal right away. Assign **at least 8 large cups (~2 L / 0.5 gal) per person each day** strictly for drinking and cooking before allocating water to washing. To avoid burning drinking water on flushing, combine utility buckets with [Build an Emergency Dry Toilet During Water Outages](/protocol-25).",
+        "fieldSpecs": [
+          {
+            "name": "Hands ladling clean drinking water from a lidded pot beside lined-up glass cups",
+            "scientificName": "Hands Using Clean Stainless Ladle To Scoop Drinking Water From Lidded Pot Into Clear Glass Cups",
+            "categoryTag": "Hygienic Rationing / Clean Ladle",
+            "imageFileName": "id-water-storage-ration-clean-dip.jpg",
+            "hudCode": "FIG. FOOD-55C // MACRO OPTIC",
+            "hudStatus": "CLEAN LADLE · DRINKING FIRST",
+            "traits": [
+              {
+                "label": "Hygiene",
+                "value": "Avoid mouth contact; use a **clean ladle and cup** to take only what you need and immediately re-cap."
+              },
+              {
+                "label": "Daily Ration",
+                "value": "Reserve **at least 8 large cups (~2 L / 0.5 gal) per person** daily for drinking and cooking first."
+              },
+              {
+                "label": "Utility Cut",
+                "value": "Use wipes for washing and manage sanitation with a **dry toilet or one utility bucket** from the tub."
+              }
+            ],
+            "fieldUse": "Blocks cross-contamination of stored water and allocates remaining supply to keep the family hydrated"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-03-diagram.webp",
+      "diagramLegend": [
+        "FIG. 03 // Clean Ladle Scoop · 8-Cup Daily Priority · Utility Bucket Toilet Control",
+        "Never drink directly from storage; scoop needed amounts into a clean upright cup with a clean ladle and re-cover",
+        "Prioritize at least 8 large cups (about 2 liters / half a gallon) per person daily for drinking and cooking",
+        "Zoom inset: keep the toilet lid closed and regulate flushing using a separate utility bucket from bathtub reserves",
+        "[KEY] Mouth bacteria can spoil clean stored water in one day; always scoop cleanly and protect drinking rations first"
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Step 4: Flush Rusty First-Draw Water and Boil Before Normal Use",
+      "description": "1. **Do not drink the first stream after restoration—flush out reddish rust and air bubbles**: Pressure surges knock pipe rust loose, so let water run until it looks **completely clear and odor-free** in a glass or cupped hand.\n2. **Bring older or questionable stored water to a vigorous rolling boil**: Boil until **large bubbles surge across the surface**, then let it cool completely before drinking or brushing teeth.\n3. **Unscrew and rinse sand and rust specks from faucet aerator screens and purifier filters**: Cleaning the mesh screen once prevents low pressure and fixture clogs.",
+      "actionNote": "> Can we drink right away once water flows again? Never drink the first draw. Empty pipes refilling under pressure release **reddish rust sediment and milky air pockets**. Catch a sample in a clear glass and wait until it runs **totally clear with zero metallic smell**, and boil stored water older than a few days before drinking.",
+      "svgFileName": "pr55-step-04.svg",
+      "svgLabels": [
+        "FIG. 04 // RUST FLUSH, BOIL & MESH",
+        "1. Flush reddish first draw clear",
+        "2. Rolling boil for stored water",
+        "3. Rinse faucet aerator mesh",
+        "[KEY] Confirm clear water before drinking"
+      ],
+      "deepDive": {
+        "badge": "POST-OUTAGE FLUSH & BOILING CHECK",
+        "title": "Why Restored Pipes Produce Rusty Water and How to Clear Aerator Mesh",
+        "text": "When dry pipes refill suddenly, rushing water and trapped air dislodge rust scale and fine grit from inner pipe walls. Stored water older than **3-4 days** may also lose disinfectant protection, so **bringing it to a rolling boil and cooling** keeps drinking safe. Rinsing sand and rust grains from the unscrewed faucet aerator screen restores normal flow; if local source water remains muddy, filter first per [Build a Natural Gravity Filter for Muddy Water](/protocol-01) and then boil.",
+        "fieldSpecs": [
+          {
+            "name": "Rinsing a disassembled metal faucet aerator mesh beside a glass of rusty first-flush water",
+            "scientificName": "Hands Rinsing Metal Faucet Aerator Mesh Screen Under Clear Water Beside Glass Of Rusty First-Flush Water",
+            "categoryTag": "Restoration Check / Flush & Mesh",
+            "imageFileName": "id-water-storage-flush-rust-boil-check.jpg",
+            "hudCode": "FIG. FOOD-55D // MACRO OPTIC",
+            "hudStatus": "FLUSH CLEAR · BOIL · CLEAN MESH",
+            "traits": [
+              {
+                "label": "First Flush",
+                "value": "Run faucets to clear **reddish rust water and air bubbles** until completely transparent and odor-free."
+              },
+              {
+                "label": "Boil Check",
+                "value": "Bring **older or doubtful stored water to a rolling boil** and cool before drinking or rinsing teeth."
+              },
+              {
+                "label": "Mesh Clean",
+                "value": "Unscrew and rinse **sand and rust flakes from faucet aerators** and check purifier filters."
+              }
+            ],
+            "fieldUse": "Prevents ingesting post-outage pipe sediment and stops aerators or water purifiers from clogging"
+          }
+        ]
+      },
+      "imageFileName": "pr55-step-04-diagram.webp",
+      "diagramLegend": [
+        "FIG. 04 // Rusty First-Flush Drain · Rolling Boil Check · Aerator Mesh Rinse",
+        "After service returns, run faucets until reddish rusty water and cloudy air bubbles turn crystal clear and odor-free",
+        "Bring stored tap water older than 3-4 days or anything questionable to a vigorous rolling boil, then cool to drink",
+        "Zoom inset: unscrew the faucet aerator mesh screen and rinse away trapped brown rust flakes and fine sand under clear water",
+        "[KEY] Always verify clarity and odor after restoration and clean the faucet screen before resuming normal water use"
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "FATAL // Never Store Drinking Water in Chemical Jugs, Leave Bathtubs Unsecured, Sip Directly, or Drink First Rusty Water",
+    "description": "Filling rinsed shampoo, detergent, or bleach containers with drinking water risks lingering chemical irritation or poisoning. Leaving a bathroom door open with a filled bathtub creates a severe drowning hazard for young children and pets. Drinking straight from storage containers spreads mouth bacteria that spoil clean water within a day. Immediately after an outage ends, never swallow the first reddish rusty water or unboiled water left standing for days. If an indoor pipe or meter appears damaged, shut it down first using [Stop Pipe Burst Leaks and Indoor Flooding](/protocol-41).",
+    "consequence": "Chemical residue poisoning, acute stomach illness, bathtub drowning accidents, spoiled drinking water reserves, sediment ingestion, and clogged fixtures or purifiers."
+  },
+  "faqs": [
+    {
+      "question": "How many days is stored apartment tap water safe to drink?",
+      "causeDiagnostic": "Residual chlorine in municipal tap water slowly fades over time, especially when exposed to light, heat, or air.",
+      "resolution": "Kept inside **clean food-grade containers sealed tight in cool dark shade**, tap water generally remains reliable for **about 3 days**. After **3-4 days**—or if the lid was opened frequently—**bring it to a vigorous rolling boil and cool** before drinking. If it smells odd or feels slimy, divert it to cleaning or toilet flushing only."
+    },
+    {
+      "question": "Should I drink bathtub water if I run out of bottled water?",
+      "causeDiagnostic": "Open bathtubs easily collect airborne dust, insects, and soap or bathroom cleaner residues.",
+      "resolution": "Use bathtub water strictly as **utility water for washing, mopping, and toilet flushing**. Store drinking water separately in **lidded clean kitchen jugs and pots**, and always keep the **bathroom door firmly closed** to protect children and pets from drowning."
+    },
+    {
+      "question": "Can I use water left inside a home purifier or washing machine during a long outage?",
+      "causeDiagnostic": "When power or water pressure stops, purifier pumps halt, though clean water may remain in internal tanks and ice trays.",
+      "resolution": "Drink **internal purifier reservoir water and freezer ice first**. Never drink water drained from washing machine hoses, boilers, or standing pipe sumps—use those **strictly for cleaning or flushing** because rust and detergent residues may be present. For unsafe external water, follow [Filter and Disinfect Contaminated Water During Outages](/protocol-23)."
+    }
+  ],
+  "outcome": {
+    "title": "Separate Storage · Sealed Dark Shade · Clean Rationing · Post-Outage Flush & Boil",
+    "badge": "TARGET OUTCOME // 4-Stage Apartment Emergency Water Storage System",
+    "description": "A practical 4-stage emergency playbook for apartment water outages that starts with factory-sealed bottled water first, then secures safe tap reserves for days: separate clean drinking containers from bathtub utility water, seal and date jugs in cool dark shade with freezer backup bottles, ladle cleanly and ration 8 large cups (~2 L) per person daily, and flush rusty first-draw water, boil older reserves, and clean faucet mesh screens when service resumes.",
+    "svgFileName": "pr55-outcome.svg",
+    "svgLabels": [
+      "PR-55 OUTCOME // 4-Stage Water Storage",
+      "STAGE 01: Separate",
+      "Potable jugs & tub utility",
+      "STAGE 02: Seal & Shade",
+      "Date tape, shade & ice jugs",
+      "STAGE 03: Ration",
+      "Clean ladle & 8 cups daily",
+      "STAGE 04: Flush & Boil",
+      "Clear rust, boil & clean mesh",
+      "[PRINCIPLE] Separate, seal, and boil to safeguard family water"
+    ],
+    "imageFileName": "pr55-outcome-diagram.webp",
+    "diagramLegend": [
+      "PR-55 OUTCOME // Separate Storage · Sealed Shade · Clean Rationing · Flush & Boil",
+      "STAGE 01: Separate — fill clean drinking jugs and lidded pots, keep bathtub utility water separate (door closed), pre-flush cold",
+      "STAGE 02: Seal & Shade — lock caps with dated tape, store on a low rack in dark shade, freeze 2-3 jugs for blackout cooling",
+      "STAGE 03: Hygienic Ration — scoop with clean ladle and cups, prioritize 8 cups (~2 L) per person daily, flush via utility bucket",
+      "STAGE 04: Restore & Check — drain rusty first-draw water until clear, boil older water vigorously, rinse faucet aerator mesh",
+      "[PRINCIPLE] Separating drinking from utility water and blocking light, contact contamination, and rust keeps safe hydration intact for days"
+    ]
+  },
+  "shortsScript": {
+    "hook": "Only filling the bathtub during an apartment water outage is a huge mistake! Save safe drinking water in 4 steps!",
+    "body": "Always drink factory-sealed bottled water first! When filling tap water, step one: use clean food-grade jugs and lidded pots for drinking water, and keep the bathtub strictly for washing and flushing—run cold water clear first and close the bathroom door for kids and pets! Step two: lock lids tight, tape the date and 'DRINKING', store in cool dark shade, and freeze 2-3 backup jugs! Step three: never sip straight from the jug—scoop with a clean ladle and prioritize 8 large cups (2 liters) per person daily! Step four: when water comes back, flush reddish rust clear, boil older stored water, and rinse the faucet mesh screen!"
+  },
+  "createdAt": "2026-12-23T00:00:00.000Z",
+  "updatedAt": "2026-12-23T00:03:30.974Z",
+  "contentHash": "1e175f797752e5ff"
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg55s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid55s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg55s1)"/>
+  <rect width="400" height="400" fill="url(#grid55s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 01 // 식수·생활수 분리 저장</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 마실 물 전용 용기 가득 채우기</text>
+
+  <!-- Left: Clean drinking water jug and lidded pot -->
+  <rect x="52" y="138" width="54" height="92" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="68" y="124" width="22" height="14" rx="2" fill="#18181b" stroke="#e2e8f0" stroke-width="1.8"/>
+  <rect x="58" y="156" width="42" height="68" rx="2" fill="#38bdf8" fill-opacity="0.35"/>
+  <rect x="118" y="168" width="58" height="62" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="114" y="160" width="66" height="8" rx="2" fill="#94a3b8"/>
+  <rect x="138" y="152" width="18" height="8" rx="2" fill="#cbd5e1"/>
+
+  <!-- Divider -->
+  <line x1="196" y1="96" x2="196" y2="278" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,5"/>
+
+  <!-- Right: Bathtub filled with utility water -->
+  <rect x="216" y="176" width="136" height="54" rx="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="224" y="186" width="120" height="36" rx="4" fill="#0284c7" fill-opacity="0.45"/>
+  <circle cx="284" cy="222" r="5" fill="#fde68a" stroke="#0b0d10" stroke-width="1.5"/>
+  <!-- Faucet -->
+  <path d="M 332 176 L 332 142 Q 332 132 320 132 L 306 132" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <line x1="306" y1="136" x2="306" y2="182" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 욕조·대야는 생활용수로 분리 확보</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 찬물 첫 줄기 흘려보낸 뒤 받기</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 식수 통·욕조 생활수 엄격 분리</text>
+</svg>

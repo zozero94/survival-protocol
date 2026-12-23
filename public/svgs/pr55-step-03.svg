@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg55s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid55s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg55s3)"/>
+  <rect width="400" height="400" fill="url(#grid55s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">FIG. 03 // 위생 덜어 쓰기·순서 배분</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 깨끗한 국자·컵으로 덜어 쓰기</text>
+
+  <!-- Pot and ladle -->
+  <rect x="48" y="170" width="90" height="68" rx="5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.8"/>
+  <rect x="54" y="184" width="78" height="48" rx="2" fill="#38bdf8" fill-opacity="0.4"/>
+  <line x1="94" y1="194" x2="132" y2="128" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="198" r="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- 8 cup grid (4x2) -->
+  <rect x="182" y="128" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="214" y="128" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="246" y="128" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="278" y="128" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="182" y="174" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="214" y="174" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="246" y="174" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="278" y="174" width="24" height="34" rx="2" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Single utility bucket -->
+  <polygon points="322,196 364,196 356,244 330,244" fill="#334155" stroke="#fde68a" stroke-width="1.8"/>
+  <path d="M 326 196 Q 343 170 360 196" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+
+  <rect x="16" y="300" width="368" height="22" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="315" fill="#cbd5e1" font-family="monospace" font-size="8">2. 하루 큰 컵 8잔 이상 식수 우선</text>
+
+  <rect x="16" y="328" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="344" fill="#fed7aa" font-family="monospace" font-size="8">3. 변기·세정 물은 생활수로 절약</text>
+
+  <rect x="14" y="358" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="376" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">[핵심] 입 대고 마시면 하루 만에 변질</text>
+</svg>

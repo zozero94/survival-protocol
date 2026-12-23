@@ -236,6 +236,10 @@ describe('🔬 [Suite 10: 벡터 도면 검수 에이전트 & 무한루프 방�
       'pr54-step-02.svg',
       'pr54-step-03.svg',
       'pr54-step-04.svg',
+      'pr55-step-01.svg',
+      'pr55-step-02.svg',
+      'pr55-step-03.svg',
+      'pr55-step-04.svg',
       // 최종 완성 결과물 초고화질 벡터 도면 44종
       'pr01-outcome.svg',
       'pr02-outcome.svg',
@@ -286,6 +290,7 @@ describe('🔬 [Suite 10: 벡터 도면 검수 에이전트 & 무한루프 방�
       'pr52-outcome.svg',
       'pr53-outcome.svg',
       'pr54-outcome.svg',
+      'pr55-outcome.svg',
     ];
 
     for (const fileName of activeSvgs) {
@@ -506,6 +511,7 @@ describe('🔬 [Suite 10: 벡터 도면 검수 에이전트 & 무한루프 방�
       '52-downed-power-line-flood-escape',
       '53-blackout-phone-battery-preservation',
       '54-wild-bark-basket-weaving',
+      '55-apartment-emergency-water-storage',
     ];
     const protocolsDir = path.resolve(__dirname, '../content/protocols');
     const localesDir = path.resolve(__dirname, '../content/protocols/locales');
