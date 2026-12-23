@@ -13,8 +13,8 @@ description: 구현된 실제 코드베이스와 프로젝트 문서(PROJECT_SPE
 
 | 검증 분과 | 검사 대상 및 핵심 체크포인트 |
 |:---|:---|
-| **1. 기능 & 아키텍처 정합성** | • 신규 추가된 Services, Components, State, API 엔드포인트 누락 여부<br/>• 테스트 스위트 및 단위 테스트 수치 (예: `README.md` / `PROJECT_SPEC.md` 상의 `16개 스위트 / 203+ 테스트` vs 실제 `npm test` 수치)<br/>• 아키텍처 레이어 다이어그램(Mermaid) 및 디렉토리 트리의 최신 반영 상태 |
-| **2. 도면 디자인 & Option A+ 정합성** | • **Option A+ 넘버링 `.webp` 도면 전환율(`X/39`) 및 에셋 수** (`content/images/pr*-step-*-diagram.webp`, `pr*-outcome-diagram.webp`) 및 레거시 `content/svgs/*.svg` 총 개수 추적<br/>• **주제별 고유 카드 아이콘(`pr*-icon.webp`, 1:1 `256px` WebP) 및 Stitch 브랜드·카테고리 아이콘** 동기화<br/>• 다크 브루탈리즘 UI + **도면 하단 7개국어 원형 HTML 범례(`data-svg-legend-*`, `renderDiagramLegendHtml`)** 규격 일치성<br/>• 필수 실습 준비물 상단 16:9 결과물 프리뷰(`OutcomePreview`) 규격 명시 여부 |
+| **1. 기능 & 아키텍처 정합성** | • 신규 추가된 Services, Components, State, Worker 라우팅 누락 여부<br/>• 테스트 스위트 및 단위 테스트 수치 (예: `README.md` / `PROJECT_SPEC.md` 상의 `16개 스위트 / 285+ 테스트` vs 실제 `npm test` 수치)<br/>• 아키텍처 레이어 다이어그램(Mermaid) 및 디렉토리 트리의 최신 반영 상태 |
+| **2. 도면 디자인 & Option A+ 정합성** | • **Option A+ 넘버링 `.webp` 도면 전환율(`53/53+`, 100%) 및 에셋 수** (`content/images/pr*-step-*-diagram.webp`, `pr*-outcome-diagram.webp`) 및 레거시 `content/svgs/*.svg` 총 개수 추적<br/>• **주제별 고유 카드 아이콘(`pr*-icon.webp`, 1:1 `256px` WebP) 및 Stitch `"Korean Safety Editorial System"` (`assets/17016213740634252121`)** 동기화<br/>• **도면 하단 7개국어 원형 HTML 범례(`data-svg-legend-*`, `renderDiagramLegendHtml`)** 규격 일치성<br/>• 정적 `/category/*`, `/page/*`, `404.html`, 한국어 전용 `sitemap.xml` 및 비콘텐츠 페이지 `adsbygoogle.js` 0건 여부 |
 | **3. 브랜딩 & 명명 규칙 무결성** | • 폐기된 구 명칭(예: `ARCHIVE-0`)이 문서에 잔류하고 있는지 전수 검색<br/>• UI 버튼, 카드 타이틀의 넘버링 규칙(예: `PR-XX` 접두사 노출 금지 등) 준수 여부 |
 | **4. 다국어 & 지식 트리 일치성** | • 7대 지원 언어(`ko`, `en`, `ja`, `es`, `de`, `pt`, `zh-TW`) 표기 일치 여부<br/>• `content/knowledge-tree.json`에 등재된 프로토콜 목록 및 분과(Category/Branch) 동기화 |
 
@@ -34,7 +34,7 @@ flowchart TD
 ### 1단계: 코드베이스 실태 인벤토리 추출 (Reality Extraction)
 - **컴포넌트/서비스**: `src/services/`, `src/components/`, `src/state/`, `api/`의 실제 파일 목록 조사
 - **테스트 현황**: `npm test` 실행 결과(스위트 수, 테스트 통과 개수) 수치 집계
-- **콘텐츠 및 도면 현황**: `content/protocols/` 내 프로토콜 수, `content/images/pr*-diagram.webp` Option A+ 전환 현황(`X/39`), `content/images/pr*-icon.webp` 주제 아이콘 현황, `content/svgs/` 내 레거시 SVG 개수, `content/protocols/locales/` 다국어 파일 개수
+- **콘텐츠 및 도면 현황**: `content/protocols/` 내 프로토콜 수, `content/images/pr*-diagram.webp` Option A+ 전환 현황(100%), `content/images/pr*-icon.webp` 주제 아이콘 현황, `content/svgs/` 내 레거시 SVG 개수, `content/protocols/locales/` 다국어 파일 개수
 - **지식 트리**: `content/knowledge-tree.json` 최신 상태 파악
 
 ### 2단계: 대상 문서 스캔 (Documentation Scanning)
@@ -46,7 +46,7 @@ flowchart TD
 ### 3단계: 4대 정합성 매트릭스 진단 (Gap Analysis)
 - 실제 코드 수치 vs 문서 표기 수치 비교표 작성
 - 구 명칭 잔류 여부 탐색 (Grep)
-- 누락된 핵심 아키텍처 컴포넌트(Telegram Bot, WebhookContext AES-256, SvgAuditService, OutcomePreview 등) 목록 도출
+- 누락된 아키텍처 컴포넌트(GlobalNav, Static Category/Pagination, Custom 404, External Runtime Bundles, Cloudflare Worker 등) 목록 도출
 
 ### 4단계: 문서 자동 동기화 (Auto-Sync)
 - 식별된 모든 불일치 항목을 각 문서 파일에 정확하게 반영(Diff 수정)

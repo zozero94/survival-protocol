@@ -93,10 +93,10 @@ describe('📑 [Suite 5: 메인 인덱스 · 정적 페이지네이션 · 5대 �
     assert.equal(footerHtml.includes('/manifest.webmanifest'), false, '푸터에 /manifest.webmanifest 노출 금지');
   });
 
-  test('전 프로토콜(53/53) 주제 전용 WebP 아이콘 실존 및 경로 탐색 방어가 유지되어야 한다', () => {
+  test('전 프로토콜 주제 전용 WebP 아이콘 실존 및 경로 탐색 방어가 유지되어야 한다', () => {
     const protocolsDir = path.resolve(__dirname, '../content/protocols');
     const masterFiles = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).sort();
-    assert.equal(masterFiles.length, 53, '활성 마스터 프로토콜은 53편이어야 함');
+    assert.ok(masterFiles.length >= 53, `활성 마스터 프로토콜은 53편 이상이어야 함 (실제: ${masterFiles.length})`);
 
     for (const file of masterFiles) {
       const proto = JSON.parse(fs.readFileSync(path.join(protocolsDir, file), 'utf-8'));

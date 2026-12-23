@@ -484,36 +484,24 @@ describe('🔬 [Suite 10: 벡터 도면 검수 에이전트 & 무한루프 방�
 
   it('[7개국어 도면 핫스왑 & 정적 감사] 7개 지원 언어(ko, en, ja, es, de, pt, zh-TW) 전체에 대해 SVG <text> 라벨 개수 일치 및 경계/충돌 무결성을 100% 통과해야 한다', () => {
     const locales = ['en', 'ja', 'es', 'de', 'pt', 'zh-TW'];
-    const baseSlugs = [
+    const protocolsDir = path.resolve(__dirname, '../content/protocols');
+    const fixedSlugs = new Set([
       '01-water-purification',
       '02-friction-fire',
       '03-debris-hut-insulation-shelter',
       '27-emergency-whistle-heliograph',
-      '33-burn-bowl-stone-boiling',
-      '34-solar-water-bottle-light',
-      '35-flood-waterbag-drain-barrier',
-      '36-acorn-cold-leaching-starch-jelly',
-      '37-lever-box-cribbing-collapse-rescue',
-      '38-window-bubble-wrap-draft-insulation',
-      '39-heatstroke-evaporative-artery-cooling',
-      '40-improvised-jacket-pole-stretcher',
-      '41-burst-pipe-emergency-seal',
-      '42-elevated-wooden-survival-bed',
-      '43-indoor-fire-smoke-door-seal',
-      '44-blackout-fridge-cold-retention',
-      '45-wild-clay-pit-pottery',
-      '46-flooded-car-window-escape',
-      '47-post-earthquake-gas-fire-evacuation',
-      '48-compass-free-wilderness-navigation',
-      '49-elevator-power-outage-survival',
-      '50-building-fire-smoke-low-crawl-escape',
-      '51-river-stone-fish-weir-trap',
-      '52-downed-power-line-flood-escape',
-      '53-blackout-phone-battery-preservation',
-      '54-wild-bark-basket-weaving',
-      '55-apartment-emergency-water-storage',
-    ];
-    const protocolsDir = path.resolve(__dirname, '../content/protocols');
+    ]);
+    const baseSlugs = fs
+      .readdirSync(protocolsDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.replace(/\.json$/, ''))
+      .filter((slug) => {
+        if (fixedSlugs.has(slug)) return true;
+        const m = slug.match(/^(\d+)-/);
+        return m ? Number(m[1]) >= 33 : false;
+      })
+      .sort();
+    assert.ok(baseSlugs.length >= 27, `감사 대상 프로토콜은 27편 이상이어야 함 (실제: ${baseSlugs.length})`);
     const localesDir = path.resolve(__dirname, '../content/protocols/locales');
     const svgsDir = path.resolve(__dirname, '../content/svgs');
 

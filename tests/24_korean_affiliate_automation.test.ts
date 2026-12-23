@@ -48,8 +48,9 @@ describe('🛒 [Suite 24: 쿠팡 파트너스 비활성화(AdSense 심사 모드
 
   test('24-2: 빌드된 모든 한국어 및 6대 외국어 HTML에 쿠팡 제휴 고지 및 상품 카드가 0건이어야 한다', () => {
     const publicDir = path.resolve('public');
+    const masterCount = fs.readdirSync(path.resolve('content/protocols')).filter((f) => f.endsWith('.json')).length;
     const koFiles = fs.readdirSync(publicDir).filter((f) => /^protocol-\d+\.html$/.test(f));
-    assert.strictEqual(koFiles.length, 53);
+    assert.strictEqual(koFiles.length, masterCount);
     for (const file of koFiles) {
       const html = fs.readFileSync(path.join(publicDir, file), 'utf-8');
       assert.strictEqual(html.includes('ko-affiliate-disclosure'), false, `${file}: 제휴 고지 비노출 필수`);

@@ -34,7 +34,8 @@ description: 신규 생존 프로토콜 포스팅 완료 시 6대 글로벌 타�
   - **`title` 1줄 간결화 규칙**: 6개 언어 모두 한국어 원본의 `[문제/상황 ➔ 해결]` 뜻을 유지하되 **재료 나열(`with ~ and ~`)·괄호 부제(`(...)`, `（...）`) 없이 1줄로 짧고 직관적인 행동 중심 제목**으로 작성 (한글 잔존 0건)
   - **Option A+ 도면 및 원형 범례 1:1 인덱스 정합성 (`imageFileName` & `diagramLegend`)**:
     - `steps[].imageFileName` 및 `outcome.imageFileName`은 이미지 내부에 텍스트가 없는 단일 언어 중립 `.webp` 파일명을 **7개 언어 모두 동일하게 유지** (절대 파일명에 언어 코드 추가나 변경 금지).
-    - Option A+ 프로토콜은 각 `steps[].diagramLegend` 및 `outcome.diagramLegend`를 한국어 원본과 **배열 길이 및 인덱스 순서가 1:1로 완벽히 일치**하도록 현지화함: `[0]` 도면 헤더 타이틀, `[1..N-2]` 도면 위 청록 숫자 핀(`1`, `2`, `3` / Outcome `1~5`)에 정확히 매칭되는 설명 문구, `[N-1]` 하단 핵심 요약 바 (하단 HTML 범례 `diagramLegend || svgLabels` · `data-svg-legend-*` 실시간 핫스왑 호환; 기존 레거시 `svgLabels`가 있는 전환 대상 프로토콜은 SVG 폴백 및 `tests/10_svg_audit_loop.test.ts` 호환성을 위해 그대로 유지).
+    - Option A+ 프로토콜은 각 `steps[].diagramLegend` 및 `outcome.diagramLegend`를 한국어 원본과 **배열 길이 및 인덱스 순서가 1:1로 완벽히 일치**하도록 현지화함: `[0]` 도면 헤더 타이틀, `[1..N-2]` 도면 위 청록 숫자 핀(`1`, `2`, `3` / Outcome `1~5`)에 정확히 매칭되는 설명 문구, `[N-1]` 하단 요약 바. **단계 접두사는 반드시 해당 언어로 번역**(`en`: `Step 1 · `, `ja`: `手順1 · `, `es`: `Paso 1 · `, `de`: `Schritt 1 · `, `pt`: `Passo 1 · `, `zh-TW`: `步驟1 · `)하며 한국어(`1단계 · ` 등 `[가-힣]`) 잔존 0건을 보장함.
+    - **에디토리얼 정합성**: `fieldSpecs[].scientificName`은 실제 야생 동식물의 2단어 라틴 학명일 때만 유지하고 일반 사물·동작에는 생략함. `hudCode`, `hudStatus`, `recommendedGearIds`, `readyMadeKeywords` 필드는 기재 금지. 본문 내부 링크는 클린 URL(`/protocol-XX`, `.html` 금지)로 한국어 원본과 동일하게 편당 `0~2`개 이하만 유지함.
 - **유튜브 쇼츠 45초 대본**: `0~5초 후킹`, `체크리스트`, `3단계 지침`, `치명적 반전`, `아웃트로`의 네이티브 내레이션(TTS) 및 화면 자막 현지화
 
 ### 3단계: 단위 및 문화적 맥락 교차 검증 (Validation)
@@ -54,12 +55,12 @@ description: 신규 생존 프로토콜 포스팅 완료 시 6대 글로벌 타�
 
 **대상 프로토콜**: PR-01 야생 오염수 정화 및 식수화 지침
 
-| 언어 | 현지화 타이틀 | 핵심 3초 쇼츠 후킹 카피 | 검증 상태 |
+| 언어 | 현지화 타이틀 | 3초 쇼츠 후킹 카피 | 검증 상태 |
 |:---:|:---|:---|:---:|
-| **EN** | Protocol #01: Wild Contaminated Water Purification | "Drinking untreated wild water will kill you in 72 hours." | ✅ PASS |
-| **JA** | プロトコル #01: 野生汚染水の浄化および飲用水化マニュアル | "崩壊後、泥水をそのまま飲むと72時間以内に死亡します。" | ✅ PASS |
-| **ES** | Protocolo #01: Purificación de Agua Contaminada | "Beber agua silvestre sin tratar te matará en 72 horas." | ✅ PASS |
-| **DE** | Protokoll #01: Aufbereitung von verunreinigtem Wildwasser | "Ungefiltertes Wasser im Notfall zu trinken, ist innerhalb von 72 Stunden tödlich." | ✅ PASS |
-| **PT** | Protocolo #01: Purificação de Água Selvagem Contaminada | "Beber água contaminada na natureza vai te matar em 72 horas." | ✅ PASS |
-| **ZH** | 協議 #01: 野外受污染水源淨化與飲用水化指南 | "文明崩潰時，直接飲用野外泥水將在72小時內致命。" | ✅ PASS |
+| **EN** | How to Filter and Boil Muddy Water Safely | "Never drink clear-looking stream water without boiling it first." | ✅ PASS |
+| **JA** | 泥水をろ過して沸騰消毒する自然浄水器の作り方 | "透き通って見える沢の水でも、そのまま飲むと危険です。" | ✅ PASS |
+| **ES** | Cómo filtrar y hervir agua turbia en exteriores | "Aunque el agua se vea clara, beberla sin hervir puede enfermarte." | ✅ PASS |
+| **DE** | Trübes Wasser im Freien sicher filtern und abkochen | "Auch klares Bachwasser muss vor dem Trinken abgekocht werden." | ✅ PASS |
+| **PT** | Como filtrar e ferver água barrenta com segurança | "Mesmo que a água pareça limpa, ferva antes de beber." | ✅ PASS |
+| **ZH** | 野外過濾並煮沸混濁水源的安全做法 | "即使看起來清澈的溪水，未經煮沸直接飲用也很危險。" | ✅ PASS |
 ```

@@ -17,7 +17,7 @@ description: 신규 생존 프로토콜(포스팅) 발행 파이프라인(주제
 2. **매듭(Knot) 주제 영구 제외 및 5대 카테고리 규격 준수 (Knot Blacklist & 5-Core Categories)**
    - 정적 도면만으로 따라 하기 극히 어렵고 혼선을 초래하는 매듭법(보울라인, 말뚝매듭 등)은 전면 제외.
    - 구조물 제작, 수렵 함정, 식물 식별, 도구 가공, 폐자재 업사이클링, 보존식 등 시각화 가능한 물리 공학 주제만 선정.
-   - **카테고리는 반드시 UI 5대 메인 필터 탭인 `FOOD`([물·식량·보존]), `SHELTER`([불·거처·보온]), `TOOLS`([도구·의복·공작]), `MATERIALS`([소재·천연화학]), `MEDICINE`([의약·위생·방호]) 중 하나로만 지정** (물 관련 주제는 `FOOD`, 불 관련 주제는 `SHELTER`로 지정하여 메인 피드 필터 누락 원천 방지).
+   - **카테고리는 반드시 UI 5대 메인 분과인 `FOOD`(식수·식량), `SHELTER`(체온·은신), `TOOLS`(도구·탈출), `MATERIALS`(보수·물자), `MEDICINE`(응급·위생) 중 하나로만 지정** (물 관련 주제는 `FOOD`, 불 관련 주제는 `SHELTER`로 지정하여 메인 피드 필터 누락 원천 방지).
 3. **가변 3~6단계 구성 & 무도구 계량 (Adaptive Steps & Body Scales)**
    - 획일적 요약을 지양하고, 실제 작업 순서에 맞춰 **3단계에서 6단계(Step 01 ~ Step 06)**로 세분화.
    - 자·저울·타이머 없이 **손뼘, 손가락 굵기, 주먹 크기** 등 신체 척도와 **색깔, 소리, 촉감, 복사열** 등 오감 기반 성공 판정 기준 필수 포함.
@@ -26,7 +26,7 @@ description: 신규 생존 프로토콜(포스팅) 발행 파이프라인(주제
    - **주제별 고유 카드 아이콘(`iconFileName` · `pr{XX}-icon.webp`)**: 메인 피드 카드 앞에 카테고리 공용 도형을 재활용하지 않고, 매 발행마다 해당 주제만의 직관적인 1:1 다크 브루탈리즘 엠블럼 아이콘(`256×256` WebP, `#0b0d10` 배경 + `#f8fafc` 선화 + `#fde68a` 앰버 포인트, 이미지 내 문자 0자)을 생성해 `content/images/pr{XX}-icon.webp`로 저장하고 7개국어 JSON에 `iconFileName`을 동일하게 바인딩합니다.
    - **이미지 내 문자 0자 원칙 (Zero-Words Rule)**: 도면 픽셀 내부에는 어떤 단어·알파벳·한글·단위(`8cm`, `3min`, `100°C`)도 굽지 않고, 오직 **만국 공용 청록 이중 링 아라비아 숫자 배지(`1`, `2`, `3`...)와 직선 지시선**만 배치합니다.
    - **하단 HTML 원형 배지 범례 (`diagramLegend` · `data-svg-legend-*`)**: 숫자 배지에 1:1 대응하는 설명 문구는 **`diagramLegend` 전용 필드**(`[0]` 헤더, `[1..N-2]` 번호 `1..N` 핀 설명, `[N-1]` 앰버 핵심 요약)에 담아 `src/components/protocol/StepCard.ts` 및 `src/components/protocol/OutcomePreview.ts`의 `renderDiagramLegendHtml()`가 도면 하단에 렌더링(`diagramLegend || svgLabels` 폴백)하며, `src/state/locale.state.ts`가 7개국어로 즉시 핫스왑합니다. *(기존 레거시 `svgFileName` 및 `svgLabels`는 `tests/10_svg_audit_loop.test.ts`·SVG 폴백 하위 호환을 위해 손대지 않고 그대로 보존)*
-   - 필요 시 야전 식생/자재 식별 실사 카드(`FieldIdentificationSpec`, `MIL-SPEC-BIO-409`) 통합.
+   - 필요 시 현장 식생/자재 식별 실사 카드(`FieldIdentificationSpec`, `scientificName`은 야생 동식물 실제 라틴 학명만 허용) 통합.
 5. **5대 심층 포스팅 품질 리뷰 통과 (`PostingReviewService` & `posting-quality-auditor`)**
    - ① 🚨 야전 안전 & 오남용 방지 심사 (`Safety & Red-Team`): 독성 식생/유독 폐자재 경고, 파편/화상/감염 예방 수칙 완비.
    - ② 📏 야전 100% 무도구 계량 현실성 검증 (`Field Reproducibility`): 전자저울/온도계/타이머 배제 및 신체·오감 척도 병기.
@@ -141,7 +141,7 @@ flowchart TD
    ```bash
    npm test
    ```
-   - 전체 15개 스위트 / 222+ 테스트 **100% 통과(`0 fail`)**를 확인합니다.
+   - 전체 16개 스위트 / 285+ 테스트 **100% 통과(`0 fail`)**를 확인합니다 (`tests/04, 06, 09, 10, 19, 24`는 `content/protocols/*.json` 개수에 맞춰 자동 계산됨).
 
 ### Phase 6.5: [필수] 로컬 프리뷰 서버 구동 및 사용자 확인 (원격 Push 금지 원칙)
 1. 로컬 프리뷰 서버(`npm run serve`, 기본 포트 3000 또는 지정 포트)를 띄워 `http://localhost:3000/protocol-{num}` 링크를 보고합니다.
@@ -179,7 +179,7 @@ flowchart TD
 - EN, JA, ES, DE, PT, ZH-TW 전 언어 데이터셋 및 하단 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) 1:1 완비
 
 ## 3. 빌드 및 테스트 결과
-- `npm test`: 15개 스위트 / 222+개 단위 테스트 전수 통과 (0 fail)
+- `npm test`: 16개 스위트 / 285+개 단위 테스트 전수 통과 (0 fail)
 - `npm run build && npm run typecheck`: 정적 페이지, WebP 이미지 및 PWA 오프라인 캐시 컴파일 완료
 
 ## 4. [Sync 연계] 프로젝트 문서 동기화 결과

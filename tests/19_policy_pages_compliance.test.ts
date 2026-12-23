@@ -81,8 +81,9 @@ describe('📜 [Suite 19: 운영 안내 및 법적 규정 4대 페이지 전수 
       '72시간 이내',
       '편집부는',
     ];
+    const masterCount = fs.readdirSync(path.resolve(__dirname, '../content/protocols')).filter((f) => f.endsWith('.json')).length;
     const allHtmlFiles = fs.readdirSync(publicDir).filter((f) => f.endsWith('.html'));
-    assert.equal(allHtmlFiles.length, 59, '전체 루트 HTML 59개 대상 전수 감사');
+    assert.equal(allHtmlFiles.length, masterCount + 6, `전체 루트 HTML ${masterCount + 6}개 대상 전수 감사`);
     for (const fileName of allHtmlFiles) {
       const content = fs.readFileSync(path.join(publicDir, fileName), 'utf-8');
       for (const pat of bannedPatterns) {

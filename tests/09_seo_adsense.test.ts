@@ -721,10 +721,12 @@ describe('🌐 [Suite 9: SEO & AdSense] 검색엔진 최적화 및 구글 애드
     assert.strictEqual(fs.readFileSync(keyTxtPath, 'utf-8').trim(), SEO_CONFIG.indexNowKey);
 
     const parsedUrls = parseSitemapUrls(fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf-8'));
-    assert.ok(parsedUrls.length === 63 && parsedUrls.includes('https://survival-protocol.com/protocol-47'));
+    assert.ok(parsedUrls.length === 1 + 5 + protocols.length + 4 && parsedUrls.includes('https://survival-protocol.com/protocol-47'));
 
     const latest1 = selectLatestProtocolUrls(parsedUrls, 'https://survival-protocol.com', 1);
-    assert.ok(latest1.includes('https://survival-protocol.com/protocol-55'), '--latest 1에 한국어 최신 프로토콜 포함 필수');
+    const maxNum = Math.max(...protocols.map((p) => Number(p.protocolId.replace(/\D/g, ''))));
+    const latestSlug = String(maxNum).padStart(2, '0');
+    assert.ok(latest1.includes(`https://survival-protocol.com/protocol-${latestSlug}`), '--latest 1에 한국어 최신 프로토콜 포함 필수');
 
     assert.strictEqual(validateIndexNowEndpoint('https://api.indexnow.org/indexnow'), 'https://api.indexnow.org/indexnow');
     assert.throws(() => validateIndexNowEndpoint('http://api.indexnow.org/indexnow'));
