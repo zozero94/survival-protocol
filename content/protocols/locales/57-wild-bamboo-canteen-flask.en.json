@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-57",
+  "category": "MATERIALS",
+  "title": "Make a Lidded Water Canteen from Wild Bamboo",
+  "iconFileName": "pr57-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Crafting a portable bamboo drinking flask from a natural culm segment when stranded without a bottle",
+  "summary": "Whenever a clean store-bought bottle or stainless-steel canteen is available, using a finished container is always safer and more hygienic. When drinking water is scarce, protecting and reusing any intact container comes first.\n\nIf you lose or break your bottle outdoors, you can make a sturdy drinking flask using only a mature bamboo segment, fine river sand, clear water, and a soft wooden peg. Select an uncracked culm, cut below a solid bottom node, scrub out the inner membrane with sand and water, and seal the smoothed mouth with a leaf-wrapped wood plug after checking for leaks.",
+  "timeRequired": "About 40-60 minutes (including sand scrubbing and leak test)",
+  "successRate": "Requires a crack-free mature node, thorough sand rinse, and leak check with a snug wood plug",
+  "difficulty": "Beginner (needs only a sharp stone flake, flat river stone, and fine river sand)",
+  "outputPerHour": "One two-handspan (~14 in / 35 cm) portable natural bamboo water canteen",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Mature bamboo culm slightly thinner than a wrist",
+      "desc": "Choose a healthy straight stalk with an internode about two handspans (14 in / 35 cm) long and no vertical cracks or insect holes."
+    },
+    {
+      "id": "mat-02",
+      "name": "Sharp stone flake and flat smooth river stone",
+      "desc": "Score a clean ring below the bottom node with the flake, then grind the sharp top mouth smooth and rounded with the flat stone."
+    },
+    {
+      "id": "mat-03",
+      "name": "One handful of fine river sand and clear water",
+      "desc": "Swirl inside to scrape off the flaky white inner membrane and bitter residue clinging to the bamboo wall."
+    },
+    {
+      "id": "mat-04",
+      "name": "Soft dry wood branch and clean broad non-toxic leaf",
+      "desc": "Shape a gently tapered peg for the mouth and wrap one clean unscented leaf around it to seal small gaps."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Select a Solid Crack-Free Mature Bamboo Segment",
+      "description": "1. Pick a mature bamboo stalk slightly thinner than your wrist with smooth outer skin. Avoid vertical hairline splits, insect holes, or dark rot spots—press with a fingernail to verify firmness and knock gently with your knuckles to hear a crisp hollow ring.\n2. Find a straight span between two nodes roughly two handspans (about 14 in / 35 cm) long. The lower solid node forms the natural bottom of the flask, so make sure that node ring is thick and intact.\n3. Skip overly soft young shoots that shrink and split as they dry. Prioritize fallen or downed mature green-to-tan culms with dense fibers.",
+      "actionNote": "Under normal conditions, never cut living bamboo in parks or protected forests. Even in an emergency, hairline vertical splits or worm holes will burst open once filled and carried, so start only with sound mature stock.",
+      "svgFileName": "pr57-step-01.svg",
+      "svgLabels": [
+        "PR-57 STEP 01 // Select Culm",
+        "1. Firm wrist-thin mature stalk",
+        "2. 2-handspan hollow sound",
+        "3. Solid crack-free node base",
+        "Key: Young shoots split dry"
+      ],
+      "deepDive": {
+        "badge": "Material Selection",
+        "title": "Why Mature Bamboo Nodes Hold Water",
+        "text": "Although bamboo stems are hollow, every node grows a thick horizontal internal septum wall that acts as a built-in base. Very young shoots hold excess moisture and split lengthwise as they cure, whereas mature stalks have dense tightly packed fibers that ring cleanly when tapped and resist cracking.",
+        "fieldSpecs": [
+          {
+            "name": "Hand knocking a mature olive-green bamboo culm to check node integrity",
+            "categoryTag": "Culm Selection",
+            "imageFileName": "id-bamboo-canteen-select-seasoned-culm.jpg",
+            "traits": [
+              {
+                "label": "Size & Length",
+                "value": "Slightly thinner than a wrist with about two handspans (14 in / 35 cm) between intact nodes."
+              },
+              {
+                "label": "Sound & Skin",
+                "value": "Resists fingernail dents and gives a crisp hollow knock when tapped with knuckles."
+              },
+              {
+                "label": "Avoid",
+                "value": "Reject vertical splits, tiny borer holes, dark rot patches, or pale soft young stalks."
+              }
+            ],
+            "fieldUse": "First check to prevent bottom leakage and splitting while walking"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-01-diagram.webp",
+      "diagramLegend": [
+        "Selecting a Crack-Free Mature Bamboo Segment",
+        "Smooth firm outer skin tested by fingernail and tapped for a clear hollow ring",
+        "Straight hollow internode span roughly two handspans (14 in / 35 cm) long",
+        "Zoom inset: dense crack-free bamboo wall and thick solid internal bottom septum",
+        "Avoid soft young shoots that split while drying—pick only sturdy mature culms."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Cut Below the Bottom Node and Smooth the Top Rim",
+      "description": "1. Leave a protective collar about two finger-widths (1.5 in / 4 cm) below the bottom node and score slowly all the way around until separated. For cutting with a sharp flake, refer to the stone blade technique in [How to Craft a Wild Stone Axe for Cutting Wood](/protocol-04).\n2. Open the top end just above the upper node, then rub a smooth flat gray river stone in circles over the inner and outer edges. Fresh bamboo edges are razor-sharp, so sand until your fingertips feel zero splinters or roughness.\n3. Hold the cut cylinder up toward daylight and inspect the cut edge and bottom node collar for faint vertical splits before moving on.",
+      "actionNote": "Cutting flush against the bottom node jars the internal wall loose and causes steady leaks. Keep a two-finger collar underneath, score steadily around the full circumference, and never snap the stalk apart by bending it.",
+      "svgFileName": "pr57-step-02.svg",
+      "svgLabels": [
+        "PR-57 STEP 02 // Cut & Smooth",
+        "1. Leave 2-finger bottom collar",
+        "2. Round top rim on flat stone",
+        "3. Check rim in light for splits",
+        "Key: Protect solid node wall"
+      ],
+      "deepDive": {
+        "badge": "Cutting & Rim Finish",
+        "title": "Why You Leave a Collar and Round the Rim",
+        "text": "Keeping roughly two finger-widths of stalk below the internal septum absorbs bumps whenever you rest the canteen on rocks, protecting the watertight floor. Freshly cut bamboo fibers slice skin like paper, so polishing the rim smooth with river stone prevents lip and finger cuts while drinking.",
+        "fieldSpecs": [
+          {
+            "name": "Smoothing a freshly cut bamboo mouth rim with a flat gray river stone",
+            "categoryTag": "Rim Shaping",
+            "imageFileName": "id-bamboo-canteen-cut-node-rim-smooth.jpg",
+            "traits": [
+              {
+                "label": "Bottom Collar",
+                "value": "Cut about two finger-widths (1.5 in / 4 cm) below the solid bottom node to buffer impacts."
+              },
+              {
+                "label": "Rim Polishing",
+                "value": "Rub a flat river stone in circles until no splinters snag your fingertips."
+              },
+              {
+                "label": "Crack Check",
+                "value": "Angle toward daylight to confirm zero vertical cracks near the node or mouth."
+              }
+            ],
+            "fieldUse": "Safe cutting and finishing steps that guard the base and protect your lips"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-02-diagram.webp",
+      "diagramLegend": [
+        "Cutting Below the Node and Smoothing the Top Rim",
+        "Score around the stalk two finger-widths below the solid node with a sharp stone flake",
+        "Rub a smooth flat river stone in circles to round both inner and outer top edges",
+        "Zoom inset: smoothly beveled, splinter-free, uncracked drinking rim edge",
+        "Score evenly all the way around instead of snapping so the bottom wall stays intact."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Scrub Out the Inner Membrane with Water and Fine Sand",
+      "description": "1. Drop clear water and a small handful of fine silt-free river sand (about one-quarter fist volume) inside. Cap the mouth firmly with your palm and shake hard up and down so moving sand grains scrape away the pale fluffy inner membrane and bitter dust.\n2. Pour the cloudy brownish rinse water onto nearby stones, then refill with clear water and repeat until the water drains clean, the green bamboo odor softens, and zero sand stays in the bottom corner.\n3. Never drink untreated stream water directly from your new canteen. Always purify and boil drinking water first following [How to Build a Natural Filter to Purify Muddy Water](/protocol-01), then cool before storing.",
+      "actionNote": "A quick water-only rinse leaves papery inner pith behind that turns sour and bitter within days. Shake firmly with clean sand before dumping, and check the bottom in daylight so no grit remains.",
+      "svgFileName": "pr57-step-03.svg",
+      "svgLabels": [
+        "PR-57 STEP 03 // Sand Wash",
+        "1. Shake fine sand & clear water",
+        "2. Scrub pale inner pith loose",
+        "3. Rinse until clean & sand-free",
+        "Key: Fill with boiled water only"
+      ],
+      "deepDive": {
+        "badge": "Interior Cleaning",
+        "title": "How Fine Sand Works as a Natural Scrubber",
+        "text": "Deep narrow bamboo cylinders are hard to reach with bare fingers or twigs. Swirling fine clean river sand inside turns thousands of tiny grains into a gentle brush that peels loose the papery lining without gouging the wood. Thorough rinsing afterward leaves a fresh, neutral interior.",
+        "fieldSpecs": [
+          {
+            "name": "Tilting a cut bamboo cylinder to pour out cloudy sand rinse water over stream stones",
+            "categoryTag": "Inner Rinse",
+            "imageFileName": "id-bamboo-canteen-wash-sand-char-rim.jpg",
+            "traits": [
+              {
+                "label": "Wash Mix",
+                "value": "Use clean, mud-free fine river sand and clear water—no soap or harsh residue."
+              },
+              {
+                "label": "Finish Sign",
+                "value": "Drain water runs clear, plant odor softens, and the floor holds zero loose grit."
+              },
+              {
+                "label": "Safe Water",
+                "value": "Store only filtered, rolling-boiled, cooled drinking water inside the finished flask."
+              }
+            ],
+            "fieldUse": "Tool-free scrubbing method to remove sour-tasting membrane before use"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-03-diagram.webp",
+      "diagramLegend": [
+        "Scrubbing the Inner Membrane with Water and Fine Sand",
+        "Cap the smooth mouth with one palm and shake water and fine sand vigorously",
+        "Zoom inset: swirling sand grains peel away thin white papery bits from the solid inner wall",
+        "Tilt and pour cloudy rinse water out repeatedly until crystal clear and sand-free",
+        "Always rinse out all grit and store only filtered, boiled drinking water."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Shape a Softwood Plug and Perform a Tilt Leak Check",
+      "description": "1. Choose a soft dry twig slightly thicker than the opening and trim the bottom end into a gentle wedge taper with a stone flake. Twist it snugly into the mouth without hammering it deep so the bamboo rim cannot split.\n2. Wrap one clean, washed, broad non-toxic leaf smoothly around the lower barrel of the wooden peg and twist it gently into place. The leaf cushions small irregularities and makes the plug easy to pull back out.\n3. Fill to the brim, seat the plug, and tilt the canteen slowly sideways over a dry flat rock. Wipe the back of your dry hand around the lower node collar and plug seam—if it stays dry with zero drips, it is ready for shade storage.",
+      "actionNote": "Pounding a tapered plug forcibly into the mouth splits the bamboo lengthwise and ruins the flask. Also never wrap the plug with unknown leaves, strong-smelling foliage, or plants oozing white sap.",
+      "svgFileName": "pr57-step-04.svg",
+      "svgLabels": [
+        "PR-57 STEP 04 // Plug & Test",
+        "1. Gently tapered softwood plug",
+        "2. Clean broad leaf seals gap",
+        "3. Tilt over dry rock for leaks",
+        "Key: Keep cool away from heat"
+      ],
+      "deepDive": {
+        "badge": "Stopper & Leak Check",
+        "title": "Why One Leaf Layer Improves the Wood Seal",
+        "text": "Stone-shaped wooden plugs rarely form a perfect circle, leaving tiny seams where water sneaks past. Wrapping a pliable clean leaf around the plug fills those gaps softly like a natural gasket, stopping drips without needing excessive force that could crack the bamboo wall.",
+        "fieldSpecs": [
+          {
+            "name": "Tilting the leaf-wrapped wooden-plugged bamboo canteen over a dry rock to confirm zero leaks",
+            "categoryTag": "Leak Test",
+            "imageFileName": "id-bamboo-canteen-wood-leaf-plug-leak-test.jpg",
+            "traits": [
+              {
+                "label": "Plug Shape",
+                "value": "Slightly narrower at the tip so it twists in firmly without wedging the walls apart."
+              },
+              {
+                "label": "Leaf Gasket",
+                "value": "Only washed, unscented, non-toxic broad leaves—avoid white milky sap plants."
+              },
+              {
+                "label": "Storage",
+                "value": "Keep upright in cool shade away from direct sunlight and campfire heat."
+              }
+            ],
+            "fieldUse": "Final leak inspection before carrying clean boiled water on the move"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-04-diagram.webp",
+      "diagramLegend": [
+        "Softwood Stopper Plug and Tilt Leak Test",
+        "Gently tapered pale softwood plug seated snugly without splitting the rim",
+        "Zoom inset: thin clean green leaf wrapping fills tiny gaps between wood and bamboo wall",
+        "Tilt sideways over a dry flat rock and confirm bottom node and rim stay completely dry",
+        "Skip unknown toxic leaves and avoid hammering the plug so the flask lasts longer."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Hammering the plug, filling unboiled stream water, or using unknown leaves",
+    "description": "Pounding a wedge plug hard splits the bamboo straight down the grain and dumps all your water. Pouring clear-looking but unboiled creek water inside risks serious stomach infection from microscopic germs, and wrapping unknown or toxic leaves around the stopper lets harmful sap leach straight into your drinking water. Never harvest living bamboo from parks or protected woods outside true emergencies.",
+    "consequence": "Lost drinking water from a split flask, severe stomach illness, or accidental poisoning from toxic leaf sap."
+  },
+  "faqs": [
+    {
+      "question": "How do I keep a bamboo canteen from splitting after a few days?",
+      "causeDiagnostic": "Direct sun or campfire heat dries the outer skin far faster than the wet inside wall, pulling lengthwise cracks open.",
+      "resolution": "Always store the flask upright in cool shade far from embers and afternoon sun. Between uses, drain out moisture and air-dry it upside down in breezy shade to prevent both cracking and mold."
+    },
+    {
+      "question": "What if I cannot find a safe leaf to wrap around the wooden stopper?",
+      "causeDiagnostic": "A dry stone-trimmed wood peg alone can drip slowly until its surface matches the bamboo rim tightly.",
+      "resolution": "Rub the tapered end against a smooth river stone to round it evenly, then soak the peg briefly in clean water so the wood swells slightly before twisting it in. If minor weeping persists, carry the flask upright instead of laying it sideways."
+    },
+    {
+      "question": "Should I keep using a bamboo flask if it starts smelling sour?",
+      "causeDiagnostic": "Leftover inner pith or trapped moisture lets unseen mold or bacteria grow along the damp walls.",
+      "resolution": "Dump the water immediately, scrub again hard with clear water and fine river sand, and dry completely in breezy shade. If sour odor lingers or dark mold stains remain, discard it and make a fresh segment."
+    }
+  ],
+  "shortsScript": {
+    "hook": "Stranded with no bottle? Here is how to craft a lidded drinking flask from one wild bamboo node using zero modern tools.",
+    "body": "Pick a mature uncracked stalk that rings hollow when tapped. Score cleanly two finger-widths below the bottom node with a stone flake, then grind the top rim smooth with a flat river stone. Add clear water and fine sand, cover with your palm, and shake to scrub out the flaky white inner lining before rinsing crystal clear. Trim a gently tapered softwood peg, wrap it with one clean non-toxic leaf, and tilt over a dry rock to confirm zero leaks.",
+    "outro": "Never hammer the plug in hard, and fill your canteen only with filtered, boiled drinking water."
+  },
+  "outcome": {
+    "title": "Portable Natural Bamboo Canteen with Solid Node Base and Wood Plug",
+    "description": "A field-ready drinking flask built from a sturdy natural bamboo node septum, river-stone-smoothed rim, sand-scrubbed interior wall, and leaf-gasket softwood stopper verified leak-free.",
+    "svgFileName": "pr57-outcome.svg",
+    "svgLabels": [
+      "PR-57 COMPLETE // Bamboo Flask",
+      "Step 1: Select",
+      "Sound solid node base",
+      "Step 2: Cut & Smooth",
+      "Flint score & stone rim",
+      "Step 3: Sand Wash",
+      "Scrub pith & clear rinse",
+      "Step 4: Plug & Test",
+      "Wood plug & dry leak check",
+      "Core: Solid node base, smooth rim, leaf-wrapped wood plug"
+    ],
+    "imageFileName": "pr57-outcome-diagram.webp",
+    "diagramLegend": [
+      "4-Step Natural Bamboo Canteen Crafting Summary",
+      "Step 1 · Select a crack-free mature bamboo segment with a crisp hollow knock",
+      "Step 2 · Cut two finger-widths below the solid node and round the rim with a flat stone",
+      "Step 3 · Shake clear water and fine river sand to scrub out the inner membrane",
+      "Step 4 · Seat a leaf-wrapped softwood plug and tilt-test over dry stone for leaks",
+      "Never hammer the plug in—fill your clean bamboo flask only with filtered, boiled water."
+    ]
+  },
+  "createdAt": "2026-12-24T00:03:26.485Z",
+  "contentHash": "10f04702cf5be75e"
+}

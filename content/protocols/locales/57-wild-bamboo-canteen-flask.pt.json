@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-57",
+  "category": "MATERIALS",
+  "title": "Fazer cantil com tampa usando bambu na mata",
+  "iconFileName": "pr57-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Como improvisar um cantil portátil de bambu ao ficar sem garrafa em área isolada",
+  "summary": "Sempre que houver uma garrafa comprada limpa ou cantil de aço inox, usar um recipiente pronto é mais higiênico e seguro. Em falta de água, preservar e reutilizar qualquer vasilha inteira vem em primeiro lugar.\n\nSe você perder ou quebrar a garrafa ao ar livre, dá para montar um cantil firme só com um gomo maduro de bambu, areia fina de rio, água limpa e uma rolha de madeira macia. Escolha um colmo sem trincas, corte abaixo do nó de fundo, esfregue a película interna com areia e feche a boca lixada com rolha envolta em folha após testar vazamentos.",
+  "timeRequired": "Cerca de 40-60 minutos (com lavagem de areia e teste de vazamento)",
+  "successRate": "Exige gomo maduro sem trincas, lavagem com areia e teste do tampão",
+  "difficulty": "Iniciante (basta lasca de pedra afiada, pedra chata e areia fina)",
+  "outputPerHour": "Um cantil natural de bambu com dois palmos (~35 cm)",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Colmo de bambu maduro um pouco mais fino que o pulso",
+      "desc": "Trecho reto entre nós com cerca de dois palmos (35 cm), sem rachaduras verticais ou furos de broca."
+    },
+    {
+      "id": "mat-02",
+      "name": "Lasca de pedra afiada e pedra chata lisa de rio",
+      "desc": "Para riscar abaixo do nó inferior e arredondar a borda superior de beber."
+    },
+    {
+      "id": "mat-03",
+      "name": "Um punhado de areia fina de rio e água limpa",
+      "desc": "Para agitar por dentro e soltar a película branca macia e resíduos amargos."
+    },
+    {
+      "id": "mat-04",
+      "name": "Galho seco macio e folha larga limpa não tóxica",
+      "desc": "Para esculpir uma rolha levemente cônica vedada por uma folha sem cheiro forte."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Escolher um gomo maduro de bambu firme e sem trincas",
+      "description": "1. Procure um bambu maduro um pouco mais fino que o pulso e com casca lisa. Descarte colmos com trincas finas, furos de insetos ou manchas escuras; aperte com a unha para testar dureza e dê batidinhas com os nós dos dedos buscando som oco e claro.\n2. Escolha um trecho reto de uns dois palmos (35 cm) entre dois nós. A parede fechada do nó de baixo servirá de fundo natural.\n3. Evite brotos jovens e macios porque racham ao secar; prefira colmos maduros verdes ou amarelados já caídos.",
+      "actionNote": "Fora de emergências, respeite a lei ambiental e não corte bambu vivo em parques ou matas protegidas. Mesmo em aperto, trincas finas ou furos abrem quando cheios de água—escolha só material íntegro.",
+      "svgFileName": "pr57-step-01.svg",
+      "svgLabels": [
+        "PR-57 STEP 01 // Escolher gomo",
+        "1. Colmo firme sem trincas",
+        "2. 2 palmos e som claro",
+        "3. Nó inferior íntegro",
+        "Dica: Broto jovem racha"
+      ],
+      "deepDive": {
+        "badge": "Escolha do material",
+        "title": "Por que o nó maduro segura bem a água",
+        "text": "O bambu é oco, mas cada nó cria uma parede interna espessa que fecha o fundo naturalmente. Colmos novos demais encolhem ao secar e trincam de cima a baixo; já os maduros têm fibras compactas e som firme.",
+        "fieldSpecs": [
+          {
+            "name": "Mão batendo levemente em colmo maduro de bambu para checar solidez",
+            "categoryTag": "Seleção",
+            "imageFileName": "id-bamboo-canteen-select-seasoned-culm.jpg",
+            "traits": [
+              {
+                "label": "Tamanho",
+                "value": "Pouco mais fino que o pulso, cerca de dois palmos (35 cm) entre nós inteiros."
+              },
+              {
+                "label": "Som e casca",
+                "value": "Não marca com a unha e emite som oco limpo ao bater de leve."
+              },
+              {
+                "label": "Evitar",
+                "value": "Rejeite trincas verticais, furos de broca, podridão ou colmos moles."
+              }
+            ],
+            "fieldUse": "Primeira triagem para evitar vazamento no fundo e rachaduras"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-01-diagram.webp",
+      "diagramLegend": [
+        "Escolher um gomo maduro de bambu firme e sem trincas",
+        "Casca lisa testada com a unha e batidinhas para ouvir som oco claro",
+        "Trecho reto de cerca de dois palmos entre dois nós firmes",
+        "Zoom: parede grossa sem trincas e septo inferior totalmente fechado",
+        "Evite brotos novos que racham secando; use só bambu maduro."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Cortar abaixo do nó e arredondar a boca com pedra",
+      "description": "1. Deixe cerca de dois dedos (4 cm) abaixo do nó inferior e vá riscando toda a volta até separar. Para cortar com lasca de pedra, veja [Como fazer um machado de pedra para cortar madeira na mata](/protocol-04).\n2. Abra o topo logo acima do nó superior e esfregue uma pedra chata de rio em círculos nas bordas interna e externa. O corte novo corta como papel; alise até não sentir lascas na ponta dos dedos.\n3. Erga contra a luz para conferir se não surgiram trincas finas na boca ou perto do nó.",
+      "actionNote": "Cortar rente ao nó abala a parede de fundo e faz vazar água. Deixe sempre dois dedos de margem abaixo, risque toda a volta e nunca quebre torcendo o colmo.",
+      "svgFileName": "pr57-step-02.svg",
+      "svgLabels": [
+        "PR-57 STEP 02 // Cortar/alisar",
+        "1. Deixar 2 dedos abaixo do nó",
+        "2. Arredondar boca na pedra",
+        "3. Conferir trincas contra a luz",
+        "Dica: Proteger parede do nó"
+      ],
+      "deepDive": {
+        "badge": "Corte e borda",
+        "title": "Por que deixar borda embaixo e lixar em cima",
+        "text": "Dois dedos de bambu abaixo do septo amortecem impactos em pedras e protegem o fundo contra trincas. Alisar a boca com pedra lisa evita cortes nos lábios e nos dedos ao beber.",
+        "fieldSpecs": [
+          {
+            "name": "Mãos arredondando a boca do bambu recém-cortado com pedra chata de rio",
+            "categoryTag": "Acabamento",
+            "imageFileName": "id-bamboo-canteen-cut-node-rim-smooth.jpg",
+            "traits": [
+              {
+                "label": "Margem",
+                "value": "Corte cerca de dois dedos abaixo do nó para resguardar o fundo."
+              },
+              {
+                "label": "Polimento",
+                "value": "Passe pedra chata em círculos até sumirem todas as farpas."
+              },
+              {
+                "label": "Checagem",
+                "value": "Olhe contra a luz procurando fissuras finas verticais."
+              }
+            ],
+            "fieldUse": "Corte e acabamento seguros para boca e fundo"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-02-diagram.webp",
+      "diagramLegend": [
+        "Corte protegendo o nó e acabamento da boca com pedra",
+        "Riscar em volta com lasca de pedra dois dedos abaixo do nó de fundo",
+        "Esfregar pedra chata de rio em círculos para arredondar a abertura",
+        "Zoom: borda arredondada, lisa, sem farpas nem rachaduras",
+        "Risque toda a volta sem dobrar para não trincar o fundo."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Esfregar a película interna com água e areia fina",
+      "description": "1. Coloque água limpa e um punhado pequeno de areia fina sem barro dentro do tubo. Feche a boca com a palma da mão e sacuda firme para cima e para baixo para a areia soltar a película branca e o pó amargo.\n2. Jogue a água turva nas pedras e enxágue repetidas vezes com água clara até sair limpa, diminuir o cheiro verde e não restar areia no canto.\n3. Nunca beba água crua do riacho direto no cantil. Filtre e ferva antes seguindo [Como fazer um filtro natural para limpar água barrenta](/protocol-01), deixando esfriar para guardar.",
+      "actionNote": "Enxaguar só com água deixa fiapos internos que azedam rápido. Sacuda bem com areia antes de despejar e olhe contra a luz para não sobrar grão algum.",
+      "svgFileName": "pr57-step-03.svg",
+      "svgLabels": [
+        "PR-57 STEP 03 // Lavar areia",
+        "1. Agitar água e areia fina",
+        "2. Soltar película branca",
+        "3. Enxaguar sem deixar areia",
+        "Dica: Usar só água fervida"
+      ],
+      "deepDive": {
+        "badge": "Limpeza interna",
+        "title": "Como a areia fina funciona como escova natural",
+        "text": "É difícil alcançar o fundo de um bambu estreito com a mão. Agitando água e areia fina, milhares de grãos raspam suavemente a película branca sem ferir a parede de madeira.",
+        "fieldSpecs": [
+          {
+            "name": "Gomo de bambu inclinado despejando água turva com areia sobre pedras molhadas",
+            "categoryTag": "Lavagem",
+            "imageFileName": "id-bamboo-canteen-wash-sand-char-rim.jpg",
+            "traits": [
+              {
+                "label": "Mistura",
+                "value": "Areia fina limpa sem lama e água clara, sem sabão."
+              },
+              {
+                "label": "Ponto ideal",
+                "value": "Água sai limpa, cheiro suave e fundo sem areia."
+              },
+              {
+                "label": "Água segura",
+                "value": "Guarde somente água filtrada, fervida e fria."
+              }
+            ],
+            "fieldUse": "Limpeza sem ferramentas contra gosto ruim e mofo"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-03-diagram.webp",
+      "diagramLegend": [
+        "Limpeza da película interna com água e areia fina",
+        "Tampar a boca com a palma e agitar bem água e areia fina",
+        "Zoom: grãos de areia soltando a película branca da parede íntegra",
+        "Inclinar para despejar água turva e enxaguar até ficar limpo",
+        "Encha o cantil limpo apenas com água filtrada e fervida."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Modelar rolha de madeira macia e testar vazamentos",
+      "description": "1. Escolha um galho seco macio pouco mais grosso que a boca e afine levemente a ponta com a lasca. Encaixe girando devagar sem bater forte para não rachar o bambu.\n2. Enrole uma folha larga limpa e não tóxica ao redor da parte baixa da rolha e pressione suavemente. A folha fecha pequenas frestas e ajuda na hora de abrir.\n3. Encha de água, feche e incline sobre uma pedra seca plana. Passe as costas da mão seca pelo nó e pela rolha—se ficar seco sem pingar, está pronto.",
+      "actionNote": "Bater a rolha à força abre o bambu de cima a baixo. Nunca use folhas desconhecidas, de cheiro forte ou que soltem leite branco.",
+      "svgFileName": "pr57-step-04.svg",
+      "svgLabels": [
+        "PR-57 STEP 04 // Rolha/teste",
+        "1. Rolha macia levemente cônica",
+        "2. Folha limpa veda frestas",
+        "3. Inclinar sobre pedra seca",
+        "Dica: Longe do sol e fogo"
+      ],
+      "deepDive": {
+        "badge": "Vedação e teste",
+        "title": "Por que uma folha ajuda a vedar a madeira",
+        "text": "Rolha talhada na pedra raramente fica um círculo perfeito. Uma folha macia e limpa age como anel de vedação flexível, segurando pingos sem precisar forçar o bambu.",
+        "fieldSpecs": [
+          {
+            "name": "Cantil de bambu com rolha envolta em folha inclinado sobre pedra seca",
+            "categoryTag": "Teste de fuga",
+            "imageFileName": "id-bamboo-canteen-wood-leaf-plug-leak-test.jpg",
+            "traits": [
+              {
+                "label": "Formato",
+                "value": "Levemente estreito na ponta para entrar girando sem abrir trincas."
+              },
+              {
+                "label": "Folha",
+                "value": "Apenas folha larga lavada, sem cheiro forte nem seiva branca."
+              },
+              {
+                "label": "Guarda",
+                "value": "Mantenha em pé na sombra fresca, longe do sol direto e do fogo."
+              }
+            ],
+            "fieldUse": "Conferência final antes de caminhar com água segura"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-04-diagram.webp",
+      "diagramLegend": [
+        "Rolha de madeira macia e teste inclinado de vazamento",
+        "Rolha cônica suave ajustada à boca sem forçar o bambu",
+        "Zoom: folha verde limpa vedando o pequeno vão entre madeira e parede",
+        "Inclinar sobre pedra seca e conferir fundo e boca completamente secos",
+        "Evite folhas tóxicas e não martele a rolha para durar mais."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Bater a rolha à força, pôr água crua ou usar folha desconhecida",
+    "description": "Martelar a rolha racha o bambu e desperdiça sua água. Água de rio sem ferver mesmo clara pode causar infecção intestinal forte, e folhas tóxicas liberam substâncias nocivas direto na água potável. Nunca corte bambu vivo em parques ou florestas protegidas fora de emergência.",
+    "consequence": "Perda da água por rachadura, infecção intestinal grave ou intoxicação por seiva tóxica."
+  },
+  "faqs": [
+    {
+      "question": "Como evitar que o cantil de bambu rache com o passar dos dias?",
+      "causeDiagnostic": "Sol forte ou calor da fogueira seca o lado de fora rápido demais enquanto o interior está úmido, abrindo trincas verticais.",
+      "resolution": "Guarde sempre na sombra fresca longe do fogo. Quando estiver vazio, escorra e seque de boca para baixo em sombra ventilada para prevenir trincas e mofo."
+    },
+    {
+      "question": "E se eu não achar uma folha segura para envolver a rolha?",
+      "causeDiagnostic": "Madeira seca talhada na pedra sozinha pode pingar um pouco até moldar-se à borda.",
+      "resolution": "Alise melhor a ponta em pedra lisa e molhe rapidamente em água limpa para inchar um pouco antes de girar. Se ainda umedecer, carregue sempre em pé."
+    },
+    {
+      "question": "Posso continuar usando se começar a cheirar azedo?",
+      "causeDiagnostic": "Restos da película ou umidade parada criam mofo e bactérias por dentro.",
+      "resolution": "Esvazie logo, lave novamente com areia fina e água clara e seque totalmente na sombra ventilada. Se o odor ficar ou surgirem manchas escuras, descarte e faça outro."
+    }
+  ],
+  "shortsScript": {
+    "hook": "Sem garrafa na mata? Veja como fazer um cantil com tampa de um gomo de bambu sem ferramentas modernas.",
+    "body": "Escolha um colmo maduro sem trincas com som oco claro. Risque dois dedos abaixo do nó inferior com lasca de pedra e arredonde a boca com pedra chata. Agite água limpa com areia fina para tirar a película branca e enxágue bem. Ajuste uma rolha cônica de madeira envolta em folha limpa não tóxica e incline sobre pedra seca para confirmar que não vaza.",
+    "outro": "Não bata a rolha com força e encha só com água filtrada e fervida."
+  },
+  "outcome": {
+    "title": "Cantil portátil de bambu com fundo natural e rolha de madeira",
+    "description": "Cantil pronto usando a parede natural do nó de fundo, boca alisada na pedra, interior lavado com areia e rolha com folha testada sem vazamentos.",
+    "svgFileName": "pr57-outcome.svg",
+    "svgLabels": [
+      "PR-57 FINAL // Cantil bambu",
+      "Passo 1: Escolha",
+      "Nó firme sem trincas",
+      "Passo 2: Corte/boca",
+      "Lasca e pedra lisa",
+      "Passo 3: Lavagem",
+      "Areia fina e enxágue",
+      "Passo 4: Rolha",
+      "Madeira, folha e teste",
+      "Base: nó fechado, boca lisa e rolha com folha"
+    ],
+    "imageFileName": "pr57-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em 4 passos do cantil natural de bambu",
+      "Passo 1 · Escolher gomo maduro sem trincas com som oco limpo",
+      "Passo 2 · Cortar dois dedos abaixo do nó e arredondar a boca na pedra",
+      "Passo 3 · Agitar água clara e areia fina para tirar a película interna",
+      "Passo 4 · Encaixar rolha com folha limpa e testar sobre pedra seca",
+      "Não martele a rolha; use somente água filtrada e fervida."
+    ]
+  },
+  "createdAt": "2026-12-24T00:03:26.485Z",
+  "contentHash": "10f04702cf5be75e"
+}

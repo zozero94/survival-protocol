@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-57",
+  "category": "MATERIALS",
+  "title": "Hacer una cantimplora con tapa usando bambú silvestre",
+  "iconFileName": "pr57-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Cómo fabricar una cantimplora portátil de bambú cuando te quedas sin botella en el campo",
+  "summary": "Si tienes una botella comercial limpia o una cantimplora de acero inoxidable, usar un envase fabricado siempre es más higiénico y seguro. Cuando escasea el agua potable, conservar y reutilizar cualquier recipiente sano es la máxima prioridad.\n\nSi pierdes o rompes tu botella al aire libre, puedes preparar una cantimplora resistente solo con un tramo maduro de bambú, arena fina de río, agua limpia y una cuña de madera blanda. Elige un tallo sin grietas, corta bajo el nudo inferior, frota la membrana interna con arena y cierra la boca pulida con un tapón envuelto en hoja tras revisar fugas.",
+  "timeRequired": "Unos 40-60 minutos (incluye lavado con arena y prueba de fugas)",
+  "successRate": "Requiere nudo maduro sin grietas, lavado con arena y prueba de fuga del tapón",
+  "difficulty": "Principiante (solo requiere lasca de piedra afilada, canto plano y arena fina)",
+  "outputPerHour": "Una cantimplora natural de bambú de dos palmos (~35 cm)",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Tallo de bambú maduro algo más fino que la muñeca",
+      "desc": "Escoge un entrenudo recto de unos dos palmos (35 cm) sin fisuras verticales ni agujeros de insectos."
+    },
+    {
+      "id": "mat-02",
+      "name": "Lasca de piedra afilada y piedra plana de río",
+      "desc": "Marca y corta bajo el nudo inferior con la lasca y redondea el borde superior con la piedra lisa."
+    },
+    {
+      "id": "mat-03",
+      "name": "Puñado de arena fina de río y agua limpia",
+      "desc": "Agita dentro del tubo para desprender la película blanca interna y el residuo amargo."
+    },
+    {
+      "id": "mat-04",
+      "name": "Ramita seca blanda y hoja ancha limpia no tóxica",
+      "desc": "Talla un tapón ligeramente cónico y envuélvelo en una hoja sin olor para sellar pequeños huecos."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Elegir un tramo maduro de bambú firme y sin grietas",
+      "description": "1. Busca un bambú maduro algo más fino que tu muñeca y de piel lisa. Descarta tallos con grietas finas, agujeros de bichos o manchas oscuras; presiona con la uña para notar firmeza y da toques suaves con los nudillos para escuchar un sonido hueco y claro.\n2. Selecciona un tramo recto de unos dos palmos (35 cm) entre dos nudos. El tabique cerrado del nudo inferior servirá de fondo natural, así que revisa que esté grueso y sano.\n3. Evita brotes demasiado tiernos porque se rajan al secarse; prioriza cañas maduras verdes o amarronadas ya caídas.",
+      "actionNote": "En condiciones normales respeta la normativa forestal y no cortes bambú vivo. Incluso en emergencia, si notas una fisura vertical o un agujero pequeño se abrirá al llenarlo, así que elige solo tallos sanos.",
+      "svgFileName": "pr57-step-01.svg",
+      "svgLabels": [
+        "PR-57 STEP 01 // Elegir bambú",
+        "1. Caña firme sin grietas",
+        "2. Tramo recto y sonido claro",
+        "3. Nudo inferior sano y cerrado",
+        "Clave: El brote tierno se raja"
+      ],
+      "deepDive": {
+        "badge": "Selección del material",
+        "title": "Por qué el nudo maduro retiene bien el agua",
+        "text": "Aunque el bambú es hueco, cada nudo forma un tabique horizontal firme que funciona como base natural. Los tallos jóvenes guardan demasiada humedad y se abren al sol, mientras que el bambú maduro tiene fibras densas que suenan claras al golpearlas.",
+        "fieldSpecs": [
+          {
+            "name": "Mano golpeando suavemente una caña madura de bambú para revisar el nudo",
+            "categoryTag": "Selección",
+            "imageFileName": "id-bamboo-canteen-select-seasoned-culm.jpg",
+            "traits": [
+              {
+                "label": "Grosor y largo",
+                "value": "Algo más fino que la muñeca, con unos dos palmos (35 cm) entre nudos sanos."
+              },
+              {
+                "label": "Sonido y tacto",
+                "value": "Resiste la presión de la uña y suena hueco y limpio al dar golpecitos."
+              },
+              {
+                "label": "Descartar",
+                "value": "Rechaza fisuras verticales, agujeros de insectos, podredumbre o cañas muy blandas."
+              }
+            ],
+            "fieldUse": "Primera revisión para evitar fugas por la base y grietas al caminar"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-01-diagram.webp",
+      "diagramLegend": [
+        "Elegir un tramo maduro de bambú firme y sin grietas",
+        "Piel exterior lisa probada con la uña y golpecitos para oír un sonido hueco limpio",
+        "Tramo recto de unos dos palmos entre dos nudos sanos",
+        "Ampliación: pared gruesa sin fisuras y tabique inferior completamente cerrado",
+        "Evita brotes tiernos que se rajan al secarse; usa solo caña madura."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Cortar bajo el nudo inferior y pulir la boca con piedra",
+      "description": "1. Deja un borde de seguridad de unos dos dedos (4 cm) debajo del nudo inferior y marca alrededor poco a poco hasta cortar. Para trabajar con filo de piedra puedes seguir [Cómo fabricar un hacha de piedra para cortar madera en la naturaleza](/protocol-04).\n2. Abre el extremo superior justo sobre el nudo de arriba y frota una piedra plana lisa en círculos sobre el borde interno y externo. El corte fresco es muy afilado; lija hasta que la yema de los dedos no note astillas.\n3. Pon el cilindro a contraluz para comprobar que ni el borde ni la zona del nudo tengan grietas finas.",
+      "actionNote": "Cortar pegado al nudo sacude el tabique interno y provoca fugas constantes. Deja siempre dos dedos de margen abajo, marca todo el contorno y no quiebres el tallo doblándolo.",
+      "svgFileName": "pr57-step-02.svg",
+      "svgLabels": [
+        "PR-57 STEP 02 // Cortar y pulir",
+        "1. Dejar 2 dedos bajo el nudo",
+        "2. Redondear boca con piedra",
+        "3. Revisar fisuras a contraluz",
+        "Clave: Proteger base del nudo"
+      ],
+      "deepDive": {
+        "badge": "Corte y acabado",
+        "title": "Por qué dejar margen abajo y redondear el borde",
+        "text": "Un pequeño collar de dos dedos debajo del tabique absorbe golpes al apoyar la cantimplora en rocas y evita grietas en la base. Al mismo tiempo, pulir el borde superior con piedra de río impide cortes en los labios y dedos.",
+        "fieldSpecs": [
+          {
+            "name": "Manos puliendo la boca del bambú recién cortado con una piedra plana de río",
+            "categoryTag": "Acabado",
+            "imageFileName": "id-bamboo-canteen-cut-node-rim-smooth.jpg",
+            "traits": [
+              {
+                "label": "Margen inferior",
+                "value": "Corta unos dos dedos por debajo del nudo para proteger el fondo."
+              },
+              {
+                "label": "Borde pulido",
+                "value": "Frota una piedra plana en círculos hasta quitar toda astilla al tacto."
+              },
+              {
+                "label": "Revisión",
+                "value": "Observa a contraluz que no aparezcan fisuras verticales."
+              }
+            ],
+            "fieldUse": "Corte y pulido seguro que protege tanto la base como los labios"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-02-diagram.webp",
+      "diagramLegend": [
+        "Cortar protegiendo el nudo y pulir la boca con piedra",
+        "Marcar alrededor con lasca de piedra dos dedos bajo el nudo inferior",
+        "Frotar una piedra plana de río en círculos para redondear la boca",
+        "Ampliación: borde suave, redondeado, sin astillas ni fisuras",
+        "Corta marcando todo el contorno sin doblar ni quebrar la base."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Lavar la membrana interna con agua limpia y arena fina",
+      "description": "1. Vierte agua limpia y un puñado pequeño de arena fina sin barro dentro del tubo. Tapa la boca con la palma y agita con fuerza arriba y abajo para que la arena raspe la membrana blanca interna y el polvo amargo.\n2. Tira el agua turbia sobre las piedras y vuelve a enjuagar con agua clara hasta que salga limpia, baje el olor verde y no quede ni un grano de arena en el fondo.\n3. No bebas agua cruda del río directamente en la cantimplora. Filtra y hierve primero el agua siguiendo [Cómo hacer un filtro natural para purificar agua turbia](/protocol-01), y déjala enfriar antes de llenarla.",
+      "actionNote": "Enjuagar solo con agua deja restos de membrana que se agrian en pocos días. Agita bien con arena antes de vaciar y comprueba a la luz que el fondo esté completamente limpio.",
+      "svgFileName": "pr57-step-03.svg",
+      "svgLabels": [
+        "PR-57 STEP 03 // Lavado arena",
+        "1. Agitar agua con arena fina",
+        "2. Soltar membrana blanca",
+        "3. Enjuagar hasta salir limpia",
+        "Clave: Solo agua ya hervida"
+      ],
+      "deepDive": {
+        "badge": "Limpieza interior",
+        "title": "Cómo limpia la arena fina mejor que un palo",
+        "text": "Un tubo profundo de bambú cuesta alcanzarlo con los dedos. Al agitar agua y arena fina, miles de granos actúan como un cepillo suave que desprende la capa blanca interna sin rayar ni romper la pared.",
+        "fieldSpecs": [
+          {
+            "name": "Cilindro de bambú inclinado vertiendo agua turbia con arena sobre piedras húmedas",
+            "categoryTag": "Lavado",
+            "imageFileName": "id-bamboo-canteen-wash-sand-char-rim.jpg",
+            "traits": [
+              {
+                "label": "Mezcla",
+                "value": "Arena fina de río sin lodo y agua clara sin jabón."
+              },
+              {
+                "label": "Señal final",
+                "value": "El agua sale transparente, baja el olor verde y no queda arena."
+              },
+              {
+                "label": "Agua segura",
+                "value": "Llena solo con agua filtrada, hervida y ya fría."
+              }
+            ],
+            "fieldUse": "Método sin herramientas para quitar la membrana antes del primer uso"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-03-diagram.webp",
+      "diagramLegend": [
+        "Lavar la membrana interna con agua y arena fina",
+        "Tapar la boca con la palma y agitar fuerte el agua con arena fina",
+        "Ampliación: los granos de arena desprenden la película blanca de la pared sana",
+        "Inclinar para vaciar agua turbia y enjuagar hasta que no quede arena",
+        "Usa solo agua filtrada y hervida después de enjuagar por completo."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Tallar un tapón de madera blanda y probar fugas",
+      "description": "1. Escoge una ramita seca blanda algo más gruesa que la boca y rebaja la punta en forma de cuña suave con la lasca. Insértala girando sin golpearla con fuerza para no partir el borde del bambú.\n2. Envuelve una hoja ancha limpia y no tóxica alrededor de la base del tapón y ajústalo despacio. La hoja rellena pequeñas irregularidades y facilita quitarlo después.\n3. Llena de agua, cierra e inclina con calma sobre una piedra seca plana. Pasa el dorso seco de la mano por el nudo y la boca; si no humedece ni gotea, está lista.",
+      "actionNote": "Clavar el tapón a golpes parte el bambú de arriba abajo y arruina el envase. Jamás uses hojas desconocidas, de olor fuerte ni con savia lechosa.",
+      "svgFileName": "pr57-step-04.svg",
+      "svgLabels": [
+        "PR-57 STEP 04 // Tapón y prueba",
+        "1. Tapón suave ligeramente cónico",
+        "2. Hoja limpia sella la junta",
+        "3. Inclinar sobre roca seca",
+        "Clave: Guardar lejos del calor"
+      ],
+      "deepDive": {
+        "badge": "Tapón y fugas",
+        "title": "Por qué una hoja mejora el sellado del tapón",
+        "text": "Un tapón tallado a piedra nunca es un círculo perfecto y deja pequeños poros. Una hoja limpia doblada alrededor rellena esos huecos como una junta flexible sin tener que forzar el bambú.",
+        "fieldSpecs": [
+          {
+            "name": "Cantimplora de bambú con tapón envuelto en hoja inclinada sobre piedra seca",
+            "categoryTag": "Prueba de fuga",
+            "imageFileName": "id-bamboo-canteen-wood-leaf-plug-leak-test.jpg",
+            "traits": [
+              {
+                "label": "Forma",
+                "value": "Ligeramente más estrecho abajo para encajar girando sin rajar la pared."
+              },
+              {
+                "label": "Hoja junta",
+                "value": "Solo hoja ancha lavada, sin olor fuerte ni savia blanca."
+              },
+              {
+                "label": "Guardado",
+                "value": "Mantén en sombra fresca, vertical y lejos del sol directo o el fuego."
+              }
+            ],
+            "fieldUse": "Comprobación final para transportar agua segura sin derrames"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-04-diagram.webp",
+      "diagramLegend": [
+        "Tapón de madera blanda y prueba de fugas inclinada",
+        "Tapón cónico suave ajustado a la boca sin partir el bambú",
+        "Ampliación: hoja verde limpia sellando el pequeño espacio entre madera y pared",
+        "Inclinar sobre piedra seca para comprobar que nudo y boca no gotean",
+        "Evita hojas tóxicas y no golpees el tapón para que dure más."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Golpear el tapón, llenar agua sin hervir o usar hojas desconocidas",
+    "description": "Golpear con fuerza un tapón cónico raja el bambú y derrama tu reserva de agua. El agua de arroyo sin hervir aunque luzca clara puede causar fuertes infecciones estomacales, y una hoja tóxica libera sustancias peligrosas en el agua potable. Nunca cortes bambú vivo en parques o bosques protegidos fuera de una emergencia.",
+    "consequence": "Pérdida del agua por rotura, infecciones gastrointestinales graves o intoxicación por savia vegetal."
+  },
+  "faqs": [
+    {
+      "question": "¿Cómo evito que la cantimplora se raje con el paso de los días?",
+      "causeDiagnostic": "El sol directo o el calor del fuego secan el exterior mucho más rápido que el interior húmedo, abriendo fisuras verticales.",
+      "resolution": "Guárdala siempre en sombra fresca lejos del calor. Cuando esté vacía, escúrrela y sécala boca abajo en un sitio ventilado a la sombra para evitar grietas y moho."
+    },
+    {
+      "question": "¿Qué hago si no encuentro una hoja segura para el tapón?",
+      "causeDiagnostic": "Un tapón de madera seca tallado con piedra puede filtrar gotas hasta acoplarse al borde.",
+      "resolution": "Pule la punta en una piedra lisa para redondearla mejor y remójala brevemente en agua limpia para que se hinche un poco antes de girarla. Si sigue húmeda, llévala siempre vertical."
+    },
+    {
+      "question": "¿Puedo seguir usándola si empieza a oler agrio?",
+      "causeDiagnostic": "Restos de membrana blanca o humedad atrapada favorecen el moho y las bacterias en el interior.",
+      "resolution": "Vacíala de inmediato, vuelve a frotar con arena fina y agua clara y sécala por completo a la sombra ventilada. Si persiste el olor o hay manchas negras, deséchala y haz otra."
+    }
+  ],
+  "shortsScript": {
+    "hook": "¿Sin botella en el campo? Así haces una cantimplora con tapa usando un tramo de bambú y cero herramientas modernas.",
+    "body": "Elige un tallo maduro sin grietas que suene hueco al golpearlo. Corta dos dedos bajo el nudo inferior con una lasca de piedra y pule la boca con una piedra plana. Agita agua limpia con arena fina para quitar la membrana blanca y enjuaga bien. Ajusta un tapón cónico de madera envuelto en una hoja limpia no tóxica y comprueba inclinando que no gotee.",
+    "outro": "No golpees el tapón ni llenes la cantimplora con agua sin filtrar y hervir."
+  },
+  "outcome": {
+    "title": "Cantimplora portátil de bambú con fondo natural y tapón de madera",
+    "description": "Envase natural construido aprovechando el tabique del nudo inferior, boca pulida en piedra, lavado interior con arena y tapón con hoja comprobado sin fugas.",
+    "svgFileName": "pr57-outcome.svg",
+    "svgLabels": [
+      "PR-57 FINAL // Cantimplora",
+      "Paso 1: Elegir",
+      "Nudo firme y sano",
+      "Paso 2: Cortar y pulir",
+      "Lasca y piedra lisa",
+      "Paso 3: Lavar",
+      "Arena fina y enjuague",
+      "Paso 4: Tapón",
+      "Madera, hoja y prueba",
+      "Base: nudo cerrado, boca lisa y tapón con hoja"
+    ],
+    "imageFileName": "pr57-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en 4 pasos de la cantimplora natural de bambú",
+      "Paso 1 · Elegir un tramo maduro sin grietas y con sonido hueco limpio",
+      "Paso 2 · Cortar dos dedos bajo el nudo y redondear la boca con piedra plana",
+      "Paso 3 · Agitar agua clara y arena fina para quitar la membrana interior",
+      "Paso 4 · Ajustar un tapón con hoja limpia y revisar fugas sobre piedra seca",
+      "No golpees el tapón; llena solo con agua filtrada y hervida."
+    ]
+  },
+  "createdAt": "2026-12-24T00:03:26.485Z",
+  "contentHash": "10f04702cf5be75e"
+}
