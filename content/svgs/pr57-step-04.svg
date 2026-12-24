@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg57s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid57s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg57s4)"/>
+  <rect width="400" height="400" fill="url(#grid57s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">PR-57 STEP 04 // 나무 마개·누수 점검</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 입구에 맞춘 쐐기 모양 연한 나무 마개</text>
+
+  <!-- Finished bamboo canteen cutaway with wooden plug + green leaf wrap -->
+  <rect x="86" y="128" width="66" height="142" rx="6" fill="#3f623e" stroke="#d9f99d" stroke-width="1.5"/>
+  <rect x="94" y="138" width="50" height="114" fill="#0c2233"/>
+  <rect x="94" y="156" width="50" height="96" fill="#38bdf8" opacity="0.7"/>
+  <rect x="78" y="246" width="82" height="9" rx="3" fill="#65a358" stroke="#ecfccb" stroke-width="1"/>
+  <!-- Leaf wrap gasket -->
+  <path d="M 92 126 L 146 126 L 142 150 L 96 150 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.1"/>
+  <!-- Tapered wooden plug -->
+  <polygon points="90,94 148,94 140,146 98,146" fill="#d6a76e" stroke="#fde68a" stroke-width="1.3"/>
+
+  <!-- Tilted leak test canteen on right -->
+  <g transform="translate(290 194) rotate(-42)">
+    <rect x="-24" y="-56" width="48" height="106" rx="5" fill="#4d7c4f" stroke="#d9f99d" stroke-width="1.4"/>
+    <rect x="-18" y="-68" width="36" height="18" rx="3" fill="#d6a76e" stroke="#fde68a" stroke-width="1.2"/>
+    <rect x="-28" y="34" width="56" height="8" rx="3" fill="#65a358"/>
+  </g>
+  <!-- Dry rock below -->
+  <ellipse cx="290" cy="264" rx="54" ry="12" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M 252 262 L 328 262" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="monospace" font-size="8">2. 깨끗한 넓은 나뭇잎 감싸 틈새 줄이기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="monospace" font-size="8">3. 천천히 기울여 마개·바닥 누수 확인</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">핵심: 햇빛과 화기 옆을 피해 서늘히 보관</text>
+</svg>

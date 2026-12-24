@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-57",
+  "category": "MATERIALS",
+  "title": "Eine Wasserflasche mit Deckel aus wildem Bambus bauen",
+  "iconFileName": "pr57-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Tragbare Bambus-Trinkflasche aus einem Naturknoten herstellen, wenn kein Gefäß vorhanden ist",
+  "summary": "Wenn eine saubere gekaufte Flasche oder eine Edelstahlfeldflasche verfügbar ist, bleibt ein fertiges Gefäß stets hygienischer und sicherer. Bei Wassermangel hat der Erhalt jedes intakten Behälters oberste Priorität.\n\nGeht die Flasche im Freien verloren oder kaputt, lässt sich aus einem reifen Bambusabschnitt, feinem Flusssand, klarem Wasser und einem weichen Holzkeil ein robustes Trinkgefäß bauen. Wähle ein rissfreies Rohr, schneide unterhalb des unteren Knotens, scheuere die Innenhaut mit Sand sauber und dichte die geglättete Öffnung mit einem blattumwickelten Holzstopfen ab.",
+  "timeRequired": "Etwa 40-60 Minuten (inklusive Sandreinigung und Dichtheitsprüfung)",
+  "successRate": "Erfordert rissfreien reifen Knoten, Sandreinigung und Dichtheitsprobe des Stopfens",
+  "difficulty": "Anfänger (benötigt nur scharfen Steinabschlag, flachen Flussstein und feinen Sand)",
+  "outputPerHour": "Eine tragbare Bambusflasche von etwa zwei Handspannen (~35 cm) Länge",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Reifer Bambushalm etwas dünner als ein Handgelenk",
+      "desc": "Ein gerades Segment von etwa zwei Handspannen (35 cm) ohne Längsrisse oder Insektenlöcher."
+    },
+    {
+      "id": "mat-02",
+      "name": "Scharfer Steinabschlag und flacher Flussstein",
+      "desc": "Zum Einkerben unterhalb des Bodenknotens und zum runden Glätten des oberen Trinkrands."
+    },
+    {
+      "id": "mat-03",
+      "name": "Eine Handvoll feiner Flusssand und klares Wasser",
+      "desc": "Zum Ausschütteln der weißen Innenhaut und bitterer Rückstände im Rohr."
+    },
+    {
+      "id": "mat-04",
+      "name": "Weicher trockener Ast und sauberes ungiftiges Blatt",
+      "desc": "Für einen leicht konischen Holzstopfen, den ein geruchsarmes Blatt geschmeidig abdichtet."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Festen rissfreien reifen Bambusabschnitt auswählen",
+      "description": "1. Wähle einen reifen Bambushalm, etwas dünner als ein Handgelenk, mit glatter Außenschale. Verwirf Stücke mit Haarrissen, Fraßlöchern oder Faulstellen; ein Fingernageltest sollte Festigkeit zeigen und sanftes Klopfen mit den Knöcheln einen klaren hohlen Klang erzeugen.\n2. Suche ein gerades Stück von rund zwei Handspannen (35 cm) zwischen zwei Knoten. Die geschlossene Trennwand des unteren Knotens bildet den natürlichen Boden.\n3. Vermeide weiche junge Triebe, da sie beim Trocknen aufreißen; nutze bevorzugt reife umgestürzte Halme.",
+      "actionNote": "Schlage außerhalb echter Notlagen keinen lebenden Bambus in Parks oder Schutzgebieten. Schon feine Längsrisse oder Wurmlöcher platzen beim Transport mit Wasser auf—beginne nur mit intaktem Material.",
+      "svgFileName": "pr57-step-01.svg",
+      "svgLabels": [
+        "PR-57 STEP 01 // Halm wählen",
+        "1. Fester rissfreier Halm",
+        "2. 2 Spannen, klarer Klang",
+        "3. Dichter Bodenknoten",
+        "Kern: Junge Triebe reißen"
+      ],
+      "deepDive": {
+        "badge": "Materialwahl",
+        "title": "Warum reife Bambusknoten dicht bleiben",
+        "text": "Jeder Bambusknoten besitzt eine feste waagerechte Zwischenwand, die ohne zusätzlichen Boden dicht hält. Junge Triebe schrumpfen stark und reißen längs auf, während reifer Bambus dichte Fasern besitzt und hell klingt.",
+        "fieldSpecs": [
+          {
+            "name": "Hand klopft prüfend gegen einen reifen olivgrünen Bambushalm",
+            "categoryTag": "Auswahl",
+            "imageFileName": "id-bamboo-canteen-select-seasoned-culm.jpg",
+            "traits": [
+              {
+                "label": "Maß & Länge",
+                "value": "Etwas dünner als ein Handgelenk, ca. 35 cm zwischen zwei gesunden Knoten."
+              },
+              {
+                "label": "Klang & Härte",
+                "value": "Kein Fingernagelabdruck, klarer hohler Klang beim leichten Klopfen."
+              },
+              {
+                "label": "Ausschluss",
+                "value": "Längsrisse, Insektenlöcher, dunkle Faulstellen und weiche Triebe meiden."
+              }
+            ],
+            "fieldUse": "Erste Kontrolle gegen Bodenlecks und Risse unterwegs"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-01-diagram.webp",
+      "diagramLegend": [
+        "Auswahl eines rissfreien reifen Bambusabschnitts",
+        "Glatte feste Schale per Fingernagel und Knöchelklopfen auf hohlen Klang prüfen",
+        "Gerader Abschnitt von rund zwei Handspannen zwischen zwei festen Knoten",
+        "Detail: dicke rissfreie Wandung und geschlossene waagerechte Bodenwand",
+        "Keine weichen Jungtriebe nutzen, da sie beim Trocknen leicht spalten."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Unter dem Bodenknoten schneiden und Rand glätten",
+      "description": "1. Lass unter dem Bodenknoten etwa zwei Fingerbreit (4 cm) Überstand und kerbe rundherum gleichmäßig ein, bis sich das Rohr trennt. Für die Steinklinge hilft die Technik aus [Eine Steinaxt herstellen, um Holz in der Wildnis zu schlagen](/protocol-04).\n2. Öffne das obere Ende knapp über dem oberen Knoten und schleife Innen- und Außenkante kreisend mit einem flachen Flussstein glatt. Frische Bambusfasern sind rasiermesserscharf—prüfe mit der Fingerkuppe auf Splitterfreiheit.\n3. Halte die Flasche gegen das Tageslicht und kontrolliere Schnittkante sowie Knotenrand auf feine Längsrisse.",
+      "actionNote": "Ein Schnitt direkt am Knoten erschüttert die Bodenwand und verursacht Lecks. Lasse immer zwei Fingerbreit Schutzrand stehen, kerbe rundum sauber ein und brich das Stück niemals durch Biegen ab.",
+      "svgFileName": "pr57-step-02.svg",
+      "svgLabels": [
+        "PR-57 STEP 02 // Schnitt/Schliff",
+        "1. 2 Finger unter Knoten lassen",
+        "2. Rand mit Flussstein runden",
+        "3. Im Licht auf Risse prüfen",
+        "Kern: Bodenwand schützen"
+      ],
+      "deepDive": {
+        "badge": "Zuschnitt & Rand",
+        "title": "Warum Überstand und runder Rand entscheidend sind",
+        "text": "Zwei Fingerbreit Holz unterhalb der Trennwand federn Stöße auf Steinen ab. Ein mit Flussstein gerundeter Mundrand verhindert zuverlässig Schnitte an Lippen und Fingern.",
+        "fieldSpecs": [
+          {
+            "name": "Hände glätten den geschnittenen Bambusrand mit einem flachen Flussstein",
+            "categoryTag": "Randfinish",
+            "imageFileName": "id-bamboo-canteen-cut-node-rim-smooth.jpg",
+            "traits": [
+              {
+                "label": "Schutzrand",
+                "value": "Etwa zwei Fingerbreit unterhalb des unteren Knotens abtrennen."
+              },
+              {
+                "label": "Glättung",
+                "value": "Kreisend mit flachem Flussstein reiben, bis keine Splitter spürbar sind."
+              },
+              {
+                "label": "Risskontrolle",
+                "value": "Im Tageslicht auf feine vertikale Risse prüfen."
+              }
+            ],
+            "fieldUse": "Schutz der Bodenwand und verletzungsfreies Trinken"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-02-diagram.webp",
+      "diagramLegend": [
+        "Schutzschnitt unter dem Knoten und Glätten des Rands",
+        "Mit Steinabschlag zwei Fingerbreit unterhalb des Bodenknotens rundum einkerben",
+        "Flachen grauen Flussstein kreisend über Innen- und Außenkante reiben",
+        "Detail: glatter, abgerundeter, splitter- und rissfreier Trinkrand",
+        "Niemals abbrechen, sondern gleichmäßig rundum kerben."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Innenhaut mit klarem Wasser und feinem Sand auswaschen",
+      "description": "1. Fülle klares Wasser und eine kleine Handvoll schlammfreien feinen Flusssand ein. Verschließe die Öffnung fest mit der Handfläche und schüttle kräftig auf und ab, damit der Sand die weiße Innenhaut und bittere Reste löst.\n2. Gieße das trübe Wasser über Steine aus und spüle so lange mit klarem Wasser nach, bis es klar abläuft, der grüne Geruch schwächer wird und kein Sandkorn am Boden bleibt.\n3. Trinke niemals ungefiltertes Bachwasser direkt aus dem Gefäß. Bereite Trinkwasser immer erst wie in [Einen Naturfilter bauen, um Schlammwasser trinkbar zu machen](/protocol-01) auf und koche es ab.",
+      "actionNote": "Kurzes Spülen nur mit Wasser lässt Hautreste zurück, die binnen Tagen sauer riechen. Vor dem Ausgießen kräftig schütteln und den Boden im Licht kontrollieren.",
+      "svgFileName": "pr57-step-03.svg",
+      "svgLabels": [
+        "PR-57 STEP 03 // Sandwäsche",
+        "1. Sand und Wasser schütteln",
+        "2. Weiße Innenhaut ablösen",
+        "3. Klar und sandfrei spülen",
+        "Kern: Nur abgekochtes Wasser"
+      ],
+      "deepDive": {
+        "badge": "Innenreinigung",
+        "title": "Wie feiner Sand als Naturbürste wirkt",
+        "text": "In ein langes schmales Bambusrohr reichen Finger nicht bis zum Boden. Beim Schütteln wirken unzählige Sandkörner sanft scheuernd und lösen die dünne Innenhaut ohne die Wand zu beschädigen.",
+        "fieldSpecs": [
+          {
+            "name": "Gekipptes Bambusrohr beim Ausgießen von trübem Sand-Spülwasser über Kiesel",
+            "categoryTag": "Innenwäsche",
+            "imageFileName": "id-bamboo-canteen-wash-sand-char-rim.jpg",
+            "traits": [
+              {
+                "label": "Mischung",
+                "value": "Feiner sauberer Flusssand ohne Lehm und klares Wasser ohne Seife."
+              },
+              {
+                "label": "Zielzustand",
+                "value": "Spülwasser läuft klar ab, kaum Pflanzengeruch, sandfreier Boden."
+              },
+              {
+                "label": "Füllung",
+                "value": "Ausschließlich gefiltertes, abgekochtes und abgekühltes Trinkwasser."
+              }
+            ],
+            "fieldUse": "Werkzeuglose Reinigung gegen bitteren Geschmack und Schimmel"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-03-diagram.webp",
+      "diagramLegend": [
+        "Innenhaut mit klarem Wasser und feinem Sand auswaschen",
+        "Öffnung mit der Handfläche abdichten und Wasser mit Sand kräftig schütteln",
+        "Detail: feine Sandkörner lösen die weiße Innenhaut von der intakten Wand",
+        "Trübes Wasser ausgießen und mehrfach klar sowie sandfrei nachspülen",
+        "Erst nach gründlichem Spülen gefiltertes und abgekochtes Wasser einfüllen."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Weichen Holzstopfen schnitzen und auf Dichtheit prüfen",
+      "description": "1. Wähle einen trockenen weichen Ast etwas dicker als die Öffnung und schnitze das Ende leicht konisch zu. Drehe den Stopfen sanft ein, ohne ihn gewaltsam einzuschlagen.\n2. Wickle ein sauberes gewaschenes ungiftiges breites Blatt um den unteren Teil des Stopfens und setze ihn langsam ein. Das Blatt gleicht feine Unebenheiten aus und erleichtert späteres Öffnen.\n3. Fülle Wasser ein, verschließe die Flasche und neige sie über einem trockenen Stein zur Seite. Prüfe Bodenknoten und Rand mit dem trockenen Handrücken—bleibt alles trocken, ist die Flasche fertig.",
+      "actionNote": "Gewaltsames Einschlagen spaltet das Rohr längs. Verwende niemals unbekannte Blätter, stark riechende Gewächse oder Pflanzen mit weißem Milchsaft.",
+      "svgFileName": "pr57-step-04.svg",
+      "svgLabels": [
+        "PR-57 STEP 04 // Stopfen/Test",
+        "1. Leicht konischer Holzstopfen",
+        "2. Blatt dichtet kleine Fugen",
+        "3. Über trockenem Stein neigen",
+        "Kern: Kühl vor Hitze schützen"
+      ],
+      "deepDive": {
+        "badge": "Stopfen & Dichtheit",
+        "title": "Warum ein Blatt den Holzstopfen besser abdichtet",
+        "text": "Mit Steinklingen geformtes Holz ist nie ganz kreisrund. Ein weiches sauberes Blatt legt sich dazwischen wie eine natürliche Dichtung, sodass kein gefährlicher Pressdruck nötig ist.",
+        "fieldSpecs": [
+          {
+            "name": "Bambusflasche mit blattumwickeltem Stopfen beim Dichtheitstest über trockenem Stein",
+            "categoryTag": "Dichtheitsprüfung",
+            "imageFileName": "id-bamboo-canteen-wood-leaf-plug-leak-test.jpg",
+            "traits": [
+              {
+                "label": "Form",
+                "value": "Unten leicht schmaler, damit der Stopfen ohne Spaltdruck greift."
+              },
+              {
+                "label": "Blattwahl",
+                "value": "Nur gewaschene, geruchsarme, ungiftige Blätter ohne Milchsaft."
+              },
+              {
+                "label": "Lagerung",
+                "value": "Aufrecht im kühlen Schatten fern von direkter Sonne und Lagerfeuer."
+              }
+            ],
+            "fieldUse": "Letzte Dichtheitsprüfung vor dem Mitführen von Trinkwasser"
+          }
+        ]
+      },
+      "imageFileName": "pr57-step-04-diagram.webp",
+      "diagramLegend": [
+        "Weicher Holzstopfen und Dichtheitsprüfung durch Neigen",
+        "Leicht konischer Holzstopfen sanft und rissfrei in die Öffnung gedreht",
+        "Detail: sauberes grünes Blatt dichtet den feinen Spalt zwischen Holz und Wand",
+        "Über trockenem Stein seitlich neigen und Boden sowie Rand trocken prüfen",
+        "Keine giftigen Blätter nutzen und den Stopfen niemals einschlagen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Stopfen einschlagen, ungekochtes Bachwasser einfüllen oder unbekannte Blätter nutzen",
+    "description": "Hartes Einschlagen eines konischen Stopfens spaltet den Bambus entlang der Faser. Ungekochtes Bachwasser kann trotz klarem Aussehen schwere Darminfektionen auslösen, und giftige Blätter geben Schadstoffe ans Trinkwasser ab. Schneide im Alltag niemals lebenden Bambus in Parks oder Wäldern.",
+    "consequence": "Wasserverlust durch Bruch, schwere Magen-Darm-Infektion oder Vergiftung durch Pflanzensaft."
+  },
+  "faqs": [
+    {
+      "question": "Wie verhindere ich, dass die Bambusflasche nach Tagen reißt?",
+      "causeDiagnostic": "Direkte Sonne oder Feuerhitze trocknen die Außenseite schneller als die feuchte Innenwand und öffnen Längsrisse.",
+      "resolution": "Bewahre die Flasche aufrecht im kühlen Schatten auf. Im leeren Zustand Wasser abschütteln und kopfüber an einem luftigen Schattenplatz trocknen lassen."
+    },
+    {
+      "question": "Was tun, wenn kein sicheres Blatt für den Stopfen da ist?",
+      "causeDiagnostic": "Ein rauer trockener Holzstopfen lässt ohne Zwischenlage anfangs oft kleine Tropfen durch.",
+      "resolution": "Schleife das untere Ende auf einem glatten Stein runder und weiche es kurz in sauberem Wasser ein, damit es leicht quillt. Bei leichter Feuchte die Flasche stets aufrecht tragen."
+    },
+    {
+      "question": "Darf man die Flasche bei säuerlichem Geruch weiter nutzen?",
+      "causeDiagnostic": "Reste der Innenhaut oder stehende Feuchte fördern unsichtbaren Schimmel und Keime.",
+      "resolution": "Sofort ausleeren, erneut mit feinem Sand und klarem Wasser ausschütteln und im luftigen Schatten vollständig trocknen. Bleibt Geruch oder schwarzer Belag, entsorgen und neu bauen."
+    }
+  ],
+  "shortsScript": {
+    "hook": "Unterwegs ohne Flasche? So baust du aus einem wilden Bambusabschnitt eine Trinkflasche mit Deckel ohne modernes Werkzeug.",
+    "body": "Wähle einen rissfreien reifen Halm mit hellem hohlem Klang. Kerbe zwei Fingerbreit unter dem unteren Knoten mit einem Steinabschlag ein und schleife den oberen Rand mit einem Flussstein rund. Schüttle klares Wasser mit feinem Sand gegen die weiße Innenhaut und spüle alles sauber aus. Schnitze einen leicht konischen Holzstopfen, wickle ein ungiftiges Blatt darum und prüfe über trockenem Stein auf Dichtheit.",
+    "outro": "Schlage den Stopfen nie gewaltsam ein und fülle nur gefiltertes, abgekochtes Wasser ein."
+  },
+  "outcome": {
+    "title": "Tragbare Bambus-Trinkflasche mit Naturboden und Holzstopfen",
+    "description": "Robustes Trinkgefäß aus geschlossenem Bambusknoten, steingeschliffenem Rand, sandgesäuberter Innenwand und blattgedichtetem Holzstopfen.",
+    "svgFileName": "pr57-outcome.svg",
+    "svgLabels": [
+      "PR-57 FERTIG // Bambusflasche",
+      "Schritt 1: Wahl",
+      "Rissfreier fester Knoten",
+      "Schritt 2: Schnitt",
+      "Steinabschlag und Schliff",
+      "Schritt 3: Wäsche",
+      "Sandreinigung und Spülen",
+      "Schritt 4: Stopfen",
+      "Holz, Blatt, Dichtprobe",
+      "Kern: dichter Knoten, glatter Rand, blattgedichteter Stopfen"
+    ],
+    "imageFileName": "pr57-outcome-diagram.webp",
+    "diagramLegend": [
+      "Zusammenfassung: Bambus-Trinkflasche in 4 Schritten",
+      "Schritt 1 · Rissfreien reifen Bambusabschnitt mit klarem hohlem Klang wählen",
+      "Schritt 2 · Zwei Fingerbreit unter dem Knoten trennen und Rand glatt schleifen",
+      "Schritt 3 · Mit klarem Wasser und feinem Sand die Innenhaut ausschütteln",
+      "Schritt 4 · Blattumwickelten Holzstopfen einsetzen und trocken auf Lecks prüfen",
+      "Stopfen nie einschlagen und nur gefiltertes, abgekochtes Wasser einfüllen."
+    ]
+  },
+  "createdAt": "2026-12-24T00:03:26.485Z",
+  "contentHash": "10f04702cf5be75e"
+}

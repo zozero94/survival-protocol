@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg57s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid57s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg57s3)"/>
+  <rect width="400" height="400" fill="url(#grid57s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">PR-57 STEP 03 // 모래와 물로 속막 씻기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 고운 모래 한 줌과 맑은 물 넣고 흔들기</text>
+
+  <!-- Cutaway bamboo cylinder with swirling water and sand -->
+  <rect x="78" y="114" width="68" height="150" rx="6" fill="#3f623e" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="86" y="122" width="52" height="122" fill="#0c2233"/>
+  <rect x="86" y="176" width="52" height="68" fill="#0284c7" opacity="0.72"/>
+  <circle cx="98" cy="212" r="2.5" fill="#fde68a"/>
+  <circle cx="114" cy="198" r="2.5" fill="#fde68a"/>
+  <circle cx="126" cy="226" r="2.5" fill="#fde68a"/>
+  <circle cx="104" cy="232" r="2" fill="#fed7aa"/>
+  <!-- Palm cap -->
+  <rect x="72" y="102" width="80" height="12" rx="5" fill="#e2b796" stroke="#f8fafc" stroke-width="1"/>
+  <!-- Up/down shake arrows -->
+  <path d="M 56 146 L 56 226" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="51,148 56,138 61,148" fill="#22d3ee"/>
+  <polygon points="51,224 56,234 61,224" fill="#22d3ee"/>
+
+  <!-- Tilted pouring rinse illustration -->
+  <g transform="translate(278 190) rotate(52)">
+    <rect x="-24" y="-56" width="48" height="106" rx="5" fill="#4d7c4f" stroke="#d9f99d" stroke-width="1.3"/>
+    <rect x="-18" y="-52" width="36" height="84" fill="#1e293b"/>
+  </g>
+  <path d="M 228 228 Q 204 252 198 274" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="198" cy="276" rx="20" ry="5" fill="#38bdf8" opacity="0.45"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="monospace" font-size="8">2. 하얀 속막이 떨어져 나갈 때까지 반복</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="monospace" font-size="8">3. 모래가 안 남도록 맑은 물로 헹구기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">핵심: 거르고 끓인 깨끗한 물만 담아 쓰세요</text>
+</svg>

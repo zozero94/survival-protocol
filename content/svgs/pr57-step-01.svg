@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg57s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid57s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg57s1)"/>
+  <rect width="400" height="400" fill="url(#grid57s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="monospace" font-size="9.5" font-weight="bold">PR-57 STEP 01 // 대나무 마디 고르기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="monospace" font-size="8">1. 갈라짐 없는 손목 굵기 성숙한 줄기</text>
+
+  <!-- Bamboo culm illustration -->
+  <rect x="86" y="96" width="54" height="178" rx="6" fill="#4d7c4f" stroke="#d9f99d" stroke-width="1.5"/>
+  <rect x="78" y="128" width="70" height="10" rx="4" fill="#65a358" stroke="#ecfccb" stroke-width="1.2"/>
+  <rect x="78" y="232" width="70" height="10" rx="4" fill="#65a358" stroke="#ecfccb" stroke-width="1.2"/>
+  <rect x="92" y="234" width="42" height="6" rx="2" fill="#fde68a"/>
+  <!-- Tap sound arcs -->
+  <path d="M 158 172 Q 168 182 158 192" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 168 164 Q 182 182 168 200" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Zoom inset circle for solid bottom node -->
+  <circle cx="290" cy="182" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="290" cy="182" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="262" y="146" width="56" height="72" rx="4" fill="#3f623e" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="268" y="150" width="44" height="32" fill="#1e293b"/>
+  <rect x="262" y="182" width="56" height="10" rx="2" fill="#fde68a" stroke="#f59e0b" stroke-width="1"/>
+  <rect x="268" y="192" width="44" height="22" fill="#1e293b"/>
+
+  <line x1="148" y1="237" x2="234" y2="196" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="monospace" font-size="8">2. 마디 사이 두 뼘 길이와 통통 빈 소리 확인</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="monospace" font-size="8">3. 실금·벌레 구멍 없는 막힌 바닥 마디</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="monospace" font-size="8" font-weight="bold">핵심: 너무 여린 대나무는 마르면서 쪼개집니다</text>
+</svg>
