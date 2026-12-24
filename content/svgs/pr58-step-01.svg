@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg58s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid58s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg58s1)"/>
+  <rect width="400" height="400" fill="url(#grid58s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">계량기함 마른 보온재 채우기와 찬 바람 막기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 마른 헌 옷과 스티로폼 조각으로 빈틈없이 채우기</text>
+
+  <!-- Meter box cutaway -->
+  <rect x="52" y="102" width="150" height="148" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="62" y="112" width="130" height="128" rx="2" fill="#334155" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <!-- Dry cloth pads -->
+  <rect x="68" y="120" width="118" height="36" rx="4" fill="#cbd5e1" opacity="0.85"/>
+  <rect x="68" y="198" width="118" height="34" rx="4" fill="#e2e8f0" opacity="0.85"/>
+  <!-- Water pipe and meter body -->
+  <rect x="52" y="168" width="150" height="18" fill="#64748b" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="127" cy="177" r="22" fill="#b45309" stroke="#fde68a" stroke-width="2"/>
+  <circle cx="127" cy="177" r="14" fill="#0f172a" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Masking tape sealing outer lid edge -->
+  <rect x="46" y="124" width="10" height="32" rx="1" fill="#fde68a"/>
+  <rect x="198" y="124" width="10" height="32" rx="1" fill="#fde68a"/>
+
+  <!-- Zoom inset: exposed faucet + bucket + dry cloth -->
+  <circle cx="292" cy="176" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="292" cy="176" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="260" y="150" width="14" height="52" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="260" y="156" width="54" height="12" fill="#94a3b8" stroke="#f8fafc" stroke-width="1"/>
+  <rect x="304" y="168" width="10" height="12" fill="#cbd5e1"/>
+  <rect x="278" y="196" width="48" height="22" rx="3" fill="#38bdf8" opacity="0.35" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="278" y="190" width="48" height="8" rx="2" fill="#fde68a"/>
+
+  <line x1="208" y1="140" x2="240" y2="156" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 뚜껑 가장자리를 종이 테이프와 마른 수건으로 덮기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 노출 수도꼭지 아래에 마른 걸레와 양동이 받치기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 젖은 솜은 빼내고 보송보송한 마른 천만 채우세요</text>
+</svg>

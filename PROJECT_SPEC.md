@@ -3,15 +3,15 @@
 ## 1. 프로젝트 개요
 - **목적**: 정전·단수·화재·침수·지진·야외 고립 등 갑작스러운 재난 상황에서 가정 내 완제품 비상장비 우선 활용 안내는 물론, 완제품이나 연료가 없을 때 주변 생활 도구와 자연물을 활용해 안전하게 버티고 대처하는 실전 안전 가이드를 읽기 쉬운 에디토리얼 웹진으로 아카이빙하고, 45초 유튜브 쇼츠 대본으로 확장
 - **글로벌 다국어 Subdirectory SSG (7대 언어) & 한국어 집중 색인 정책**:
-  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 인덱스·55편 가이드·4대 정책 페이지 + 커스텀 `404.html`(`60 × 7 + 1 = 421`종) + 한국어 정적 카테고리 아카이브(`/category/{food,shelter,tools,materials,medicine}`) + 정적 페이지네이션(`/page/2..6`, `/category/{slug}/page/2`) 생성
-  - AdSense 승인 전까지 `FOREIGN_LOCALES_INDEXABLE = false` (`src/services/seo.service.ts`)로 6개 외국어 페이지에 `<meta name="robots" content="noindex, follow">`를 적용하고, `sitemap.xml`에는 한국어 65개 URL(홈 1 + 5대 정적 카테고리 5 + 55편 가이드 + 4대 정책)만 제출해 품질 평가에 집중
+  - `/` (`ko`, 한국어), `/en` (영어), `/ja` (일본어), `/es` (스페인어), `/de` (독일어), `/pt` (포르투갈어), `/zh-tw` (중국어 번체, `hreflang="zh-Hant"`) — 인덱스·56편 가이드·4대 정책 페이지 + 커스텀 `404.html`(`61 × 7 + 1 = 428`종) + 한국어 정적 카테고리 아카이브(`/category/{food,shelter,tools,materials,medicine}`) + 정적 페이지네이션(`/page/2..6`, `/category/{slug}/page/2`) 생성
+  - AdSense 승인 전까지 `FOREIGN_LOCALES_INDEXABLE = false` (`src/services/seo.service.ts`)로 6개 외국어 페이지에 `<meta name="robots" content="noindex, follow">`를 적용하고, `sitemap.xml`에는 한국어 66개 URL(홈 1 + 5대 정적 카테고리 5 + 56편 가이드 + 4대 정책)만 제출해 품질 평가에 집중
 - **디자인 철학 (Google Stitch `"Korean Safety Editorial System"`, `assets/17016213740634252121`)**:
   - 웜 다크 슬레이트(`#111315` / `#181b20` / `#262b33`) + 앰버(`#f59e0b`) 포인트, 읽기 편한 산세리프 타이포그래피(`line-height: 1.8`, 코딩용 `font-mono` 남용 배제)
   - 상단 글로벌 정적 내비게이션(`GlobalNav.ts`: 5대 카테고리 정적 링크 + 소개 + 문의 + 검색 + 언어 전환) 및 5대 분과별 정적 아카이브·분할 페이지네이션
   - 상세 페이지 하단 액션 바(`StickyActionBar.ts` `#article-action-bar`)는 본문 `<main>` 안쪽 인플로우(in-flow) 배치로 도면 가림 및 앵커 광고 충돌 원천 차단
   - 직관적 가이드 구성 (완성 모습 한눈에 보기 16:9 도면 ➔ 미리 챙겨둘 준비물 ➔ 3~6단계 순서대로 따라 하기 ➔ 반드시 피해야 할 행동 ➔ 자주 묻는 질문)
   - 비번호 독립 문서 체계 (화면 UI 상 `PR-XX` 일련번호 및 영문 HUD 스탬프 전면 배제)
-  - 피드 카드 주제별 고유 WebP 아이콘(`pr01~57-icon.webp`) 및 `src/components/icons.ts` Stitch 벡터 아이코노그래피 유지
+  - 피드 카드 주제별 고유 WebP 아이콘(`pr01~58-icon.webp`) 및 `src/components/icons.ts` Stitch 벡터 아이코노그래피 유지
   - 글로벌 통합 푸터 (`Footer.ts`): 5대 분과 정적 `/category/{slug}` 링크, 운영 안내 4대 링크(비콘텐츠 `/sitemap.xml`·`/manifest.webmanifest`·`/#cat=` 해시 링크 제거)
 - **사이트 운영 및 AdSense 규정 4대 페이지 + 커스텀 404 (클린 URL, 광고 스크립트 0건)**:
   - `/about`, `/privacy`, `/terms`, `/contact`, `/404.html`에는 `adsbygoogle.js`를 일절 삽입하지 않음 (`src/render-policy.ts`, `src/render-not-found.ts`)
@@ -26,7 +26,7 @@
 - **클라이언트 인메모리 초고속 검색 & 런타임 번들 외장화**:
   - `Fuse.js` 및 순수 유니코드 연산 초성 분해 엔진(`hangul.util.ts`) 탑재로 0ms 초고속 반응 속도 구현
   - 외장 번들(`public/assets/search-index.js`, `ui-strings.js`, `protocol-runtime.js`, `feed-runtime.js`, `policy-runtime.js`) 분리로 상세 페이지 인라인 `<script>` ~1.4KB 수준 경량화 및 PWA SW 프리캐시
-- **아키텍처**: Content-Driven Layered Component Architecture (22개 테스트 파일 / 16개 스위트 / 288개 단위 테스트 무결성 100% 통과)
+- **아키텍처**: Content-Driven Layered Component Architecture (22개 테스트 파일 / 16개 스위트 / 289개 단위 테스트 무결성 100% 통과)
 - **커뮤니티 & Firebase RTDB 댓글 시스템 (`CommentSection.ts`, `comment.state.ts`, `database.rules.json`)**:
   - 2FA SHA-256 PIN + 기기 시크릿 토큰(`ps_comment_device_token`) 기반 익명 댓글 작성/수정/삭제 및 1회용 `verifiedHash` 원자적 소각
   - 1단계 대댓글 트리, 더보기(`⋯`) 드롭다운 메뉴, 3회 신고 자동 블라인드, 오프라인 대기열(`pendingCreates`) 동기화
@@ -63,8 +63,8 @@ flowchart TD
         G --> I[ShortsService<br/>45초 글로벌 쇼츠 대본]
         G --> SRCH[SearchService.buildSlimIndex<br/>7개국어 슬림 인덱스 압축]
         SRCH --> SIDX[public/assets/search-index.js & fuse.basic.min.js]
-        H --> J[public/*.html + public/category/* + public/page/* + public/404.html<br/>총 421종 SSG + 정적 아카이브/페이지네이션]
-        H & SIDX --> K[public/sw.js 82개 스마트 프리캐시 & 한국어 65 URL sitemap.xml]
+        H --> J[public/*.html + public/category/* + public/page/* + public/404.html<br/>핵심 428종 SSG · 전체 512종 정적 아카이브/페이지네이션]
+        H & SIDX --> K[public/sw.js 83개 스마트 프리캐시 & 한국어 66 URL sitemap.xml]
     end
 
     subgraph Tier3["3. 자동 배포 & 엣지 라우팅 (Cloudflare Workers Static Assets)"]
@@ -78,12 +78,12 @@ flowchart TD
 ```text
 primitive-survival/
 ├── content/                     # [Content Layer] 순수 데이터
-│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-57 중 55편, PR-07·PR-08 제외)
+│   ├── protocols/               # 개별 생존 교범 마스터 JSON (PR-01 ~ PR-58 중 56편, PR-07·PR-08 제외)
 │   │   └── locales/             # 6대 타겟 언어 번역 JSON (en, ja, es, de, pt, zh-TW)
-│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~57-*-diagram.webp 275종 등 PR-01~06·09~57 전편 55/55 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~57-icon.webp 전편 55/55 100% 전환) & 3D 실물/식생 식별 에셋(총 510종, og-default.jpg 포함)
+│   ├── images/                  # Option A+ 넘버링 .webp 도면(pr01~06·09~58-*-diagram.webp 280종 등 PR-01~06·09~58 전편 56/56 100% 전환), 주제별 고유 카드 아이콘(pr01~06·09~58-icon.webp 전편 56/56 100% 전환) & 3D 실물/식생 식별 에셋(총 520종, og-default.jpg 포함)
 │   ├── assets/                  # PWA 래스터 아이콘 (icon-192.png, icon-512.png)
 │   ├── affiliates/              # 한국어(`ko`) 전용 비상용품 제휴 카탈로그 (`coupang-ko.json` 16종 + 다이나믹 배너 설정)
-│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (304개 SVG 도면, 활성 감사 275종: 스텝 220 + 결과 55, 보존 29종)
+│   ├── svgs/                    # 레거시/폴백 공용 벡터 기술 도면 (309개 SVG 도면, 활성 감사 280종: 스텝 224 + 결과 56, 보존 29종)
 │   └── knowledge-tree.json      # 문명 복원 지식 그래프 (6대 핵심 분과/도메인/티어)
 ├── src/
 │   ├── types/                   # [Type Layer] TypeScript 엄격 규격 단일 SSOT
@@ -138,8 +138,8 @@ primitive-survival/
 ├── wrangler.jsonc               # Cloudflare Workers Static Assets 설정 (drop-trailing-slash, not_found_handling: 404-page, run_worker_first)
 ├── worker/                      # [Edge Layer] Cloudflare Worker 진입점
 │   └── index.ts                 # www→apex 301, PR-07/08 전 언어 301, /?cat=·/?page=·?lang= 정규화, 보안/PWA/RSS 헤더
-├── public/                # [Build Artifacts] 최종 배포 번들 (HTML 421종 + 정적 /category/*·/page/*, rss.xml 7종, assets/{tailwind.min.css,search-index.js,ui-strings.js,protocol-runtime.js,feed-runtime.js,policy-runtime.js}, sw.js)
-├── tests/                 # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 288개 테스트 (전수 PASS)
+├── public/                # [Build Artifacts] 최종 배포 번들 (핵심 HTML 428종 · 전체 512종: 정적 /category/*·/page/*, rss.xml 7종, assets/{tailwind.min.css,search-index.js,ui-strings.js,protocol-runtime.js,feed-runtime.js,policy-runtime.js}, sw.js)
+├── tests/                 # [Quality Audit] 22개 테스트 파일 / 16개 스위트 / 289개 테스트 (전수 PASS)
 ├── scripts/               # [CLI Scripts] generate-image.ts, sync-timestamps.ts, audit-svg-design.ts, submit-indexnow.ts, sync-coupang.ts, serve.ts
 └── shorts/                # 생성된 45초 쇼츠 대본
 ```
@@ -148,7 +148,7 @@ primitive-survival/
 1. **Option A+ 도면 시각 QA 및 레거시 정적 에셋 검수 (`read_file` · `SvgAuditService` · `06_feed_pagination.test.ts`)**:
    - **Option A+ 시각 QA (신규/전환 표준)**: `npm run gen:image` (`gemini-nano-banana-3` + 자동 `cwebp` 800px/1024px 압축, 보조 폴백 `image-generator`)로 생성된 모든 `.jpg`/`.webp` 도면에 대해 `read_file` 직접 시각 검수 필수 (이미지 내 텍스트·단위 0자, 청록 원형 숫자 핀 `1..N` ↔ 하단 `diagramLegend` / `svgLabels` 1:1 매칭, Track A/B 고증 위반 0건).
    - **7개국어 HTML 범례 핫스왑 바인딩**: `StepCard.ts` · `OutcomePreview.ts` (`renderDiagramLegendHtml`)와 `locale.state.ts` 간 `data-svg-legend-*` 1:1 일치 및 `tests/06_feed_pagination.test.ts` 미바인딩 한글 0건 검증.
-   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(304종, 활성 감사 275종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
+   - **레거시 SVG 하위 호환 검수**: 보존/폴백 SVG 도면(309종, 활성 감사 280종)에 대해 `BOUNDARY_CLIP`/`TEXT_OVERLAP`/`TEXT_CORRUPTION` 100점 통과 및 7개국어 `<text>` 개수 일치 유지.
 2. **수석 기계공학 벡터 축 및 비전 감수 (SvgDesignAuditorService & `svg-design-auditor`)**:
    - 기계공학 유클리드 기하학 공차 검증: 상단 힌지 결합 이격 거리 $\le 2.0\text{px}$, 하단 걸림턱 결합 이격 거리 $\le 2.0\text{px}$, 빗장대 지지각 $45^\circ \pm 5^\circ$.
    - 고해상도(1000px) SVG-to-PNG 렌더링 기반 제미나이 멀티모달 비전 정밀 감수 및 자가 치유(Self-Healing) 좌표 교정.
@@ -158,7 +158,7 @@ primitive-survival/
    - 1문장 1행동 번호형 액션 체크리스트(`01`, `02`) 및 핵심 수치 하이라이팅(`#fde68a`, `#ffffff`) 규격화.
    - **문맥 하이퍼텍스트 상호 링킹 (`protocol-cross-linker` / `CrossLinkerService`)**: 본문, 준비물, 요약문(`summary`) 및 야전 FAQ(`FaqSection.ts`, `locale.state.ts`) 설명 도중 연관된 다른 프로토콜(예: 송진 채취 시 `[돌칼이나 돌도끼](/protocol-04)`, 경화제 `[참나무 숯가루](/protocol-09)`, 돌도끼 결속 시 `[야생 칡덩굴 밧줄](/protocol-05)`, 부목 완충재 `[부드러운 천연 가죽](/protocol-17)`)을 찾아 인라인 하이퍼텍스트 배지(`↗`)로 즉시 이동 가능하게 연결.
    - **콘텐츠 깊이·벡터 밀도·실사 도감 보강 감수 (`content-enrichment-auditor` / `ContentEnrichmentService`)**: 내용의 의미성과 쉬운 인과 설명 여부 검수, 스텝별 벡터 도면 밀도 가감(`NEEDS_EXTRA_VECTOR` 추가 요청 vs `OVERDONE_PRUNE_CANDIDATE` 과잉 감축), 그리고 헷갈리는 수종/자재에 대한 실사 도감(`FieldIdentificationSpec`) 보강 판정.
-   - **5대 심층 포스팅 리뷰 통과 (`posting-quality-auditor`)**: ① 야전 안전 Red-Team 심사, ② 무도구 신체·오감 재현성 검증, ③ 구글 검색엔진 E-E-A-T & HowTo 구조화 데이터 정합성, ④ 6대 언어 생태계 현지화 검수, ⑤ 법무 및 AdSense 정책 감사 (`tests/16_posting_review_engine.test.ts`).
+   - **5대 심층 포스팅 리뷰 통과 (`posting-quality-auditor`)**: ① 야전 안전 Red-Team 심사, ② 무도구 신체·오감 재현성 검증, ③ 구글 검색엔진 E-E-A-T · SSOT 5대 카테고리(`PROTOCOL_CATEGORIES`) · HowTo 구조화 데이터 정합성, ④ 6대 언어 생태계 현지화 검수, ⑤ 법무 및 AdSense 정책 감사 (`tests/16_posting_review_engine.test.ts`).
 4. **타임스탬프 및 콘텐츠 해시 정밀 동기화 (`protocol-timestamp.ts`)**:
    - 실질 콘텐츠 SHA-256 지문 기반으로 SVG/이미지/텍스트 변경 시에만 `updatedAt`이 갱신되는 멱등성 보장 (`npm run sync:timestamps`).
 5. **클라이언트 인메모리 검색 엔진 무결성 (`search.service.ts`, `search.state.ts`)**:
@@ -166,13 +166,13 @@ primitive-survival/
    - 한글 음절(NFC) 및 자소 분리(NFD) 입력에 대한 초성 분해/판별 100% 호환.
    - XSS 방어(HTML 태그 이스케이프) 및 외장 인덱스 번들(`search-index.js`) SW 사전 캐시 정합성.
 6. **PWA 오프라인 생존성 (`SW_TEMPLATE_REVISION = 14`)**:
-   - 한국어 기본 정적 HTML 60종(`/`, `/protocol-XX`, 정책 4종), 5대 카테고리 아카이브(`/category/*`), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 자체 호스팅 스타일시트(`tailwind.min.css`), 외장 런타임 번들 3종(`protocol-runtime.js`, `feed-runtime.js`, `policy-runtime.js`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **82개 경로**를 사전 캐시하고, 방문한 외국어 페이지와 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존합니다(`survival-{hash}`).
+   - 한국어 기본 정적 HTML 61종(`/`, `/protocol-XX`, 정책 4종), 5대 카테고리 아카이브(`/category/*`), 6개 외국어 루트(`/en`, `/ja`, `/es`, `/de`, `/pt`, `/zh-tw`), 자체 호스팅 스타일시트(`tailwind.min.css`), 외장 런타임 번들 3종(`protocol-runtime.js`, `feed-runtime.js`, `policy-runtime.js`), 검색 인덱스(`search-index.js`), UI 사전(`ui-strings.js`), `fuse.basic.min.js` 및 PWA 아이콘 등 **83개 경로**를 사전 캐시하고, 방문한 외국어 페이지와 `.webp`·`id-*.jpg`·SVG 도면은 런타임 Cache-First 온디맨드 캐시로 영구 보존합니다(`survival-{hash}`).
 7. **고효율 하이브리드 경제성**:
    - Cloudflare Workers Static Assets 무료 플랜(정적 에셋 요청 무과금 CDN) + AGY 스튜디오 + `.env` `GEMINI_API_KEY` Nano Banana 3 저비용 종량제(~$0.034/장)로 운영비 최소화.
 
 ## 5. 전담 자동화 스킬 (Antigravity Skills)
 1. **`publish-protocol` (방안 A+ 넘버링 도면 기반 신규 포스팅 자율 발행 통합 스킬)**:
-   - 기획 ➔ 원시/폐자재 고증 ➔ 읽기 쉬운 자연스러운 한국어 3~6단계 본문 작성(AI 조어·가짜 영문 학명·`Step N:`·`>` 0건, 내부 링크 최대 2개) ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 288개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
+   - 기획 ➔ 원시/폐자재 고증 ➔ 읽기 쉬운 자연스러운 한국어 3~6단계 본문 작성(AI 조어·가짜 영문 학명·`Step N:`·`>` 0건, 내부 링크 최대 2개) ➔ 방안 A+ 다크 테크니컬 넘버링 `.webp` 도면(`npm run gen:image` · Nano Banana 3 + `cwebp` 및 `read_file` 시각 QA) 및 3D 실물 식별 에셋 ➔ 7개국어 원형 HTML 범례(`diagramLegend` · `data-svg-legend-*`) & 6대 글로벌 언어 현지화 ➔ 5대 품질 심사 ➔ 7개국어 Subdirectory SSG 정적 빌드/PWA 캐시 & 289개 테스트 검증 ➔ **마지막 `sync` 스킬 연계**까지 원스톱 완결 (레거시 SVG 폴백 하위 호환).
 2. **`survival-multilingual-translator` (6대 글로벌 언어 병렬 현지화 스킬)**:
    - `en`, `ja`, `es`, `de`, `pt`, `zh-TW` 전문 통역 에이전트 병렬 가동, 단일 언어 중립 `imageFileName` 유지 및 `diagramLegend` 1:1 넘버링 인덱스 동기화, 유튜브 쇼츠 45초 대본 현지화.
 3. **`sync` (프로젝트 문서 정합성 동기화 스킬)**:

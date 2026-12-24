@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-58",
+  "category": "MATERIALS",
+  "title": "Cómo evitar tuberías congeladas y descongelarlas sin riesgo",
+  "iconFileName": "pr58-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Prevención de roturas por heladas en contadores y tuberías expuestas y descongelación segura",
+  "summary": "Instalar fundas aislantes comerciales o cables térmicos certificados antes de una ola de frío intenso es siempre la medida más segura y eficaz. Cuando se publique un aviso de heladas, revise primero las indicaciones de administración y almacene agua potable y de uso doméstico con antelación.\n\nSi no dispone de aislante específico o una tubería ya se congeló por un descenso brusco de temperatura, puede actuar con ropa vieja seca, toallas, trozos de espuma rígida, cinta de papel y agua tibia. Siga estos cuatro pasos en orden: rellenar la caja del contador con material seco, mantener un hilo fino de agua corriendo por la noche, descongelar despacio con toalla y agua tibia, y revisar grietas o fugas al terminar.",
+  "timeRequired": "Unos 10-15 min para el aislamiento inicial (20-40 min para descongelar según el grosor del hielo)",
+  "successRate": "Requiere aislamiento seco, flujo continuo en hilo fino, descongelación tibia e inspección posterior de fugas",
+  "difficulty": "Básico (solo requiere trapos secos, cinta de papel y agua tibia del hogar)",
+  "outputPerHour": "Protege el contador de agua frente a heladas fuertes y restablece el paso del agua sin reventar la tubería",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Ropa vieja seca, toallas y bloques limpios de espuma rígida",
+      "desc": "Use únicamente telas que se sientan bien secas al tacto. Rellenar los huecos dentro de la caja reduce el aire helado."
+    },
+    {
+      "id": "mat-02",
+      "name": "Cinta de papel y trapos secos",
+      "desc": "Cubra el borde exterior de la tapa de la caja para frenar el viento frío y seque las salpicaduras durante la descongelación."
+    },
+    {
+      "id": "mat-03",
+      "name": "Palangana profunda y tetera con agua tibia",
+      "desc": "Recoja el agua que corra durante la noche para limpieza o descarga del inodoro, y prepare agua tibia suave al dorso de la mano."
+    },
+    {
+      "id": "mat-04",
+      "name": "Papel absorbente blanco seco y toalla seca",
+      "desc": "Apoye el papel seco contra el borde del cristal del contador y las juntas para detectar filtraciones mínimas."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Rellenar la caja del contador y envolver tuberías expuestas con tela seca",
+      "description": "1. Abra la caja del contador de agua y retire primero cualquier algodón húmedo o relleno viejo mojado. La tela húmeda se congela durante la noche y acelera la rotura, así que rellene todos los huecos con ropa vieja seca, toallas secas y trozos de espuma rígida.\n2. Cierre la tapa y cubra las rendijas exteriores con cinta de papel o una toalla seca para frenar las corrientes heladas. Deje accesible la solapa superior para poder leer el contador sin desmontarlo.\n3. Debajo de los grifos expuestos en el balcón o cuarto de lavado coloque un trapo seco y un cubo, y selle el hueco de la pared por donde entra la tubería. Ante avisos severos de corte, almacene agua antes siguiendo [Almacenar y racionar agua del grifo ante un corte](/protocol-55).",
+      "actionNote": "Dejar trapos mojados o papel periódico húmedo dentro de la caja encierra hielo contra la tubería y acelera la fractura. Use solo materiales completamente secos y vuelva a revisar la caja después de nevadas o lluvia ventosa.",
+      "svgFileName": "pr58-step-01.svg",
+      "svgLabels": [
+        "Aislamiento seco de la caja del contador",
+        "1. Rellenar huecos con tela seca y espuma",
+        "2. Sellar bordes de tapa con cinta de papel",
+        "3. Poner trapo seco y cubo bajo grifo expuesto",
+        "Clave: Quite lo húmedo y use solo material seco"
+      ],
+      "deepDive": {
+        "badge": "Aislamiento seco",
+        "title": "Por qué el aislante mojado congela antes la tubería",
+        "text": "El aire atrapado en telas secas y espuma frena la llegada directa del frío extremo al metal. Cuando entra humedad, el agua reemplaza ese aire y transmite la temperatura bajo cero de forma directa hacia el cristal y las uniones roscadas. Compruebe siempre al tacto que el relleno esté totalmente seco antes de cerrar.",
+        "fieldSpecs": [
+          {
+            "name": "Caja de contador de agua rellena con ropa seca y bloques de espuma rígida",
+            "categoryTag": "Aislamiento seco",
+            "imageFileName": "id-frozen-pipe-insulate-meter-box.jpg",
+            "traits": [
+              {
+                "label": "Relleno interno",
+                "value": "Retire el relleno húmedo y acomode ropa, toallas y espuma totalmente secas."
+              },
+              {
+                "label": "Corte de viento",
+                "value": "Selle el borde exterior de la tapa con cinta de papel para bloquear el aire helado."
+              },
+              {
+                "label": "Grifo expuesto",
+                "value": "Cierre el hueco de entrada en la pared y coloque trapo seco con cubo debajo."
+              }
+            ],
+            "fieldUse": "Protección básica para frenar la congelación de contadores y tuberías exteriores durante heladas"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-01-diagram.webp",
+      "diagramLegend": [
+        "Relleno aislante seco en la caja del contador y bloqueo del viento",
+        "Retirar material húmedo y rellenar el interior con ropa seca, toallas y espuma rígida",
+        "Cubrir las juntas exteriores de la tapa con cinta de papel para frenar las ráfagas heladas",
+        "Detalle ampliado: tapar el hueco de pared del grifo expuesto y colocar trapo seco y cubo debajo",
+        "La tela húmeda retiene hielo y acelera la rotura; use únicamente aislante bien seco."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Dejar correr un hilo fino y continuo de agua fría por la noche",
+      "description": "1. Elija el grifo de agua fría más cercano a la pared exterior o balcón y ábralo ligeramente. Las gotas sueltas se congelan con facilidad dentro del conducto, así que ajuste un chorro fino y continuo como un hilo.\n2. Coloque una palangana ancha y profunda sobre el desagüe del suelo para recoger el agua durante la noche. Reutilícela para limpieza o el inodoro, asegúrese de que tenga capacidad para no desbordar y cierre el grifo en cuanto suba la temperatura por la mañana.\n3. Si se ausenta varias horas durante la helada, no apague la caldera por completo; déjela en modo ausencia o temperatura baja de protección para evitar que las tuberías interiores bajen de cero.",
+      "actionNote": "Un goteo lento permite que se forme hielo en la boquilla y los codos hasta tapar el tubo. Mantenga un hilo continuo en las noches bajo cero y ciérrelo al amanecer cuando mejore el tiempo.",
+      "svgFileName": "pr58-step-02.svg",
+      "svgLabels": [
+        "Flujo fino nocturno para evitar hielo",
+        "1. Dejar salir un hilo fino continuo del grifo exterior",
+        "2. Recoger agua en palangana honda para reutilizar",
+        "3. El agua en movimiento tarda mucho más en helarse",
+        "Clave: No apague del todo la calefacción al salir"
+      ],
+      "deepDive": {
+        "badge": "Agua en movimiento",
+        "title": "Por qué un hilo continuo funciona mejor que el goteo",
+        "text": "El agua estancada dentro del tubo se congela y aumenta de volumen, reventando uniones metálicas o el cristal del contador. Un hilo fino y constante renueva sin cesar el líquido con agua ligeramente menos fría procedente del interior de la red, dificultando que se forme un tapón sólido.",
+        "fieldSpecs": [
+          {
+            "name": "Grifo de balcón de noche soltando un hilo continuo sobre palangana profunda",
+            "categoryTag": "Flujo nocturno",
+            "imageFileName": "id-frozen-pipe-drip-faucet-night.jpg",
+            "traits": [
+              {
+                "label": "Grosor del chorro",
+                "value": "Evite gotas sueltas; ajuste un hilo delgado, liso y sin cortes."
+              },
+              {
+                "label": "Reutilización",
+                "value": "Ubique una palangana honda sobre el desagüe para usar esa agua en limpieza."
+              },
+              {
+                "label": "Caldera baja",
+                "value": "Al ausentarse deje el sistema en modo ausencia o baja temperatura."
+              }
+            ],
+            "fieldUse": "Mantiene el movimiento del agua en tuberías vulnerables durante madrugadas bajo cero"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-02-diagram.webp",
+      "diagramLegend": [
+        "Hilo fino de agua nocturno y recolección en palangana",
+        "Chorro fino y continuo de agua fría saliendo del grifo cercano al muro exterior",
+        "Palangana ancha y profunda sobre el desagüe para guardar y reutilizar el agua",
+        "Detalle ampliado: flujo continuo dentro del tubo que dificulta la formación de tapones de hielo",
+        "Las gotas aisladas también se congelan; mantenga un hilo fino sin interrupciones."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Descongelar tuberías despacio con toalla y agua tibia",
+      "description": "1. No fuerce la llave si no sale agua. Abra primero el grifo afectado solo un poco para dar salida al agua derretida y al aire atrapado sin acumular presión.\n2. Envuelva la zona congelada con una toalla seca gruesa y ponga un cubo debajo para recoger el escurrimiento. Vierta despacio desde una tetera o taza agua tibia —agradable al dorso de la mano, nunca hirviendo— sobre la toalla.\n3. Repita con paciencia hasta que el hielo se disuelva poco a poco. Si usa secador de pelo, aléjelo de charcos y enchufes húmedos con aire tibio y pasadas cortas. Nunca aplique sopletes, llamas ni hornillos de gas directamente a la tubería por riesgo de incendio y explosión.",
+      "actionNote": "Echar agua hirviendo o aplicar llama directa provoca un choque térmico brusco que rompe el cristal del contador y agrieta las juntas en segundos. Calentar lentamente con toalla y agua tibia es la vía más segura.",
+      "svgFileName": "pr58-step-03.svg",
+      "svgLabels": [
+        "Descongelación lenta con toalla y agua tibia",
+        "1. Abrir un poco el grifo y envolver con toalla seca",
+        "2. Verter agua tibia despacio sobre la toalla",
+        "3. El hielo fundido sale por el grifo abierto",
+        "Clave: Nunca aplique agua hirviendo ni fuego directo"
+      ],
+      "deepDive": {
+        "badge": "Descongelación segura",
+        "title": "Por qué se usa agua tibia sobre una toalla en vez de agua hirviendo",
+        "text": "Una tubería helada está extremadamente fría por dentro y por fuera. Si recibe agua hirviendo de golpe, la superficie exterior se dilata bruscamente y fisura el cristal o deforma las uniones. Una toalla envuelta reparte el calor suave del agua tibia de manera uniforme sin dañar el metal.",
+        "fieldSpecs": [
+          {
+            "name": "Tubería expuesta envuelta en toalla mientras se vierte agua tibia despacio",
+            "categoryTag": "Descongelación segura",
+            "imageFileName": "id-frozen-pipe-thaw-warm-towel.jpg",
+            "traits": [
+              {
+                "label": "Temperatura",
+                "value": "Use solo agua tibia agradable en el dorso de la mano, jamás agua hirviendo."
+              },
+              {
+                "label": "Toalla protectora",
+                "value": "Abra ligeramente la llave y cubra el tubo con toalla gruesa para repartir calor."
+              },
+              {
+                "label": "Prohibiciones",
+                "value": "Prohibidos sopletes, llamas directas y secadores eléctricos junto a suelo mojado."
+              }
+            ],
+            "fieldUse": "Evita fisuras por choque térmico en el contador de agua y en las uniones metálicas"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-03-diagram.webp",
+      "diagramLegend": [
+        "Descongelación segura con toalla envuelta y agua tibia",
+        "Toalla seca gruesa envuelta alrededor de la tubería congelada con el grifo ligeramente abierto",
+        "Tetera vertiendo despacio agua tibia sobre la toalla hacia el cubo colector inferior",
+        "Detalle ampliado: bloque de hielo interior fundiéndose gradualmente en gotas",
+        "No aplique nunca agua hirviendo ni llama directa: parten el contador y las tuberías."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Purgar el primer óxido y revisar grietas o fugas al volver el agua",
+      "description": "1. Cuando reaparezca el flujo, deje el grifo abierto con un chorro fino hasta que salgan el óxido rojizo inicial y las burbujas de aire. No beba esa primera agua turbia o con olor metálico.\n2. Pase papel blanco seco y el dorso de la mano por el borde del cristal del contador, las juntas y las mangueras de la lavadora para detectar humedad o gotas. Si el cristal está levantado, rajado o lleno de agua por dentro, avise de inmediato a administración o a la empresa de aguas.\n3. Si una tubería se parte y expulsa agua a presión, gire la válvula roja junto al contador 90 grados en perpendicular al tubo para cortar el paso de inmediato y aplique [Detener fugas de tubería rota e inundación interior](/protocol-41) mientras llega un técnico.",
+      "actionNote": "Irse de casa en cuanto vuelve el agua es arriesgado: una fisura mínima puede gotear durante horas e inundar el piso inferior. Compruebe siempre todas las juntas con papel seco y ubique bien la llave de paso.",
+      "svgFileName": "pr58-step-04.svg",
+      "svgLabels": [
+        "Purga inicial y revisión de fugas tras descongelar",
+        "1. Dejar salir agua rojiza hasta que salga clara",
+        "2. Pasar papel seco por el cristal y las juntas",
+        "3. Cerrar la válvula si aparecen grietas o gotas",
+        "Clave: Reporte contadores rotos de inmediato"
+      ],
+      "deepDive": {
+        "badge": "Inspección final",
+        "title": "Por qué el papel blanco seco detecta fugas mínimas",
+        "text": "Una grieta abierta por el hielo puede quedar oculta bajo la condensación fría normal. Al apoyar papel blanco seco contra el cristal y las roscas, hasta una gota diminuta deja una mancha visible al instante para cerrar el paso antes de provocar daños graves.",
+        "fieldSpecs": [
+          {
+            "name": "Papel blanco seco revisando las juntas del contador junto a la válvula roja",
+            "categoryTag": "Inspección final",
+            "imageFileName": "id-frozen-pipe-check-leaks-meter.jpg",
+            "traits": [
+              {
+                "label": "Purga inicial",
+                "value": "Deje correr el agua suave hasta eliminar todo rastro rojizo y aire atrapado."
+              },
+              {
+                "label": "Prueba en papel",
+                "value": "Apoye papel blanco seco en cristal, uniones y mangueras para detectar humedad."
+              },
+              {
+                "label": "Corte rápido",
+                "value": "Si gotea o se agrieta, gire la válvula roja 90 grados transversalmente al tubo."
+              }
+            ],
+            "fieldUse": "Detecta microfisuras ocultas y daños en el contador antes de que se agrave la fuga"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-04-diagram.webp",
+      "diagramLegend": [
+        "Purga inicial, revisión con papel seco y cierre de válvula",
+        "Grifo abierto suavemente expulsando la primera agua rojiza y aire al cubo",
+        "Papel blanco seco repasando el borde del cristal y la unión roscada del contador",
+        "Detalle ampliado: palanca roja girada 90 grados perpendicular al tubo para cortar el paso",
+        "Si el cristal está rajado o entra agua dentro, cierre la llave y reporte a administración."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Agua hirviendo, fuego directo, tela húmeda y aparatos eléctricos sobre suelo mojado",
+    "description": "Verter agua hirviendo o aplicar llama de soplete u hornillo directamente sobre tuberías congeladas rompe el cristal y revienta uniones por choque térmico con alto riesgo de incendio. Dejar trapos húmedos en la caja acelera el hielo y usar secador cerca de charcos conlleva riesgo de descarga eléctrica. Nunca desmonte un contador público por su cuenta: comunique el daño a administración o al servicio de agua.",
+    "consequence": "Rotura del contador, inundación por tubería reventada, incendio o descarga eléctrica y daños al piso inferior."
+  },
+  "faqs": [
+    {
+      "question": "¿Subirá mucho la factura si dejo un hilo de agua toda la noche?",
+      "causeDiagnostic": "Muchos hogares cierran completamente el grifo por temor al gasto de agua.",
+      "resolution": "Un hilo continuo durante una noche muy fría consume apenas unas palanganas, mucho menos costoso que cambiar un contador roto o reparar humedades al vecino inferior. Recoja el agua en un recipiente profundo para limpieza y cierre la llave al subir la temperatura."
+    },
+    {
+      "question": "¿Se puede descongelar la tubería con un secador de pelo?",
+      "causeDiagnostic": "Por comodidad se acerca el secador al suelo húmedo y aumenta el riesgo eléctrico.",
+      "resolution": "Con agua en el piso el peligro de descarga eléctrica es alto. Si es indispensable usarlo, seque antes el suelo, mantenga el enchufe lejos de la humedad, use aire tibio en pasadas breves y no fije el calor en un solo punto para no ablandar mangueras."
+    },
+    {
+      "question": "¿Qué hacer si el hielo rompió el cristal del contador de agua?",
+      "causeDiagnostic": "Al expandirse dentro del contador, el hielo levanta o fisura la tapa transparente y provoca fugas al descongelarse.",
+      "resolution": "No lo abra ni intente pegarlo. Gire inmediatamente la válvula roja contigua 90 grados para cortar el paso, tome una foto de evidencia y avise a administración o a la empresa de agua para un reemplazo seguro."
+    }
+  ],
+  "outcome": {
+    "title": "Cuatro pasos para prevenir y descongelar tuberías con seguridad",
+    "description": "Rellene la caja del contador con ropa seca y espuma, mantenga un hilo continuo en una palangana durante noches muy frías, descongele tramos helados con toalla y agua tibia y revise las juntas con papel blanco seco teniendo ubicada la válvula de corte.",
+    "svgFileName": "pr58-outcome.svg",
+    "svgLabels": [
+      "Prevención y descongelación segura en 4 pasos",
+      "Paso 1 · Aislamiento",
+      "Tela seca y cinta en tapa",
+      "Paso 2 · Hilo fino",
+      "Palangana y modo ausencia",
+      "Paso 3 · Tibio lento",
+      "Toalla con agua tibia",
+      "Paso 4 · Fugas",
+      "Papel seco y llave de corte",
+      "Clave: Relleno seco, hilo continuo, agua tibia e inspección final"
+    ],
+    "imageFileName": "pr58-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en 4 pasos para prevenir heladas y descongelar tuberías",
+      "Paso 1 · Quitar material mojado y rellenar la caja con ropa seca, toallas y espuma",
+      "Paso 2 · Dejar correr un hilo fino del grifo exterior hacia una palangana honda",
+      "Paso 3 · Envolver el tubo helado con toalla seca y verter agua tibia despacio",
+      "Paso 4 · Revisar cristal y juntas con papel seco y ubicar la válvula de corte",
+      "Evite agua hirviendo y llama directa, y compruebe siempre que no queden fugas."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Verter agua hirviendo sobre una tubería helada puede romper el contador al instante. Siga estos cuatro pasos seguros.",
+    "body": "Instalar aislante comercial o cable térmico es lo primero. Si no hay: uno, saque lo húmedo de la caja, rellene con ropa seca y espuma rígida y tape el borde con cinta. Dos, en noches bajo cero deje un hilo fino de agua en un grifo exterior sobre una palangana honda. Tres, si se congeló, abra un poco la llave, envuelva una toalla seca y vierta agua tibia despacio. Cuatro, cuando vuelva el agua purgue el óxido, revise las juntas con papel blanco seco y cierre la válvula roja a 90 grados si gotea.",
+    "outro": "Nunca use fuego ni agua hirviendo y reporte de inmediato cualquier contador agrietado."
+  },
+  "createdAt": "2026-12-24T12:11:20.451Z",
+  "contentHash": "40b6f63d8d86ae01"
+}
