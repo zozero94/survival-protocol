@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg58s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid58s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg58s3)"/>
+  <rect width="400" height="400" fill="url(#grid58s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">따뜻한 수건과 미지근한 물로 천천히 녹이기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 수도꼭지를 열고 얼은 배관에 수건 감싸기</text>
+
+  <!-- Exposed pipe wrapped in towel -->
+  <rect x="44" y="182" width="166" height="18" fill="#64748b" stroke="#f8fafc" stroke-width="1.2"/>
+  <rect x="80" y="172" width="84" height="38" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+  <!-- Kettle pouring lukewarm water -->
+  <ellipse cx="144" cy="126" rx="22" ry="14" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+  <line x1="124" y1="128" x2="108" y2="140" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <line x1="108" y1="142" x2="118" y2="172" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <!-- Catch bucket below -->
+  <polygon points="78,228 166,228 156,258 88,258" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="122" y1="210" x2="122" y2="232" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,3"/>
+
+  <!-- Zoom inset: melting ice inside pipe -->
+  <circle cx="292" cy="178" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="292" cy="178" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="246" y="160" width="92" height="36" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="266" y="166" width="44" height="24" rx="6" fill="#bae6fd" opacity="0.6" stroke="#38bdf8" stroke-width="1"/>
+  <path d="M 312 178 L 330 178" stroke="#22d3ee" stroke-width="2.2"/>
+  <polygon points="326,173 335,178 326,183" fill="#22d3ee"/>
+
+  <line x1="164" y1="186" x2="236" y2="178" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 수건 위로 미지근한 물을 천천히 부어 녹이기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 얼음이 녹으며 열린 수도꼭지로 물길이 열림</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 끓는 물이나 불꽃을 직접 대면 배관이 깨집니다</text>
+</svg>

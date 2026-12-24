@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg58s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid58s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg58s4)"/>
+  <rect width="400" height="400" fill="url(#grid58s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">해빙 후 첫 물 빼내기와 누수 점검</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 붉은 찌꺼기와 공기가 빠질 때까지 약하게 흘리기</text>
+
+  <!-- Meter and pipe assembly -->
+  <rect x="44" y="168" width="166" height="18" fill="#64748b" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="127" cy="177" r="24" fill="#b45309" stroke="#fde68a" stroke-width="2"/>
+  <circle cx="127" cy="177" r="15" fill="#0f172a" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Dry white tissue checking joint -->
+  <rect x="150" y="144" width="30" height="24" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="164" y1="168" x2="164" y2="174" stroke="#22d3ee" stroke-width="2"/>
+  <!-- Rusty water cup -->
+  <polygon points="56,214 96,214 90,252 62,252" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="61" y="226" width="30" height="20" fill="#d97706" opacity="0.7"/>
+
+  <!-- Zoom inset: shutoff valve turned off -->
+  <circle cx="292" cy="178" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="292" cy="178" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="248" y="170" width="88" height="16" fill="#64748b" stroke="#f8fafc" stroke-width="1.2"/>
+  <rect x="284" y="160" width="16" height="36" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="286" y="138" width="12" height="34" rx="3" fill="#ef4444" stroke="#fecaca" stroke-width="1.2"/>
+
+  <line x1="184" y1="168" x2="236" y2="176" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 마른 휴지로 계량기 유리와 이음새 젖음 확인하기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 갈라짐과 물방울이 보이면 잠금 밸브 즉시 잠그기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 계량기가 깨졌으면 바로 관리사무소에 신고하세요</text>
+</svg>

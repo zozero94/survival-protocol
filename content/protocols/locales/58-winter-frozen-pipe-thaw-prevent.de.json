@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-58",
+  "category": "MATERIALS",
+  "title": "Eingefrorene Rohre verhindern und sicher auftauen",
+  "iconFileName": "pr58-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Frostschutz für Wasserzähler und freiliegende Leitungen sowie sicheres Auftauen bei Kältewellen",
+  "summary": "Kommerzielle Rohrisolierungen oder geprüfte Frostschutz-Heizbänder vor dem Wintereinbruch sind stets die sicherste und zuverlässigste Lösung. Sobald eine Kältewarnung vorliegt, prüfen Sie zuerst die Hinweise der Hausverwaltung und lagern Trink- und Brauchwasser rechtzeitig ein.\n\nFehlt eine fertige Isolierung oder ist eine Leitung bereits eingefroren, reichen trockene alte Kleidung, Handtücher, Schaumstoffstücke, Kreppband und lauwarmes Wasser aus. Arbeiten Sie diese vier Schritte nacheinander ab: Zählerkasten trocken dämmen, nachts einen feinen Wasserfaden laufen lassen, gefrorene Rohre langsam mit Tuch und lauwarmem Wasser auftauen und danach sorgfältig auf Risse und Tropfen prüfen.",
+  "timeRequired": "Ca. 10-15 Min. für die Dämmung (20-40 Min. zum Auftauen je nach Eisdicke)",
+  "successRate": "Erfordert trockene Dämmung, durchgehenden Wasserfaden, lauwarmes Auftauen und anschließende Leckprüfung",
+  "difficulty": "Einsteiger (nur trockene Tücher, Kreppband und lauwarmes Wasser nötig)",
+  "outputPerHour": "Schützt den Wasserzähler bei starkem Frost und stellt den Durchfluss ohne Rohrbruch wieder her",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Trockene alte Kleidung, Handtücher und saubere Schaumstoffstücke",
+      "desc": "Nur spürbar trockene Textilien verwenden. Das Ausstopfen der Hohlräume im Zählerkasten hält kalte Luft ab."
+    },
+    {
+      "id": "mat-02",
+      "name": "Kreppband und trockene Putzlappen",
+      "desc": "Dichtet den äußeren Rand der Kastentür gegen Zugluft ab und nimmt Tropfwasser beim Auftauen auf."
+    },
+    {
+      "id": "mat-03",
+      "name": "Tiefe Waschschüssel und Kanne mit lauwarmem Wasser",
+      "desc": "Fängt den nächtlichen Wasserfaden für Reinigung oder Toilettenspülung auf und liefert handwarmes Auftauwasser."
+    },
+    {
+      "id": "mat-04",
+      "name": "Trockenes weißes Papiertaschentuch und Handtuch",
+      "desc": "Zeigt nach dem Auftauen am Glasrand des Zählers und an Verschraubungen selbst feinste Feuchtigkeit sofort an."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Zählerkasten und offene Leitungen mit trockenem Tuch auspolstern",
+      "description": "1. Öffnen Sie den Wasserzählerkasten und entfernen Sie zuerst feuchte Watte oder altes nasses Dämmmaterial. Nasse Tücher frieren über Nacht fest und beschleunigen Schäden; füllen Sie alle Lücken dicht mit vollständig trockener alter Kleidung, Handtüchern und Schaumstoffstücken.\n2. Schließen Sie die Tür und kleben Sie die Außenränder mit Kreppband ab oder decken sie mit einem trockenen Handtuch ab. Die obere Ableseklappe sollte sich zum Ablesen weiterhin leicht öffnen lassen.\n3. Stellen Sie unter freiliegende Balkon- oder Waschraumhähne einen Eimer mit trockenem Lappen und verschließen Sie kalte Wanddurchbrüche rund um das Rohr. Bei drohenden Versorgungsausfällen sollten Sie vorab Wasser sichern gemäß [Leitungswasser vor einem Ausfall in der Wohnung lagern und einteilen](/protocol-55).",
+      "actionNote": "Feuchte Lappen oder nasses Zeitungspapier speichern Eis direkt an den Armaturen und fördern Rohrbrüche. Nutzen Sie nur völlig trockene Materialien und prüfen Sie den Kasten nach Schnee oder Schlagregen erneut.",
+      "svgFileName": "pr58-step-01.svg",
+      "svgLabels": [
+        "Trockene Dämmung des Zählerkastens und Windschutz",
+        "1. Hohlräume dicht mit trockenem Tuch und Schaum füllen",
+        "2. Türfugen außen mit Kreppband und Handtuch abdecken",
+        "3. Trockenes Tuch und Eimer unter offenen Hahn stellen",
+        "Wichtig: Nasses Material entfernen und nur trockenes nutzen"
+      ],
+      "deepDive": {
+        "badge": "Zählerdämmung",
+        "title": "Warum feuchtes Dämmmaterial Rohre schneller einfrieren lässt",
+        "text": "Die kleinen Luftpolster in trockenen Tüchern und Schaumstoff bremsen den direkten Zugriff der Kälte auf das Metallrohr. Dringt Feuchtigkeit ein, ersetzt Wasser diese isolierende Luft und leitet Minusgrade direkt an Glasdeckel und Gewinde weiter. Prüfen Sie daher vor dem Befüllen stets mit der Hand auf vollständige Trockenheit.",
+        "fieldSpecs": [
+          {
+            "name": "Mit trockener Kleidung und Schaumstoff ausgefüllter Wasserzählerkasten",
+            "categoryTag": "Zählerdämmung",
+            "imageFileName": "id-frozen-pipe-insulate-meter-box.jpg",
+            "traits": [
+              {
+                "label": "Innenfüllung",
+                "value": "Feuchte Polster herausnehmen und Lücken dicht mit trockenen Tüchern und Schaum füllen."
+              },
+              {
+                "label": "Windschutz",
+                "value": "Äußere Deckelränder mit Kreppband gegen eisige Zugluft abdichten."
+              },
+              {
+                "label": "Außenhahn",
+                "value": "Wanddurchbrüche am Balkon abdichten und trockenes Tuch auf Eimer bereitlegen."
+              }
+            ],
+            "fieldUse": "Grundschutz zum Verzögern von Frostschäden an Wasserzählern und offenen Leitungen"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-01-diagram.webp",
+      "diagramLegend": [
+        "Trockene Dämmung im Zählerkasten und Abdichten der Fugen",
+        "Nasses Material entfernen und trockene Kleidung, Handtücher sowie Schaumstoff dicht einfüllen",
+        "Äußere Kanten der Kastentür mit Kreppband gegen kalte Zugluft abdichten",
+        "Zoom-Ansicht: Wandöffnung am offenen Hahn verschließen und Eimer mit trockenem Lappen darunterstellen",
+        "Nasse Tücher halten Eis fest und beschleunigen das Platzen — nur gut trockenes Material verwenden."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "In sehr kalten Nächten einen dünnen Wasserfaden laufen lassen",
+      "description": "1. Wählen Sie den Kaltwasserhahn nahe der Außenwand oder am Balkon und öffnen Sie ihn leicht. Einzelne Tropfen frieren in engen Leitungen rasch fest; stellen Sie daher einen ruhigen, ununterbrochenen Strahl dünn wie ein Faden ein.\n2. Stellen Sie eine breite, tiefe Schüssel oder einen großen Topf über den Bodenablauf darunter. Verwenden Sie das aufgefangene Wasser am Morgen für Reinigung oder Toilettenspülung und drehen Sie den Hahn bei steigender Temperatur sofort wieder zu.\n3. Schalten Sie bei längerer Abwesenheit im Frost die Heizung oder Therme nicht komplett ab, sondern lassen Sie sie im Abwesenheits- oder Frostschutzmodus weiterlaufen.",
+      "actionNote": "Langsames Tröpfeln führt dazu, dass sich am Auslauf und in Bögen Eisringe bilden und die Leitung schließen. Halten Sie bei strengem Frost einen ununterbrochenen Wasserfaden und schließen Sie ihn morgens wieder.",
+      "svgFileName": "pr58-step-02.svg",
+      "svgLabels": [
+        "Nächtlicher Wasserfaden gegen Einfrieren",
+        "1. Außenwandhahn zu einem feinen Faden öffnen",
+        "2. Wasser in tiefer Schüssel zum Wiederverwenden sammeln",
+        "3. Bewegtes Wasser friert in Rohren viel schwerer ein",
+        "Wichtig: Heizung beim Weggehen niedrig laufen lassen"
+      ],
+      "deepDive": {
+        "badge": "Fließschutz",
+        "title": "Warum ein durchgehender Faden besser ist als einzelne Tropfen",
+        "text": "Stehendes Wasser im Rohr dehnt sich beim Gefrieren stark aus und sprengt Metallverschraubungen oder Zählerglas. Ein feiner durchgehender Wasserfaden tauscht das Wasser ständig gegen etwas wärmeres Leitungswasser aus dem Hausinneren aus, sodass feste Eispfropfen deutlich seltener entstehen.",
+        "fieldSpecs": [
+          {
+            "name": "Balkonhahn in Winternacht mit feinem Wasserfaden über tiefer Metallschüssel",
+            "categoryTag": "Nachtdurchfluss",
+            "imageFileName": "id-frozen-pipe-drip-faucet-night.jpg",
+            "traits": [
+              {
+                "label": "Strahlstärke",
+                "value": "Statt einzelner Tropfen einen glatten, durchgehenden dünnen Faden einstellen."
+              },
+              {
+                "label": "Weiter nutzen",
+                "value": "Tiefe Schüssel über dem Ablauf platzieren und Wasser zum Putzen oder Spülen nutzen."
+              },
+              {
+                "label": "Heizbetrieb",
+                "value": "Bei Abwesenheit den Abwesenheits- oder niedrigen Frostschutzmodus aktiv lassen."
+              }
+            ],
+            "fieldUse": "Hält das Wasser in gefährdeten Leitungen während eisiger Winternächte in Bewegung"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-02-diagram.webp",
+      "diagramLegend": [
+        "Nächtlicher feiner Wasserfaden und Auffangschüssel",
+        "Ununterbrochener fadendünner Kaltwasserstrahl aus dem außenliegenden Hahn",
+        "Breite tiefe Schüssel über dem Bodenablauf zum Sammeln und Wiederverwenden",
+        "Zoom-Ansicht: anhaltende Wasserbewegung im Rohrschnitt wirkt dem Zufrieren entgegen",
+        "Einzelne Tropfen gefrieren trotzdem fest — halten Sie einen durchgehenden dünnen Faden."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Gefrorene Rohre langsam mit Handtuch und lauwarmem Wasser auftauen",
+      "description": "1. Drehen Sie einen blockierten Hahn nicht mit Gewalt. Öffnen Sie das betroffene Ventil zunächst nur leicht, damit Schmelzwasser und Luft entweichen können, ohne Druck aufzubauen.\n2. Wickeln Sie ein dickes trockenes Handtuch fest um die gefrorene Stelle und stellen Sie einen Eimer darunter. Gießen Sie langsam lauwarmes Wasser — angenehm warm am Handrücken, niemals kochend — aus Kanne oder Becher über das Tuch.\n3. Wiederholen Sie geduldig, bis sich das Eis löst. Wird ein Haartrockner genutzt, halten Sie Stecker und Kabel fern von Nässe und führen nur kurz warme Luft darüber. Lötgeräte, offene Flammen oder Gaskocher dürfen wegen Brand- und Berstgefahr niemals direkt ans Rohr.",
+      "actionNote": "Kochendes Wasser oder offenes Feuer verursachen einen plötzlichen Temperaturschock, der Zählerglas sprengt und Rohrnähte aufreißt. Langsames Erwärmen über ein Handtuch mit lauwarmem Wasser ist weitaus sicherer.",
+      "svgFileName": "pr58-step-03.svg",
+      "svgLabels": [
+        "Langsames Auftauen mit Tuch und lauwarmem Wasser",
+        "1. Hahn leicht öffnen und Rohr mit Handtuch umwickeln",
+        "2. Lauwarmes Wasser langsam über das Handtuch gießen",
+        "3. Schmelzendes Eis fließt über den offenen Hahn ab",
+        "Wichtig: Nie kochendes Wasser oder Flammen einsetzen"
+      ],
+      "deepDive": {
+        "badge": "Sicheres Auftauen",
+        "title": "Warum lauwarmes Wasser durch ein Handtuch Glas und Rohr schützt",
+        "text": "Gefrorene Rohre und Glasdeckel sind tief unter Raumtemperatur ausgekühlt. Kochendes Wasser dehnt die Außenseite schlagartig aus, wodurch Glas platzt und Verbindungen undicht werden. Ein trockenes Handtuch mit handwarmem Wasser verteilt die Wärme gleichmäßig ohne Spannungsschock.",
+        "fieldSpecs": [
+          {
+            "name": "In ein Handtuch gewickeltes Rohr beim langsamen Begießen mit lauwarmem Wasser",
+            "categoryTag": "Sicheres Auftauen",
+            "imageFileName": "id-frozen-pipe-thaw-warm-towel.jpg",
+            "traits": [
+              {
+                "label": "Wassertemperatur",
+                "value": "Niemals kochend, sondern angenehm handwarmes Wasser langsam darüber gießen."
+              },
+              {
+                "label": "Tuchwicklung",
+                "value": "Hahn leicht öffnen und ein dickes Handtuch für gleichmäßige Wärme umwickeln."
+              },
+              {
+                "label": "Verbote",
+                "value": "Brenner, offene Flammen und Haartrockner in Nähe nasser Böden sind tabu."
+              }
+            ],
+            "fieldUse": "Verhindert Spannungsrisse an Wasserzähler und Metallverbindungen beim Auftauen"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-03-diagram.webp",
+      "diagramLegend": [
+        "Sicheres Auftauen mit Handtuchwickel und lauwarmem Wasser",
+        "Dickes trockenes Handtuch fest um das gefrorene Rohr bei leicht geöffnetem Hahn",
+        "Kanne gießt langsam lauwarmes Wasser über das Tuch in den Eimer darunter",
+        "Zoom-Ansicht: Eispfropfen im Rohr taut schrittweise zu abfließenden Tropfen auf",
+        "Niemals kochendes Wasser oder offenes Feuer nutzen — sonst reißen Zähler und Rohre."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Nach dem Auftauen Rost ausspülen und auf Risse oder Tropfen prüfen",
+      "description": "1. Sobald Wasser zurückkehrt, lassen Sie den Hahn fingerbreit geöffnet, bis rötliche Rostspuren und Luftblasen vollständig klar ablaufen. Dieses erste trübe Wasser nicht trinken.\n2. Drücken Sie trockenes weißes Papiertaschentuch und Handrücken an den Glasrand des Zählers, alle Rohrkupplungen und Waschmaschinenschläuche. Ist das Glas angehoben, gesprungen oder innen mit Wasser gefüllt, sofort Hausverwaltung oder Wasserversorger informieren.\n3. Platzt ein Rohr und spritzt Wasser, drehen Sie den roten Absperrhebel neben dem Zähler sofort um 90 Grad quer zum Rohr zu und sichern die Stelle nach [Rohrbruchleck und Überschwemmung in der Wohnung stoppen](/protocol-41), bis ein Fachbetrieb repariert.",
+      "actionNote": "Wer sofort nach dem ersten Wasserfluss weggeht, übersieht feine Haarrisse, die stundenlang tropfen und die Wohnung darunter beschädigen. Prüfen Sie jede Verbindung mit trockenem Papier und merken Sie sich die Position des Absperrhahns.",
+      "svgFileName": "pr58-step-04.svg",
+      "svgLabels": [
+        "Erstes Ausspülen und Leckprüfung nach Auftauen",
+        "1. Rötliches Rostwasser bis zur Klarheit ablaufen lassen",
+        "2. Glasrand und Verbindungen mit trockenem Papier testen",
+        "3. Bei Rissen oder Tropfen Absperrhahn sofort schließen",
+        "Wichtig: Gesprungene Zähler umgehend melden"
+      ],
+      "deepDive": {
+        "badge": "Leckprüfung",
+        "title": "Warum trockenes weißes Papier kleinste Lecks sofort zeigt",
+        "text": "Durch Eis aufgedrückte Haarrisse verschwinden leicht hinter gewöhnlichem Kondenswasser. Auf trockenem weißem Taschentuch hinterlässt jedoch selbst der kleinste austretende Tropfen sofort eine sichtbare Nässespur, sodass Sie rechtzeitig absperren können.",
+        "fieldSpecs": [
+          {
+            "name": "Trockenes weißes Papier prüft Zähleranschlüsse neben dem roten Absperrventil",
+            "categoryTag": "Nachkontrolle",
+            "imageFileName": "id-frozen-pipe-check-leaks-meter.jpg",
+            "traits": [
+              {
+                "label": "Ausspülen",
+                "value": "Schwach laufen lassen, bis Rostpartikel und Luft komplett ausgespült sind."
+              },
+              {
+                "label": "Papiertest",
+                "value": "Zählerglas, Verschraubungen und Schläuche mit trockenem weißem Papier abtupfen."
+              },
+              {
+                "label": "Schnellsperre",
+                "value": "Bei Wasseraustritt den roten Hebel 90 Grad quer zum Rohr auf Zu stellen."
+              }
+            ],
+            "fieldUse": "Deckt versteckte Frostrisse und beschädigte Zähler frühzeitig vor größeren Wasserschäden auf"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-04-diagram.webp",
+      "diagramLegend": [
+        "Erstes Ausspülen, Papiertest und Schließen des Absperrventils",
+        "Leicht geöffneter Hahn spült erstes rötliches Rostwasser und Luft in den Eimer",
+        "Trockenes weißes Taschentuch prüft Glasrand und Verschraubung auf Feuchtigkeit",
+        "Zoom-Ansicht: roter Absperrhebel 90 Grad quer zum Rohr vollständig geschlossen",
+        "Bei gerissenem Zählerglas oder Wasser im Inneren sofort absperren und Verwaltung melden."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Kochendes Wasser, offene Flammen, feuchte Dämmung und Elektrogeräte auf nassem Boden",
+    "description": "Kochendes Wasser oder Brennerflammen auf gefrorenen Leitungen sprengen Glasdeckel und Nähte durch Temperaturschock und lösen leicht Brände aus. Nasse Lappen im Kasten halten Eis fest, und Haartrockner in der Nähe von Wasserbergen bringen Stromschlaggefahr. Öffentliche Wasserzähler niemals selbst zerlegen, sondern Schäden stets Verwaltung oder Wasserwerk melden.",
+    "consequence": "Gesprungener Zähler, Überschwemmung nach Rohrbruch, Brand- oder Stromschlaggefahr und Schäden in unteren Stockwerken."
+  },
+  "faqs": [
+    {
+      "question": "Steigt die Wasserrechnung stark, wenn nachts ein dünner Strahl läuft?",
+      "causeDiagnostic": "Aus Sorge vor Mehrkosten schließen viele den Hahn bei starkem Frost vollständig.",
+      "resolution": "Ein fadendünner Lauf über eine kalte Nacht füllt meist nur wenige Schüsseln und ist deutlich günstiger als ein geplatzter Zähler oder Wasserschäden. Nutzen Sie das Wasser zum Putzen oder Spülen und drehen Sie es morgens direkt ab."
+    },
+    {
+      "question": "Darf ich eingefrorene Rohre mit einem Haartrockner auftauen?",
+      "causeDiagnostic": "Warme Luft wirkt bequemer als mehrfaches Gießen, bringt aber Strom nahe an nasses Umfeld.",
+      "resolution": "Auf nassem Boden droht Lebensgefahr durch Stromschlag. Falls unbedingt nötig, wischen Sie Pfützen zuerst trocken, halten Stecker fern vom Wasser, arbeiten auf kleiner Stufe in Bewegung und erhitzen keine Stelle dauerhaft."
+    },
+    {
+      "question": "Was tun, wenn Eis den Glasdeckel des Wasserzählers gesprengt hat?",
+      "causeDiagnostic": "Gefrierendes Wasser im Inneren drückt das Glas nach oben oder reißt es auf.",
+      "resolution": "Nicht selbst öffnen oder kleben. Drehen Sie sofort den roten Absperrhebel daneben um 90 Grad zu, machen Sie ein Foto und melden Sie den Frostschaden der Hausverwaltung oder dem Wasserwerk."
+    }
+  ],
+  "outcome": {
+    "title": "Vier Schritte für Frostschutz und sicheres Auftauen",
+    "description": "Zählerkasten mit trockenen Tüchern und Schaumstoff auspolstern, nachts einen feinen Wasserfaden in eine Schüssel leiten, gefrorene Stellen langsam mit Handtuch und lauwarmem Wasser auftauen und danach alle Fugen mit trockenem Papier samt Absperrventil prüfen.",
+    "svgFileName": "pr58-outcome.svg",
+    "svgLabels": [
+      "Frostschutz und sicheres Auftauen in 4 Schritten",
+      "Schritt 1 · Dämmen",
+      "Trockenes Tuch und Band",
+      "Schritt 2 · Faden",
+      "Schüssel und Abwesenheit",
+      "Schritt 3 · Auftauen",
+      "Handtuch und lauwarm",
+      "Schritt 4 · Prüfen",
+      "Papier und Absperrhahn",
+      "Wichtig: Trockene Dämmung, Wasserfaden, lauwarm, Leckprüfung"
+    ],
+    "imageFileName": "pr58-outcome-diagram.webp",
+    "diagramLegend": [
+      "Überblick in vier Schritten gegen eingefrorene Wasserleitungen",
+      "Schritt 1 · Nasses entfernen und Zählerkasten mit trockenen Tüchern und Schaum ausstopfen",
+      "Schritt 2 · Außenwandhahn nachts fadendünn in eine tiefe Schüssel laufen lassen",
+      "Schritt 3 · Gefrorenes Rohr in trockenes Handtuch wickeln und lauwarm begießen",
+      "Schritt 4 · Glasrand und Fugen mit trockenem Papier prüfen und Absperrhahn kennen",
+      "Kochendes Wasser und offene Flammen meiden — nach Rücklauf immer auf Lecks prüfen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Kochendes Wasser auf einem gefrorenen Rohr kann den Zähler sofort sprengen. Hier sind vier sichere Schritte.",
+    "body": "Geprüfte Rohrisolierung oder Heizband stehen immer an erster Stelle. Ohne sie: erstens, Nasses aus dem Kasten entfernen, trockene Tücher und Schaumstoff fest einfüllen und den Rand abkleben. Zweitens, in Frostnächten einen Außenhahn fadendünn über einer tiefen Schüssel öffnen. Drittens, bei Eis den Hahn leicht öffnen, trockenes Handtuch wickeln und langsam lauwarm begießen. Viertens, Rostwasser klar spülen, Fugen mit trockenem Papier prüfen und den roten Hebel bei Leck 90 Grad zudrehen.",
+    "outro": "Nie Brenner oder kochendes Wasser nutzen und gerissene Zähler sofort melden."
+  },
+  "createdAt": "2026-12-24T12:11:20.451Z",
+  "contentHash": "40b6f63d8d86ae01"
+}

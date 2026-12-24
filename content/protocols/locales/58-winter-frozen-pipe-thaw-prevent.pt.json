@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-58",
+  "category": "MATERIALS",
+  "title": "Como evitar canos congelados e descongelar com segurança",
+  "iconFileName": "pr58-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Prevenção contra congelamento de hidrômetros e canos expostos e descongelamento seguro no frio",
+  "summary": "Instalar capas isolantes próprias ou cabos térmicos certificados antes de ondas de frio intenso é sempre o método mais seguro e confiável. Ao receber alerta de geada ou frio extremo, confira os avisos do condomínio e armazene água potável e de limpeza com antecedência.\n\nSem isolante dedicado ou se a tubulação já congelou, dá para agir com roupas velhas secas, toalhas, pedaços de espuma rígida, fita crepe e água morna. Siga estas quatro etapas em ordem: preencher a caixa do hidrômetro com material seco, deixar um fio fino de água correndo à noite, descongelar devagar com toalha e água morna e checar trincas e vazamentos depois.",
+  "timeRequired": "Cerca de 10-15 min para isolar (20-40 min para descongelar conforme a espessura do gelo)",
+  "successRate": "Exige isolamento seco, fio contínuo de água, água morna e checagem final de vazamentos",
+  "difficulty": "Fácil (usa panos secos, fita crepe e água morna do dia a dia)",
+  "outputPerHour": "Protege o hidrômetro contra rachaduras no frio intenso e devolve o fluxo sem romper o cano",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Roupas velhas secas, toalhas e blocos limpos de espuma rígida",
+      "desc": "Use apenas tecidos bem secos ao toque. Preencher os espaços vazios reduz o ar gelado parado na caixa."
+    },
+    {
+      "id": "mat-02",
+      "name": "Fita crepe e panos secos",
+      "desc": "Feche a borda externa da tampa da caixa contra o vento frio e enxugue respingos durante o descongelamento."
+    },
+    {
+      "id": "mat-03",
+      "name": "Bacia funda e chaleira com água morna",
+      "desc": "Recolha o fio de água da noite para limpeza ou descarga e prepare água morna suave nas costas da mão."
+    },
+    {
+      "id": "mat-04",
+      "name": "Papel higiênico branco seco e toalha seca",
+      "desc": "Encoste na borda do vidro do hidrômetro e nas emendas para notar até pequenos pingos de vazamento."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Preencher a caixa do hidrômetro e proteger canos expostos com pano seco",
+      "description": "1. Abra a caixa do hidrômetro e retire primeiro qualquer algodão úmido ou preenchimento velho molhado. Tecido úmido vira gelo à noite e acelera a quebra; encha todo espaço vazio com roupas velhas secas, toalhas secas e pedaços de espuma rígida.\n2. Feche a porta e vede as frestas externas com fita crepe ou toalha seca para segurar o vento gelado. Deixe a tampinha de cima fácil de abrir para ler o mostrador quando precisar.\n3. Sob torneiras expostas na varanda ou área de serviço coloque pano seco e balde e tampe o vão da parede onde passa o cano. Em frentes frias com risco de corte, guarde água antes seguindo [Armazenar e racionar água da torneira em falta de água](/protocol-55).",
+      "actionNote": "Deixar panos molhados ou jornal úmido dentro da caixa prende gelo colado na peça e antecipa rachaduras. Use apenas itens bem secos e confira de novo após neve ou chuva com vento.",
+      "svgFileName": "pr58-step-01.svg",
+      "svgLabels": [
+        "Isolamento seco da caixa do hidrômetro",
+        "1. Encher vãos com tecido seco e espuma rígida",
+        "2. Cobrir bordas da tampa com fita crepe",
+        "3. Pôr pano seco e balde sob torneira exposta",
+        "Ponto-chave: Tire o úmido e use apenas material seco"
+      ],
+      "deepDive": {
+        "badge": "Isolamento seco",
+        "title": "Por que preenchimento molhado congela o cano mais rápido",
+        "text": "O ar preso dentro de tecidos secos e espuma atrasa a chegada do frio intenso ao metal. Quando entra umidade, a água ocupa o lugar do ar e conduz a temperatura negativa direto para o vidro e as roscas. Aperte sempre com a mão para confirmar que tudo está bem seco.",
+        "fieldSpecs": [
+          {
+            "name": "Caixa de hidrômetro cheia de roupas secas e blocos de espuma rígida",
+            "categoryTag": "Isolamento seco",
+            "imageFileName": "id-frozen-pipe-insulate-meter-box.jpg",
+            "traits": [
+              {
+                "label": "Preenchimento",
+                "value": "Retire o material úmido e acomode panos, toalhas e espuma totalmente secos."
+              },
+              {
+                "label": "Contra vento",
+                "value": "Vede a borda externa da porta com fita crepe para barrar correntes geladas."
+              },
+              {
+                "label": "Torneira exposta",
+                "value": "Feche frestas na parede da varanda e deixe pano seco e balde por baixo."
+              }
+            ],
+            "fieldUse": "Barreira básica para retardar congelamento de hidrômetros e canos expostos"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-01-diagram.webp",
+      "diagramLegend": [
+        "Isolamento seco na caixa do hidrômetro e vedação contra vento",
+        "Retirar material úmido e preencher a caixa com roupas secas, toalhas e espuma rígida",
+        "Cobrir as frestas externas da tampa com fita crepe contra vento gelado",
+        "Detalhe ampliado: vedar o furo na parede da torneira exposta e apoiar pano seco no balde abaixo",
+        "Pano úmido segura gelo e acelera quebras — use só isolante completamente seco."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Deixar um fio fino e contínuo de água fria à noite",
+      "description": "1. Escolha a torneira de água fria mais próxima da parede externa ou varanda e abra um pouco. Gotas isoladas congelam logo dentro do cano; ajuste um filete contínuo fino como uma linha.\n2. Coloque uma bacia larga e funda sobre o ralo para recolher a água da noite. Aproveite para lavar chão ou dar descarga, evite transbordar no piso e feche cedo quando a temperatura subir.\n3. Se ficar horas fora durante o frio forte, não desligue o aquecedor totalmente; deixe no modo ausência ou temperatura baixa de proteção para proteger canos internos.",
+      "actionNote": "Pingo devagar cria anéis de gelo no bico e nas curvas até bloquear o tubo. Mantenha o filete contínuo em noites congelantes e feche logo de manhã.",
+      "svgFileName": "pr58-step-02.svg",
+      "svgLabels": [
+        "Filete fino noturno contra congelamento",
+        "1. Deixar fio fino contínuo na torneira externa",
+        "2. Recolher água em bacia funda para reuso",
+        "3. Água em movimento resiste melhor ao gelo",
+        "Ponto-chave: Não desligue o aquecimento ao sair"
+      ],
+      "deepDive": {
+        "badge": "Fluxo contínuo",
+        "title": "Por que um fio fino funciona melhor que pingos",
+        "text": "Água parada dentro do cano aumenta de volume ao virar gelo e racha roscas ou o vidro do hidrômetro. Um fio fino contínuo renova sem parar o líquido com água menos fria vinda do fundo da rede, dificultando um bloqueio total.",
+        "fieldSpecs": [
+          {
+            "name": "Torneira de varanda à noite soltando fio contínuo sobre bacia metálica funda",
+            "categoryTag": "Fluxo noturno",
+            "imageFileName": "id-frozen-pipe-drip-faucet-night.jpg",
+            "traits": [
+              {
+                "label": "Espessura",
+                "value": "Evite gotas soltas; ajuste um filete contínuo fino como um fio."
+              },
+              {
+                "label": "Reuso",
+                "value": "Deixe bacia funda sobre o ralo e use a água para limpeza ou descarga."
+              },
+              {
+                "label": "Aquecedor",
+                "value": "Em saídas longas mantenha o modo ausência ou temperatura mínima."
+              }
+            ],
+            "fieldUse": "Mantém circulação suave nos canos expostos nas madrugadas mais geladas"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-02-diagram.webp",
+      "diagramLegend": [
+        "Filete fino noturno e coleta em bacia funda",
+        "Fio contínuo e delgado de água fria saindo da torneira próxima à parede externa",
+        "Bacia larga e funda sobre o ralo para guardar e reutilizar a água",
+        "Detalhe ampliado: água sempre em movimento dentro do cano dificulta a formação de gelo",
+        "Gotas soltas congelam rápido — mantenha um fio fino sem interrupções."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Descongelar devagar com toalha e água morna",
+      "description": "1. Não force a torneira se não sair água. Abra o registro apenas um pouco primeiro para dar passagem à água derretida e ao ar sem gerar pressão.\n2. Enrole uma toalha seca grossa na parte congelada e deixe um balde embaixo. Despeje devagar de uma chaleira ou copo água morna — confortável nas costas da mão, nunca fervente — por cima da toalha.\n3. Repita sem pressa até soltar o gelo. Se usar secador de cabelo, deixe tomada e corpo longe de poças com ar morno em movimentos curtos. Jamais aplique maçarico, chama aberta ou fogareiro no cano por risco de incêndio e estouro.",
+      "actionNote": "Água fervente ou fogo direto provocam choque térmico forte que quebra o vidro do hidrômetro e abre emendas na hora. Aquecer devagar com toalha e água morna é bem mais seguro.",
+      "svgFileName": "pr58-step-03.svg",
+      "svgLabels": [
+        "Descongelamento lento com toalha e água morna",
+        "1. Abrir um pouco a torneira e envolver em toalha",
+        "2. Derramar água morna devagar sobre a toalha",
+        "3. Gelo derretido escoa pela torneira aberta",
+        "Ponto-chave: Nunca use água fervente ou fogo direto"
+      ],
+      "deepDive": {
+        "badge": "Descongelamento seguro",
+        "title": "Por que usar água morna sobre toalha em vez de fervente",
+        "text": "Cano e vidro congelados ficam bem abaixo da temperatura do ambiente. Com água fervente, a face externa expande de repente e racha o vidro ou entorta conexões. A toalha com água morna distribui o calor por igual sem choque.",
+        "fieldSpecs": [
+          {
+            "name": "Cano exposto envolto em toalha recebendo água morna devagar da chaleira",
+            "categoryTag": "Descongelamento seguro",
+            "imageFileName": "id-frozen-pipe-thaw-warm-towel.jpg",
+            "traits": [
+              {
+                "label": "Temperatura",
+                "value": "Apenas água morna suave nas costas da mão, nunca água fervente."
+              },
+              {
+                "label": "Toalha grossa",
+                "value": "Abra levemente a torneira e enrole a toalha para espalhar calor por igual."
+              },
+              {
+                "label": "Proibido",
+                "value": "Sem maçarico, chama direta ou secador elétrico perto de piso molhado."
+              }
+            ],
+            "fieldUse": "Evita trincas por choque térmico no hidrômetro e nas conexões metálicas"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-03-diagram.webp",
+      "diagramLegend": [
+        "Descongelamento seguro com toalha e água morna",
+        "Toalha seca grossa enrolada firme no cano congelado com torneira entreaberta",
+        "Chaleira derramando devagar água morna sobre a toalha para o balde embaixo",
+        "Detalhe ampliado: bloco de gelo interno derretendo em gotas aos poucos",
+        "Nunca use água fervente nem fogo direto — partem o hidrômetro e os canos."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Tirar a primeira água enferrujada e checar trincas e vazamentos",
+      "description": "1. Quando a água voltar, deixe a torneira aberta devagar até sair toda água avermelhada e bolhas de ar. Não beba essa primeira água turva ou com gosto metálico.\n2. Passe papel branco seco e as costas da mão pela borda do vidro do hidrômetro, emendas e mangueiras da lavadora buscando umidade ou gotas. Se o vidro levantou, rachou ou encheu de água por dentro, avise imediatamente o condomínio ou a companhia de água.\n3. Se um cano rachar e jorrar água, gire a alavanca vermelha ao lado do hidrômetro 90 graus transversalmente ao cano para cortar o fluxo e siga [Conter vazamento de cano estourado e alagamento](/protocol-41) até o reparo profissional.",
+      "actionNote": "Sair de casa assim que a água volta arrisca deixar microfissuras pingando por horas e alagar o apartamento de baixo. Teste sempre as juntas com papel seco e saiba onde fica o registro.",
+      "svgFileName": "pr58-step-04.svg",
+      "svgLabels": [
+        "Primeira descarga e checagem de vazamentos",
+        "1. Deixar água avermelhada sair até ficar limpa",
+        "2. Passar papel seco no vidro e nas emendas",
+        "3. Fechar registro se houver trincas ou gotas",
+        "Ponto-chave: Avise imediatamente sobre hidrômetro quebrado"
+      ],
+      "deepDive": {
+        "badge": "Checagem final",
+        "title": "Por que papel branco seco entrega vazamentos pequenos",
+        "text": "Uma trinca aberta pelo gelo pode sumir em meio à condensação normal do tubo frio. Encostando papel branco seco no vidro e nas roscas, até uma gotinha mínima mancha o papel na hora para permitir fechar o registro antes de causar prejuízo.",
+        "fieldSpecs": [
+          {
+            "name": "Papel branco seco conferindo emendas do hidrômetro ao lado do registro vermelho",
+            "categoryTag": "Pós-descongelamento",
+            "imageFileName": "id-frozen-pipe-check-leaks-meter.jpg",
+            "traits": [
+              {
+                "label": "Descarga inicial",
+                "value": "Deixe correr fraco até ferrugem e ar saírem completamente."
+              },
+              {
+                "label": "Teste do papel",
+                "value": "Enxugue borda do vidro, emendas e mangueiras com papel branco seco."
+              },
+              {
+                "label": "Fechamento rápido",
+                "value": "Se vazar, gire a alavanca vermelha 90 graus perpendicular ao cano."
+              }
+            ],
+            "fieldUse": "Encontra microtrincas ocultas e quebras no hidrômetro antes de alagar a casa"
+          }
+        ]
+      },
+      "imageFileName": "pr58-step-04-diagram.webp",
+      "diagramLegend": [
+        "Descarga inicial, teste com papel seco e fechamento do registro",
+        "Torneira aberta devagar liberando a primeira água avermelhada e ar no balde",
+        "Papel branco seco passando pela borda do vidro e emenda roscada do hidrômetro",
+        "Detalhe ampliado: alavanca vermelha girada 90 graus perpendicular ao cano para cortar o fluxo",
+        "Se o vidro rachou ou juntou água por dentro, feche o registro e avise a administração."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Água fervente, fogo direto, pano úmido e aparelho elétrico em piso molhado",
+    "description": "Jogar água fervente ou aproximar chama de maçarico e fogareiro dos canos congelados estoura o vidro e emendas por choque térmico com alto risco de incêndio. Pano úmido dentro da caixa acelera o gelo e secador junto a poças traz risco de choque elétrico. Nunca desmonte hidrômetro público por conta própria; comunique administração ou concessionária.",
+    "consequence": "Vidro quebrado, inundação por rompimento, incêndio, choque elétrico e infiltração nos vizinhos abaixo."
+  },
+  "faqs": [
+    {
+      "question": "Deixar a água correndo fino à noite encarece muito a conta?",
+      "causeDiagnostic": "Muita gente fecha tudo por medo de aumentar demais a fatura.",
+      "resolution": "Um filete fino por uma noite fria enche apenas poucas bacias, bem mais barato que trocar hidrômetro ou pagar infiltração no andar de baixo. Guarde em bacia para limpeza e feche ao amanhecer."
+    },
+    {
+      "question": "Posso usar secador de cabelo para descongelar o cano?",
+      "causeDiagnostic": "Ar quente parece prático, mas aproxima eletricidade do piso molhado.",
+      "resolution": "Água no chão gera alto risco de choque. Se precisar usar, enxugue tudo antes, mantenha o plugue longe de água, use ar morno em movimento curto e não aqueça um só ponto por muito tempo."
+    },
+    {
+      "question": "O que fazer se o gelo rachou o vidro do hidrômetro?",
+      "causeDiagnostic": "Ao congelar por dentro, a água empurra e trinca a tampa de vidro, vazando ao derreter.",
+      "resolution": "Não abra nem tente colar. Feche na hora a alavanca vermelha ao lado em 90 graus, tire uma foto e comunique o condomínio ou a companhia de água para troca segura."
+    }
+  ],
+  "outcome": {
+    "title": "Quatro etapas para prevenir e descongelar canos com segurança",
+    "description": "Preencha a caixa do hidrômetro com tecido seco e espuma, mantenha fio fino numa bacia durante noites muito frias, descongele com toalha e água morna e confira vidro e emendas com papel branco seco perto do registro.",
+    "svgFileName": "pr58-outcome.svg",
+    "svgLabels": [
+      "Prevenção e descongelamento seguro em 4 passos",
+      "Passo 1 · Isolar",
+      "Pano seco e fita na tampa",
+      "Passo 2 · Filete",
+      "Bacia e modo ausência",
+      "Passo 3 · Morno",
+      "Toalha com água morna",
+      "Passo 4 · Checar",
+      "Papel seco e registro",
+      "Ponto-chave: Preenchimento seco, fio contínuo, água morna e checagem"
+    ],
+    "imageFileName": "pr58-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em 4 etapas para evitar congelamento e descongelar canos",
+      "Passo 1 · Tirar material úmido e encher a caixa com roupas secas, toalhas e espuma",
+      "Passo 2 · Deixar fio fino da torneira externa cair numa bacia funda à noite",
+      "Passo 3 · Enrolar toalha seca no cano gelado e derramar água morna devagar",
+      "Passo 4 · Conferir vidro e emendas com papel seco e checar o registro",
+      "Evite água fervente e fogo direto e sempre revise vazamentos após a água voltar."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Jogar água fervente no cano congelado quebra o hidrômetro na hora. Veja quatro passos seguros.",
+    "body": "Capa isolante ou cabo térmico vêm primeiro. Sem eles: um, tire o úmido da caixa, encha com panos secos e espuma e vede a borda com fita. Dois, em noites geladas deixe um fio fino na torneira externa sobre uma bacia funda. Três, se congelou, abra um pouco a torneira, enrole toalha seca e jogue água morna devagar. Quatro, ao voltar, solte a água enferrujada, teste as emendas com papel branco seco e gire o registro vermelho 90 graus se vazar.",
+    "outro": "Nunca use chama nem água fervente e avise já se o hidrômetro trincar."
+  },
+  "createdAt": "2026-12-24T12:11:20.451Z",
+  "contentHash": "40b6f63d8d86ae01"
+}
