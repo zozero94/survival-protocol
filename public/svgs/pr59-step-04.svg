@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg59s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid59s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg59s4)"/>
+  <rect width="400" height="400" fill="url(#grid59s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">위치 알리고 휴대폰 아끼며 구조 대기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 밝기 낮추고 절전 모드로 전력 아끼기</text>
+
+  <!-- Night cabin with dim phone & lights -->
+  <rect x="38" y="114" width="176" height="128" rx="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Interior dome light -->
+  <circle cx="126" cy="126" r="10" fill="#fde68a" opacity="0.9"/>
+  <polygon points="126,132 88,184 164,184" fill="#fde68a" opacity="0.16"/>
+  <!-- Hazard lights on corners -->
+  <circle cx="44" cy="196" r="7" fill="#f59e0b"/>
+  <circle cx="208" cy="196" r="7" fill="#f59e0b"/>
+  <!-- Passenger holding dimmed phone -->
+  <circle cx="116" cy="166" r="12" fill="#f1c27d"/>
+  <rect x="98" y="178" width="36" height="44" rx="6" fill="#d97706" opacity="0.85"/>
+  <rect x="142" y="178" width="12" height="22" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+
+  <!-- Zoom inset: approaching rescue lights -->
+  <circle cx="296" cy="176" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="296" cy="176" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="266" y="168" width="60" height="32" rx="4" fill="#475569" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="290" y="156" width="12" height="10" rx="2" fill="#f59e0b"/>
+  <polygon points="296,156 266,136 326,136" fill="#fde68a" opacity="0.22"/>
+  <circle cx="276" cy="202" r="7" fill="#94a3b8"/>
+  <circle cx="316" cy="202" r="7" fill="#94a3b8"/>
+  <rect x="258" y="208" width="76" height="8" rx="3" fill="#e2e8f0" opacity="0.85"/>
+
+  <line x1="214" y1="162" x2="242" y2="168" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 밤에는 실내등·비상등으로 위치 알리기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 안내 오기 전 차 밖으로 걷지 말고 대기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 폭설 속에서는 차 안에 머무는 게 안전합니다</text>
+</svg>

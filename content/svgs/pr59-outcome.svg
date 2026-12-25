@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg59out" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid59out" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg59out)"/>
+  <rect width="800" height="450" fill="url(#grid59out)"/>
+  <rect x="10" y="10" width="780" height="430" fill="none" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <rect x="20" y="20" width="760" height="38" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#f4f4f5" font-family="sans-serif" font-size="12" font-weight="bold">폭설 차량 고립 대응과 체온 유지 4단계</text>
+
+  <!-- STAGE 01 -->
+  <rect x="20" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="28" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#d97706" stroke-width="1"/>
+  <text x="36" y="102" fill="#f59e0b" font-family="sans-serif" font-size="9" font-weight="bold">1단계 · 배기관 치우기</text>
+  <rect x="52" y="164" width="114" height="66" rx="10" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="58" y="202" width="18" height="8" rx="2" fill="#f59e0b"/>
+  <rect x="142" y="202" width="18" height="8" rx="2" fill="#f59e0b"/>
+  <rect x="74" y="232" width="20" height="10" rx="2" fill="#94a3b8"/>
+  <polygon points="154,230 140,256 168,256" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+  <rect x="28" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="36" y="341" fill="#94a3b8" font-family="sans-serif" font-size="8.5">비상등 · 배기관 눈 제거</text>
+
+  <!-- STAGE 02 -->
+  <rect x="214" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="222" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0284c7" stroke-width="1"/>
+  <text x="230" y="102" fill="#38bdf8" font-family="sans-serif" font-size="9" font-weight="bold">2단계 · 보온 감싸기</text>
+  <rect x="246" y="156" width="114" height="92" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="303" cy="182" r="12" fill="#f1c27d"/>
+  <rect x="282" y="196" width="42" height="36" rx="6" fill="#f59e0b" opacity="0.88"/>
+  <rect x="262" y="234" width="82" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="222" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="230" y="341" fill="#94a3b8" font-family="sans-serif" font-size="8.5">담요 겉옷 · 바닥 신문지</text>
+
+  <!-- STAGE 03 -->
+  <rect x="408" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#22d3ee" stroke-width="1.2"/>
+  <rect x="416" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#0891b2" stroke-width="1"/>
+  <text x="424" y="102" fill="#22d3ee" font-family="sans-serif" font-size="9" font-weight="bold">3단계 · 짧게 히터·환기</text>
+  <rect x="440" y="156" width="114" height="92" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.4"/>
+  <path d="M 454 206 Q 474 196 494 206 T 534 206" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+  <path d="M 516 140 L 516 174" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="4,2"/>
+  <rect x="416" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="424" y="341" fill="#94a3b8" font-family="sans-serif" font-size="8.5">창문 틈 · 배기관 재확인</text>
+
+  <!-- STAGE 04 -->
+  <rect x="602" y="74" width="178" height="296" rx="4" fill="#0f1014" stroke="#10b981" stroke-width="1.2"/>
+  <rect x="610" y="84" width="162" height="28" rx="2" fill="#18181b" stroke="#059669" stroke-width="1"/>
+  <text x="618" y="102" fill="#10b981" font-family="sans-serif" font-size="9" font-weight="bold">4단계 · 구조 대기</text>
+  <rect x="636" y="164" width="110" height="72" rx="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="691" cy="176" r="8" fill="#fde68a"/>
+  <rect x="684" y="198" width="14" height="24" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="646" cy="218" r="5" fill="#f59e0b"/>
+  <circle cx="736" cy="218" r="5" fill="#f59e0b"/>
+  <rect x="610" y="316" width="162" height="42" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="618" y="341" fill="#94a3b8" font-family="sans-serif" font-size="8.5">절전 신고 · 차 안 대기</text>
+
+  <rect x="20" y="388" width="760" height="42" rx="3" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="413" fill="#fef08a" font-family="sans-serif" font-size="10" font-weight="bold">핵심: 배기관 눈 치우기 · 창문 살짝 열기 · 짧게 히터 켜기 · 차 안에서 구조 기다리기</text>
+</svg>

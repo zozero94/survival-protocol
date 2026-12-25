@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg59s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid59s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg59s1)"/>
+  <rect width="400" height="400" fill="url(#grid59s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">비상등 켜고 배기관 앞 눈 치우기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 차 뒤 배기관 주변 눈을 넓게 걷어내기</text>
+
+  <!-- Snow bank and cleared trench -->
+  <rect x="30" y="216" width="196" height="38" rx="6" fill="#e2e8f0" opacity="0.88"/>
+  <rect x="60" y="220" width="84" height="34" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <!-- Car rear silhouette -->
+  <rect x="54" y="138" width="132" height="82" rx="12" fill="#334155" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="70" y="148" width="100" height="30" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Hazard rear lights -->
+  <rect x="60" y="188" width="22" height="10" rx="2" fill="#f59e0b"/>
+  <rect x="158" y="188" width="22" height="10" rx="2" fill="#f59e0b"/>
+  <!-- Bright cloth marker on top corner -->
+  <polygon points="168,138 192,126 196,142 172,148" fill="#ef4444" stroke="#fca5a5" stroke-width="1"/>
+  <!-- Exhaust tailpipe and outward flow -->
+  <rect x="92" y="214" width="22" height="10" rx="2" fill="#94a3b8" stroke="#f8fafc" stroke-width="1"/>
+  <path d="M 103 226 L 103 246" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- Warning triangle behind car -->
+  <polygon points="196,214 180,244 212,244" fill="none" stroke="#ef4444" stroke-width="3"/>
+
+  <!-- Zoom inset: hazard button & handbrake -->
+  <circle cx="296" cy="176" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="296" cy="176" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="268" y="146" width="56" height="34" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="296,152 284,174 308,174" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/>
+  <rect x="272" y="196" width="48" height="10" rx="4" fill="#94a3b8" transform="rotate(-18 296 201)"/>
+  <circle cx="276" cy="204" r="5" fill="#cbd5e1"/>
+
+  <line x1="204" y1="146" x2="242" y2="158" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 밝은 천과 삼각대로 뒤차에 위치 알리기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 비상등 켜고 주차 브레이크 단단히 채우기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 배기관이 눈으로 막히지 않게 먼저 치우세요</text>
+</svg>
