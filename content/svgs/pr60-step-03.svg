@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg60s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid60s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg60s3)"/>
+  <rect width="400" height="400" fill="url(#grid60s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">붉은 숯불로 달구고 깨끗이 닦기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 큰 불꽃 대신 붉은 참나무 숯불을 아래에 천천히 배치</text>
+
+  <!-- Cleared earth -->
+  <ellipse cx="142" cy="248" rx="108" ry="20" fill="#2c241b" stroke="#78716c" stroke-width="1"/>
+  <!-- Glowing red charcoal embers -->
+  <ellipse cx="118" cy="242" rx="14" ry="8" fill="#ea580c" stroke="#fde68a" stroke-width="1"/>
+  <ellipse cx="144" cy="244" rx="16" ry="9" fill="#dc2626" stroke="#fdba74" stroke-width="1"/>
+  <ellipse cx="168" cy="242" rx="13" ry="8" fill="#ea580c" stroke="#fde68a" stroke-width="1"/>
+
+  <!-- Support stones -->
+  <ellipse cx="80" cy="232" rx="22" ry="15" fill="#64748b" stroke="#e2e8f0" stroke-width="1.3"/>
+  <ellipse cx="204" cy="232" rx="22" ry="15" fill="#64748b" stroke="#e2e8f0" stroke-width="1.3"/>
+
+  <!-- Heated granite slab -->
+  <polygon points="56,192 226,192 242,210 42,210" fill="#9ca3af" stroke="#f8fafc" stroke-width="1.5"/>
+  <polygon points="42,210 242,210 242,222 42,222" fill="#6b7280" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Green twig whisk sweeping top -->
+  <line x1="68" y1="126" x2="136" y2="188" stroke="#65a358" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 122 186 L 154 196 M 126 182 L 158 190 M 132 178 L 160 184" stroke="#d9f99d" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Heat shimmer lines -->
+  <path d="M 164 182 Q 168 172 164 162" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.8"/>
+  <path d="M 186 182 Q 190 172 186 162" fill="none" stroke="#fde68a" stroke-width="1.3" opacity="0.8"/>
+
+  <!-- Sizzling droplet zoom inset -->
+  <circle cx="316" cy="178" r="50" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="316" cy="178" r="46" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="278" y="188" width="76" height="16" rx="2" fill="#9ca3af" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="316" cy="176" r="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4"/>
+  <path d="M 304 164 Q 300 156 306 148 M 328 164 Q 332 156 326 148" fill="none" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="210" y1="198" x2="266" y2="184" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 물방울이 바로 지글지글 굴러가는지 예열 확인</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 생나뭇가지와 마른 풀 다발로 재와 먼지 닦기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 쩍 소리나 심한 연기가 나면 즉시 멈추세요</text>
+</svg>

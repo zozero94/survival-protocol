@@ -7,7 +7,7 @@
 - **사이트명**: 재난에서 살아남기 (`survival-protocol.com`)
 - **미션**: 정전·단수·화재·침수·야외 고립 상황에서 주변 생활 도구와 자연물을 활용해 생명을 지키는 실전 재난 안전 가이드를 읽기 쉬운 에디토리얼 웹진 형태로 아카이빙.
 - **기술 스택**: TypeScript (ESM, `--experimental-strip-types`), Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts`), PWA (완전 오프라인 캐시), Fuse.js (초성 검색), Tailwind CSS + Google Stitch `"Korean Safety Editorial System"` (`projectId: 13694637465817419411`, `designSystemId: assets/17016213740634252121`).
-- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`), 단일 홉 301 정규화. (AdSense 승인 전까지 `FOREIGN_LOCALES_INDEXABLE = false`로 6개 외국어는 `noindex, follow` 및 `sitemap.xml` 제외, 한국어 67개 URL 집중 색인)
+- **글로벌 7대 다국어 (Subdirectory SSG)**: `ko` (SSOT, `/`), `en` (`/en`), `ja` (`/ja`), `es` (`/es`), `de` (`/de`), `pt` (`/pt`), `zh-TW` (`/zh-tw`, `hreflang="zh-Hant"`), 단일 홉 301 정규화. (AdSense 승인 전까지 `FOREIGN_LOCALES_INDEXABLE = false`로 6개 외국어는 `noindex, follow` 및 `sitemap.xml` 제외, 한국어 68개 URL 집중 색인)
 
 ---
 

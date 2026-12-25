@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-60",
+  "category": "FOOD",
+  "title": "Como assar peixe e carne com segurança em pedra seca",
+  "iconFileName": "pr60-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Como evitar pedras úmidas que estouram e assar alimentos silvestres por completo",
+  "summary": "Em áreas abertas, equipamentos prontos como panelas de acampamento, frigideira de ferro ou fogareiro portátil são sempre mais higiênicos e seguros. Em florestas públicas e parques nacionais é proibido acender fogo fora das áreas permitidas, então cozinhe apenas onde for autorizado.\n\nQuando não houver panela nem grelha em um local permitido, você pode preparar peixe e carne usando apenas uma laje seca e plana de encosta alta, três pedras de apoio secas, brasa vermelha de carvalho e gravetos verdes descascados. Siga estes quatro passos: escolher pedra seca sem rachaduras, apoiar nivelada em três pedras em triângulo, aquecer devagar com brasa e varrer a cinza, e fatiar fino para cozinhar até o centro.",
+  "timeRequired": "Cerca de 30-40 minutos de preparo e pré-aquecimento (10-15 minutos assando fatias finas)",
+  "successRate": "Exige pedra seca de encosta alta, base triangular nivelada, brasa baixa e cozimento total",
+  "difficulty": "Básico (apenas pedra plana seca, três apoios, brasa vermelha e gravetos verdes)",
+  "outputPerHour": "Um fogão firme de laje de pedra capaz de assar peixe e carne sem partes cruas",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Laje plana e seca de granito ou basalto de encosta alta",
+      "desc": "Com pelo menos dois palmos de largura e dois dedos de espessura, firme e livre de rachaduras, musgo ou umidade."
+    },
+    {
+      "id": "mat-02",
+      "name": "Três pedras secas de apoio do tamanho do punho e lascas pequenas",
+      "desc": "Postas em triângulo para sustentar a laje sem balançar, usando pedrinhas planas para nivelar."
+    },
+    {
+      "id": "mat-03",
+      "name": "Brasa vermelha de carvão de carvalho sem chamas altas",
+      "desc": "Evita rachaduras por choque térmico e oferece calor constante com pouca fumaça."
+    },
+    {
+      "id": "mat-04",
+      "name": "Gravetos verdes limpos descascados e maço de capim seco",
+      "desc": "Usados para varrer cinza e poeira da pedra quente e virar a comida como pinça natural."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Escolha laje seca de encosta e evite pedras de rio",
+      "description": "1. Nunca pegue pedras de riachos, margens ou locais úmidos. A água presa lá dentro vira vapor com o calor e pode fazer a pedra estourar, lançando lascas nos olhos e no rosto.\n2. Procure em encosta ensolarada e seca uma laje plana de granito de pelo menos dois palmos de largura e dois dedos de grossura sem rachaduras. Bata de leve com uma pedrinha seca: o som claro e firme mostra que está compacta.\n3. Passe a palma na superfície para confirmar que não há musgo, barro nem umidade, descartando rochas esfareladas ou pretas. Retire poeira solta com agulhas de pinheiro secas ou areia seca.",
+      "actionNote": "Mesmo pedras que parecem secas por fora podem guardar água dentro se vierem de margem sombreada ou lama. Escolha só rochas secas ao sol em terreno alto e descarte qualquer trinca.",
+      "svgFileName": "pr60-step-01.svg",
+      "svgLabels": [
+        "Escolher laje plana seca de encosta",
+        "1. Laje grossa seca e sem rachaduras",
+        "2. Evitar pedra de rio · som claro ao bater",
+        "3. Superfície firme sem musgo nem umidade",
+        "Ponto: pedra úmida estoura com o calor"
+      ],
+      "deepDive": {
+        "badge": "Escolha da pedra",
+        "title": "Por que pedras molhadas de rio estouram no fogo",
+        "text": "Pedras que ficam na água guardam umidade invisível dentro dos poros. No calor, essa água vira vapor e expande sem saída, partindo a rocha com força e lançando estilhaços. Granito seco de encosta ensolarada permanece seco por dentro e aquece com segurança quando vai devagar.",
+        "fieldSpecs": [
+          {
+            "name": "Batendo uma pedrinha seca numa laje plana de granito para checar firmeza e secura",
+            "categoryTag": "Escolha da laje",
+            "imageFileName": "id-flat-stone-pick-dry-upland-rock.jpg",
+            "traits": [
+              {
+                "label": "Tamanho e grossura",
+                "value": "Pelo menos dois palmos de largura e dois dedos de espessura para manter calor uniforme."
+              },
+              {
+                "label": "Som e toque",
+                "value": "Som claro ao bater e superfície totalmente seca ao tato, sem musgo."
+              },
+              {
+                "label": "Evitar",
+                "value": "Pedras de rio, pedras que lascam fácil ou com rachaduras longas são perigosas."
+              }
+            ],
+            "fieldUse": "Primeira checagem para evitar estilhaços e ferimentos nos olhos e rosto"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-01-diagram.webp",
+      "diagramLegend": [
+        "Escolhendo uma laje seca e sem trincas em terreno alto",
+        "Laje firme de granito com dois palmos de largura retirada de encosta seca e ensolarada",
+        "Evite sempre pedras molhadas e com musgo do rio porque podem estourar no calor",
+        "Detalhe ampliado: corte compacto e seco livre de umidade interna ou trincas",
+        "Use apenas pedras secas ao sol que deem som claro ao serem batidas de leve."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Apoie três pedras secas em triângulo em chão limpo",
+      "description": "1. Varra folhas secas, capim e gravetos em um círculo largo de duas braçadas até deixar terra firme limpa. Posicione três pedras secas do tamanho do punho em triângulo: três pontos assentam muito melhor que quatro.\n2. Deixe um vão de cerca de um palmo de altura por baixo para entrar a brasa e pouse a laje devagar. Pressione com a mão em vários pontos para conferir que não balança.\n3. Mantenha um lado aberto para empurrar as brasas e coloque pedrinhas planas embaixo de qualquer apoio torto para nivelar. Deixe água limpa ou areia seca por perto para apagar as brasas no fim.",
+      "actionNote": "Se a laje quente balançar, gordura e comida escorrem rápido e causam queimaduras ou foco de incêndio. Aperte todos os cantos com firmeza antes de colocar qualquer brasa.",
+      "svgFileName": "pr60-step-02.svg",
+      "svgLabels": [
+        "Firmar 3 pedras de apoio niveladas",
+        "1. Triângulo de 3 pedras em terra limpa",
+        "2. Vão de um palmo embaixo · base firme",
+        "3. Lado aberto e lasca pequena para nivelar",
+        "Ponto: 3 apoios firmam mais que 4 no chão"
+      ],
+      "deepDive": {
+        "badge": "Base firme",
+        "title": "Por que três pedras seguram melhor que quatro",
+        "text": "A terra natural quase nunca é reta como piso de casa. Com quatro apoios, um quase sempre sobra e a pedra vira gangorra. Três pedras em triângulo encostam juntas no chão e seguram o peso sem balançar.",
+        "fieldSpecs": [
+          {
+            "name": "Mão pressionando a laje seca apoiada sobre três pedras em triângulo em solo limpo",
+            "categoryTag": "Base nivelada",
+            "imageFileName": "id-flat-stone-set-three-support-rocks.jpg",
+            "traits": [
+              {
+                "label": "Área limpa",
+                "value": "Afaste folhas secas e mato duas braçadas para fora para conter faíscas."
+              },
+              {
+                "label": "Altura do vão",
+                "value": "Deixe um palmo de espaço embaixo para entrar brasa e circular o ar."
+              },
+              {
+                "label": "Teste firmeza",
+                "value": "Pressione os quatro cantos com a mão antes de aquecer para evitar jogo."
+              }
+            ],
+            "fieldUse": "Evita queda da laje quente, queimaduras e derramamento de alimento"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-02-diagram.webp",
+      "diagramLegend": [
+        "Nivelando a laje sobre três pedras de apoio em terra limpa",
+        "Círculo limpo de folhas com três pedras secas do tamanho do punho em triângulo",
+        "Laje plana apoiada a um palmo do chão e testada sem balançar",
+        "Detalhe ampliado: pedrinha plana calçando o apoio para acertar o nível",
+        "Limpe o mato seco ao redor e deixe água ou areia à mão antes da brasa."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Aqueça devagar com brasa vermelha e varra a cinza",
+      "description": "1. Não jogue chamas altas direto embaixo, pois o calor brusco racha até pedra seca. Empurre aos poucos brasa vermelha de madeira dura feita como em [Fazer carvão firme de carvalho em buraco no chão](/protocol-09) ou brasas baixas sem chama pelo vão aberto.\n2. Quando subir calor igual pela pedra, pingue uma gota de água no meio. Se chiar forte e rolar evaporando rápido, o ponto está certo.\n3. Com um graveto verde descascado amarrado em capim seco limpo, varra cinza e poeira para fora. Se ouvir estalo de trinca ou sair água fervendo pela borda, recue na hora, apague a brasa e descarte a pedra.",
+      "actionNote": "Chama grande racha a pedra e levanta fumaça pesada. Nunca encoste na pedra quente com a mão e recue pelo menos dois passos ao ouvir qualquer estalo.",
+      "svgFileName": "pr60-step-03.svg",
+      "svgLabels": [
+        "Aquecer com brasa e limpar cinza",
+        "1. Brasa vermelha de carvalho aos poucos",
+        "2. Gota chiando confirma pedra quente",
+        "3. Varrer cinza com graveto e capim seco",
+        "Ponto: pare na hora se estalar ou fumegar"
+      ],
+      "deepDive": {
+        "badge": "Pré-aquecimento",
+        "title": "Por que brasa vermelha é melhor que chama alta",
+        "text": "Quando o lado de baixo esquenta rápido demais perto da face de cima fria, a pedra trinca pela diferença de força interna. Brasa vermelha de carvalho manda calor calmo e constante com pouca fumaça, aquecendo toda a placa devagar.",
+        "fieldSpecs": [
+          {
+            "name": "Varrendo cinza da laje quente sobre brasa vermelha de carvalho com maço de capim seco",
+            "categoryTag": "Aquecimento",
+            "imageFileName": "id-flat-stone-preheat-clean-embers.jpg",
+            "traits": [
+              {
+                "label": "Fonte de calor",
+                "value": "Brasa vermelha baixa de carvalho, sem labaredas altas nem fumaça forte."
+              },
+              {
+                "label": "Sinal pronto",
+                "value": "Uma gotinha de água chia forte e some rolando na hora."
+              },
+              {
+                "label": "Sinal de parada",
+                "value": "Interrompa se houver estalo seco ou umidade borbulhando na borda."
+              }
+            ],
+            "fieldUse": "Reduz trincas por choque térmico e deixa a superfície limpa antes de assar"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-03-diagram.webp",
+      "diagramLegend": [
+        "Pré-aquecimento lento com brasa vermelha e limpeza da cinza",
+        "Empurre brasa vermelha de carvalho aos poucos pelo vão aberto sob a laje",
+        "Detalhe ampliado: gota de água chiando para conferir o ponto de calor",
+        "Graveto verde descascado com capim seco varrendo a cinza da face superior",
+        "Evite labaredas altas e afaste-se logo se a pedra estalar ou borbulhar."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Fatie fino, vire sempre e asse até o centro",
+      "description": "1. Corte o peixe limpo e a carne magra em fatias iguais da grossura de meio dedo para o calor chegar rápido ao centro. Pedaços grossos queimam por fora e ficam crus dentro.\n2. Vire bastante usando pinças feitas de gravetos verdes descascados. Se esfriar, acrescente pouca brasa nova pela frente e afaste cinza engordurada se levantar muita fumaça.\n3. Abra a parte mais grossa para conferir que não sobrou nada rosa ou vermelho: o peixe fica branco e firme, e a carne dourada com suco claro. Deixe amornar antes de comer e apague só as brasas com água e terra.",
+      "actionNote": "Peixe de água doce ou carne silvestre mal passados trazem alto risco de dor de barriga e parasitas. Abra sempre o pedaço mais grosso e nunca jogue água fria na pedra quente depois.",
+      "svgFileName": "pr60-step-04.svg",
+      "svgLabels": [
+        "Fatiar fino e assar por completo",
+        "1. Fatias de meio dedo de peixe e carne",
+        "2. Virar com pinça de graveto descascado",
+        "3. Abrir o mais grosso: zero miolo cru",
+        "Ponto: apague brasa · pedra esfria só"
+      ],
+      "deepDive": {
+        "badge": "Ponto seguro",
+        "title": "Por que fatiar fino e não jogar água fria",
+        "text": "Mesmo quando fica dourado por fora, um corte grosso costuma continuar frio e cru no meio. Fatias finas viradas sempre cozinham por inteiro rapidinho. Jogar água fria na laje quente racha e lança estilhaços por choque térmico.",
+        "fieldSpecs": [
+          {
+            "name": "Virando filés finos de peixe e carne na laje quente com pinça de graveto verde",
+            "categoryTag": "Bem passado",
+            "imageFileName": "id-flat-stone-cook-fish-meat-done.jpg",
+            "traits": [
+              {
+                "label": "Espessura",
+                "value": "Cerca de meio dedo de grossura para o calor chegar ao centro sem queimar."
+              },
+              {
+                "label": "Ponto final",
+                "value": "Abra a parte grossa: carne bem assada sem tom rosa e suco transparente."
+              },
+              {
+                "label": "Encerramento",
+                "value": "Apague só as brasas com água e terra; deixe a pedra esfriar sozinha."
+              }
+            ],
+            "fieldUse": "Reduz intoxicação alimentar e evita incêndio ou quebra térmica no fim"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-04-diagram.webp",
+      "diagramLegend": [
+        "Assando fatias finas até cozinhar completamente por dentro",
+        "Fatias finas e iguais de peixe e carne espalhadas na laje quente",
+        "Pinça de graveto verde descascado virando cada peça sobre brasa baixa",
+        "Detalhe ampliado: pedaço aberto mostrando miolo bem passado sem partes cruas",
+        "Apague as brasas com água e terra e nunca jogue água fria sobre a pedra quente."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Aquecer pedra úmida, labareda direta, comida crua e fogo ilegal",
+    "description": "Pedras molhadas de rio estouram no calor quando a água presa vira vapor e lança lascas no rosto e olhos. Chamas altas ou água fria jogada na pedra quente também a racham rápido. Comer peixe ou carne mal passados gera infecção grave e parasitas, e fazer fogo fora de área autorizada viola leis florestais.",
+    "consequence": "Ferimentos nos olhos e rosto por estilhaços, queimaduras, infecção alimentar grave e risco de incêndio."
+  },
+  "faqs": [
+    {
+      "question": "O que faço se a pedra estalar alto ou soltar muita fumaça ao aquecer?",
+      "causeDiagnostic": "Resto de água escondida nos poros ou calor forte demais por baixo está começando a trincar a rocha.",
+      "resolution": "Recue logo pelo menos dois passos e abafe as brasas com terra ou areia. Não reutilize uma pedra trincada ou chiando água; escolha outra laje seca em terreno alto."
+    },
+    {
+      "question": "Peixe e carne grudam na pedra sem óleo?",
+      "causeDiagnostic": "A comida gruda quando a laje ainda está morna ou quando tentamos virar antes de selar o fundo.",
+      "resolution": "Espere uma gota d'água chiar e rolar sumindo antes de pôr os filés. Deixe dourar até soltar sozinho; esfregar um pedacinho de gordura da carne antes também ajuda muito."
+    },
+    {
+      "question": "Posso jogar água fria para esfriar a laje mais rápido no final?",
+      "causeDiagnostic": "A água fria encolhe a parte de fora de repente enquanto o miolo ferve, rachando ou estourando a pedra.",
+      "resolution": "Nunca jogue água fria direto na laje quente. Puxe só as brasas para a terra limpa, apague com água e terra e deixe a pedra esfriar sozinha na sombra."
+    }
+  ],
+  "outcome": {
+    "title": "Fogão de laje de pedra seca e brasa em 4 passos",
+    "description": "Passo a passo completo: escolher pedra seca de encosta longe d'água, apoiar nivelada em três pedras em triângulo, aquecer devagar com brasa vermelha de carvalho e varrer cinza, e assar fatias finas até cozinhar por inteiro.",
+    "svgFileName": "pr60-outcome.svg",
+    "svgLabels": [
+      "Resumo da cozinha em pedra seca",
+      "Passo 1 · Escolher laje",
+      "Granito seco sem trinca",
+      "Passo 2 · Três apoios",
+      "Triângulo bem nivelado",
+      "Passo 3 · Brasa suave",
+      "Carvão vermelho e gota",
+      "Passo 4 · Assar total",
+      "Fatias finas bem feitas",
+      "Ponto: sem pedra molhada · 3 apoios · brasa · bem assado"
+    ],
+    "imageFileName": "pr60-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em 4 passos para cozinhar seguro em laje de pedra",
+      "Passo 1 · Evite pedras molhadas de rio e escolha laje seca sem rachaduras",
+      "Passo 2 · Apoie três pedras secas em triângulo em terra limpa e nivele",
+      "Passo 3 · Aqueça com brasa vermelha de carvalho, teste gota e varra cinza",
+      "Passo 4 · Asse fatias finas virando com graveto descascado até cozinhar bem",
+      "Fuja de pedras molhadas que estouram e só coma carne ou peixe totalmente assados."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Sem frigideira no mato? Usar pedra molhada de rio no fogo pode estourar na sua cara. Faça estes quatro passos seguros.",
+    "body": "Veja sempre se fogo é permitido e use panela de acampamento se tiver. Primeiro, fuja de pedra molhada e pegue laje seca de encosta que soe clara ao bater. Segundo, limpe o chão e nivele sem balançar sobre três pedras em triângulo. Terceiro, aqueça devagar com brasa vermelha de carvalho, teste uma gota d'água e varra cinza. Quarto, fatie peixe e carne com meio dedo de grossura, vire com gravetos descascados e abra o maior pedaço para garantir que não está cru.",
+    "outro": "Nunca jogue água fria na pedra quente; apague só as brasas com água e terra."
+  },
+  "createdAt": "2026-12-25T12:07:33.837Z",
+  "contentHash": "915139b891f6f9ed"
+}
