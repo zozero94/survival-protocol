@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-60",
+  "category": "FOOD",
+  "title": "Fisch und Fleisch draußen sicher auf Steinplatte garen",
+  "iconFileName": "pr60-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Bersten nasser Flusssteine vermeiden und Fleisch sowie Fisch sicher durchgaren",
+  "summary": "Im Freien sind fertige Ausrüstungsstücke wie Campingkocher, Gusseisenpfanne oder Kochgeschirr stets sauberer und sicherer. In geschützten Wäldern und Nationalparks ist offenes Feuer außerhalb ausgewiesener Plätze gesetzlich verboten – kochen Sie daher nur dort, wo es ausdrücklich erlaubt ist.\n\nStehen an einem erlaubten Ort weder Topf noch Rost bereit, reichen eine trockene flache Granitplatte vom Hang, drei trockene Stützsteine, rot glühende Eichenglut und geschälte grüne Zweige. Gehen Sie in vier klaren Schritten vor: trockene rissfreie Steinplatte wählen, wackelfrei auf drei Stützsteinen ausrichten, langsam mit Glut vorheizen und abfegen, sowie dünne Stücke vollständig durchgaren.",
+  "timeRequired": "Etwa 30–40 Minuten Aufbau und Vorheizen (plus 10–15 Minuten Garzeit)",
+  "successRate": "Erfordert trockene Hangplatte, ebene Dreipunktlagerung, ruhige Glut und volles Durchgaren",
+  "difficulty": "Einfach (nur trockene Granitplatte, drei Stützsteine, Eichenglut und Zweige)",
+  "outputPerHour": "Eine standfeste Steinplatten-Kochstelle für durchgegartes Fleisch und Fisch",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Flache trockene Granit- oder Basaltplatte vom Hang",
+      "desc": "Mindestens zwei Handflächen breit und zwei Finger dick, fest und frei von Rissen, Moos oder Feuchte."
+    },
+    {
+      "id": "mat-02",
+      "name": "Drei faustgroße trockene Stützsteine und flache Keilkiesel",
+      "desc": "Im Dreieck aufgestellt tragen sie die Platte wackelfrei; flache Steinsplitter gleichen Unebenheiten aus."
+    },
+    {
+      "id": "mat-03",
+      "name": "Rot glühende Eichenholzkohle ohne hohe Flammen",
+      "desc": "Verhindert Spannungsrisse durch plötzliche Hitze und liefert gleichmäßige Wärme mit wenig Rauch."
+    },
+    {
+      "id": "mat-04",
+      "name": "Geschälte saubere grüne Zweige und Bündel trockenes Gras",
+      "desc": "Zum Abfegen von Asche und Staub sowie als einfache Holzzange zum Wenden der Speisen."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Nasse Bachsteine meiden und trockene Hangplatte wählen",
+      "description": "1. Nehmen Sie niemals Steine aus Bachbetten, Ufern oder feuchten Senken. Eingeschlossenes Wasser verdampft beim Erhitzen schlagartig und kann den Stein sprengen, wodurch scharfe Splitter gegen Gesicht und Augen fliegen.\n2. Suchen Sie an einem sonnigen trockenen Hang nach einer flachen Granitplatte, mindestens zwei Handflächen breit und zwei Finger dick ohne Haarrisse. Klopfen Sie leicht mit einem trockenen Kiesel dagegen: ein heller klarer Klang zeigt festes trockenes Gestein.\n3. Prüfen Sie die Oberfläche mit der Hand auf Moos, Erde oder Feuchte und verwerfen Sie brüchigen Schiefer oder kohleartige Steine. Bürsten Sie losen Staub mit trockenen Kiefernnadeln oder trockenem Sand ab.",
+      "actionNote": "Selbst äußerlich trocken wirkende Ufersteine speichern innen Wasser. Verwenden Sie ausschließlich sonnengetrocknetes Hanggestein und schließen Sie Steine mit Rissen sofort aus.",
+      "svgFileName": "pr60-step-01.svg",
+      "svgLabels": [
+        "Trockene flache Steinplatte wählen",
+        "1. Dicke rissfreie Platte vom trockenen Hang",
+        "2. Nasse Flusssteine meiden · klarer Klang",
+        "3. Feste Oberfläche ohne Moos oder Risse",
+        "Merke: Nasse Steine können über Hitze platzen"
+      ],
+      "deepDive": {
+        "badge": "Steinauswahl",
+        "title": "Warum nasse Flusssteine beim Erhitzen bersten",
+        "text": "Steine am Wasser lagern unsichtbare Feuchtigkeit in feinen Poren ein. Über Hitze dehnt sich das Wasser explosionsartig zu Dampf aus und sprengt das Gestein auseinander. Sonniger trockener Hanggranit bleibt bis in den Kern trocken und lässt sich bei langsamer Erwärmung sicher nutzen.",
+        "fieldSpecs": [
+          {
+            "name": "Trockene flache Granitplatte mit einem kleinen Kiesel abklopfen und auf Festigkeit prüfen",
+            "categoryTag": "Steinauswahl",
+            "imageFileName": "id-flat-stone-pick-dry-upland-rock.jpg",
+            "traits": [
+              {
+                "label": "Größe & Dicke",
+                "value": "Mindestens zwei Handflächen breit und zwei Finger dick für gleichmäßige Wärmeverteilung."
+              },
+              {
+                "label": "Klang & Gefühl",
+                "value": "Heller klarer Klopfton und völlig trockene raue Oberfläche ohne Moos."
+              },
+              {
+                "label": "Meiden",
+                "value": "Gewässersteine, blättrige Gesteine und Platten mit langen Rissen können brechen oder platzen."
+              }
+            ],
+            "fieldUse": "Wichtigste Vorabprüfung gegen Steinsplitter und Augen- oder Gesichtsverletzungen"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-01-diagram.webp",
+      "diagramLegend": [
+        "Trockene rissfreie flache Steinplatte vom Hang auswählen",
+        "Mindestens zwei Handflächen breite trockene Granitplatte von einem sonnigen Hang",
+        "Feuchte bemooste Bachsteine meiden, da sie über Hitze explosionsartig platzen können",
+        "Detailansicht: kompakter trockener Steinquerschnitt ohne Risse oder Feuchte",
+        "Nur sonnengetrocknete Hangsteine nutzen, die beim Anklopfen hell klingen."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Drei trockene Stützsteine im Dreieck eben aufstellen",
+      "description": "1. Fegen Sie Laub, trockenes Gras und Zweige etwa zwei Armspannen breit zu einer kahlen Erdfläche weg. Stellen Sie drei faustgroße trockene Stützsteine im Dreieck auf – drei Punkte stehen auf unebenem Boden stabiler als vier.\n2. Lassen Sie unter der Platte eine Handbreite Platz für Glut und Luftzug, legen Sie die Platte vorsichtig auf und drücken Sie an mehreren Stellen fest darauf, um jedes Wackeln auszuschließen.\n3. Lassen Sie eine Seite zum Einschieben der Glut offen und klemmen Sie bei Bedarf kleine flache Steinstücke unter kippelnde Stützen. Stellen Sie Wasser oder trockenen Sand zum späteren Löschen griffbereit ab.",
+      "actionNote": "Wackelt die heiße Platte, rutschen Fett und Speisen ab und verursachen Verbrennungen oder Bodenfeuer. Prüfen Sie jede Ecke vor dem Anheizen zweimal per Handdruck auf festen Stand.",
+      "svgFileName": "pr60-step-02.svg",
+      "svgLabels": [
+        "Drei Stützsteine eben ausrichten",
+        "1. 3 Steine im Dreieck auf freier Erde",
+        "2. Handbreit Luft unten · standfeste Lage",
+        "3. Offene Glutseite · kleiner Ausgleichskeil",
+        "Merke: 3 Stützen stehen ruhiger als 4"
+      ],
+      "deepDive": {
+        "badge": "Standfestigkeit",
+        "title": "Warum drei Stützsteine sicherer sind als vier",
+        "text": "Waldboden ist nie exakt eben. Bei vier Steinen hängt fast immer einer leicht in der Luft, sodass die Platte kippelt. Drei im Dreieck gesetzte Steine liegen gleichzeitig fest auf und tragen das Gewicht ohne Schaukeln.",
+        "fieldSpecs": [
+          {
+            "name": "Hand drückt fest auf eine Granitplatte auf drei dreieckig gestellten Stützsteinen",
+            "categoryTag": "Standbasis",
+            "imageFileName": "id-flat-stone-set-three-support-rocks.jpg",
+            "traits": [
+              {
+                "label": "Sicherheitsring",
+                "value": "Laub und dürres Gras etwa zwei Armspannen weit nach außen fegen."
+              },
+              {
+                "label": "Glutabstand",
+                "value": "Unter der Platte etwa eine Handbreite Höhe für Glut und Luft lassen."
+              },
+              {
+                "label": "Wackeltest",
+                "value": "Alle vier Ecken vor dem Erhitzen kräftig von Hand nach unten drücken."
+              }
+            ],
+            "fieldUse": "Verhindert Kippen der heißen Kochplatte, Fettspritzer und Verbrennungen"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-02-diagram.webp",
+      "diagramLegend": [
+        "Drei trockene Stützsteine auf freier Erde im Dreieck ausrichten",
+        "Breit geräumter Erdboden mit drei faustgroßen trockenen Stützsteinen im Dreieck",
+        "Flache Granitplatte etwa handbreit erhöht und wackelfrei aufgelegt",
+        "Detailansicht: dünner flacher Keilstein stabilisiert den Stützstein auf dem Boden",
+        "Trockenes Gras weit wegräumen und Löschwasser oder Sand vorher bereithalten."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Langsam mit roter Glut vorheizen und Asche abfegen",
+      "description": "1. Schieben Sie keine hohen Flammen direkt unter den Stein – rasche Hitze sprengt auch trockenes Gestein. Führen Sie rot glühende Eichenholzkohle wie in [Feste Eichenholzkohle in der Erdgrube brennen](/protocol-09) oder ruhige flammenlose Glut langsam durch die offene Seite darunter.\n2. Steigt gleichmäßige Wärme auf, geben Sie einen einzelnen Wassertropfen auf die Mitte. Zischt er sofort und tanzt davon, ist die Platte bereit.\n3. Fegen Sie Asche und Staub mit einem Bündel trockenen Grases an einem geschälten grünen Zweig weg. Knackt der Stein laut oder kocht Feuchte aus einer Kante, sofort zurücktreten, Glut löschen und diesen Stein aufgeben.",
+      "actionNote": "Große Flammen sprengen Steinplatten und erzeugen dichten Rauch. Berühren Sie die heiße Fläche niemals mit bloßen Händen und weichen Sie bei leisestem Knacken sofort zwei Schritte zurück.",
+      "svgFileName": "pr60-step-03.svg",
+      "svgLabels": [
+        "Mit roter Glut vorheizen und fegen",
+        "1. Rot glühende Eichenglut langsam unterschieben",
+        "2. Zischender Tropfen zeigt Gartemperatur",
+        "3. Asche mit Zweig und trockenem Gras abfegen",
+        "Merke: Bei Knacken oder Dampf sofort abbrechen"
+      ],
+      "deepDive": {
+        "badge": "Glutvorheizen",
+        "title": "Warum ruhige Glut besser wirkt als offene Flammen",
+        "text": "Wenn die Unterseite deutlich heißer ist als die Oberseite, spalten innere Spannungen den Stein. Rot glühende Eichenkohle strahlt gleichmäßige Wärme mit minimalem Rauch ab und heizt die Platte sanft durch.",
+        "fieldSpecs": [
+          {
+            "name": "Asche von einer heißen Granitplatte über roter Eichenglut mit trockenem Gras abfegen",
+            "categoryTag": "Vorheizen",
+            "imageFileName": "id-flat-stone-preheat-clean-embers.jpg",
+            "traits": [
+              {
+                "label": "Wärmequelle",
+                "value": "Niedrige rot glühende Eichenglut ohne hochschlagende gelbe Flammen."
+              },
+              {
+                "label": "Wärmeprobe",
+                "value": "Ein einzelner Wassertropfen zischt laut auf und rollt sofort davon."
+              },
+              {
+                "label": "Abbruchzeichen",
+                "value": "Bei knackenden Geräuschen oder brodelnder Nässe am Rand sofort stoppen."
+              }
+            ],
+            "fieldUse": "Senkt Rissgefahr durch Hitzeschock und reinigt die Garfläche vor dem Belegen"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-03-diagram.webp",
+      "diagramLegend": [
+        "Langsames Vorheizen mit roter Eichenglut und Asche entfernen",
+        "Rot glühende Eichenholzkohle vorsichtig durch die offene Lücke unterschieben",
+        "Detailansicht: einzelner zischender Wassertropfen bestätigt erreichte Hitze",
+        "Geschälter grüner Zweig mit trockenem Gras fegt graue Asche sauber herunter",
+        "Hohe Flammen meiden – nur Glut nutzen und bei jedem Knacken sofort zurücktreten."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Dünn schneiden, häufig wenden und ganz durchgaren",
+      "description": "1. Schneiden Sie ausgenommenen Fisch und mageres Fleisch in gleichmäßige dünne Scheiben von halber Fingerdicke, damit die Hitze rasch bis ins Innere dringt. Zu dicke Stücke verkohlen außen und bleiben innen roh.\n2. Wenden Sie die Scheiben oft mit einer Zange aus geschälten grünen Zweigen. Legen Sie bei nachlassender Wärme wenig frische Glut nach und entfernen Sie rauchende fetthaltige Asche.\n3. Teilen Sie das dickste Stück, um sicherzustellen, dass nichts mehr rosa oder rot ist: Fisch muss weiß und blättrig, Fleisch durchgehend braun mit klarem Saft sein. Kurz abkühlen lassen und danach die Glut gründlich mit Wasser und Erde löschen.",
+      "actionNote": "Halbgares Wildfleisch und Süßwasserfisch bergen hohe Risiken für Mageninfekte und Parasiten. Teilen Sie stets das dickste Stück zur Kontrolle und gießen Sie niemals kaltes Wasser auf die heiße Platte.",
+      "svgFileName": "pr60-step-04.svg",
+      "svgLabels": [
+        "Dünn schneiden und voll durchgaren",
+        "1. Halbfingerdünne Scheiben von Fisch und Fleisch",
+        "2. Oft mit geschälter Zweigzange wenden",
+        "3. Dickstes Stück teilen: nichts mehr roh",
+        "Merke: Nur Glut löschen · Stein langsam kühlen"
+      ],
+      "deepDive": {
+        "badge": "Garkontrolle",
+        "title": "Warum dünne Scheiben und langsames Abkühlen wichtig sind",
+        "text": "Außen braun bedeutet bei dickem Fleisch oft innen noch lauwarm und roh. Dünne Scheiben garen durch häufiges Wenden zügig und gleichmäßig durch. Kaltes Wasser auf einem heißen Stein verursacht schlagartige Spannungen und gefährliche Splitter.",
+        "fieldSpecs": [
+          {
+            "name": "Dünne Fisch- und Fleischstücke mit geschälter Zweigzange auf heißer Granitplatte wenden",
+            "categoryTag": "Durchgaren",
+            "imageFileName": "id-flat-stone-cook-fish-meat-done.jpg",
+            "traits": [
+              {
+                "label": "Schnittdicke",
+                "value": "Halber Finger dick für schnelle gleichmäßige Hitze bis zur Mitte."
+              },
+              {
+                "label": "Garprobe",
+                "value": "Dickstes Stück teilen: weißes festes Fischfleisch oder braunes Fleisch ohne Rosa."
+              },
+              {
+                "label": "Sicheres Ende",
+                "value": "Glut mit Wasser und Erde ersticken; heiße Steinplatte an der Luft abkühlen lassen."
+              }
+            ],
+            "fieldUse": "Beugt Lebensmittelinfektionen, Waldbrand und Hitzeschock-Sprüngen beim Abräumen vor"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-04-diagram.webp",
+      "diagramLegend": [
+        "Dünn geschnittenen Fisch und Fleisch bis in den Kern durchgaren",
+        "Halbfingerdünne gleichmäßige Scheiben flach auf der heißen Steinplatte verteilt",
+        "Geschälte grüne Zweigzange wendet die Stücke regelmäßig über ruhiger Glut",
+        "Detailansicht: aufgeteilter garer Fisch und durchgegartes Fleisch ohne rohen Kern",
+        "Nach dem Essen nur die Glut mit Wasser und Erde löschen – kein Kaltwasser auf den Stein."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Nasse Bachsteine erhitzen, hohe Flammen, halbgare Kost und illegales Feuer",
+    "description": "Feuchte Flusssteine bersten über Hitze, wenn Wasser innen verdampft und scharfe Splitter gegen Gesicht und Augen schleudert. Hohe Flammen oder kaltes Löschwasser auf der heißen Platte reißen sie sofort auseinander. Halbgares Wildfleisch oder Süßwasserfisch löst schwere Infektionen aus, und offenes Feuer außerhalb erlaubter Zonen verstößt gegen Waldgesetze.",
+    "consequence": "Augen- und Gesichtsverletzungen, Verbrennungen, schwere Magen-Darm-Infekte und Waldbrandgefahr."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn die Platte beim Vorheizen laut knackt oder stark raucht?",
+      "causeDiagnostic": "Verborgene Restfeuchte in tiefen Poren oder zu starke Unterhitze lässt Spannungsrisse entstehen.",
+      "resolution": "Sofort mindestens zwei Schritte zurücktreten und die Glut mit Erde oder Sand ersticken. Eine gerissene oder dampfende Platte nicht weiter nutzen, sondern eine neue trockene Hangplatte suchen."
+    },
+    {
+      "question": "Kleben Fisch und Fleisch ohne Öl auf dem Stein fest?",
+      "causeDiagnostic": "Auf einer noch zu kühlen Platte oder beim zu frühen Wenden haftet mageres Fleisch stark an.",
+      "resolution": "Warten Sie, bis ein Wassertropfen sofort zischt und abrollt. Fisch ungestört anbraten, bis er sich leicht löst; ein kleines Stück Fleischfett vorab über die Fläche zu reiben hilft zusätzlich."
+    },
+    {
+      "question": "Darf ich kaltes Wasser zum schnelleren Abkühlen auf die Platte gießen?",
+      "causeDiagnostic": "Kaltes Wasser schrumpft die Außenschicht plötzlich, während der Kern heiß bleibt – der Stein reißt oder splittert.",
+      "resolution": "Gießen Sie niemals kaltes Wasser direkt auf die heiße Steinplatte. Räumen Sie nur die Glut vorsichtig auf freie Erde und löschen Sie sie mit Wasser und Boden; die Platte kühlt im Schatten von selbst aus."
+    }
+  ],
+  "outcome": {
+    "title": "4-Schritte-Kochstelle mit trockener Steinplatte und Glut",
+    "description": "Ablauf im Freien: trockene rissfreie Hangplatte wählen, auf drei Stützsteinen im Dreieck eben ausrichten, langsam mit roter Eichenglut vorheizen und abfegen sowie dünne Scheiben vollständig durchgaren.",
+    "svgFileName": "pr60-outcome.svg",
+    "svgLabels": [
+      "Steinplatten-Kochen in 4 Schritten",
+      "Schritt 1 · Platte wählen",
+      "Trockener Hanggranit",
+      "Schritt 2 · 3 Stützen",
+      "Ebenes Dreieck bauen",
+      "Schritt 3 · Glutvorheizen",
+      "Rote Glut · Wassertest",
+      "Schritt 4 · Durchgaren",
+      "Dünne Scheiben · gar",
+      "Merke: kein Nassstein · 3 Stützen · rote Glut · voll gar"
+    ],
+    "imageFileName": "pr60-outcome-diagram.webp",
+    "diagramLegend": [
+      "4-Schritte-Überblick zum sicheren Garen auf einer Steinplatte",
+      "Schritt 1 · Nasse Bachsteine meiden und trockene rissfreie Hangplatte wählen",
+      "Schritt 2 · Drei trockene Stützsteine im Dreieck auf freier Erde eben setzen",
+      "Schritt 3 · Langsam mit roter Eichenglut vorheizen, Tropfen testen, Asche abfegen",
+      "Schritt 4 · Dünne Scheiben mit Zweigzange wenden und vollständig durchgaren",
+      "Keine nassen Steine erhitzen und erst essen, wenn die Mitte komplett durchgegart ist."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Ohne Pfanne draußen kochen? Ein nasser Flussstein kann über Glut explodieren. So geht es in vier sicheren Schritten.",
+    "body": "Prüfen Sie stets, ob Feuer erlaubt ist, und nutzen Sie vorhandenes Kochgeschirr zuerst. Erstens: nasse Bachsteine meiden und eine dicke trockene Hangplatte wählen, die beim Klopfen hell klingt. Zweitens: Laub wegräumen und die Platte wackelfrei auf drei trockenen Steinen im Dreieck lagern. Drittens: langsam mit roter Eichenglut vorheizen, per Wassertropfen testen und Asche abfegen. Viertens: Fisch und Fleisch halbfingerdünn schneiden, mit Zweigzange wenden und am dicksten Stück kontrollieren, ob nichts mehr roh ist.",
+    "outro": "Hinterher kein kaltes Wasser auf die heiße Platte schütten – nur die Glut mit Wasser und Erde löschen."
+  },
+  "createdAt": "2026-12-25T12:07:33.837Z",
+  "contentHash": "915139b891f6f9ed"
+}

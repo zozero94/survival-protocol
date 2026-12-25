@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-60",
+  "category": "FOOD",
+  "title": "Cómo asar pescado y carne en una losa de piedra seca",
+  "iconFileName": "pr60-icon.webp",
+  "threatLevel": "MEDIUM",
+  "threatLevelText": "Cómo evitar que las piedras húmedas estallen y cocinar alimentos silvestres por completo",
+  "summary": "En exteriores, usar utensilios comerciales como marmitas de campaña, sartenes de hierro o hornillos portátiles siempre resulta más higiénico y seguro. En bosques públicos y parques nacionales está prohibido hacer fuego fuera de las zonas autorizadas, así que cocina solo donde esté permitido.\n\nSi no tienes olla ni parrilla en un lugar permitido, puedes cocinar pescado y carne con solo una losa seca de piedra plana de ladera alta, tres piedras de apoyo, brasas rojas de roble y ramas verdes peladas. Sigue estos cuatro pasos: elegir una piedra seca sin grietas, apoyarla nivelada sobre tres piedras en triángulo, precalentar despacio con brasas y limpiar las cenizas, y cortar en láminas delgadas para cocinar hasta el centro.",
+  "timeRequired": "Unos 30-40 minutos de preparación y precalentamiento (10-15 minutos extra para cocinar)",
+  "successRate": "Requiere losa seca de terreno alto, base triangular nivelada, brasas rojas y cocción completa",
+  "difficulty": "Básico (solo una losa seca de granito, tres piedras de apoyo, brasas y ramas verdes)",
+  "outputPerHour": "Un fogón estable de losa de piedra listo para asar pescado y carne sin partes crudas",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Losa plana y seca de granito o basalto de ladera alta",
+      "desc": "De al menos dos palmas de ancho y dos dedos de grosor, firme y completamente libre de grietas, musgo o humedad."
+    },
+    {
+      "id": "mat-02",
+      "name": "Tres piedras secas de apoyo del tamaño de un puño y lascas pequeñas",
+      "desc": "Colocadas en triángulo para sostener la losa sin balanceo, usando piedritas planas para nivelar el terreno."
+    },
+    {
+      "id": "mat-03",
+      "name": "Brasas rojas de carbón de roble sin llamas altas",
+      "desc": "Evitan fracturas por calor brusco y aportan calor constante con poco humo."
+    },
+    {
+      "id": "mat-04",
+      "name": "Ramas verdes limpias peladas y un manojo de hierba seca",
+      "desc": "Sirven para barrer ceniza de la piedra caliente y como pinzas improvisadas para voltear la comida."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Elige una losa seca de ladera y evita las piedras de río",
+      "description": "1. Nunca recojas piedras de lechos de arroyos, orillas o zonas húmedas. El agua atrapada se convierte en vapor al calentarse y puede hacer estallar la roca lanzando esquirlas hacia la cara y los ojos.\n2. Busca en una ladera soleada y seca una losa plana de granito o roca compacta de al menos dos palmas de ancho y dos dedos de grosor sin fisuras. Golpéala suave con una piedrita seca: debe dar un sonido claro y firme.\n3. Pasa la palma por la superficie para confirmar que no haya musgo, tierra ni humedad, y descarta piedras laminadas quebradizas o negras. Retira el polvo suelto con agujas secas de pino o arena seca.",
+      "actionNote": "Aunque una piedra parezca seca por fuera, si estaba junto al agua o bajo barro puede guardar humedad interna. Usa solo rocas secas al sol en terrenos elevados y descarta cualquiera con grietas.",
+      "svgFileName": "pr60-step-01.svg",
+      "svgLabels": [
+        "Elegir losa plana y seca de ladera",
+        "1. Losa gruesa seca y sin grietas en zona alta",
+        "2. Evitar rocas mojadas · golpe con sonido claro",
+        "3. Superficie firme sin musgo ni humedad",
+        "Clave: las piedras húmedas estallan con el calor"
+      ],
+      "deepDive": {
+        "badge": "Selección de losa",
+        "title": "Por qué estallan las piedras mojadas sobre el fuego",
+        "text": "Las rocas cercanas al agua acumulan humedad invisible en sus poros internos. Al calentarlas, el agua hierve y se expande como vapor sin salida, partiendo la piedra de forma violenta. El granito seco de ladera soleada retiene muy poca humedad y resulta mucho más seguro si se calienta poco a poco.",
+        "fieldSpecs": [
+          {
+            "name": "Golpeando una losa seca de granito de ladera con una piedrita para comprobar firmeza",
+            "categoryTag": "Selección",
+            "imageFileName": "id-flat-stone-pick-dry-upland-rock.jpg",
+            "traits": [
+              {
+                "label": "Tamaño y grosor",
+                "value": "Al menos dos palmas de ancho y dos dedos de grosor para distribuir bien el calor."
+              },
+              {
+                "label": "Sonido y tacto",
+                "value": "Suena clara al golpear y se siente seca al tacto, sin musgo ni frialdad húmeda."
+              },
+              {
+                "label": "Rocas a evitar",
+                "value": "Piedras de arroyo, rocas que se deshojan o losas con grietas largas son peligrosas."
+              }
+            ],
+            "fieldUse": "Primera comprobación para prevenir estallidos de roca y lesiones oculares"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-01-diagram.webp",
+      "diagramLegend": [
+        "Cómo elegir una losa plana y seca de ladera alta",
+        "Losa firme de granito de al menos dos palmas recogida en una ladera seca y soleada",
+        "Evita siempre las piedras húmedas y con musgo del río porque pueden estallar",
+        "Detalle ampliado: corte compacto y seco sin fisuras ocultas ni humedad atrapada",
+        "Emplea únicamente piedras secas al sol que emitan un sonido claro al golpearlas."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Coloca tres piedras de apoyo en triángulo sobre tierra limpia",
+      "description": "1. Barre hojas secas, pasto y ramas en un círculo de dos brazadas de ancho sobre tierra plana desnuda. Coloca tres piedras secas del tamaño de un puño formando un triángulo: tres puntos apoyan con firmeza donde cuatro se balancean.\n2. Deja un hueco bajo la losa de la altura vertical de una palma para deslizar las brasas y apoya la losa suavemente. Presiona con la mano en varios puntos para verificar que no se mueva.\n3. Deja un frente abierto para introducir el carbón y encaja piedritas planas bajo cualquier apoyo flojo para nivelar. Ten cerca agua limpia o arena seca para apagar las brasas al terminar.",
+      "actionNote": "Una losa inestable cuando ya está caliente puede volcar grasa y comida hirviendo, causando quemaduras o incendios. Presiona bien cada esquina para asegurarte de que no oscile antes de calentar.",
+      "svgFileName": "pr60-step-02.svg",
+      "svgLabels": [
+        "Colocar 3 apoyos y nivelar la losa",
+        "1. Triángulo de 3 piedras sobre tierra limpia",
+        "2. Hueco de una palma debajo · base firme",
+        "3. Lado abierto y cuña pequeña para nivelar",
+        "Clave: 3 apoyos son más estables que 4"
+      ],
+      "deepDive": {
+        "badge": "Base nivelada",
+        "title": "Por qué tres piedras sostienen mejor que cuatro",
+        "text": "El suelo natural casi nunca es perfectamente plano. Con cuatro apoyos, uno queda ligeramente en el aire y la losa baila como un balancín. Tres piedras en triángulo apoyan siempre a la vez sobre la tierra y mantienen firme todo el peso.",
+        "fieldSpecs": [
+          {
+            "name": "Mano presionando una losa seca apoyada sobre tres piedras en triángulo sobre tierra limpia",
+            "categoryTag": "Estabilidad",
+            "imageFileName": "id-flat-stone-set-three-support-rocks.jpg",
+            "traits": [
+              {
+                "label": "Área despejada",
+                "value": "Aleja hojas secas y hierba dos brazadas a la redonda para frenar chispas."
+              },
+              {
+                "label": "Hueco inferior",
+                "value": "Deja espacio de una palma de altura para que entren brasas y circule el aire."
+              },
+              {
+                "label": "Prueba firmeza",
+                "value": "Aprieta las cuatro esquinas con la mano antes del fuego para evitar balanceos."
+              }
+            ],
+            "fieldUse": "Evita vuelcos de la piedra caliente, quemaduras y derrames mientras se cocina"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-02-diagram.webp",
+      "diagramLegend": [
+        "Base estable con tres piedras secas de apoyo en tierra despejada",
+        "Círculo despejado de hojas con tres piedras secas del tamaño de un puño en triángulo",
+        "Losa plana asentada a una palma de altura y comprobada sin balanceo",
+        "Detalle ampliado: piedrita plana usada como cuña bajo el apoyo para nivelar",
+        "Despeja la maleza seca y ten agua o arena lista antes de colocar brasas."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Precalienta despacio con brasas rojas y barre la ceniza",
+      "description": "1. No pongas llamas grandes directamente debajo, porque el cambio brusco de temperatura parte incluso piedras secas. Introduce poco a poco brasas rojas de madera dura como las de [Hornear carbón de roble en horno de hoyo](/protocol-09) o brasas apagadas sin llama por el lado abierto.\n2. Cuando sientas calor parejo subiendo de la losa, deja caer una sola gota de agua. Si chisporrotea y desaparece rodando al instante, la temperatura está lista.\n3. Con una rama verde pelada atada a hierba seca limpia, barre cenizas y polvo hacia afuera. Si oyes un chasquido seco o ves agua hirviendo por una grieta, retrocede al instante, apaga las brasas y descarta esa piedra.",
+      "actionNote": "Las llamas altas parten la roca y generan humo denso. Nunca toques la piedra caliente con las manos desnudas y retrocede al menos dos pasos si escuchas cualquier crujido.",
+      "svgFileName": "pr60-step-03.svg",
+      "svgLabels": [
+        "Precalentar con brasas y limpiar",
+        "1. Meter brasas rojas de roble poco a poco",
+        "2. Gota chisporroteando confirma temperatura",
+        "3. Barrer ceniza con rama y hierba seca",
+        "Clave: para al instante ante cualquier crujido"
+      ],
+      "deepDive": {
+        "badge": "Precalentamiento",
+        "title": "Por qué las brasas rojas superan a las llamas vivas",
+        "text": "Cuando la cara inferior se calienta mucho más rápido que la superior, la tensión interna parte la piedra. Las brasas rojas de roble dan calor uniforme, suave y casi sin humo, permitiendo calentar toda la losa de manera progresiva y segura.",
+        "fieldSpecs": [
+          {
+            "name": "Barriendo cenizas de la losa caliente sobre brasas rojas de roble con un manojo de hierba seca",
+            "categoryTag": "Precalentamiento",
+            "imageFileName": "id-flat-stone-preheat-clean-embers.jpg",
+            "traits": [
+              {
+                "label": "Tipo de calor",
+                "value": "Brasas rojas de carbón de roble sin llamas altas ni humo espeso."
+              },
+              {
+                "label": "Señal lista",
+                "value": "Una gota de agua chisporrotea y se evapora rodando de inmediato."
+              },
+              {
+                "label": "Señal de parada",
+                "value": "Suspende el uso si hay chasquidos de fractura o burbujas en los bordes."
+              }
+            ],
+            "fieldUse": "Disminuye grietas térmicas y limpia residuos antes de colocar alimentos"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-03-diagram.webp",
+      "diagramLegend": [
+        "Precalentamiento lento con brasas rojas y limpieza de ceniza",
+        "Introduce brasas rojas de roble suavemente bajo la losa por el hueco abierto",
+        "Detalle ampliado: gota de agua chisporroteando para confirmar el punto de calor",
+        "Rama verde pelada con hierba seca barriendo ceniza y polvo de la cara superior",
+        "Evita llamas altas y retrocede de inmediato si la piedra cruje o humea raro."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Corta fino, voltea seguido y cocina por completo",
+      "description": "1. Corta el pescado limpio y la carne magra en láminas parejas de medio dedo de grosor para que el calor llegue al centro rápido. Los trozos gruesos se queman por fuera y quedan crudos dentro.\n2. Voltea con frecuencia usando pinzas hechas de ramas verdes peladas. Si baja el calor, agrega pocas brasas nuevas por el frente, y retira la ceniza aceitosa si sale humo espeso.\n3. Parte el trozo más grueso para confirmar cero zonas rosadas o rojas: el pescado debe lucir blanco y firme, la carne bien dorada y con jugo claro. Deja enfriar un poco antes de comer y apaga las brasas con agua y tierra.",
+      "actionNote": "La carne silvestre o el pescado de agua dulce poco cocidos implican alto riesgo de parásitos e infecciones estomacales. Parte siempre la pieza más gruesa y nunca eches agua fría sobre la piedra caliente al terminar.",
+      "svgFileName": "pr60-step-04.svg",
+      "svgLabels": [
+        "Cortar fino y cocinar hasta el centro",
+        "1. Láminas de medio dedo de grosor pareja",
+        "2. Voltear con pinzas de rama verde pelada",
+        "3. Partir lo más grueso: cero parte cruda",
+        "Clave: apaga brasas · deja enfriar la roca"
+      ],
+      "deepDive": {
+        "badge": "Cocción segura",
+        "title": "Por qué cortar fino y enfriar la piedra sin agua",
+        "text": "En el campo, los cortes gruesos se doran por fuera mientras el centro sigue tibio y crudo. Al filetear a medio dedo de espesor y voltear seguido, la cocción llega pareja al interior. Nunca arrojes agua fría sobre la roca ardiente porque el choque térmico la parte en pedazos.",
+        "fieldSpecs": [
+          {
+            "name": "Volteando filetes finos de pescado y carne en la losa caliente con pinzas de rama verde",
+            "categoryTag": "Cocción final",
+            "imageFileName": "id-flat-stone-cook-fish-meat-done.jpg",
+            "traits": [
+              {
+                "label": "Grosor",
+                "value": "Medio dedo de grosor para que el calor alcance el centro sin quemar afuera."
+              },
+              {
+                "label": "Punto exacto",
+                "value": "Parte el trozo más grueso: carne sin tono rojo ni rosado y jugo claro."
+              },
+              {
+                "label": "Cierre seguro",
+                "value": "Apaga solo las brasas con agua y tierra; deja enfriar la piedra al aire."
+              }
+            ],
+            "fieldUse": "Reduce intoxicaciones alimentarias y evita incendios o fracturas al terminar"
+          }
+        ]
+      },
+      "imageFileName": "pr60-step-04-diagram.webp",
+      "diagramLegend": [
+        "Asado en láminas delgadas hasta lograr cocción completa",
+        "Láminas parejas de pescado y carne de medio dedo repartidas sobre la losa",
+        "Pinzas de rama verde pelada volteando cada pieza sobre brasas suaves",
+        "Detalle ampliado: corte abierto mostrando interior bien cocido sin tonos crudos",
+        "Apaga solo las brasas con agua y tierra y no eches agua fría sobre la piedra caliente."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Calentar piedras húmedas de río, llama viva directa, comida cruda y fuego ilegal",
+    "description": "Las piedras mojadas del arroyo estallan violentamente al convertirse el agua interna en vapor, lanzando esquirlas a los ojos y la cara. Una llama enorme o verter agua fría sobre la piedra caliente también la fracturan. Consumir pescado o carne silvestre poco cocidos causa infecciones y parásitos graves, y hacer fuego fuera de áreas permitidas infringe leyes forestales.",
+    "consequence": "Lesiones oculares o faciales por esquirlas, quemaduras, intoxicación grave y riesgo de incendio forestal."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué hago si la piedra cruje fuerte o echa humo denso al calentarse?",
+      "causeDiagnostic": "Queda humedad escondida en poros profundos o el calor de abajo es demasiado intenso para una losa nueva.",
+      "resolution": "Retrocede de inmediato al menos dos pasos y sofoca las brasas con tierra o arena. No vuelvas a usar una piedra que crujió o soltó vapor; elige otra losa seca en terreno alto."
+    },
+    {
+      "question": "¿Se pegará el pescado o la carne si no tengo aceite?",
+      "causeDiagnostic": "Los alimentos se adhieren si la losa aún está tibia o si se intenta voltear antes de que selle la superficie.",
+      "resolution": "Espera hasta que una gota de agua chisporrotee al instante antes de apoyar los filetes. Deja que el pescado dore hasta desprenderse solo; frotar primero un trocito de grasa de carne también ayuda."
+    },
+    {
+      "question": "¿Puedo echar agua fría para enfriar rápido la piedra al acabar?",
+      "causeDiagnostic": "El agua fría contrae la capa externa de golpe mientras el interior arde, rompiendo la piedra en fragmentos.",
+      "resolution": "Nunca viertas agua fría directamente sobre la losa caliente. Saca solo las brasas a la tierra despejada, apágalas con agua y suelo, y deja que la piedra se enfríe sola a la sombra."
+    }
+  ],
+  "outcome": {
+    "title": "Fogón de losa de piedra seca y brasas en 4 pasos",
+    "description": "Secuencia completa al aire libre: seleccionar una piedra seca de ladera alta lejos del agua, nivelarla en triángulo sobre tres piedras de apoyo, precalentar despacio con brasas rojas de roble y barrer cenizas, y asar láminas finas hasta su cocción total.",
+    "svgFileName": "pr60-outcome.svg",
+    "svgLabels": [
+      "Resumen de cocina en losa de piedra",
+      "Paso 1 · Elegir losa",
+      "Granito seco sin grietas",
+      "Paso 2 · Tres apoyos",
+      "Triángulo bien nivelado",
+      "Paso 3 · Brasas suaves",
+      "Carbón rojo y gota",
+      "Paso 4 · Cocción total",
+      "Cortes finos bien hechos",
+      "Clave: sin piedras mojadas · 3 apoyos · brasas · cocido total"
+    ],
+    "imageFileName": "pr60-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en 4 pasos para cocinar seguro sobre losa de piedra",
+      "Paso 1 · Evita piedras húmedas del río y elige una losa plana seca sin grietas",
+      "Paso 2 · Coloca tres piedras secas en triángulo sobre tierra despejada y nivela",
+      "Paso 3 · Precalienta con brasas rojas de roble, prueba con agua y barre la ceniza",
+      "Paso 4 · Asa láminas finas volteando con ramas peladas hasta cocinar por completo",
+      "Descarta piedras húmedas que pueden estallar y come solo carne o pescado bien cocidos."
+    ]
+  },
+  "shortsScript": {
+    "hook": "¿Sin sartén en el campo? Usar una piedra mojada del río puede hacerla estallar en tu cara. Sigue estos cuatro pasos seguros.",
+    "body": "Verifica siempre si se permite hacer fuego y usa utensilios de campaña si los tienes. Primero, evita piedras húmedas y elige una losa seca de ladera que suene clara al golpear. Segundo, despeja la tierra y nivélala sin balanceo sobre tres piedras secas en triángulo. Tercero, precalienta despacio con brasas rojas de roble, prueba con una gota de agua y barre la ceniza. Cuarto, corta pescado y carne del grosor de medio dedo, voltea con ramas peladas y parte la pieza más gruesa para comprobar que no quede cruda.",
+    "outro": "Nunca eches agua fría sobre la piedra caliente; apaga solo las brasas con agua y tierra."
+  },
+  "createdAt": "2026-12-25T12:07:33.837Z",
+  "contentHash": "915139b891f6f9ed"
+}
