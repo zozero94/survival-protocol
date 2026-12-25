@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-59",
+  "category": "SHELTER",
+  "title": "Como manter o calor preso no carro durante uma nevasca",
+  "iconFileName": "pr59-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Prevenção de intoxicação por gases e conservação de calor em veículo isolado pela neve",
+  "summary": "Em dias com alerta de nevasca forte, evitar dirigir e usar transporte público é sempre a opção mais segura. Se você já carrega itens de emergência no porta-malas — manta térmica, triângulo refletivo, correntes, pá dobrável, aquecedores, água potável e carregador portátil — utilize esses equipamentos primeiro.\n\nCaso fique parado na estrada sem equipamento completo, ainda é possível aguardar em segurança com triângulo ou pano colorido, cobertores e casacos secos, jornal ou papelão, uma fresta na janela e ciclos curtos de aquecedor. Siga estes quatro passos em ordem: limpar a neve do escapamento e sinalizar o carro, isolar o corpo e os pés, usar o aquecedor por pouco tempo ventilando o interior e aguardar o resgate dentro do carro economizando energia do celular.",
+  "timeRequired": "Cerca de 10-15 min para limpar neve e isolar (revisar a cada hora na espera)",
+  "successRate": "Exige escapamento livre, janela oposta ao vento entreaberta, aquecedor breve e permanência dentro do carro",
+  "difficulty": "Fácil para qualquer pessoa (cobertores, casacos secos, jornal e triângulo)",
+  "outputPerHour": "Reduz o risco de intoxicação por monóxido de carbono e desacelera a hipotermia",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Triângulo de emergência e pano ou cachecol chamativo",
+      "desc": "Ajudam motoristas e máquinas de neve a identificar rapidamente o carro parado na janela ou atrás do veículo."
+    },
+    {
+      "id": "mat-02",
+      "name": "Cobertores, casacos secos extras, gorro e luvas",
+      "desc": "Seguram o calor corporal em camadas soltas nos ombros, pescoço, cabeça e mãos com o motor desligado."
+    },
+    {
+      "id": "mat-03",
+      "name": "Jornais secos, papelão e tapetes do carro",
+      "desc": "Formam uma barreira sob as botas para evitar que o frio do assoalho metálico gele os pés."
+    },
+    {
+      "id": "mat-04",
+      "name": "Água potável, lanches energéticos e celular",
+      "desc": "Ajudam a manter hidratação e energia no frio enquanto garantem comunicação com o resgate."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Ligue o pisca-alerta e limpe a neve em volta do escapamento",
+      "description": "1. Acione o pisca-alerta, verifique se não há carros deslizando, coloque o câmbio em P e puxe firmemente o freio de mão. Vista casaco grosso e luvas antes de sair.\n2. Afaste bem a neve acumulada ao redor do tubo de escape sob o para-choque traseiro usando a bota ou um objeto plano. Se a neve tampar a saída, os gases voltam para dentro da cabine.\n3. Posicione o triângulo atrás do carro e prenda um pano laranja ou vermelho vivo na borda da janela para ser visto pela equipe de limpeza. Volte logo para dentro.",
+      "actionNote": "Ficar muito tempo atrás do veículo em meio à nevasca aumenta o risco de colisão pela baixa visibilidade. Limpe o escape e coloque o sinal depressa para retornar ao abrigo.",
+      "svgFileName": "pr59-step-01.svg",
+      "svgLabels": [
+        "Pisca-alerta ligado e escape livre de neve",
+        "1. Retire a neve em volta do escapamento traseiro",
+        "2. Sinalize com pano vivo e triângulo atrás",
+        "3. Mantenha pisca-alerta e freio de mão firmes",
+        "Ponto: Mantenha o escapamento sempre desobstruído"
+      ],
+      "deepDive": {
+        "badge": "Escape livre",
+        "title": "Por que a neve tampando o escapamento coloca a cabine em risco",
+        "text": "Quando um monte de neve bloqueia o tubo de escape com o motor ligado, os gases não conseguem sair e infiltram pelas frestas do assoalho. O monóxido de carbono não tem cor nem cheiro, provocando sono e tontura antes de você perceber. Sempre confira visualmente o escape antes de aquecer o carro.",
+        "fieldSpecs": [
+          {
+            "name": "Traseira do carro com neve removida ao redor do escapamento, pano vivo e triângulo atrás",
+            "categoryTag": "Saída de gases",
+            "imageFileName": "id-blizzard-car-clear-exhaust-tailpipe.jpg",
+            "traits": [
+              {
+                "label": "Área limpa",
+                "value": "Abra ao menos um palmo ao redor e atrás da ponteira para os gases saírem livres."
+              },
+              {
+                "label": "Sinalização",
+                "value": "Deixe pisca-alerta âmbar ligado junto com pano chamativo e triângulo traseiro."
+              },
+              {
+                "label": "Travamento",
+                "value": "Coloque em P e puxe o freio de mão até o fim para impedir deslizamentos."
+              }
+            ],
+            "fieldUse": "Primeira ação essencial para evitar retorno de gases tóxicos e batidas traseiras"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-01-diagram.webp",
+      "diagramLegend": [
+        "Pisca-alerta ligado, limpeza do escape e sinalização do veículo",
+        "Afaste bem a neve em volta do escapamento traseiro para os gases escaparem livremente",
+        "Prenda um pano vivo na janela e posicione o triângulo atrás do carro",
+        "Zoom: confirme o botão do pisca-alerta aceso e o freio de mão bem puxado",
+        "Nunca ligue o motor com o escape coberto de neve pelo risco de monóxido de carbono."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Proteja corpo e pés com cobertores, casacos secos e jornal",
+      "description": "1. Se houver mais pessoas no carro, sentem-se juntas em assentos protegidos do vento para dividir calor. Tire roupas ou meias úmidas e coloque primeiro peças secas.\n2. Empilhe jornais secos, papelão dobrado e tapetes sob as botas e envolva ombros, peito e pernas com cobertores e casacos extras. Um gorro ajuda a evitar perda de calor pela cabeça.\n3. Feche bem as portas contra o vento, mas deixe a janela oposta à direção do vento aberta cerca de um dedo (cerca de 2 cm) para renovar o ar.",
+      "actionNote": "Se movimentar até suar ou ingerir álcool acelera a perda de calor no frio. Fique bem agasalhado com peças secas e mexa suavemente dedos das mãos e dos pés para ativar a circulação.",
+      "svgFileName": "pr59-step-02.svg",
+      "svgLabels": [
+        "Isolamento com cobertores, casacos e papel",
+        "1. Envolva ombros e tronco com peças secas",
+        "2. Coloque jornal e papelão sob as botas",
+        "3. Deixe fresta na janela oposta ao vento",
+        "Ponto: Troque roupa molhada por camadas secas"
+      ],
+      "deepDive": {
+        "badge": "Isolamento interno",
+        "title": "Como jornal sob os pés bloqueia o frio do assoalho",
+        "text": "Com o motor desligado, o metal e os vidros esfriam rápido como uma geladeira. O calor escapa depressa pela sola dos sapatos encostada no piso. Jornais dobrados e papelão guardam bolsões de ar sob os pés enquanto cobertores preservam o calor natural do corpo.",
+        "fieldSpecs": [
+          {
+            "name": "Passageiro agasalhado com manta e casaco sobre jornal e papelão debaixo das botas",
+            "categoryTag": "Calor interno",
+            "imageFileName": "id-blizzard-car-layer-blankets-inside.jpg",
+            "traits": [
+              {
+                "label": "Camadas secas",
+                "value": "Retire peças úmidas e use casacos secos e cobertores soltos para reter ar quente."
+              },
+              {
+                "label": "Base térmica",
+                "value": "Coloque jornal dobrado e papelão sob as botas contra o frio do chão."
+              },
+              {
+                "label": "Fresta aérea",
+                "value": "Deixe a janela protegida aberta cerca de um dedo (2 cm) para ventilar."
+              }
+            ],
+            "fieldUse": "Reduz a perda de calor dentro do carro parado economizando combustível"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-02-diagram.webp",
+      "diagramLegend": [
+        "Roupas em camadas, manta, papel no piso e pequena ventilação",
+        "Envolva ombros, tronco e cabeça com casacos secos, gorro e manta grossa",
+        "Coloque jornal seco e papelão sob as botas para reduzir o frio do assoalho",
+        "Zoom: deixe a janela oposta ao vento entreaberta um dedo para entrar ar novo",
+        "Roupa molhada ou suada esfria rápido o corpo; mantenha sempre camadas secas."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Ligue o aquecedor por períodos curtos e revise o escapamento",
+      "description": "1. Não deixe o motor ligado sem parar. Se houver combustível suficiente, acione o aquecedor uma ou duas vezes por hora por pouco tempo para espantar o frio forte. Antes de cada partida, confira se a neve não tampou o escape de novo.\n2. Mude a ventilação para entrada de ar externo e mantenha aberta uma fresta de um dedo na janela oposta ao vento. Fechar tudo favorece dor de cabeça e tontura.\n3. Se a nevasca impedir sair para verificar o escape ou o combustível estiver quase no fim, desligue o motor e use apenas roupas e cobertores. Revezem-se para não dormir todos ao mesmo tempo.",
+      "actionNote": "Dormir com o aquecedor ligado e os vidros fechados impede perceber gases tóxicos entrando. Ao sentir dor de cabeça, enjoo ou tontura, desligue o motor imediatamente e abra mais as janelas.",
+      "svgFileName": "pr59-step-03.svg",
+      "svgLabels": [
+        "Aquecimento breve e entrada de ar externo",
+        "1. Ligue o aquecedor só por curtos períodos",
+        "2. Use ar externo e fresta na janela oposta",
+        "3. Revise o escapamento antes de dar partida",
+        "Ponto: Revezem-se vigiando sinais de gases"
+      ],
+      "deepDive": {
+        "badge": "Ventilação segura",
+        "title": "Por que manter uma fresta pequena aberta",
+        "text": "Num carro cercado de neve, a respiração e qualquer vazamento de gases deixam o ar pesado depressa. Abrir um dedo da janela protegida quase não rouba calor, mas garante renovação constante do ar. Economizar combustível também amplia a margem se o socorro demorar.",
+        "fieldSpecs": [
+          {
+            "name": "Detalhe da janela traseira protegida do vento aberta cerca de um dedo na neve",
+            "categoryTag": "Ventilação",
+            "imageFileName": "id-blizzard-car-cracked-window-ventilate.jpg",
+            "traits": [
+              {
+                "label": "Abertura",
+                "value": "Abra cerca de um dedo (2 cm) somente no lado protegido contra neve."
+              },
+              {
+                "label": "Ciclos curtos",
+                "value": "Aqueça por pouco tempo uma ou duas vezes por hora e desligue em seguida."
+              },
+              {
+                "label": "Alerta",
+                "value": "Se surgir tontura, enjoo ou dor de cabeça, desligue o motor e ventile bem."
+              }
+            ],
+            "fieldUse": "Evita ar abafado e acúmulo de gases preservando combustível durante a espera"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-03-diagram.webp",
+      "diagramLegend": [
+        "Uso breve do aquecedor, entrada de ar externo e revisão do escape",
+        "Ligue o aquecedor por pouco tempo uma ou duas vezes por hora se houver combustível",
+        "Ative ar externo mantendo uma pequena fresta na janela oposta ao vento",
+        "Zoom: confira novamente o escapamento traseiro antes de ligar para evitar neve acumulada",
+        "Não durmam todos ao mesmo tempo com motor ligado; vigiem por turnos sinais de gás."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Informe sua posição e espere dentro economizando energia do celular",
+      "description": "1. Leia placas de quilometragem ou referências e informe ao resgate sua localização, número de pessoas, combustível restante e condições de saúde. Em seguida siga [Como economizar bateria do celular em apagão](/protocol-53) reduzindo o brilho e ativando o modo de economia.\n2. À noite, acenda brevemente a luz interna e mantenha o pisca-alerta quando equipes de neve ou socorro se aproximarem. Evite segurar maçanetas metálicas congeladas por muito tempo com as mãos nuas.\n3. Não saia do carro para caminhar na tempestade antes de receber aviso oficial de via liberada. Com pouca visibilidade é fácil se perder e sofrer hipotermia grave.",
+      "actionNote": "Caminhar em nevasca forte tira o calor do corpo e a noção de direção em poucos instantes. Depois de avisar onde está, aguardar protegido no carro preserva força e carga do celular.",
+      "svgFileName": "pr59-step-04.svg",
+      "svgLabels": [
+        "Avise sua posição e aguarde dentro do carro",
+        "1. Reduza o brilho e ative economia de energia",
+        "2. Use luz interna e alerta durante a noite",
+        "3. Fique no carro até confirmação oficial",
+        "Ponto: Ficar dentro é mais seguro que caminhar"
+      ],
+      "deepDive": {
+        "badge": "Espera pelo resgate",
+        "title": "Por que ficar no carro é mais seguro que caminhar na nevasca",
+        "text": "O veículo serve como abrigo contra o vento e como ponto grande fácil de localizar para equipes e máquinas de neve. Caminhar no vento gelado acelera muito a perda de calor e aumenta o risco de atropelamento. Preserve o celular e espere protegido.",
+        "fieldSpecs": [
+          {
+            "name": "Adulto agasalhado com celular em brilho baixo vendo faróis da máquina de neve se aproximar",
+            "categoryTag": "Espera segura",
+            "imageFileName": "id-blizzard-car-signal-wait-rescue.jpg",
+            "traits": [
+              {
+                "label": "Aviso rápido",
+                "value": "Informe local, pessoas e combustível brevemente; depois reduza o brilho."
+              },
+              {
+                "label": "Sinal noturno",
+                "value": "Use pisca-alerta âmbar e curtos flashes da luz interna para ser visto."
+              },
+              {
+                "label": "Permanência",
+                "value": "Não abandone o carro até confirmação oficial de estrada liberada."
+              }
+            ],
+            "fieldUse": "Facilita o resgate rápido mantendo sua energia e carga do telefone"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-04-diagram.webp",
+      "diagramLegend": [
+        "Chamada ao resgate, economia do celular e espera dentro do veículo",
+        "Após informar a posição, reduza o brilho e ative economia no celular",
+        "À noite use a luz de teto e os alertas âmbar dianteiros e traseiros para sinalizar",
+        "Zoom: permaneça seguro dentro até os faróis e giroflex do resgate se aproximarem",
+        "Nunca saia andando na nevasca fechada antes de confirmação oficial de liberação."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Escape tampado, aquecedor contínuo fechado, chama aberta dentro e sair a pé",
+    "description": "Manter o motor ligado com o escapamento coberto de neve e vidros fechados faz entrar monóxido de carbono invisível e sem cheiro. Acender velas, fogareiros ou carvão dentro do carro fechado consome oxigênio e gera incêndio rapidamente. Sair do carro na nevasca cega leva a desorientação, hipotermia e atropelamentos.",
+    "consequence": "Intoxicação por monóxido de carbono, incêndio no veículo, hipotermia grave ou congelamento e acidentes secundários."
+  },
+  "faqs": [
+    {
+      "question": "O que fazer se um carro elétrico ou híbrido ficar preso na neve?",
+      "causeDiagnostic": "Muita gente pensa não haver risco de gases ou teme descarregar rápido demais.",
+      "resolution": "Um híbrido pode ligar o motor sozinho para carregar; limpe o escapamento e deixe fresta na janela igual ao carro comum. No elétrico, reduza o aquecedor e use brevemente o aquecimento do banco junto com cobertores e casacos."
+    },
+    {
+      "question": "Posso usar uma vela ou pequeno aquecedor a gás em vez do motor?",
+      "causeDiagnostic": "Há quem tente economizar combustível usando chamas pequenas na cabine.",
+      "resolution": "Jamais faça isso. Chama em local fechado queima oxigênio, libera gases tóxicos e incendeia bancos ou cobertores com facilidade. Sem combustível, conte apenas com roupas secas, cobertores e jornal sob os pés e avise o resgate."
+    },
+    {
+      "question": "Como aguentar se o combustível quase acabou e o socorro demora?",
+      "causeDiagnostic": "O medo do frio leva a gastar o último litro e perder toda reserva.",
+      "resolution": "Desligue o motor em vez de secar o tanque e concentre-se em reter calor com camadas secas, cobertores e jornal sob as botas. Informe logo ao resgate que está sem combustível para receber prioridade e mantenha o celular no modo econômico."
+    }
+  ],
+  "outcome": {
+    "title": "Quatro passos para sobreviver preso no carro na nevasca",
+    "description": "Ligue o pisca-alerta, limpe o escapamento e sinalize o veículo; agasalhe-se com roupas secas, cobertores e jornal sob os pés; aqueça por períodos curtos com fresta na janela revisando o escape; e aguarde dentro economizando celular até o resgate.",
+    "svgFileName": "pr59-outcome.svg",
+    "svgLabels": [
+      "Quatro passos no carro preso pela nevasca",
+      "Passo 1 · Escape livre",
+      "Alerta e neve retirada",
+      "Passo 2 · Isolamento",
+      "Cobertores e papel no piso",
+      "Passo 3 · Calor breve",
+      "Fresta aérea e revisão",
+      "Passo 4 · Espera segura",
+      "Economia e espera no carro",
+      "Ponto: Limpar escape, ventilar, calor breve e esperar dentro"
+    ],
+    "imageFileName": "pr59-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em quatro passos para aguentar em carro preso pela nevasca",
+      "Passo 1 · Ligue alerta, limpe o escapamento e coloque pano vivo com triângulo",
+      "Passo 2 · Cubra-se com roupas secas e cobertores e ponha jornal sob as botas",
+      "Passo 3 · Use aquecedor curto com ar externo, fresta aberta e revisão do escape",
+      "Passo 4 · Avise localização, economize o celular e espere dentro pelo resgate",
+      "Nunca acenda chamas no carro fechado nem saia andando cego pela nevasca."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Ligar o aquecedor assim que o carro trava na neve pode encher a cabine de gás mortal. Siga estes quatro passos.",
+    "body": "Manta térmica, triângulo e pá vêm primeiro. Um: ligue o alerta, limpe a neve em volta do escapamento traseiro e coloque pano vivo e triângulo atrás. Dois: tire roupa úmida, enrole-se em casacos secos e cobertores e ponha jornal ou papelão sob os pés. Três: ligue o aquecedor só por pouco tempo uma ou duas vezes por hora com ar externo, fresta na janela e revisão do escape. Quatro: avise o resgate, ative economia no celular e espere dentro.",
+    "outro": "Nunca acenda fogo dentro do carro nem saia andando na nevasca."
+  },
+  "createdAt": "2026-12-25T00:03:58.217Z",
+  "contentHash": "0035800743b1314a"
+}

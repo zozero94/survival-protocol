@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-59",
+  "category": "SHELTER",
+  "title": "Im Schneesturm im Auto warm bleiben und sicher warten",
+  "iconFileName": "pr59-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Abgasvergiftung verhindern und Körperwärme im eingeschneiten Fahrzeug bewahren",
+  "summary": "Bei Unwetterwarnungen vor starkem Schneefall ist der Verzicht auf Autofahrten und die Nutzung öffentlicher Verkehrsmittel immer die sicherste Wahl. Liegen im Kofferraum bereits Rettungsdecke, Warndreieck, Schneeketten, Klappspaten, Wärmepads, Trinkwasser und Powerbank bereit, nutzen Sie diese fertige Ausrüstung zuerst.\n\nWerden Sie ohne vollständige Winterausrüstung auf der Straße eingeschlossen, helfen Warndreieck oder helles Tuch, Decken und trockene Jacken, Zeitungspapier oder Karton, ein leicht geöffneter Fensterspalt und kurze Heizphasen weiter. Gehen Sie diese vier Schritte nacheinander durch: Auspuff freiräumen und Auto markieren, Körper und Füße wärmen, kurz heizen und lüften sowie Standort melden und im Fahrzeug bleiben.",
+  "timeRequired": "Ca. 10–15 Min. für Freiräumen und Kälteschutz (beim Warten stündlich prüfen)",
+  "successRate": "Freigeräumter Auspuff, windabgewandter Fensterspalt, kurzes Heizen und Verbleib im Auto erforderlich",
+  "difficulty": "Für alle machbar (mit Decken, trockenen Jacken, Zeitung und Warndreieck)",
+  "outputPerHour": "Senkt das Risiko einer Kohlenmonoxidvergiftung und verlangsamt Auskühlung im Schneesturm",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Warndreieck und helles Tuch oder Schal",
+      "desc": "Kennzeichnet das liegen gebliebene Fahrzeug an Fenster, Dach oder hinter dem Heck deutlich für Nachfolgende und Räumfahrzeuge."
+    },
+    {
+      "id": "mat-02",
+      "name": "Decken, trockene Ersatzjacken, Mütze und Handschuhe",
+      "desc": "Halten bei abgeschaltetem Motor die Körperwärme in lockeren Lagen um Schultern, Hals, Kopf und Hände."
+    },
+    {
+      "id": "mat-03",
+      "name": "Trockene Zeitungen, Karton und Autofußmatten",
+      "desc": "Liegen dick unter den Stiefeln und bremsen die Kälte, die vom kalten Fahrzeugboden aufsteigt."
+    },
+    {
+      "id": "mat-04",
+      "name": "Trinkwasser, Energiesnacks und Mobiltelefon",
+      "desc": "Versorgen Sie auch bei Kälte leicht mit Flüssigkeit und Kraft und sichern die Notruferreichbarkeit."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Warnblinker einschalten und Schnee rund um den Auspuff entfernen",
+      "description": "1. Schalten Sie den Warnblinker ein, achten Sie auf rutschende Fahrzeuge, legen Sie Parkstufe (P) ein und ziehen Sie die Handbremse fest an. Ziehen Sie vor dem Aussteigen eine dicke Jacke und Handschuhe an.\n2. Räumen Sie den Schnee rund um das Auspuffrohr unter dem Heckstoßfänger mit dem Schuh oder einem flachen Gegenstand großzügig frei. Verstopft Schnee den Auspuff, gelangen Abgase ins Fahrzeuginnere.\n3. Stellen Sie das Warndreieck hinter dem Auto auf und klemmen Sie ein leuchtend oranges oder rotes Tuch in die Fensterspalte, damit Räumdienste Sie früh erkennen. Steigen Sie sofort danach wieder ein.",
+      "actionNote": "Wer im dichten Schneetreiben lange hinter dem Wagen steht, riskiert bei schlechter Sicht einen Auffahrunfall. Räumen Sie zügig nur den Auspuff frei, setzen Sie das Zeichen und kehren Sie sofort ins Auto zurück.",
+      "svgFileName": "pr59-step-01.svg",
+      "svgLabels": [
+        "Warnblinker an und Auspuff freiräumen",
+        "1. Schnee rund um den Auspuff breit entfernen",
+        "2. Mit hellem Tuch und Warndreieck markieren",
+        "3. Warnblinker an und Handbremse fest ziehen",
+        "Kern: Auspuff stets frei von Schnee halten"
+      ],
+      "deepDive": {
+        "badge": "Auspuff freihalten",
+        "title": "Warum verstopfter Auspuff im Innenraum lebensgefährlich ist",
+        "text": "Blockiert eine Schneewand das Auspuffrohr bei laufendem Motor, stauen sich Abgase und dringen durch Bodendichtungen in den Fahrgastraum. Kohlenmonoxid ist farb- und geruchlos und führt zu Müdigkeit und Schwindel, bevor man die Gefahr bemerkt. Kontrollieren Sie vor jedem Heizen per Blick, ob der Bereich frei ist.",
+        "fieldSpecs": [
+          {
+            "name": "Hinterer Stoßfänger mit freigeräumtem Auspuffbereich, hellem Tuch und Warndreieck dahinter",
+            "categoryTag": "Auspufffreiheit",
+            "imageFileName": "id-blizzard-car-clear-exhaust-tailpipe.jpg",
+            "traits": [
+              {
+                "label": "Freiräumzone",
+                "value": "Mindestens eine Handspanne weit um das Rohrende freilegen, damit Abgase abziehen."
+              },
+              {
+                "label": "Sichtzeichen",
+                "value": "Warnblinker laufen lassen und helles Tuch samt Warndreieck hinter dem Auto zeigen."
+              },
+              {
+                "label": "Sicherung",
+                "value": "Getriebe auf P stellen und die Handbremse gegen Wegrutschen komplett anziehen."
+              }
+            ],
+            "fieldUse": "Erste Sofortmaßnahme gegen Abgasrückstau und Folgeunfälle im Schneesturm"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-01-diagram.webp",
+      "diagramLegend": [
+        "Warnblinker einschalten, Auspuff freilegen und Fahrzeug absichern",
+        "Schnee rund um das hintere Auspuffrohr weit wegräumen, damit Abgase ungehindert abziehen",
+        "Helles Tuch in die Fensterspalte klemmen und Warndreieck hinter dem Fahrzeug aufstellen",
+        "Zoom-Ansicht: Kontrollieren, dass Warnblinktaste leuchtet und Handbremse fest angezogen ist",
+        "Motor nie bei zugeschneitem Auspuff laufen lassen – sonst droht Kohlenmonoxid im Wagen."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Körper und Füße mit Decken, trockenen Jacken und Zeitung wärmen",
+      "description": "1. Sitzen Mitfahrer im Auto, rücken Sie auf windgeschützten Plätzen eng zusammen und teilen die Körperwärme. Nasse Jacken oder feuchte Socken ausziehen und zuerst trockene Lagen anlegen.\n2. Legen Sie trockene Zeitungen, gefalteten Karton und Fußmatten dick unter die Stiefel und wickeln Sie Schultern, Oberkörper und Beine mit Decken und Jacken ein. Eine Mütze senkt den Wärmeverlust am Kopf.\n3. Schließen Sie die Türen fest gegen Schneefall, aber lassen Sie das Fenster auf der windabgewandten Seite etwa einen Fingerbreit (rund 2 cm) offen, damit verbrauchte Luft entweichen kann.",
+      "actionNote": "Sich bis zum Schwitzen zu bewegen oder Alkohol zu trinken kühlt den Körper nur schneller aus. Bleiben Sie trocken eingewickelt und bewegen Sie Finger und Zehen sanft für die Durchblutung.",
+      "svgFileName": "pr59-step-02.svg",
+      "svgLabels": [
+        "Körper und Füße mit Decken und Papier dämmen",
+        "1. Schultern und Rumpf trocken einwickeln",
+        "2. Zeitung und Karton unter die Stiefel legen",
+        "3. Windabgewandtes Fenster leicht öffnen",
+        "Kern: Nasse Kleidung sofort gegen trockene tauschen"
+      ],
+      "deepDive": {
+        "badge": "Innenraumwärme",
+        "title": "Wie Zeitungspapier unter den Schuhen Bodenkälte bremst",
+        "text": "Sobald der Motor aus ist, kühlen Blech und Scheiben eines Autos rasch wie ein Kühlschrank aus. Über die Schuhsohlen auf dem Boden geht Wärme besonders schnell verloren. Gefaltete Zeitungen und Wellpappe schließen feine Luftpolster ein und halten zusammen mit Decken die Eigenwärme länger im Wagen.",
+        "fieldSpecs": [
+          {
+            "name": "Warm eingewickelte Person im Fond mit Wolldecke, Jacke sowie Zeitung und Karton unter den Stiefeln",
+            "categoryTag": "Kälteschutz",
+            "imageFileName": "id-blizzard-car-layer-blankets-inside.jpg",
+            "traits": [
+              {
+                "label": "Trockene Lagen",
+                "value": "Feuchte Kleidung wechseln und Jacken samt Decken locker schichten."
+              },
+              {
+                "label": "Bodenschutz",
+                "value": "Zeitungen und Karton unter die Stiefel legen, um Kälte vom Blechboden abzuwehren."
+              },
+              {
+                "label": "Lüftungsspalt",
+                "value": "Das geschützte Seitenfenster etwa einen Fingerbreit (2 cm) geöffnet lassen."
+              }
+            ],
+            "fieldUse": "Verzögert die Auskühlung im stehenden Fahrzeug und spart wertvollen Kraftstoff"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-02-diagram.webp",
+      "diagramLegend": [
+        "Zwiebellook mit Decken, Papierdämmung am Boden und kleinem Fensterspalt",
+        "Schultern, Oberkörper und Kopf mit trockenen Jacken, Mütze und dicker Wolldecke einwickeln",
+        "Trockene Zeitungen und Karton unter die Stiefel legen, um Bodenkälte abzuhalten",
+        "Zoom-Ansicht: Windabgewandtes Fenster einen Fingerbreit für frische Luft öffnen",
+        "Feuchte oder verschwitzte Kleidung beschleunigt das Auskühlen – immer trocken einpacken."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Heizung nur kurz zum Kraftstoffsparen nutzen und Auspuff prüfen",
+      "description": "1. Lassen Sie den Motor nicht dauerhaft laufen. Nur bei genügend Tankinhalt ein- bis zweimal pro Stunde kurz heizen, um die stärkste Kälte zu nehmen. Vor jedem Start prüfen, ob Treibschnee den Auspuff erneut blockiert hat.\n2. Stellen Sie die Lüftung auf Außenluft statt Umluft und lassen Sie den fingerbreiten Spalt am windabgewandten Fenster offen. Ein völlig dichter Innenraum führt rasch zu Kopfschmerzen und Schwindel.\n3. Ist die Sicht für die Kontrolle draußen zu gefährlich oder der Tank fast leer, bleibt der Motor komplett aus und nur Kleidung und Decken wärmen. Wechseln Sie sich beim Wachbleiben ab, damit nicht alle gleichzeitig schlafen.",
+      "actionNote": "Wer bei laufender Heizung und geschlossenen Fenstern schläft, bemerkt einströmende Abgase nicht rechtzeitig. Bei Kopfschmerzen, Übelkeit oder Schwindel den Motor sofort abstellen und breiter lüften.",
+      "svgFileName": "pr59-step-03.svg",
+      "svgLabels": [
+        "Kurz heizen und stetig Frischluft zuführen",
+        "1. Heizung nur kurz für Kraftstoffersparnis nutzen",
+        "2. Außenluft einstellen und Fensterspalt halten",
+        "3. Auspuff vor dem Start erneut freikontrollieren",
+        "Kern: Abwechselnd wach bleiben und Warnzeichen prüfen"
+      ],
+      "deepDive": {
+        "badge": "Lüftungssicherheit",
+        "title": "Warum ein kleiner Fensterspalt unverzichtbar ist",
+        "text": "In einem eingeschneiten Auto verschlechtert sich die Luft durch Atemluft und mögliche Abgaslecks schnell. Ein fingerbreiter Spalt auf der windgeschützten Seite kostet kaum Wärme, tauscht aber kontinuierlich Luft aus. Sparsames Heizen dehnt zudem die Reserve für lange Wartezeiten.",
+        "fieldSpecs": [
+          {
+            "name": "Nahaufnahme des windabgewandten Seitenfensters mit fingerbreitem Lüftungsspalt im Schnee",
+            "categoryTag": "Fensterspalt",
+            "imageFileName": "id-blizzard-car-cracked-window-ventilate.jpg",
+            "traits": [
+              {
+                "label": "Spaltbreite",
+                "value": "Nur etwa einen Fingerbreit (2 cm) auf der schneegeschützten Seite öffnen."
+              },
+              {
+                "label": "Kurze Takte",
+                "value": "Ein- bis zweimal stündlich kurz wärmen und danach wieder abschalten."
+              },
+              {
+                "label": "Warnzeichen",
+                "value": "Bei Schwindel, Übelkeit oder Kopfschmerz Motor sofort aus und weit öffnen."
+              }
+            ],
+            "fieldUse": "Beugt verbrauchter Luft und Abgasansammlungen im stehenden Fahrzeug vor"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-03-diagram.webp",
+      "diagramLegend": [
+        "Kurze Heizphasen, Frischluftzufuhr und erneute Auspuffkontrolle",
+        "Heizung bei ausreichendem Tank nur ein- bis zweimal pro Stunde kurz anschalten",
+        "Auf Außenluft umschalten und windabgewandtes Fenster für Frischluft leicht öffnen",
+        "Zoom-Ansicht: Vor jedem Neustart kontrollieren, ob der Auspuff frei von Schneewehen ist",
+        "Bei laufendem Motor nie alle gleichzeitig schlafen – im Wechsel auf Symptome achten."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Standort melden und Handy-Akku beim Warten im Auto schonen",
+      "description": "1. Lesen Sie Kilometertafeln oder Orientierungspunkte ab und melden Sie Rettungsdienst oder Straßenwacht knapp Standort, Personenzahl, Tankstand und Zustand. Folgen Sie danach [Smartphone-Akku bei Stromausfall sparen](/protocol-53): Helligkeit senken und Energiesparmodus einschalten.\n2. Schalten Sie nachts kurz die Innenbeleuchtung ein und machen Sie herannahende Räumfahrzeuge mit dem Warnblinker auf sich aufmerksam. Fassen Sie vereiste Metallgriffe außen nicht lange mit bloßen Händen an.\n3. Verlassen Sie das Fahrzeug niemals zu Fuß im Schneesturm, bevor Behörden freie Fahrt bestätigen. Bei minimaler Sicht verliert man nach wenigen Schritten die Orientierung und erleidet rasch Unterkühlung.",
+      "actionNote": "Im dichten Schneetreiben loszulaufen entzieht dem Körper in Minuten Wärme und Orientierung. Ist Ihr Standort gemeldet, schützt das ruhige Warten im Wagen sowohl Kraft als auch Mobiltelefon.",
+      "svgFileName": "pr59-step-04.svg",
+      "svgLabels": [
+        "Standort melden und sicher im Wagen warten",
+        "1. Display dimmen und Energiesparmodus aktivieren",
+        "2. Nachts mit Innenlicht und Warnblinker zeigen",
+        "3. Bis zur Freigabe sicher im Fahrzeug bleiben",
+        "Kern: Im Auto bleiben ist sicherer als Loslaufen"
+      ],
+      "deepDive": {
+        "badge": "Rettung abwarten",
+        "title": "Warum das Auto sicherer ist als der Fußweg im Blizzard",
+        "text": "Das Fahrzeug schützt wie ein fester Windschirm und ist für Suchteams und Schneepflüge weithin sichtbar. Wer durch tiefen Schnee geht, kühlt durch den Wind mehrfach schneller aus und wird von Räumfahrzeugen leicht übersehen. Schonen Sie die Ladung und bleiben Sie geschützt drinnen.",
+        "fieldSpecs": [
+          {
+            "name": "Warm eingepackte Person mit abgedunkeltem Smartphone wartet im Auto auf nahende Räumlichter",
+            "categoryTag": "Sicher warten",
+            "imageFileName": "id-blizzard-car-signal-wait-rescue.jpg",
+            "traits": [
+              {
+                "label": "Kurzer Notruf",
+                "value": "Position, Personen und Tank knapp melden, dann Display dimmen und sparen."
+              },
+              {
+                "label": "Nachtsignal",
+                "value": "Mit Warnblinker und kurzem Innenlicht für Rettungskräfte sichtbar bleiben."
+              },
+              {
+                "label": "Im Wagen bleiben",
+                "value": "Auto erst verlassen, wenn offizielle Stellen eine freie Strecke bestätigen."
+              }
+            ],
+            "fieldUse": "Erhöht die schnelle Auffindbarkeit bei maximalem Erhalt von Kraft und Telefonladung"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-04-diagram.webp",
+      "diagramLegend": [
+        "Notruf absetzen, Telefon schonen, Lichtsignale und Warten im Auto",
+        "Nach dem Notruf Bildschirm dimmen und Energiesparmodus für lange Erreichbarkeit wählen",
+        "Nachts Innenleuchte sowie vordere und hintere Warnblinker zur Sichtbarkeit einschalten",
+        "Zoom-Ansicht: Sicher sitzen bleiben, bis Scheinwerfer und Warnlicht des Räumfahrzeugs nahen",
+        "Vor offizieller Straßenfreigabe niemals aussteigen und blind in den Schneesturm laufen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Zugeschneiter Auspuff, Dauerheizen dicht verschlossen, offenes Feuer und Weglaufen",
+    "description": "Dauerhaftes Laufenlassen des Motors bei verstopftem Auspuff und geschlossenen Fenstern lässt geruchloses Kohlenmonoxid eindringen. Kerzen, Gaskocher oder Kohleöfen im geschlossenen Auto verbrauchen Sauerstoff und können binnen Sekunden einen Brand auslösen. Das Verlassen des Fahrzeugs im dichten Schneetreiben führt oft zu Orientierungsverlust, Unterkühlung und Kollisionen.",
+    "consequence": "Kohlenmonoxidvergiftung, Fahrzeugbrand, schwere Unterkühlung oder Erfrierungen sowie Folgeunfälle."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn ein Elektro- oder Hybridfahrzeug im Schnee stecken bleibt?",
+      "causeDiagnostic": "Viele Fahrer glauben, es gebe keine Abgasgefahr, oder fürchten plötzliches Entladen.",
+      "resolution": "Bei Hybriden kann der Verbrenner automatisch zum Nachladen anspringen – Auspuff freiräumen und Fensterspalt wie beim Benziner halten. Im E-Auto die Heizung niedrig stellen, gezielt Sitzheizung kurz nutzen und Decken samt trockener Kleidung kombinieren."
+    },
+    {
+      "question": "Darf man statt des Motors eine Kerze oder einen kleinen Gasheizer anzünden?",
+      "causeDiagnostic": "Manche versuchen damit Restkraftstoff während langer Staus zu strecken.",
+      "resolution": "Auf keinen Fall. Offene Flammen verbrauchen im engen Wagen rasch Sauerstoff, erzeugen giftige Gase und entzünden leicht Sitze oder Decken. Ist der Tank leer, schützen Sie sich nur mit Kleidung, Decken und Zeitungspapier und melden den Kraftstoffmangel."
+    },
+    {
+      "question": "Wie überstehe ich die Wartezeit bei fast leerem Tank?",
+      "causeDiagnostic": "Aus Angst vor Kälte läuft die Heizung oft bis zum letzten Tropfen durch.",
+      "resolution": "Schalten Sie den Motor rechtzeitig aus und setzen Sie voll auf trockene Lagen, Decken und Zeitungspapier unter den Füßen. Melden Sie dem Notruf frühzeitig den leeren Tank für höhere Priorität und belassen Sie das Handy im Sparmodus."
+    }
+  ],
+  "outcome": {
+    "title": "Vier Schritte für Sicherheit im eingeschneiten Auto",
+    "description": "Warnblinker einschalten, Auspuff freiräumen und sichtbar markieren, Körper und Füße mit trockenen Jacken, Decken und Zeitung dämmen, kurz mit Außenluft und Fensterspalt heizen samt Auspuffkontrolle und im Auto wartend Handy-Energie schonen.",
+    "svgFileName": "pr59-outcome.svg",
+    "svgLabels": [
+      "Vier Schritte bei eingeschneitem Fahrzeug",
+      "Schritt 1 · Auspuff frei",
+      "Warnblinker und Schnee weg",
+      "Schritt 2 · Dämmen",
+      "Decken und Papier am Boden",
+      "Schritt 3 · Kurz heizen",
+      "Fensterspalt und Kontrolle",
+      "Schritt 4 · Im Auto warten",
+      "Strom sparen bis Rettung naht",
+      "Kern: Auspuff frei, Spalt offen, kurz heizen, drinnen bleiben"
+    ],
+    "imageFileName": "pr59-outcome-diagram.webp",
+    "diagramLegend": [
+      "Vier-Schritte-Überblick für sicheres Durchhalten im eingeschneiten Auto",
+      "Schritt 1 · Warnblinker an, Auspuff freiräumen sowie helles Tuch und Warndreieck setzen",
+      "Schritt 2 · Mit trockenen Jacken und Decken wärmen, Zeitung und Karton unter die Stiefel",
+      "Schritt 3 · Kurz mit Außenluft und Fensterspalt heizen und Auspuff erneut kontrollieren",
+      "Schritt 4 · Standort melden, Mobiltelefon schonen und bis zur Rettung im Wagen bleiben",
+      "Niemals offene Flammen im geschlossenen Auto anzünden oder blind in den Schneesturm gehen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Wer im tiefen Schnee sofort die Heizung hochdreht, riskiert tödliche Abgase im Auto. Diese vier Schritte schützen Sie.",
+    "body": "Rettungsdecke, Warndreieck und Klappspaten zuerst nutzen. Erstens: Warnblinker an, Schnee weit um den Auspuff räumen und helles Tuch samt Dreieck hinter dem Auto aufstellen. Zweitens: Nasse Kleidung aus, trockene Jacken und Decken anlegen und Zeitung oder Karton unter die Stiefel schieben. Drittens: Heizung nur ein- bis zweimal pro Stunde kurz mit Außenluft, kleinem Fensterspalt und Auspuffkontrolle einschalten. Viertens: Standort melden, Energiesparmodus aktivieren und im Auto auf Hilfe warten.",
+    "outro": "Keine Flammen im geschlossenen Wagen und niemals zu Fuß in den Schneesturm laufen."
+  },
+  "createdAt": "2026-12-25T00:03:58.217Z",
+  "contentHash": "0035800743b1314a"
+}

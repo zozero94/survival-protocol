@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-59",
+  "category": "SHELTER",
+  "title": "How to Stay Warm Safely When Stranded in a Blizzard",
+  "iconFileName": "pr59-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Preventing exhaust poisoning and preserving body heat inside a snow-stranded vehicle",
+  "summary": "On heavy snowstorm days, canceling unnecessary driving and using public transit is always the safest choice. If you keep emergency items in your trunk—such as a thermal foil blanket, reflective warning triangle, tire chains, folding shovel, hand warmers, drinking water, and a power bank—use that commercial gear first.\n\nIf you become stranded on a road without full winter gear, you can still endure safely using a warning triangle or bright cloth, blankets and spare dry coats, newspaper or cardboard mats, a slightly cracked window, and brief heater cycles. Follow these four steps in order: clear snow from the exhaust pipe and mark your car, wrap your body and feet against the cold, run the heater briefly with ventilation, and stay inside the car while conserving phone power until rescue arrives.",
+  "timeRequired": "About 10-15 min to clear snow and insulate (recheck every hour while waiting)",
+  "successRate": "Requires cleared exhaust pipe, cracked leeward window, brief heater use, and staying inside",
+  "difficulty": "Beginner (uses car blankets, spare coats, newspaper, and warning triangle)",
+  "outputPerHour": "Reduces carbon monoxide poisoning risk and slows hypothermia during blizzard isolation",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Warning triangle and bright-colored cloth or scarf",
+      "desc": "Marks your stranded vehicle clearly from the roof, window edge, or road behind so drivers and snowplows spot you in blowing snow."
+    },
+    {
+      "id": "mat-02",
+      "name": "Blankets, dry spare coats, knit hat, and gloves",
+      "desc": "Traps warm air in loose layers around your shoulders, neck, head, and hands while the engine stays off."
+    },
+    {
+      "id": "mat-03",
+      "name": "Dry newspapers, cardboard sheets, and car floor mats",
+      "desc": "Forms an insulating barrier under your boots so freezing metal beneath the cabin floor does not drain heat from your feet."
+    },
+    {
+      "id": "mat-04",
+      "name": "Drinking water, simple calorie snacks, and smartphone",
+      "desc": "Helps prevent dehydration and energy loss in cold air while keeping emergency calls reachable."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Turn On Hazard Lights and Clear Snow Away from the Exhaust Pipe",
+      "description": "1. Turn on your hazard lights, check carefully for sliding vehicles, shift into Park (P), and pull the parking brake firmly up. Put on a heavy coat and gloves before stepping outside.\n2. Sweep snow widely away from the metal exhaust tailpipe beneath the rear bumper using your boot or a flat object. Snow blocking the pipe forces dangerous exhaust gas back inside the cabin.\n3. Place a reflective warning triangle on the snowy shoulder behind the car and pin a bright orange or red cloth in the side window edge or roof line so snowplows see you early. Return straight inside once finished.",
+      "actionNote": "Standing behind a stranded car in heavy blowing snow invites collisions from drivers with poor visibility. Clear only the exhaust area and set your marker quickly, then get back inside the cabin immediately.",
+      "svgFileName": "pr59-step-01.svg",
+      "svgLabels": [
+        "Turn On Hazards and Clear the Exhaust Pipe",
+        "1. Sweep snow widely around rear exhaust tailpipe",
+        "2. Mark car with bright cloth and warning triangle",
+        "3. Switch on hazards and engage parking brake",
+        "Key: Keep exhaust pipe completely clear of snow"
+      ],
+      "deepDive": {
+        "badge": "Exhaust Clearance",
+        "title": "Why Snow Blocking the Tailpipe Turns the Cabin Deadly",
+        "text": "When drifting snow plugs the exhaust tailpipe while the engine idles, exhaust gas cannot escape behind the car and instead leaks upward through floor seams into the cabin. Carbon monoxide is colorless and odorless, causing drowsiness and dizziness before you realize something is wrong. Always visually check that the area around the tailpipe is open before running the heater.",
+        "fieldSpecs": [
+          {
+            "name": "Rear bumper area swept clear around the tailpipe with bright cloth and warning triangle set behind",
+            "categoryTag": "Exhaust Access",
+            "imageFileName": "id-blizzard-car-clear-exhaust-tailpipe.jpg",
+            "traits": [
+              {
+                "label": "Clear Area",
+                "value": "Dig out at least one handspan (about 8 inches / 20 cm) wide around and behind the tailpipe."
+              },
+              {
+                "label": "Signal Marker",
+                "value": "Keep amber hazard lights on and display bright cloth plus a rear warning triangle."
+              },
+              {
+                "label": "Secure Car",
+                "value": "Set transmission to Park (P) and pull the parking brake fully to stop sliding."
+              }
+            ],
+            "fieldUse": "First immediate action after getting stranded to prevent exhaust backup and secondary crashes"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-01-diagram.webp",
+      "diagramLegend": [
+        "Hazard lights on, snow cleared around tailpipe, and rear visibility markers",
+        "Sweep snow widely clear around the rear exhaust tailpipe so exhaust gas vents outward freely",
+        "Clip bright orange cloth in the window frame and place a warning triangle behind the vehicle",
+        "Zoom inset: confirm the hazard warning button is glowing and the handbrake lever is pulled firmly up",
+        "Never idle the engine with snow blocking the exhaust pipe—carbon monoxide can enter the cabin."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Wrap Your Body and Feet with Blankets, Dry Coats, and Newspaper",
+      "description": "1. If traveling with family or passengers, sit close together on seats sheltered from wind to share body heat. Remove damp coats or sweaty socks so they do not chill your skin, and put on dry layers first.\n2. Stack folded dry newspapers, flattened cardboard, and car floor mats thickly under your boots and knees, then wrap blankets and spare coats tightly from your shoulders down to your feet. Put on a hat to cut heat loss from your head.\n3. Close all car doors firmly against blowing snow, but crack the window on the leeward side opposite the wind about one finger width (around 3/4 inch / 2 cm) to keep stale air moving out.",
+      "actionNote": "Moving hard enough to sweat or drinking alcohol actually speeds up heat loss in freezing temperatures. Stay warmly wrapped in dry layers and wiggle your fingers and toes gently to keep blood flowing.",
+      "svgFileName": "pr59-step-02.svg",
+      "svgLabels": [
+        "Insulate Body and Feet with Blankets and Paper",
+        "1. Wrap shoulders and torso in dry coats and blanket",
+        "2. Place newspaper and cardboard beneath your boots",
+        "3. Crack the leeward window slightly for airflow",
+        "Key: Remove wet clothes and wear dry layers first"
+      ],
+      "deepDive": {
+        "badge": "Cabin Insulation",
+        "title": "How Floor Newspaper and Loose Layers Block Cold Metal",
+        "text": "Once the engine stops, a car's metal shell and glass cool down quickly like a refrigerator. Body heat drains fastest through the soles of your shoes touching the floor. Placing folded newspaper or corrugated cardboard—materials packed with tiny trapped air pockets—under your boots and wrapping loosely with blankets traps your body warmth far longer.",
+        "fieldSpecs": [
+          {
+            "name": "Passenger sitting warmly wrapped in wool blanket and coat with newspaper and cardboard under boots",
+            "categoryTag": "Cabin Warmth",
+            "imageFileName": "id-blizzard-car-layer-blankets-inside.jpg",
+            "traits": [
+              {
+                "label": "Dry Layers",
+                "value": "Remove damp gear and layer dry coats and blankets loosely to hold warm air pockets."
+              },
+              {
+                "label": "Floor Barrier",
+                "value": "Stack folded newspapers and cardboard beneath boots to block cold floor metal."
+              },
+              {
+                "label": "Window Gap",
+                "value": "Leave the sheltered side window cracked roughly one finger width (3/4 inch / 2 cm)."
+              }
+            ],
+            "fieldUse": "Slows body heat loss inside a stationary car while stretching limited fuel reserves"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-02-diagram.webp",
+      "diagramLegend": [
+        "Layered coats, wool blanket, floor paper insulation, and cracked window ventilation",
+        "Wrap shoulders, torso, and head snugly in dry spare coats, knit hat, and thick wool blanket",
+        "Layer folded dry newspapers and cardboard under boots to cut conductive chill from the car floor",
+        "Zoom inset: crack the wind-sheltered side window slightly open about one finger width for fresh air",
+        "Damp or sweaty clothes accelerate chilling—always swap into dry outer layers immediately."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Run the Heater Briefly to Save Fuel and Recheck the Exhaust Pipe",
+      "description": "1. Do not idle continuously. Only when fuel is sufficient, start the engine once or twice per hour for a brief run to take the sharp chill out of the cabin. Check outside before each start that drifting snow has not buried the exhaust pipe again.\n2. Switch airflow from recirculation to fresh outside air intake while keeping the leeward window cracked about one finger width (3/4 inch / 2 cm). Sealing the cabin tight invites dizziness and headaches.\n3. If windblown snow makes checking outside unsafe or fuel is nearly gone, shut the engine completely off and rely on dry coats and blankets alone. Take turns staying awake with passengers rather than everyone falling asleep together.",
+      "actionNote": "Sleeping with the heater running and all windows shut lets exhaust gas build up unnoticed. If anyone develops a headache, nausea, dizziness, or stinging eyes, shut off the engine at once and open windows wider for fresh air.",
+      "svgFileName": "pr59-step-03.svg",
+      "svgLabels": [
+        "Use Heater Briefly and Keep Fresh Air Flowing",
+        "1. Run heater briefly to knock back cabin chill",
+        "2. Set fresh-air intake and keep window cracked",
+        "3. Recheck exhaust pipe for snow before idling",
+        "Key: Take turns staying awake to watch for fumes"
+      ],
+      "deepDive": {
+        "badge": "Ventilation Safety",
+        "title": "Why You Must Keep One Window Slightly Cracked",
+        "text": "Inside a snow-banked car, exhaled breath and any seeping exhaust gas degrade air quality quickly. Leaving the side window opposite the wind open by about one finger width trades very little warmth while letting fresh outside air circulate steadily. Conserving fuel also stretches your margin if rescue arrives after nightfall.",
+        "fieldSpecs": [
+          {
+            "name": "Close-up of wind-sheltered rear window cracked open roughly one finger width during snowfall",
+            "categoryTag": "Ventilation Gap",
+            "imageFileName": "id-blizzard-car-cracked-window-ventilate.jpg",
+            "traits": [
+              {
+                "label": "Gap Size",
+                "value": "Open the sheltered window only about one finger width (3/4 inch / 2 cm) to keep snow out."
+              },
+              {
+                "label": "Short Cycles",
+                "value": "Warm the cabin briefly once or twice an hour, then shut the engine off to save fuel."
+              },
+              {
+                "label": "Warning Signs",
+                "value": "Turn the engine off and widen ventilation right away if headache or nausea appears."
+              }
+            ],
+            "fieldUse": "Reduces stale cabin air and exhaust buildup hazards while conserving fuel overnight"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-03-diagram.webp",
+      "diagramLegend": [
+        "Intermittent heater warm-up, fresh-air window gap, and exhaust recheck",
+        "Run the heater briefly only once or twice an hour when fuel allows to clear sharp cold",
+        "Switch vents to fresh outside air and keep the sheltered window cracked slightly open",
+        "Zoom inset: recheck the rear exhaust tailpipe before every start so snowdrifts stay cleared",
+        "Never let everyone sleep at once while idling—rotate watch shifts for gas symptoms."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Report Your Location and Conserve Phone Power While Waiting Inside",
+      "description": "1. Read nearby highway mileposts or landmarks and give emergency services or highway patrol your exact location, passenger count, fuel level, and health status briefly. Afterward, follow [Preserve Smartphone Battery During a Power Outage](/protocol-53) by lowering screen brightness and enabling power-saving mode.\n2. At night, flash the interior dome light briefly to mark occupancy, and when snowplows or rescue crews approach, use your hazard lights to show people are inside. Avoid gripping bare frozen metal door handles for long.\n3. Never abandon your vehicle to walk through a blizzard until officials confirm the road is open. Low visibility leaves you lost within steps and multiplies frostbite and hypothermia risk.",
+      "actionNote": "Stepping out to walk for help in a whiteout quickly strips body warmth and disorients you. Once rescuers have your location, waiting calmly inside the sheltered car protects both your energy and phone power.",
+      "svgFileName": "pr59-step-04.svg",
+      "svgLabels": [
+        "Report Location and Wait Safely Inside the Car",
+        "1. Dim screen and turn on power-saving mode",
+        "2. Use dome light and hazard lights at night",
+        "3. Stay inside until officials confirm clear road",
+        "Key: Staying inside is safer than walking in snow"
+      ],
+      "deepDive": {
+        "badge": "Rescue Waiting",
+        "title": "Why Staying in the Car Beats Walking Through a Blizzard",
+        "text": "Your vehicle works both as a windproof shell and as a large target for search crews and snowplows. Walking out into blowing snow accelerates wind-chill heat loss several times over and makes you nearly invisible to oncoming plows. Protect phone charge and remain sheltered until help reaches you.",
+        "fieldSpecs": [
+          {
+            "name": "Warmly bundled adult holding a dimmed phone inside a car watching approaching snowplow lights",
+            "categoryTag": "Waiting Safely",
+            "imageFileName": "id-blizzard-car-signal-wait-rescue.jpg",
+            "traits": [
+              {
+                "label": "Brief Call",
+                "value": "Report location, headcount, and fuel quickly, then dim screen and enable power saving."
+              },
+              {
+                "label": "Night Signal",
+                "value": "Use amber hazard lights and short dome-light flashes so rescue vehicles spot the car."
+              },
+              {
+                "label": "Stay Put",
+                "value": "Do not leave the car to walk in heavy snow until official guidance clears travel."
+              }
+            ],
+            "fieldUse": "Helps rescue teams locate occupants quickly while preserving body energy and mobile power"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-04-diagram.webp",
+      "diagramLegend": [
+        "Emergency call, phone power saving, exterior lights, and waiting inside",
+        "After reporting location, dim the screen and turn on power-saving mode to stretch charge",
+        "Use the interior dome light and bright front/rear amber hazard lights to stay visible at night",
+        "Zoom inset: remain safely inside until snowplow headlights and rescue beacons reach your car",
+        "Never leave your car to walk into a blinding blizzard before authorities announce clear roads."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Blocked Tailpipe, Continuous Idling Sealed Tight, Open-Flame Heaters, and Walking Away",
+    "description": "Idling continuously with snow blocking the exhaust pipe and windows sealed shut lets odorless carbon monoxide seep inside unnoticed. Lighting candles, camp stoves, or charcoal heaters inside a closed car causes deadly fumes and rapid cabin fire. Abandoning your vehicle in whiteout visibility risks getting lost, hypothermia, and snowplow collisions.",
+    "consequence": "Carbon monoxide poisoning, vehicle fire, severe hypothermia or frostbite, disorientation, and secondary road crashes."
+  },
+  "faqs": [
+    {
+      "question": "What should I do if an EV or hybrid car is stranded in heavy snow?",
+      "causeDiagnostic": "Drivers may assume low-emission cars carry no exhaust danger or worry about running out of traction charge.",
+      "resolution": "A hybrid engine can kick on automatically to recharge its pack, so clear snow from the tailpipe and crack a window just like a gasoline car. In a pure EV, lower cabin heater settings and rely briefly on seat warmers plus coats and blankets to stretch charge much longer."
+    },
+    {
+      "question": "Can I warm the car with a small candle or portable gas heater instead of the engine?",
+      "causeDiagnostic": "People sometimes try open flames inside to save remaining fuel during long waits.",
+      "resolution": "Never do this. Open flames consume oxygen rapidly inside a tight cabin, emit toxic fumes, and easily ignite seats or blankets into a fast-moving fire. If fuel runs out, rely purely on dry coats, blankets, and floor paper insulation while flagging low fuel to rescue dispatch."
+    },
+    {
+      "question": "How do I stay warm if fuel is almost empty and rescue is delayed?",
+      "causeDiagnostic": "Fear of freezing makes drivers run the last drop of fuel and lose reserve heat completely.",
+      "resolution": "Shut the engine off rather than forcing the tank dry, and focus on preventing heat loss with dry layers, blankets, and newspaper under your feet. Notify emergency dispatch that fuel is critically low so responders prioritize you, and keep your phone in power-saving mode for updates."
+    }
+  ],
+  "outcome": {
+    "title": "Four Steps to Survive Safely When Stranded in a Blizzard",
+    "description": "Turn on hazard lights, clear snow around the exhaust pipe, and set visibility markers; layer dry coats, blankets, and floor newspaper; run the heater briefly once or twice an hour with a cracked leeward window while rechecking the tailpipe; and stay inside conserving phone power until rescue arrives.",
+    "svgFileName": "pr59-outcome.svg",
+    "svgLabels": [
+      "Four Steps for Blizzard Car-Stranding Safety",
+      "Step 1 · Clear Pipe",
+      "Hazards and clear tailpipe",
+      "Step 2 · Insulate",
+      "Blanket coats and floor paper",
+      "Step 3 · Short Heat",
+      "Cracked window and recheck",
+      "Step 4 · Wait Inside",
+      "Save charge and stay put",
+      "Key: Clear exhaust, crack window, heat briefly, stay inside for rescue"
+    ],
+    "imageFileName": "pr59-outcome-diagram.webp",
+    "diagramLegend": [
+      "Four-step overview for staying warm and safe in a snow-stranded vehicle",
+      "Step 1 · Turn on hazards, clear snow around the tailpipe, and place cloth plus warning triangle",
+      "Step 2 · Wrap in dry coats and blankets with newspaper and cardboard stacked under boots",
+      "Step 3 · Warm briefly with fresh-air intake, cracked leeward window, and clear-pipe recheck",
+      "Step 4 · Report location, save phone charge, and wait calmly inside until rescue arrives",
+      "Never light open-flame heaters inside a closed car or walk out blindly into a blizzard."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Blasting the heater right after getting stuck in deep snow can trap deadly exhaust fumes inside. Follow these four safe steps.",
+    "body": "Keep foil blankets, a warning triangle, and a shovel ready first. One, switch on hazards, clear snow wide around the rear exhaust pipe, and display bright cloth plus a triangle behind the car. Two, ditch damp clothes, wrap up in dry coats and blankets, and slide newspaper or cardboard under your boots. Three, run the heater briefly only once or twice an hour with fresh-air intake, a cracked leeward window, and a tailpipe recheck. Four, call emergency services briefly, switch your phone to power-saving mode, and wait inside until help arrives.",
+    "outro": "Never light flames inside a closed car or walk off into blinding snow."
+  },
+  "createdAt": "2026-12-25T00:03:58.217Z",
+  "contentHash": "0035800743b1314a"
+}

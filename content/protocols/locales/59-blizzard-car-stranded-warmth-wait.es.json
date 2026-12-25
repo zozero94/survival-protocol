@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-59",
+  "category": "SHELTER",
+  "title": "Cómo mantener el calor si te quedas atrapado en la nieve",
+  "iconFileName": "pr59-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Prevención de intoxicación por gases y conservación del calor dentro de un coche aislado por nevada",
+  "summary": "Cuando hay aviso de nevada fuerte, evitar conducir y usar transporte público es siempre la opción más segura. Si ya llevas equipo de emergencia en el maletero —manta térmica, triángulo reflectante, cadenas, pala plegable, calentadores, agua y batería externa—, utiliza primero esos recursos preparados.\n\nSi quedas detenido en la carretera sin equipo completo, aún puedes aguantar de forma segura con un triángulo o tela llamativa, mantas y abrigos secos, periódicos o cartón, una ventana ligeramente abierta y encendidos breves de la calefacción. Sigue estos cuatro pasos en orden: despejar el tubo de escape y señalizar el vehículo, aislar el cuerpo y los pies, usar la calefacción a intervalos cortos ventilando el interior, y esperar el rescate dentro del coche ahorrando batería.",
+  "timeRequired": "Unos 10-15 min para despejar nieve y aislarse (revisar cada hora mientras se espera)",
+  "successRate": "Requiere tubo de escape despejado, ventana opuesta al viento entreabierta, calor breve y permanencia dentro",
+  "difficulty": "Apto para todos (con mantas, abrigos secos, periódicos y triángulo del coche)",
+  "outputPerHour": "Previene intoxicación por monóxido de carbono y frena la hipotermia en ventisca",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Triángulo de emergencia y tela o pañuelo de color vivo",
+      "desc": "Sirven para que otros conductores y quitanieves vean rápido el coche detenido desde la ventana o el arcén trasero."
+    },
+    {
+      "id": "mat-02",
+      "name": "Mantas, abrigos secos de repuesto, gorro y guantes",
+      "desc": "Retienen el calor corporal en capas holgadas sobre hombros, cuello, cabeza y manos con el motor apagado."
+    },
+    {
+      "id": "mat-03",
+      "name": "Periódicos secos, cartón y alfombrillas del coche",
+      "desc": "Se colocan en capas bajo las botas para frenar el frío que sube desde la chapa metálica del suelo."
+    },
+    {
+      "id": "mat-04",
+      "name": "Agua potable, tentempiés energéticos y teléfono móvil",
+      "desc": "Ayudan a mantener la hidratación y energía en el frío mientras conservas línea para emergencias."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Enciende las luces de emergencia y despeja la nieve del tubo de escape",
+      "description": "1. Activa las luces de emergencia, comprueba que no se acerquen coches deslizando, pon el cambio en estacionamiento (P) y levanta bien el freno de mano. Ponte abrigo grueso y guantes antes de bajar.\n2. Aparta ampliamente la nieve acumulada alrededor del tubo de escape trasero con el pie o un objeto plano. Si la nieve bloquea la salida, los gases entran de vuelta al habitáculo.\n3. Coloca un triángulo reflectante detrás del coche y sujeta una tela naranja o roja brillante en el borde de la ventanilla para que los equipos quitanieves te vean antes. Regresa enseguida al interior.",
+      "actionNote": "Permanecer mucho tiempo detrás del vehículo en plena ventisca aumenta el riesgo de atropello por baja visibilidad. Despeja el escape y deja la señal rápido para volver dentro cuanto antes.",
+      "svgFileName": "pr59-step-01.svg",
+      "svgLabels": [
+        "Luces de emergencia y escape libre de nieve",
+        "1. Retira ampliamente la nieve del tubo de escape",
+        "2. Señaliza con tela viva y triángulo atrás",
+        "3. Deja las luces y freno de mano bien puestos",
+        "Clave: El escape debe quedar siempre despejado"
+      ],
+      "deepDive": {
+        "badge": "Despeje del escape",
+        "title": "Por qué la nieve en el escape vuelve peligroso el interior",
+        "text": "Cuando la nieve bloquea la salida trasera con el motor encendido, los gases no logran salir y se filtran por las juntas inferiores hacia el interior. El monóxido de carbono no tiene color ni olor, así que provoca sueño y mareo antes de notarlo. Comprueba siempre que el escape esté libre antes de encender la calefacción.",
+        "fieldSpecs": [
+          {
+            "name": "Parte trasera despejada alrededor del escape con tela viva y triángulo detrás del coche",
+            "categoryTag": "Escape libre",
+            "imageFileName": "id-blizzard-car-clear-exhaust-tailpipe.jpg",
+            "traits": [
+              {
+                "label": "Espacio libre",
+                "value": "Despeja al menos un palmo alrededor y detrás del tubo para que salgan los gases."
+              },
+              {
+                "label": "Señalización",
+                "value": "Mantén encendidas las luces ámbar junto con tela llamativa y triángulo trasero."
+              },
+              {
+                "label": "Fijación",
+                "value": "Deja el coche en P con el freno de mano accionado a fondo para evitar deslizamientos."
+              }
+            ],
+            "fieldUse": "Primera medida inmediata para impedir gases tóxicos y choques por detrás"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-01-diagram.webp",
+      "diagramLegend": [
+        "Luces de emergencia, limpieza del escape y señalización del coche",
+        "Despeja ampliamente la nieve alrededor del tubo de escape trasero para que los gases salgan libres",
+        "Fija una tela de color brillante en la ventanilla y coloca el triángulo detrás del vehículo",
+        "Vista ampliada: comprueba el botón de emergencia encendido y el freno de mano bien subido",
+        "Nunca enciendas el motor si la nieve tapa el escape porque puede entrar monóxido de carbono."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Envuelve cuerpo y pies con mantas, abrigos secos y periódico",
+      "description": "1. Si viajas con otras personas, siéntense cerca en asientos protegidos del viento para compartir calor. Quítense ropa o calcetines húmedos y vistan primero capas secas.\n2. Apilen periódicos secos, cartón doblado y alfombrillas bajo las botas, y envuelvan hombros, pecho y piernas con mantas y abrigos extra. Un gorro reduce la pérdida de calor por la cabeza.\n3. Cierren las puertas firmemente para frenar la ventisca, pero dejen la ventanilla opuesta al viento entreabierta el grosor de un dedo (unos 2 cm) para renovar el aire interior.",
+      "actionNote": "Moverse hasta sudar o beber alcohol acelera la pérdida de calor corporal. Permanezcan abrigados con ropa seca y muevan suavemente los dedos de manos y pies para ayudar a la circulación.",
+      "svgFileName": "pr59-step-02.svg",
+      "svgLabels": [
+        "Aislamiento con mantas, abrigos y papel",
+        "1. Cubre hombros y torso con ropa seca y manta",
+        "2. Pon periódico y cartón bajo tus botas",
+        "3. Abre apenas la ventanilla opuesta al viento",
+        "Clave: Quítate la ropa húmeda y ponte capas secas"
+      ],
+      "deepDive": {
+        "badge": "Aislamiento interior",
+        "title": "Cómo el papel bajo los pies frena el frío del suelo",
+        "text": "Con el motor apagado, el metal y los cristales del coche se enfrían rápido como una nevera. El calor escapa deprisa por las suelas apoyadas en el suelo. El periódico doblado y el cartón guardan aire inmóvil que actúa como aislante bajo tus pies mientras las mantas retienen el calor del cuerpo.",
+        "fieldSpecs": [
+          {
+            "name": "Ocupante abrigado con manta y abrigo en el asiento trasero sobre papel y cartón bajo las botas",
+            "categoryTag": "Calor interior",
+            "imageFileName": "id-blizzard-car-layer-blankets-inside.jpg",
+            "traits": [
+              {
+                "label": "Capas secas",
+                "value": "Cambia prendas mojadas por abrigos secos y mantas sueltas que guarden aire caliente."
+              },
+              {
+                "label": "Base aislante",
+                "value": "Coloca periódicos y cartón bajo las botas para bloquear el frío del piso metálico."
+              },
+              {
+                "label": "Rendija aérea",
+                "value": "Mantén la ventanilla protegida del viento entreabierta un dedo (unos 2 cm)."
+              }
+            ],
+            "fieldUse": "Retarda el enfriamiento corporal dentro del coche sin malgastar combustible"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-02-diagram.webp",
+      "diagramLegend": [
+        "Abrigo por capas, manta, papel en el suelo y ventilación ligera",
+        "Cubre hombros, torso y cabeza con abrigos secos, gorro y manta gruesa",
+        "Apila periódico seco y cartón bajo las botas para aislar el frío del piso",
+        "Vista ampliada: deja la ventanilla opuesta al viento abierta apenas un dedo para ventilar",
+        "La ropa mojada o sudada enfría rápido el cuerpo; usa siempre capas completamente secas."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Enciende la calefacción solo a ratos cortos y revisa el escape",
+      "description": "1. No mantengas el motor encendido seguido. Si tienes suficiente combustible, enciende la calefacción una o dos veces por hora durante un rato corto para quitar el frío intenso. Antes de arrancar, comprueba otra vez que la nieve no tape el escape.\n2. Cambia la ventilación de recirculación a entrada de aire exterior y mantén abierta un dedo la ventanilla opuesta al viento. Cerrar todo herméticamente favorece mareos y dolor de cabeza.\n3. Si la ventisca impide salir a revisar el escape o queda poco combustible, apaga del todo el motor y abrígate solo con ropa y mantas. Tomen turnos para no quedarse todos dormidos a la vez.",
+      "actionNote": "Dormir con la calefacción encendida y las ventanas cerradas impide notar si entran gases tóxicos. Ante dolor de cabeza, náuseas o mareo, apaga el motor de inmediato y ventila abriendo más las ventanillas.",
+      "svgFileName": "pr59-step-03.svg",
+      "svgLabels": [
+        "Calefacción breve y entrada de aire fresco",
+        "1. Calienta por ratos cortos para ahorrar combustible",
+        "2. Usa aire exterior y ventanilla entreabierta",
+        "3. Vuelve a revisar el escape antes de arrancar",
+        "Clave: Túrnense para vigilar síntomas de gases"
+      ],
+      "deepDive": {
+        "badge": "Ventilación segura",
+        "title": "Por qué es clave dejar una rendija abierta",
+        "text": "En un coche rodeado de nieve, el aliento y cualquier gas filtrado ensucian rápido el aire. Entreabrir apenas un dedo la ventanilla del lado protegido renueva el aire casi sin perder el calor acumulado. Además, racionar la calefacción asegura reservas si el rescate se retrasa.",
+        "fieldSpecs": [
+          {
+            "name": "Detalle de la ventanilla trasera protegida del viento abierta apenas el ancho de un dedo",
+            "categoryTag": "Ventilación",
+            "imageFileName": "id-blizzard-car-cracked-window-ventilate.jpg",
+            "traits": [
+              {
+                "label": "Abertura",
+                "value": "Abre solo el grosor de un dedo (unos 2 cm) en el lado opuesto a la nieve."
+              },
+              {
+                "label": "Ciclos cortos",
+                "value": "Templa el interior una o dos veces por hora y apaga para ahorrar combustible."
+              },
+              {
+                "label": "Alerta médica",
+                "value": "Apaga el motor y ventila más si surge dolor de cabeza, náuseas o mareo."
+              }
+            ],
+            "fieldUse": "Evita aire viciado y acumulación de gases sin agotar rápido el depósito"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-03-diagram.webp",
+      "diagramLegend": [
+        "Uso breve de calefacción, ventilación exterior y control del escape",
+        "Enciende la calefacción solo ratos cortos una o dos veces por hora cuando haya combustible",
+        "Activa la entrada de aire exterior con la ventanilla opuesta al viento entreabierta",
+        "Vista ampliada: vuelve a revisar el escape trasero antes de arrancar para evitar bloqueo por nieve",
+        "No se duerman todos juntos con el motor encendido; vigilen por turnos cualquier malestar."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Avisa tu ubicación y espera el rescate ahorrando batería",
+      "description": "1. Lee los postes de kilometraje o puntos de referencia y comunica a emergencias tu ubicación, número de ocupantes, combustible restante y estado físico. Después aplica [Cómo ahorrar batería del móvil en un apagón](/protocol-53) bajando el brillo y activando el modo de ahorro.\n2. De noche, enciende brevemente la luz interior para indicar presencia y mantén las luces de emergencia cuando se acerquen quitanieves o rescate. Evita sujetar manijas metálicas heladas con las manos descubiertas.\n3. No abandones el coche para caminar en la tormenta hasta recibir aviso oficial de vía despejada. La visibilidad mínima hace fácil perderse y dispara el riesgo de hipotermia.",
+      "actionNote": "Salir a caminar con ventisca fuerte desorienta en segundos y enfría el cuerpo varias veces más rápido. Una vez dada tu ubicación, esperar dentro del coche protegido resguarda energía y batería.",
+      "svgFileName": "pr59-step-04.svg",
+      "svgLabels": [
+        "Comunica tu ubicación y espera dentro del coche",
+        "1. Baja el brillo y activa ahorro de energía",
+        "2. Usa luz interior y emergencia durante la noche",
+        "3. Permanece dentro hasta recibir aviso oficial",
+        "Clave: Quedarse dentro es más seguro que caminar"
+      ],
+      "deepDive": {
+        "badge": "Espera de rescate",
+        "title": "Por qué quedarse en el coche supera a caminar en la ventisca",
+        "text": "Tu vehículo actúa como refugio contra el viento y como una referencia grande fácil de ver para las brigadas y máquinas quitanieves. Caminar en la nieve con visibilidad nula dispara la pérdida de calor y el peligro de atropello. Cuida tu batería y aguarda dentro.",
+        "fieldSpecs": [
+          {
+            "name": "Adulto abrigado con móvil en brillo bajo observando las luces del quitanieves acercarse",
+            "categoryTag": "Espera segura",
+            "imageFileName": "id-blizzard-car-signal-wait-rescue.jpg",
+            "traits": [
+              {
+                "label": "Aviso breve",
+                "value": "Indica sitio, personas y combustible rápido; luego baja brillo y ahorra energía."
+              },
+              {
+                "label": "Señal nocturna",
+                "value": "Deja luces ámbar de emergencia y destellos cortos de luz interior para ser visto."
+              },
+              {
+                "label": "Sin caminar",
+                "value": "No abandones el vehículo hasta que autoridades confirmen paso seguro."
+              }
+            ],
+            "fieldUse": "Facilita la localización por el rescate mientras conservas fuerza y teléfono"
+          }
+        ]
+      },
+      "imageFileName": "pr59-step-04-diagram.webp",
+      "diagramLegend": [
+        "Aviso de emergencia, ahorro del móvil y espera dentro del vehículo",
+        "Tras avisar tu ubicación, reduce el brillo y usa ahorro de energía en el teléfono",
+        "Usa la luz del techo y las luces ámbar delanteras y traseras para señalar presencia nocturna",
+        "Vista ampliada: aguarda dentro hasta que lleguen los faros y balizas del quitanieves o rescate",
+        "Nunca salgas a caminar en plena ventisca antes de recibir confirmación oficial de apertura."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Escape tapado, calefacción continua sellada, llamas dentro y salir a pie",
+    "description": "Dejar el motor encendido con el escape enterrado y las ventanas cerradas permite que entre monóxido de carbono sin olor ni color. Encender velas, hornillos de gas o carbón dentro del coche agota el oxígeno y puede provocar incendio en segundos. Abandonar el vehículo en una tormenta ciega conduce a desorientación, hipotermia y atropellos.",
+    "consequence": "Intoxicación por monóxido de carbono, incendio interior, hipotermia grave o congelación y accidentes viales secundarios."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué hago si un coche eléctrico o híbrido se queda atrapado en la nieve?",
+      "causeDiagnostic": "Muchos creen que no hay riesgo de gases o temen agotar la carga demasiado pronto.",
+      "resolution": "Un híbrido puede arrancar el motor solo para recargar; por eso despeja el escape y deja rendija en la ventana igual que en un coche de gasolina. En uno eléctrico, baja la temperatura del aire y usa brevemente los asientos calefactables junto con mantas y abrigos para alargar la carga."
+    },
+    {
+      "question": "¿Puedo calentar el coche con una vela o un hornillo portátil en vez del motor?",
+      "causeDiagnostic": "Algunas personas buscan ahorrar gasolina encendiendo llamas pequeñas en el interior.",
+      "resolution": "Nunca lo hagas. Una llama en un espacio cerrado consume el oxígeno, acumula gases dañinos y puede prender asientos o mantas rápidamente. Si se acaba el combustible, abrígate únicamente con ropa seca, mantas y papel bajo los pies, e informa a emergencias."
+    },
+    {
+      "question": "¿Cómo aguanto si casi no queda combustible y el rescate tarda?",
+      "causeDiagnostic": "El miedo al frío empuja a gastar la última gota de gasolina y perder toda reserva.",
+      "resolution": "Apaga el motor en lugar de forzarlo y concéntrate en frenar la pérdida de calor con capas secas, mantas y periódicos bajo las botas. Avisa temprano a emergencias que estás sin combustible para que te prioricen y conserva el móvil en modo de ahorro."
+    }
+  ],
+  "outcome": {
+    "title": "Cuatro pasos para protegerte dentro de un coche aislado por nevada",
+    "description": "Enciende las luces de emergencia y despeja el escape señalizando el vehículo, abrígate con ropa seca, mantas y periódico en el suelo, calienta solo ratos cortos con rendija de aire revisando otra vez el escape y espera dentro ahorrando móvil hasta que llegue ayuda.",
+    "svgFileName": "pr59-outcome.svg",
+    "svgLabels": [
+      "Cuatro pasos ante nieve y coche aislado",
+      "Paso 1 · Escape libre",
+      "Luces y nieve despejada",
+      "Paso 2 · Aislamiento",
+      "Mantas y papel en el suelo",
+      "Paso 3 · Calor breve",
+      "Rendija aérea y revisión",
+      "Paso 4 · Espera segura",
+      "Ahorro móvil dentro del coche",
+      "Clave: Despejar escape, ventilar, calor breve y esperar dentro"
+    ],
+    "imageFileName": "pr59-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen de cuatro pasos para sobrevivir en un coche atrapado por nevada",
+      "Paso 1 · Enciende emergencia, despeja el escape trasero y coloca tela viva con triángulo",
+      "Paso 2 · Abrígate con ropa seca y mantas, y pon periódico y cartón bajo las botas",
+      "Paso 3 · Usa la calefacción a ratos cortos con rendija abierta y revisa el escape de nuevo",
+      "Paso 4 · Comunica ubicación, ahorra el móvil y espera dentro hasta que llegue el rescate",
+      "No enciendas llamas dentro del coche cerrado ni salgas a caminar en medio de la ventisca."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Encender la calefacción nada más quedarte atrapado en la nieve puede meter gases mortales al coche. Haz estos cuatro pasos.",
+    "body": "Si llevas manta térmica, triángulo y pala, úsalos primero. Uno, activa emergencia, despeja la nieve del escape trasero y señala con tela viva y triángulo atrás. Dos, quita ropa húmeda, envuélvete en abrigos secos y mantas, y pon periódico o cartón bajo las botas. Tres, usa la calefacción solo ratos cortos una o dos veces por hora con aire exterior, rendija abierta y revisando el escape. Cuatro, avisa tu sitio, activa el ahorro del móvil y espera dentro.",
+    "outro": "Nunca prendas fuego dentro del coche ni te vayas caminando por la ventisca."
+  },
+  "createdAt": "2026-12-25T00:03:58.217Z",
+  "contentHash": "0035800743b1314a"
+}
