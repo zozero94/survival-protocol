@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-62",
+  "category": "MEDICINE",
+  "title": "Como proteger o ar interno e evacuar durante fumaça de incêndio",
+  "iconFileName": "pr62-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "Proteção respiratória e evacuação segura quando fumaça e cinzas de incêndio florestal chegam às casas",
+  "summary": "Quando chegar um alerta oficial ou ordem de evacuação por incêndio florestal, sair imediatamente para o abrigo designado é sempre mais seguro do que ficar protegendo o ar de casa. Se você já tem máscaras N95 ou KF94, purificador de ar e mochila de emergência, use esses itens prontos primeiro.\n\nSe a fumaça e as cinzas chegarem antes da ordem e você precisar se preparar rápido dentro de casa, bastam fita crepe e toalhas de algodão úmidas, bacia larga e galões com tampa, roupa de algodão de manga longa e óculos, lanterna, celular, documento e remédios de uso contínuo. Siga estes quatro passos na ordem: feche janelas e exaustores e vede frestas, retire itens inflamáveis da varanda e guarde água, proteja respiração e pele com máscara bem vedada e roupas de algodão, e evacue por vias largas longe da fumaça.",
+  "timeRequired": "Cerca de 10-15 min para vedar frestas e guardar água (saia na hora se houver ordem de evacuação)",
+  "successRate": "Exige acompanhar alertas, fechar janelas e ventilação, vedar bem a máscara e sair sem atraso quando ordenado",
+  "difficulty": "Fácil (usa fita crepe, toalhas, galões de água, máscara e roupa de algodão)",
+  "outputPerHour": "Reduz a entrada de fumaça antes da saída e diminui irritação nas vias aéreas, olhos e pele",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Fita crepe e toalhas de algodão úmidas",
+      "desc": "Vedam trilhos de janela e vãos inferiores de portas contra a fumaça e, dobradas em camadas, cobrem nariz e boca em emergências breves."
+    },
+    {
+      "id": "mat-02",
+      "name": "Bacia larga, galões limpos com tampa e lanterna",
+      "desc": "Armazenam água potável e de uso geral separadamente caso falte abastecimento, perto da lanterna para saída rápida no escuro."
+    },
+    {
+      "id": "mat-03",
+      "name": "Máscara vedada (N95 ou KF94), roupa de algodão de manga longa, boné e óculos",
+      "desc": "Reduz a inalação de partículas finas de fumaça e protege olhos e pele contra brasas e cinzas quentes."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mochila leve (água, documento, remédios contínuos, celular)",
+      "desc": "Permite sair imediatamente ao receber a ordem oficial sem perder tempo com bagagem pesada."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Feche todas as janelas e exaustores e vede as frestas",
+      "description": "1. Assim que sentir cheiro forte de fumaça ou ver o céu enfumaçado, feche e trave todas as janelas e portas de varanda. Desligue na hora coifa da cozinha, exaustor do banheiro e qualquer entrada de ar externo.\n2. Prenda uma toalha de algodão úmida bem torcida ou pressione fita crepe nos vãos inferiores das portas e cantos das janelas. Passe as costas da mão perto das bordas para sentir corrente de ar ou cheiro de fumaça e achar pontos abertos.\n3. Pare de usar velas, incensos ou fogão aceso por muito tempo. Se tiver purificador de ar, desligue a tomada de ar externo e deixe apenas na recirculação interna.",
+      "actionNote": "Abrir janelas para ventilar ou deixar o exaustor do banheiro ligado em meio à fumaça puxa o ar poluído e as cinzas muito mais rápido para dentro. Feche todas as aberturas externas primeiro e fique em um cômodo interno.",
+      "svgFileName": "pr62-step-01.svg",
+      "svgLabels": [
+        "Fechar janelas e exaustores e vedar frestas",
+        "1. Trave janelas e portas da varanda",
+        "2. Vede vãos com toalha úmida e fita",
+        "3. Desligue coifa e exaustor do banheiro",
+        "Dica: impeça a fumaça de entrar antes"
+      ],
+      "deepDive": {
+        "badge": "Vedação de fumaça",
+        "title": "Por que desligar coifa da cozinha e exaustor do banheiro",
+        "text": "Exaustores jogam ar interno para fora e puxam ar externo por qualquer fresta de janelas e portas para repor o volume. Com fumaça de incêndio no bairro, deixá-los ligados suga fuligem fina para dentro mesmo com tudo fechado. Desligar os ventiladores e vedar vãos com toalhas úmidas e fita crepe preserva melhor o ar durante o preparo.",
+        "fieldSpecs": [
+          {
+            "name": "Janela fechada vedada embaixo com toalha úmida enrolada e fita crepe no batente",
+            "categoryTag": "Vedação",
+            "imageFileName": "id-wildfire-smoke-seal-vents-windows.jpg",
+            "traits": [
+              {
+                "label": "Janelas travadas",
+                "value": "Feche e trave janelas e portas de varanda totalmente contra a fumaça externa."
+              },
+              {
+                "label": "Vãos vedados",
+                "value": "Teste correntes com as costas da mão e aplique toalha úmida ou fita crepe."
+              },
+              {
+                "label": "Exaustores fora",
+                "value": "Desligue coifa, exaustor e entradas externas; evite velas ou chamas abertas."
+              }
+            ],
+            "fieldUse": "Defesa inicial interna para atrasar entrada de fumaça e cinzas antes da evacuação"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-01-diagram.webp",
+      "diagramLegend": [
+        "Fechamento de janelas e portas, vedação com toalha úmida e fita e desligamento de exaustores",
+        "Feche e trave todas as janelas e portas da varanda mantendo a fumaça e as cinzas do lado de fora",
+        "Encaixe uma toalha úmida torcida no trilho inferior e pressione fita crepe nas frestas finas",
+        "Detalhe ampliado: desligue o interruptor do exaustor e feche as aletas da saída de ar externa",
+        "Evite velas, incensos ou fogão longo; mantenha o purificador apenas em recirculação interna."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Retire itens da varanda e encha recipientes com água limpa",
+      "description": "1. Antes de trancar tudo, leve para dentro caixas de papelão, roupas secas no varal e folhas secas de vasos da varanda ou entrada. Uma única brasa carregada pelo vento pode acender materiais longe das chamas principais.\n2. Para prevenir falta de água ou energia, encha uma bacia larga no banheiro e galões limpos com tampa com água de beber e de uso geral. Coloque o celular em economia de bateria junto de uma lanterna.\n3. Feche o registro de gás girando a alavanca perpendicular (90 graus atravessando o cano) e veja a saída mais fácil se for de carro. Se houver chamas visíveis perto da rua ou quintal, pare de encher água e saia imediatamente.",
+      "actionNote": "Deixar roupas secas ou papelão na varanda sob chuva de brasas causa focos repentinos de fogo. Junte água apenas enquanto a fumaça estiver leve e evacue sem demora se o fogo se aproximar.",
+      "svgFileName": "pr62-step-02.svg",
+      "svgLabels": [
+        "Prevenção de brasas e reserva de água",
+        "1. Tire caixas e roupas da varanda",
+        "2. Encha bacia larga e galões com tampa",
+        "3. Feche o gás em cruz (90° no cano)",
+        "Dica: se houver fogo perto, saia já"
+      ],
+      "deepDive": {
+        "badge": "Brasas e água",
+        "title": "Por que esvaziar a varanda mesmo com o fogo longe",
+        "text": "Em incêndios com vento forte, pequenas brasas voam centenas de metros à frente do fogo visível e caem em varandas ou portões. Papelão ou tecidos secos podem pegar fogo sem você perceber logo. Limpar inflamáveis e reservar água limpa prepara sua casa caso luz e água falhem juntas.",
+        "fieldSpecs": [
+          {
+            "name": "Varanda vazia atrás da porta fechada com bacia cheia, galões e lanterna dentro de casa",
+            "categoryTag": "Brasas e água",
+            "imageFileName": "id-wildfire-smoke-clear-balcony-fill-water.jpg",
+            "traits": [
+              {
+                "label": "Varanda limpa",
+                "value": "Traga caixas, roupas secas e folhas secas para dentro evitando ignição por brasas."
+              },
+              {
+                "label": "Água reserva",
+                "value": "Encha bacia larga e galões tampados com água limpa junto a uma lanterna."
+              },
+              {
+                "label": "Gás fechado",
+                "value": "Gire o registro transversal ao cano; evacue na hora se vir chamas próximas."
+              }
+            ],
+            "fieldUse": "Reduz incêndios secundários por brasas e garante água antes de cortes de serviço"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-02-diagram.webp",
+      "diagramLegend": [
+        "Limpeza da varanda, reserva de água limpa e fechamento perpendicular do registro de gás",
+        "Leve caixas e roupas secas para dentro deixando o piso da varanda livre contra brasas",
+        "Encha uma bacia larga e galões com tampa deixando lanterna e celular lado a lado",
+        "Detalhe ampliado: gire a alavanca do gás 90 graus atravessando o cano em posição fechada",
+        "Ao notar chamas próximas ou calor forte, pare o preparo de água e evacue imediatamente."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Vede bem a máscara e cubra olhos e pele com algodão",
+      "description": "1. Vista uma máscara N95 ou KF94 cobrindo nariz e boca por inteiro sem folgas nas bochechas ou queixo. Aperte a haste nasal com as pontas dos dedos. Sem máscara, dobre uma toalha de algodão limpa em várias camadas levemente úmidas e siga [Como escapar da fumaça em prédio ficando abaixado](/protocol-50) para sair rápido nas camadas mais baixas.\n2. Use camiseta ou camisa de algodão de manga longa, calça comprida, tênis firme, boné e óculos contra cinzas quentes e faíscas. Algodão puro é mais seguro que tecidos sintéticos que derretem no calor.\n3. Se cair cinza nos olhos ou num arranhão, não esfregue: lave com água limpa suave para reduzir irritação e evitar infecção secundária. Descanse baixo em um cômodo interno sem janelas se tossir e ligue para emergência se crianças, idosos ou asmáticos tiverem falta de ar.",
+      "actionNote": "Máscaras de tecido frouxas quase não filtram as partículas finas da fumaça. Use a toalha úmida só para deslocamento curto sem máscara e nunca esfregue olhos ou ferimentos com cinzas para evitar infecções.",
+      "svgFileName": "pr62-step-03.svg",
+      "svgLabels": [
+        "Máscara vedada e roupas de algodão",
+        "1. Ajuste máscara firme em nariz e boca",
+        "2. Manga longa de algodão, boné e óculos",
+        "3. Reserva: toalha úmida em várias dobras",
+        "Dica: peça socorro se faltar o ar"
+      ],
+      "deepDive": {
+        "badge": "Vias e pele",
+        "title": "Por que vedar a máscara e lavar a cinza com água limpa",
+        "text": "A fumaça carrega partículas minúsculas que passam até por um dedo de folga na lateral da máscara. Ajustar a tira no nariz reduz bastante a inalação. Cinzas e faíscas também irritam olhos e machucam a pele; camadas de algodão e lavagem com água sem esfregar diminuem o risco de infecção.",
+        "fieldSpecs": [
+          {
+            "name": "Adulto em corredor interno seguro com máscara ajustada, óculos, boné e camisa de algodão",
+            "categoryTag": "Proteção",
+            "imageFileName": "id-wildfire-smoke-protect-breathing-skin.jpg",
+            "traits": [
+              {
+                "label": "Boa vedação",
+                "value": "Pressione a haste nasal para não sobrar folga nas bochechas nem no queixo."
+              },
+              {
+                "label": "Algodão longo",
+                "value": "Vista camisa de manga longa, calça comprida, boné, óculos e tênis fechado."
+              },
+              {
+                "label": "Lavar cinzas",
+                "value": "Enxágue olhos ou arranhões com água limpa sem esfregar para evitar infecção."
+              }
+            ],
+            "fieldUse": "Diminui inalação de fumaça, dano por faíscas e irritações antes da evacuação"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-03-diagram.webp",
+      "diagramLegend": [
+        "Máscara bem vedada, roupa de algodão de manga longa e repouso em corredor interno",
+        "Use máscara ajustada com óculos, boné, camisa e calça de algodão e tênis firme",
+        "Detalhe ampliado: aperte o clipe nasal com os dedos; toalha úmida serve só de quebra-galho",
+        "Sente-se baixo junto à parede interna sem janelas com água perto observando a respiração",
+        "Não esfregue cinzas em olhos ou feridas; lave com água limpa e acione socorro se faltar ar."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Siga alertas oficiais e evacue por vias largas longe da fumaça",
+      "description": "1. Acompanhe alertas no celular e comunicados de bombeiros e autoridades locais; saia sem atraso quando houver ordem de evacuação. Leve só uma mochila leve com água, documento, remédios contínuos, lanterna e máscaras extras.\n2. Fuja da frente de fumaça e chamas seguindo avenidas largas asfaltadas contra o vento ou de lado. Nunca entre em encostas íngremes, trilhas secas de mata ou vielas estreitas cheias de fumaça.\n3. Se sair de carro, feche todos os vidros, ligue a recirculação interna do ar e acenda faróis e pisca-alerta dirigindo devagar. Obedeça desvios da polícia ou bombeiros e peça socorro imediato em caso de bloqueio, queimaduras ou falta de ar.",
+      "actionNote": "Hesitar após a ordem para juntar objetos pesados pode prender você no trânsito e na fumaça. Pegue apenas a mochila leve e siga imediatamente por vias amplas afastando-se da nuvem de fumaça.",
+      "svgFileName": "pr62-step-04.svg",
+      "svgLabels": [
+        "Evacuação segura longe da fumaça",
+        "1. Leve água, ID, remédios e lanterna",
+        "2. Siga vias largas longe da fumaça",
+        "3. Carro: vidros fechados e recirculação",
+        "Dica: saia na hora ao receber ordem"
+      ],
+      "deepDive": {
+        "badge": "Rota segura",
+        "title": "Por que vias abertas de lado ao vento e recirculação protegem mais",
+        "text": "Chamas e fumaça densa sobem rápido encostas e se concentram em ruas estreitas seguindo o vento. Ruas amplas laterais ou contra o vento oferecem ar mais limpo e visibilidade melhor. No carro, vidros fechados e recirculação reduzem entrada de fumaça, enquanto faróis e pisca-alerta destacam o veículo na neblina.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa com máscara e mochila leve saindo por rua ampla perto de carro com pisca-alerta ligado",
+            "categoryTag": "Evacuação",
+            "imageFileName": "id-wildfire-smoke-evacuate-crosswind-path.jpg",
+            "traits": [
+              {
+                "label": "Mochila leve",
+                "value": "Apenas água, documento, remédios diários, lanterna e máscaras sobressalentes."
+              },
+              {
+                "label": "Via aberta",
+                "value": "Evite encostas e matas; caminhe por vias asfaltadas largas fora da fumaça."
+              },
+              {
+                "label": "Direção segura",
+                "value": "Vidros fechados, recirculação interna, faróis e pisca-alerta acesos o tempo todo."
+              }
+            ],
+            "fieldUse": "Orienta o deslocamento rápido e seguro até o abrigo após ordem oficial"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-04-diagram.webp",
+      "diagramLegend": [
+        "Mochila leve, via larga afastando-se da fumaça e direção com vidros fechados",
+        "Leve somente água, remédios, documento, lanterna e máscara extra em mochila compacta",
+        "Caminhe pela via asfaltada larga exatamente para longe da encosta em chamas e fumaça",
+        "Detalhe ampliado: vidros totalmente fechados, ar em recirculação e faróis com pisca-alerta",
+        "Siga orientações de bombeiros e polícia; chame socorro para queimaduras ou falta de ar."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Abrir janelas para ventilar, atrasar a saída, cruzar mata só com toalha úmida ou esfregar cinzas",
+    "description": "Abrir janelas ou exaustores pelo cheiro de fumaça joga ar tóxico direto para dentro. Toalha úmida não bloqueia fumaça densa nem fogo; nunca adie uma ordem oficial de evacuação. Jamais esfregue cinzas nos olhos ou feridas: lave com água limpa para evitar arranhões e infecção secundária e ligue para emergência se houver falta de ar ou queimadura.",
+    "consequence": "Inalação forte de fumaça, tontura e falta de ar, vias bloqueadas, lesão ocular, infecção de feridas e queimaduras."
+  },
+  "faqs": [
+    {
+      "question": "Sem máscara N95 ou KF94 em casa, posso usar máscara de pano ou toalha úmida?",
+      "causeDiagnostic": "Quando a fumaça chega rápido, muitas casas descobrem que não têm máscaras de alta filtragem.",
+      "resolution": "Máscaras de pano e toalhas úmidas barram bem menos partículas finas. Mesmo assim, cobrir nariz e boca com toalha de algodão limpa dobrada e levemente úmida ajuda em um trajeto breve até o abrigo, onde você deve trocar por uma máscara adequada."
+    },
+    {
+      "question": "Ligar o ar-condicionado refresca e limpa o ar interno com fumaça?",
+      "causeDiagnostic": "Com tudo fechado o calor aumenta e surge a vontade de ligar qualquer aparelho de ventilação.",
+      "resolution": "O ar-condicionado comum que apenas recircula o ar de dentro ajuda a aliviar o calor com janelas fechadas. Desligue sempre qualquer função de captação de ar externo para impedir a entrada da fumaça."
+    },
+    {
+      "question": "Como limpar cinzas ao voltar para casa após o fim da evacuação?",
+      "causeDiagnostic": "Varrer cinza seca de mãos livres e vassoura levanta pó fino direto para os pulmões e pele.",
+      "resolution": "Volte apenas após liberação oficial, usando máscara vedada, luvas e manga longa de algodão para limpar com panos úmidos. Se notar brasas, cheiro de queimado ou gás, não entre e avise imediatamente os bombeiros."
+    }
+  ],
+  "outcome": {
+    "title": "Quatro passos para proteger o ar interno e evacuar durante fumaça de incêndio",
+    "description": "Feche janelas e exaustores vedando frestas com toalhas úmidas e fita crepe; limpe a varanda, guarde água e feche o gás em cruz; ajuste bem a máscara com roupas de algodão, boné e óculos; e saia rápido ao aviso oficial levando mochila leve por vias largas longe da fumaça.",
+    "svgFileName": "pr62-outcome.svg",
+    "svgLabels": [
+      "Proteção contra fumaça e evacuação",
+      "Passo 1 · Vedar",
+      "Janelas, exaustor e toalha",
+      "Passo 2 · Água e gás",
+      "Varanda limpa e registro",
+      "Passo 3 · Proteger",
+      "Máscara e algodão longo",
+      "Passo 4 · Evacuar",
+      "Via larga longe da fumaça",
+      "Dica: vede vãos, guarde água, use máscara e saia cedo"
+    ],
+    "imageFileName": "pr62-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em quatro passos para proteger o ar interno e evacuar da fumaça de incêndio",
+      "Passo 1 · Feche janelas e exaustores vedando frestas com toalhas úmidas e fita crepe",
+      "Passo 2 · Esvazie a varanda, encha recipientes de água e feche o gás transversal ao cano",
+      "Passo 3 · Vede bem a máscara e vista algodão de manga longa, boné e óculos",
+      "Passo 4 · Leve água, ID e remédios longe da fumaça; carro com vidros fechados",
+      "Não abra janelas para a fumaça nem atrase a saída; chame socorro por falta de ar ou queimadura."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Abrir janelas ou exaustores quando a fumaça de incêndio chega ao bairro puxa tudo direto para sua sala.",
+    "body": "Saia imediatamente se houver ordem de evacuação e use primeiro máscara N95 ou KF94 e purificador de ar. Enquanto se prepara, siga quatro passos. Um, trave janelas e portas de varanda, desligue coifa e exaustor e vede frestas com toalha úmida e fita crepe. Dois, traga caixas e roupas da varanda, encha bacia e galões com água e feche o gás em cruz. Três, aperte o clipe nasal da máscara e vista manga longa de algodão, calça, boné e óculos. Quatro, leve água, ID e remédios numa mochila leve longe da fumaça; no carro, vidros fechados, recirculação, faróis e pisca-alerta.",
+    "outro": "Não esfregue cinzas em olhos ou feridas; lave com água limpa e peça emergência se faltar o ar."
+  },
+  "createdAt": "2026-12-26T12:10:00.000Z",
+  "updatedAt": "2026-12-26T12:14:10.122Z",
+  "contentHash": "7fd288bca48d651b"
+}

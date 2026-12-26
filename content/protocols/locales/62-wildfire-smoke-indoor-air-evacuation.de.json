@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-62",
+  "category": "MEDICINE",
+  "title": "Bei Waldbrandrauch Innenluft schützen und sicher evakuieren",
+  "iconFileName": "pr62-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "Atemschutz und sichere Evakuierung, wenn Waldbrandrauch und Asche Wohngebiete erreichen",
+  "summary": "Sobald eine offizielle Warnung oder Evakuierungsanordnung eintrifft, ist das sofortige Verlassen der Wohnung in Richtung einer Sammelstelle immer sicherer, als drinnen auszuharren. Wenn FFP2-, N95- oder KF94-Masken, ein Luftreiniger und ein Notfallrucksack vorhanden sind, nutze diese Fertigprodukte zuerst.\n\nFalls Rauchgeruch und Asche schon vor dem Befehl herüberziehen und du dich kurz drinnen vorbereiten musst, genügen Malerkrepp und feuchte Baumwollhandtücher, eine weite Schüssel und verschließbare Wasserkanister, langärmlige Baumwollkleidung mit Brille, Taschenlampe, Telefon, Ausweis und tägliche Medikamente. Gehe diese vier Schritte der Reihe nach durch: Fenster und Lüfter schließen und Ritzen abdichten, Brennbares vom Balkon räumen und Wasser einfüllen, Atemwege und Haut mit eng anliegender Maske und Baumwolle schützen sowie auf breiten Straßen gegen oder seitlich zur Windrichtung abfahren.",
+  "timeRequired": "Etwa 10–15 Min. zum Abdichten und Wassersammeln (bei Räumungsbefehl sofort aufbrechen)",
+  "successRate": "Bei laufender Warnkontrolle, geschlossenen Fenstern und Lüftern, dichtem Maskensitz und sofortiger Evakuierung",
+  "difficulty": "Einfach (mit Malerkrepp, Handtüchern, Wasserbehältern, Maske und Baumwollkleidung)",
+  "outputPerHour": "Verlangsamt Raucheintritt vor der Evakuierung und verringert Reizungen an Atemwegen, Augen und Haut",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Malerkrepp und mit sauberem Wasser angefeuchtete Baumwollhandtücher",
+      "desc": "Dichten Fensterrahmen und Türspalte gegen Rauchzugluft ab und dienen im Notfall mehrfach gefaltet kurzzeitig als Mund-Nasen-Schutz."
+    },
+    {
+      "id": "mat-02",
+      "name": "Weite Schüssel, verschließbare saubere Wasserkanister und Taschenlampe",
+      "desc": "Speichern Trink- und Brauchwasser getrennt für den Fall eines Ausfalls, griffbereit neben der Taschenlampe bei Stromverlust."
+    },
+    {
+      "id": "mat-03",
+      "name": "Dicht sitzende Atemschutzmaske (N95/KF94/FFP2), lange Baumwollkleidung, Kappe und Brille",
+      "desc": "Mindert das Einatmen feiner Rauchpartikel und schirmt Augen und Haut vor Funkenflug und heißer Asche ab."
+    },
+    {
+      "id": "mat-04",
+      "name": "Leichter Fluchtrucksack (Wasser, Ausweis, Medikamente, Telefon)",
+      "desc": "Ermöglicht den sofortigen Aufbruch bei Evakuierungsanordnung ohne Zeitverlust durch schweres Gepäck."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Alle Fenster und Abluftventilatoren schließen und Ritzen abdichten",
+      "description": "1. Sobald du beißenden Rauch riechst oder der Himmel trüb wird, schließe und verriegele alle Fenster und Balkontüren fest. Schalte Dunstabzugshaube, Badlüfter und jede Außenluftzufuhr sofort ab.\n2. Klemme ein feuchtes, gut ausgewrungenes Baumwollhandtuch vor Türspalte und untere Fensterkanten und klebe schmale Fugen mit Malerkrepp ab. Prüfe mit dem Handrücken auf Luftzug oder Rauchgeruch, um offene Stellen zu finden.\n3. Verzichte auf Kerzen, Räucherstäbchen oder langes Kochen auf dem Herd. Läuft ein Luftreiniger, stelle ihn ausschließlich auf Umluft ohne Frischluftansaugung.",
+      "actionNote": "Wer bei Rauchgeruch die Fenster öffnet oder den Badlüfter weiterlaufen lässt, zieht dichten Rauch und Asche noch schneller in die Wohnung. Schließe zuerst alle Öffnungen nach außen und bleibe in einem Innenraum.",
+      "svgFileName": "pr62-step-01.svg",
+      "svgLabels": [
+        "Fenster und Lüfter schließen, Ritzen abdichten",
+        "1. Fenster und Balkontüren fest verriegeln",
+        "2. Fugen mit feuchtem Tuch und Tape abdichten",
+        "3. Dunstabzug und Badlüfter ausschalten",
+        "Wichtig: Rauch von außen gar nicht einlassen"
+      ],
+      "deepDive": {
+        "badge": "Rauchdichtung",
+        "title": "Warum auch Dunstabzugshaube und Badlüfter aus bleiben müssen",
+        "text": "Abluftgeräte fördern Raumluft nach draußen und saugen dafür Außenluft durch jede kleine Ritze an Fenstern und Wohnungstüren nach. Liegt Waldbrandrauch über dem Viertel, gelangt feiner Ruß selbst bei geschlossenen Fenstern ins Innere. Abgeschaltete Lüfter und abgedichtete Spalte mit feuchten Tüchern und Malerkrepp halten die Innenluft deutlich länger sauber.",
+        "fieldSpecs": [
+          {
+            "name": "Geschlossenes Wohnungsfenster mit eingerolltem feuchtem Tuch und Malerkrepp am Rahmen",
+            "categoryTag": "Abdichtung",
+            "imageFileName": "id-wildfire-smoke-seal-vents-windows.jpg",
+            "traits": [
+              {
+                "label": "Fenster zu",
+                "value": "Alle Fenster und Balkontüren vollständig schließen und gegen Rauch verriegeln."
+              },
+              {
+                "label": "Spalte dicht",
+                "value": "Zugluft mit dem Handrücken testen und mit Tuch oder Malerkrepp abdichten."
+              },
+              {
+                "label": "Lüfter aus",
+                "value": "Dunstabzug, Badlüfter und Außenluftzufuhr abschalten; keine offenen Flammen."
+              }
+            ],
+            "fieldUse": "Erste Schutzmaßnahme in der Wohnung, um Rauch und Asche vor dem Aufbruch fernzuhalten"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-01-diagram.webp",
+      "diagramLegend": [
+        "Fenster und Türen verriegeln, Spalte mit Tuch und Band abdichten und Lüfter abschalten",
+        "Alle Fenster und Balkontüren fest verriegeln, damit dichter Rauch und Asche draußen bleiben",
+        "Ausgewrungenes feuchtes Handtuch an die untere Schiene klemmen und schmale Fugen abkleben",
+        "Detailansicht: Lüfterschalter auf Aus stellen und die Lamellen der Außenklappe schließen",
+        "Keine Kerzen oder langes Kochen nutzen; Luftreiniger nur im reinen Umluftbetrieb laufen lassen."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Balkon freiräumen und saubere Behälter mit Wasser füllen",
+      "description": "1. Räume vor dem Schließen Kartons, trockene Wäsche und dürres Topfblattwerk vom Balkon oder Hauseingang weit ins Innere. Schon ein einziger fliegender Funke kann trockenes Material fern der Flammenfront entzünden.\n2. Fülle gegen möglichen Wasser- oder Stromausfall eine große Badschüssel und saubere Deckelkanister mit Trink- und Brauchwasser. Schalte das Telefon in den Energiesparmodus und lege es zur Taschenlampe.\n3. Drehe das Zwischenventil der Gasleitung quer im 90-Grad-Winkel zum Rohr zu und merke dir die günstigste Ausfahrt. Sind direkte Flammen nahe deinem Grundstück sichtbar, brich das Wasserfüllen sofort ab und evakuiere.",
+      "actionNote": "Trockene Wäsche oder Kartons auf dem Balkon können bei Funkenflug plötzlich brennen. Fülle Wasser nur kurzzeitig bei leichtem Rauch auf und verlasse das Haus unverzüglich, sobald Feuer nahekommt.",
+      "svgFileName": "pr62-step-02.svg",
+      "svgLabels": [
+        "Funkenschutz und Notwasser vorbereiten",
+        "1. Kartons und Wäsche vom Balkon räumen",
+        "2. Große Schüssel und Kanister füllen",
+        "3. Gasventil quer im 90°-Winkel schließen",
+        "Wichtig: Bei nahen Flammen sofort fliehen"
+      ],
+      "deepDive": {
+        "badge": "Funken & Wasser",
+        "title": "Warum der Balkon selbst bei scheinbar fernem Brand leer sein muss",
+        "text": "Starker Wind trägt glühende Funken bei Waldbränden hunderte Meter vor der eigentlichen Feuerlinie her. Liegen auf dem Balkon Kartons oder trockene Stoffe, entsteht leicht unbemerkt ein Folgebrand. Ein leerer Balkon und sauberes Notwasser sichern deinen Haushalt selbst bei gleichzeitigem Strom- und Wasserausfall.",
+        "fieldSpecs": [
+          {
+            "name": "Leerer Balkon hinter geschlossener Glastür mit Wasserschüssel, Kanistern und Lampe drinnen",
+            "categoryTag": "Funken & Wasser",
+            "imageFileName": "id-wildfire-smoke-clear-balcony-fill-water.jpg",
+            "traits": [
+              {
+                "label": "Balkon frei",
+                "value": "Kartons, Wäsche und trockene Blätter nach drinnen räumen, um Zündquellen zu nehmen."
+              },
+              {
+                "label": "Notwasser",
+                "value": "Weite Schüssel und Deckelkanister mit Wasser füllen und Lampe danebenlegen."
+              },
+              {
+                "label": "Gas zu",
+                "value": "Gashebel quer zum Rohr schließen; bei sichtbaren Flammen sofort rausgehen."
+              }
+            ],
+            "fieldUse": "Reduziert Zweitbrände durch Funkenflug und sichert Wasserreserven vor Versorgungsausfällen"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-02-diagram.webp",
+      "diagramLegend": [
+        "Balkon freiräumen, Notwasser in Schüssel und Kanistern sammeln und Gasventil schließen",
+        "Kartons und Wäsche weit nach innen stellen, damit der Balkonboden gegen Funken frei bleibt",
+        "Große Schüssel und Deckelkanister mit sauberem Wasser füllen, Lampe und Handy dazulegen",
+        "Detailansicht: Gasventilhebel exakt quer (90 Grad) über das Rohr in Sperrstellung drehen",
+        "Sobald Flammen oder starke Hitze nahen, sofort abbrechen und das Gebäude verlassen."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Atemschutzmaske dicht anlegen und Augen sowie Haut bedecken",
+      "description": "1. Setze eine FFP2-, N95- oder KF94-Maske so auf, dass Nase, Mund und Kinn ohne Lücken bedeckt sind. Drücke den Nasenbügel fest mit den Fingerspitzen an. Ohne Maske faltest du ein sauberes Baumwollhandtuch leicht feucht mehrfach zusammen und folgst [Bei Gebäuderauch gebückt sicher entkommen](/protocol-50) für kurze Wege in bodennaher Luft.\n2. Trage langärmlige Baumwollkleidung, lange Hose, feste Schuhe, Kappe und Brille als Schutz vor heißer Asche und Funken. Reine Baumwolle ist sicherer als schmelzende Kunstfasern.\n3. Gerät Asche ins Auge oder in eine Schürfwunde, reibe niemals, sondern spüle sanft mit sauberem Wasser gegen Reizung und Infektionsrisiko. Ruhe bei Husten tief sitzend in einem fensterlosen Innenraum und rufe bei Atemnot von Kindern, Älteren oder Asthmapatienten sofort den Notruf.",
+      "actionNote": "Lockere Stoffmasken halten feine Waldbrandpartikel kaum zurück. Nutze ein feuchtes Baumwolltuch nur kurzfristig ohne echte Maske und reibe niemals Asche in Augen oder Wunden, um Infektionen zu vermeiden.",
+      "svgFileName": "pr62-step-03.svg",
+      "svgLabels": [
+        "Dichte Maske und schützende Baumwolle",
+        "1. Maske lückenlos über Nase und Mund",
+        "2. Lange Baumwolle, Kappe und Brille",
+        "3. Notfall: mehrfach feuchtes Baumwolltuch",
+        "Wichtig: Bei Atemnot sofort Notruf wählen"
+      ],
+      "deepDive": {
+        "badge": "Atem & Haut",
+        "title": "Warum fester Maskensitz und Ausspülen mit Wasser wichtig sind",
+        "text": "Waldbrandrauch enthält winzige Partikel, die schon durch einen fingerbreiten Spalt seitlich der Maske dringen. Ein fest angedrückter Nasenbügel senkt die Belastung stark. Heiße Asche reizt zudem Augen und verletzte Haut; Baumwollschichten und sanftes Spülen mit Wasser verringern Infektionsgefahren.",
+        "fieldSpecs": [
+          {
+            "name": "Erwachsener im geschützten Innenflur mit dichter Maske, Brille, Kappe und langärmligem Baumwollshirt",
+            "categoryTag": "Körperschutz",
+            "imageFileName": "id-wildfire-smoke-protect-breathing-skin.jpg",
+            "traits": [
+              {
+                "label": "Dichter Sitz",
+                "value": "Nasenbügel mit den Fingern formen, sodass Wangen und Kinn luftdicht anliegen."
+              },
+              {
+                "label": "Baumwolle",
+                "value": "Langärmliges Baumwollhemd, lange Hose, Kappe, Brille und feste Schuhe tragen."
+              },
+              {
+                "label": "Sanft spülen",
+                "value": "Asche in Augen oder Wunden ohne Reiben mit sauberem Wasser ausspülen."
+              }
+            ],
+            "fieldUse": "Reduziert Raucheinatmung, Funkenkontakt und Sekundärinfektionen vor dem Aufbruch"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-03-diagram.webp",
+      "diagramLegend": [
+        "Dichter Maskensitz, lange Baumwollkleidung mit Schutzbrille und Ruhe im fensterlosen Flur",
+        "Dichte weiße Maske samt Brille, Kappe, langärmliger Baumwollkleidung und festen Schuhen tragen",
+        "Detailansicht: Nasenbügel mit den Fingern festdrücken; feuchtes Tuch nur als kurzfristigen Ersatz",
+        "Tief an einer fensterlosen Innenwand mit Trinkwasser griffbereit sitzen und Atmung prüfen",
+        "Asche niemals in Augen oder Wunden reiben; mit Wasser spülen und bei Atemnot Notruf rufen."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Offizielle Hinweise verfolgen und auf breiten Straßen weichen",
+      "description": "1. Prüfe laufend Warn-Apps, Mobilfunkmeldungen und Anweisungen von Feuerwehr oder Stadt und brich bei Räumungsempfehlung ohne Zögern auf. Nimm nur einen leichten Rucksack mit Wasser, Ausweis, Medikamenten, Taschenlampe und Ersatzmasken mit.\n2. Meide die Rauch- und Flammenfront und nutze breite asphaltierte Straßen gegen den Wind oder seitlich davon. Betritt weder steile Hänge noch trockene Waldwege oder enge verrauchte Gassen.\n3. Im Auto alle Fenster ganz schließen, Umluft aktivieren und Abblendlicht sowie Warnblinker bei langsamer Fahrt einschalten. Folge Sperrungen und Umleitungen von Polizei und Feuerwehr; rufe bei festsitzendem Fahrzeug, Verbrennungen oder Atemnot sofort Hilfe.",
+      "actionNote": "Wer nach dem Befehl noch lange schwere Dinge packt, riskiert verstopfte und verrauchte Straßen. Greife nur den leichten Notfallrucksack und bewege dich sofort auf breiten Wegen vom Rauch fort.",
+      "svgFileName": "pr62-step-04.svg",
+      "svgLabels": [
+        "Sichere Evakuierung weg vom Rauch",
+        "1. Nur Wasser, Ausweis, Medikamente, Lampe",
+        "2. Breite Straßen weg vom Rauch wählen",
+        "3. Auto: Fenster zu, Umluft, Warnblinker",
+        "Wichtig: Auf Befehl sofort losgehen"
+      ],
+      "deepDive": {
+        "badge": "Fluchtweg",
+        "title": "Warum breite Querstraßen und Autoumluft sicherer sind",
+        "text": "Rauch und Funken steigen schnell Hänge hinauf und stauen sich in engen Gassen in Windrichtung. Breite offene Straßen gegen oder seitlich zum Wind bieten klarere Sicht und bessere Luft. Geschlossene Autofenster mit Umluft halten Rauch draußen, während Licht und Warnblinker dein Fahrzeug im Dunst sichtbar machen.",
+        "fieldSpecs": [
+          {
+            "name": "Evakuierender mit leichtem Rucksack neben einem Auto mit Warnblinkern auf breiter Straße weg vom Rauch",
+            "categoryTag": "Evakuierung",
+            "imageFileName": "id-wildfire-smoke-evacuate-crosswind-path.jpg",
+            "traits": [
+              {
+                "label": "Leichtes Gepäck",
+                "value": "Nur Wasser, Ausweis, tägliche Medikamente, Lampe und Ersatzmasken einpacken."
+              },
+              {
+                "label": "Freie Straße",
+                "value": "Hänge und Waldwege meiden; breite asphaltierte Wege abseits des Rauchs nehmen."
+              },
+              {
+                "label": "Autofahrt",
+                "value": "Fenster ganz zu, Umluft einschalten sowie Abblendlicht und Warnblinker nutzen."
+              }
+            ],
+            "fieldUse": "Leitfaden für die sichere Verlegung zur Sammelstelle unmittelbar nach Räumungsbefehl"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-04-diagram.webp",
+      "diagramLegend": [
+        "Leichter Fluchtrucksack, breite Straße weg vom Rauch und Autofahrt mit geschlossenen Fenstern",
+        "Kompakten Rucksack mit Wasser, Medizin, Ausweis, Lampe und Ersatzmaske geschultert tragen",
+        "Auf breiter Straße strikt vom brennenden Hang und der Rauchfahne weg in Pfeilrichtung gehen",
+        "Detailansicht: Autofenster schließen, Umluft aktivieren und Scheinwerfer samt Warnblinker anmachen",
+        "Anweisungen der Einsatzkräfte befolgen; bei Verbrennungen oder Atemnot sofort Notruf rufen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Fenster zum Lüften öffnen, Räumung verzögern, nur mit nassem Tuch durch den Wald, Asche reiben",
+    "description": "Das Öffnen von Fenstern oder Lüftern bei Rauchgeruch zieht dichte Abgase direkt ins Zimmer. Ein feuchtes Tuch schützt weder vor giftigem Rauch noch vor Flammen; verzögere daher niemals einen Evakuierungsbefehl. Reibe niemals Asche in Augen oder offene Schürfwunden, sondern spüle sanft mit sauberem Wasser gegen Infektionen und rufe bei Atemnot oder Verbrennungen sofort den Notruf.",
+    "consequence": "Schwere Rauchgasaufnahme, Schwindel und Atemnot, abgeschnittene Fluchtwege, Hornhautkratzer, Wundinfektionen und Verbrennungen."
+  },
+  "faqs": [
+    {
+      "question": "Darf ich bei fehlender FFP2- oder N95-Maske eine Stoffmaske oder ein feuchtes Tuch tragen?",
+      "causeDiagnostic": "Tritt Rauch plötzlich auf, fehlt manchen Haushalten ein Vorrat an geprüften Partikelmasken.",
+      "resolution": "Einfache Stoffmasken und feuchte Tücher filtern feinen Rauch weit schlechter als FFP2 oder N95. Dennoch ist ein leicht feuchtes, mehrfach gefaltetes Baumwolltuch für kurze Wege besser als nichts – wechsle in der Sammelstelle sofort auf eine geeignete Atemschutzmaske."
+    },
+    {
+      "question": "Hilft eine Klimaanlage beim Kühlen und Reinigen verrauchter Innenluft?",
+      "causeDiagnostic": "Bei geschlossenen Fenstern steigt die Wärme schnell, sodass man gerne jede Lüftung einschaltet.",
+      "resolution": "Normale Raumklimageräte, die ausschließlich Innenluft umwälzen, dürfen bei geschlossenen Fenstern kurzzeitig kühlen. Schalte jedoch jede Frischluftzufuhr von außen unbedingt aus, damit kein Rauch hereinkommt."
+    },
+    {
+      "question": "Wie entferne ich nach der Rückkehr Asche und Ruß sicher aus der Wohnung?",
+      "causeDiagnostic": "Trockenes Fegen mit Besen und bloßen Händen wirbelt Asche erneut in Atemwege und Haut.",
+      "resolution": "Kehre erst nach offizieller Freigabe zurück und wische Rückstände mit Maske, Handschuhen und langen Baumwollärmeln vorsichtig feucht ab. Bei Glut, Brandgeruch oder Gasgeruch betritt das Gebäude nicht und verständige sofort die Feuerwehr."
+    }
+  ],
+  "outcome": {
+    "title": "Vier Schritte: Innenluft bei Waldbrandrauch schützen und sicher fliehen",
+    "description": "Fenster und Abluft schließen und Ritzen mit feuchten Tüchern sowie Malerkrepp abdichten; Balkon räumen, Notwasser füllen und Gasventil quer schließen; Maske dicht anlegen und Baumwollkleidung mit Kappe und Brille tragen; bei Räumung mit leichtem Rucksack auf breiten Straßen weg vom Rauch ausweichen.",
+    "svgFileName": "pr62-outcome.svg",
+    "svgLabels": [
+      "Waldbrandrauch: Schutz und Evakuierung",
+      "Schritt 1 · Abdichten",
+      "Fenster zu, Tuch & Band",
+      "Schritt 2 · Wasser & Gas",
+      "Balkon leer, Ventil zu",
+      "Schritt 3 · Schutzkleidung",
+      "Maske und Baumwolle",
+      "Schritt 4 · Evakuieren",
+      "Breite Straße weg vom Rauch",
+      "Wichtig: abdichten, Wasser sammeln, Maske tragen, sofort räumen"
+    ],
+    "imageFileName": "pr62-outcome-diagram.webp",
+    "diagramLegend": [
+      "Vier-Schritte-Übersicht für saubere Innenluft und sichere Evakuierung bei Waldbrandrauch",
+      "Schritt 1 · Fenster und Lüfter schließen, Fugen mit feuchten Tüchern und Malerkrepp abdichten",
+      "Schritt 2 · Balkon freiräumen, Notwasser füllen und Gasventil quer zum Rohr sperren",
+      "Schritt 3 · Atemschutzmaske dicht anlegen und lange Baumwolle, Kappe und Brille tragen",
+      "Schritt 4 · Mit Wasser, Ausweis und Medizin weg vom Rauch; im Auto alle Fenster schließen",
+      "Weder in den Rauch lüften noch zögern – bei Atemnot oder Verbrennungen sofort Notruf rufen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Wer bei Waldbrandrauch vor dem Haus die Fenster oder den Badlüfter öffnet, saugt den Rauch direkt ins Wohnzimmer.",
+    "body": "Brich bei Räumungsbefehl sofort auf und nutze vorhandene FFP2-, N95- oder KF94-Masken sowie Luftreiniger zuerst. Für kurze Vorbereitung gelten vier Schritte. Erstens: Fenster und Balkontüren verriegeln, Dunstabzug und Badlüfter ausschalten und Spalte mit feuchten Tüchern und Malerkrepp abdichten. Zweitens: Kartons und Wäsche vom Balkon räumen, Wasser in Schüssel und Kanister füllen und Gasventil quer schließen. Drittens: Nasenbügel festdrücken und lange Baumwolle, Kappe und Brille anlegen. Viertens: Mit Wasser, Ausweis und Medikamenten auf breiten Straßen weg vom Rauch fliehen; im Auto Fenster zu, Umluft, Licht und Warnblinker an.",
+    "outro": "Asche nicht in Augen oder Wunden reiben – sanft mit Wasser spülen und bei Atemnot sofort Hilfe rufen."
+  },
+  "createdAt": "2026-12-26T12:10:00.000Z",
+  "updatedAt": "2026-12-26T12:14:10.122Z",
+  "contentHash": "7fd288bca48d651b"
+}

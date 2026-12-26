@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-62",
+  "category": "MEDICINE",
+  "title": "Cómo proteger el aire interior y evacuar ante humo de incendio",
+  "iconFileName": "pr62-icon.webp",
+  "threatLevel": "CRITICAL",
+  "threatLevelText": "Protección respiratoria y evacuación segura cuando el humo y la ceniza de incendio forestal llegan a las viviendas",
+  "summary": "Cuando llegue una alerta oficial o una orden de evacuación por incendio forestal, salir de inmediato hacia un refugio designado siempre es más seguro que quedarse a proteger el aire de casa. Si cuentas con mascarillas N95 o KF94, purificador de aire y mochila de emergencia, usa primero esos productos comerciales.\n\nSi el humo y la ceniza llegan antes de la orden y debes prepararte brevemente dentro de casa, puedes cubrir lo esencial con cinta de papel y toallas de algodón húmedas, un barreño amplio y bidones con tapa, ropa de algodón de manga larga y gafas, linterna, teléfono, identificación y medicamentos diarios. Sigue estos cuatro pasos en orden: cierra ventanas y extractores y sella rendijas, retira objetos inflamables del balcón y almacena agua, protege tus vías respiratorias y piel con mascarilla ajustada y ropa de algodón, y evacua por avenidas amplias alejándote del humo.",
+  "timeRequired": "Unos 10-15 min para sellar rendijas y juntar agua (sal de inmediato ante orden de evacuación)",
+  "successRate": "Requiere vigilar alertas, cerrar ventanas y ventilación, ajustar bien la mascarilla y salir sin demora al recibir la orden",
+  "difficulty": "Fácil (con cinta de papel, toallas, bidones de agua, mascarilla y ropa de algodón)",
+  "outputPerHour": "Retrasa la entrada de humo antes de evacuar y reduce la irritación respiratoria, ocular y cutánea",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Cinta de papel y toallas de algodón húmedas",
+      "desc": "Sellan rieles de ventanas y bajos de puertas frente al humo, y dobladas en varias capas sirven de cubierta breve para nariz y boca en urgencias."
+    },
+    {
+      "id": "mat-02",
+      "name": "Barreño amplio, bidones limpios con tapa y linterna",
+      "desc": "Guardan agua potable y de uso doméstico por separado si falla el suministro, junto a una linterna para salir rápido si se corta la luz."
+    },
+    {
+      "id": "mat-03",
+      "name": "Mascarilla ajustada (N95 o KF94), ropa de algodón de manga larga, gorra y gafas",
+      "desc": "Reduce la inhalación de partículas finas de humo y protege los ojos y la piel de chispas y ceniza caliente."
+    },
+    {
+      "id": "mat-04",
+      "name": "Mochila ligera (agua, identificación, medicinas diarias, teléfono)",
+      "desc": "Permite salir al instante cuando se ordena evacuar sin perder tiempo recogiendo objetos pesados."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Cierra todas las ventanas y extractores y sella las rendijas",
+      "description": "1. En cuanto huelas humo acre o veas el cielo turbio, cierra y asegura con pestillo todas las ventanas y puertas del balcón. Apaga enseguida la campana extractora de la cocina, los ventiladores del baño y cualquier entrada de aire exterior.\n2. Coloca una toalla de algodón húmeda bien escurrida o presiona cinta de papel en las ranuras inferiores de puertas y marcos de ventanas. Acerca el dorso de la mano a los bordes para sentir corrientes u olor a humo y detectar puntos sin sellar.\n3. Evita encender velas, incienso o mantener encendida la estufa mucho tiempo. Si usas un purificador de aire, desactiva la toma exterior y déjalo solo en modo de recirculación interna.",
+      "actionNote": "Abrir ventanas para ventilar o dejar encendido el extractor del baño durante una nube de humo succiona el humo espeso y la ceniza hacia el interior mucho más rápido. Cierra primero las aberturas exteriores y quédate en un cuarto interior.",
+      "svgFileName": "pr62-step-01.svg",
+      "svgLabels": [
+        "Cerrar ventanas y extractores y sellar rendijas",
+        "1. Cierra y asegura ventanas y balcones",
+        "2. Sella rendijas con toalla húmeda y cinta",
+        "3. Apaga campana y ventiladores del baño",
+        "Clave: frena el humo antes de que entre"
+      ],
+      "deepDive": {
+        "badge": "Sellado de humo",
+        "title": "Por qué debes apagar campanas de cocina y extractores de baño",
+        "text": "Los extractores sacan aire interior hacia fuera y, para compensarlo, absorben aire exterior por cada ranura de puertas y ventanas. Cuando el humo del incendio cubre el barrio, mantenerlos encendidos introduce hollín fino y humo incluso con las ventanas cerradas. Apagarlos y sellar la parte baja con toallas húmedas y cinta de papel ayuda a conservar el aire interior durante la preparación.",
+        "fieldSpecs": [
+          {
+            "name": "Ventana cerrada sellada abajo con toalla húmeda enrollada y cinta de papel en el marco",
+            "categoryTag": "Sellado",
+            "imageFileName": "id-wildfire-smoke-seal-vents-windows.jpg",
+            "traits": [
+              {
+                "label": "Ventanas cerradas",
+                "value": "Desliza y bloquea todas las ventanas y puertas del balcón para frenar el humo exterior."
+              },
+              {
+                "label": "Juntas selladas",
+                "value": "Comprueba corrientes con el dorso de la mano y presiona toallas húmedas o cinta de papel."
+              },
+              {
+                "label": "Extractores fuera",
+                "value": "Apaga campanas, ventiladores y tomas exteriores; no enciendas velas ni llamas abiertas."
+              }
+            ],
+            "fieldUse": "Defensa inicial interior para frenar la entrada de humo y ceniza antes de evacuar"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-01-diagram.webp",
+      "diagramLegend": [
+        "Cierre de ventanas y puertas, sellado con toalla húmeda y cinta y apagado de extractores",
+        "Cierra con pestillo todas las ventanas y puertas del balcón para dejar fuera el humo",
+        "Coloca una toalla húmeda escurrida en el riel inferior y sella la ranura con cinta de papel",
+        "Detalle ampliado: baja el interruptor del extractor y cierra las lamas de ventilación exterior",
+        "Evita velas, incienso o estufas encendidas; deja el purificador solo en recirculación interna."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Retira objetos del balcón y llena recipientes con agua limpia",
+      "description": "1. Antes de cerrar por completo, guarda en el interior cajas de cartón, ropa tendida y hojas secas de macetas del balcón o entrada. Una sola pavesa arrastrada por el viento puede prender fuego lejos del frente principal.\n2. Ante posibles cortes de agua o luz, llena un barreño amplio del baño y bidones limpios con tapa con agua potable y agua de lavado. Pon el teléfono en ahorro de batería y déjalo junto a una linterna.\n3. Gira la llave intermedia del gas en posición perpendicular (90 grados cruzando la tubería) para cerrarla y revisa la salida más despejada si te irás en coche. Si ves llamas cerca de la calle o patio, deja de juntar agua y evacua de inmediato.",
+      "actionNote": "Dejar ropa seca o cajas de cartón apiladas en el balcón bajo lluvia de pavesas provoca focos repentinos. Junta agua solo mientras el humo sea leve y sal sin esperar si el fuego se acerca.",
+      "svgFileName": "pr62-step-02.svg",
+      "svgLabels": [
+        "Prevención de chispas y reserva de agua",
+        "1. Retira cajas y ropa del balcón",
+        "2. Llena barreño y bidones con tapa",
+        "3. Cierra la llave del gas en cruz (90°)",
+        "Clave: si ves llamas cerca, sal de inmediato"
+      ],
+      "deepDive": {
+        "badge": "Pavesas y agua",
+        "title": "Por qué debes despejar el balcón aunque el fuego parezca lejos",
+        "text": "En incendios con viento fuerte, las chispas encendidas viajan cientos de metros delante de las llamas visibles y caen sobre balcones o entradas. Si hay cajas o telas secas, pueden arder sin que lo notes al principio. Despejar inflamables y guardar agua limpia prepara tu casa incluso si fallan agua y luz a la vez.",
+        "fieldSpecs": [
+          {
+            "name": "Balcón vacío tras puerta cerrada con barreño lleno, bidones y linterna listos en el interior",
+            "categoryTag": "Chispas y agua",
+            "imageFileName": "id-wildfire-smoke-clear-balcony-fill-water.jpg",
+            "traits": [
+              {
+                "label": "Balcón limpio",
+                "value": "Lleva cajas, ropa seca y restos vegetales dentro para evitar chispas encendidas."
+              },
+              {
+                "label": "Agua de reserva",
+                "value": "Llena un barreño amplio y bidones cerrados junto a una linterna de mano."
+              },
+              {
+                "label": "Gas cerrado",
+                "value": "Coloca la llave del gas perpendicular al tubo; evacua al instante si ves llamas."
+              }
+            ],
+            "fieldUse": "Reduce incendios secundarios por pavesas y asegura agua limpia ante cortes de servicios"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-02-diagram.webp",
+      "diagramLegend": [
+        "Despeje del balcón, llenado de agua de reserva y cierre perpendicular de la llave de gas",
+        "Lleva cajas y ropa seca al interior para dejar el suelo del balcón despejado ante pavesas",
+        "Llena un barreño amplio y bidones con tapa con agua limpia junto a linterna y teléfono",
+        "Detalle ampliado: gira la manija del gas 90 grados cruzando la tubería en posición cerrada",
+        "Si ves llamas o sientes calor cercano, detén la recolección de agua y evacua de inmediato."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Ajusta bien la mascarilla y cubre ojos y piel con ropa de algodón",
+      "description": "1. Ponte una mascarilla N95 o KF94 cubriendo por completo nariz y boca sin huecos en mejillas ni barbilla. Presiona con los dedos la tira metálica de la nariz. Si no tienes mascarilla, dobla una toalla de algodón limpia en varias capas ligeramente húmedas y sigue [Cómo escapar del humo en un edificio avanzando agachado](/protocol-50) para salir rápido por zonas más bajas.\n2. Viste camisa de algodón de manga larga, pantalón largo, zapatillas firmes, gorra y gafas para proteger ojos y piel de ceniza caliente. El algodón puro es más seguro que tejidos sintéticos que se derriten.\n3. Si entra ceniza en los ojos o en un raspón, no te frotes: enjuaga suavemente con agua limpia para evitar rasguños e infección secundaria. Descansa agachado en un cuarto interior sin ventanas si toses, y llama a emergencias de inmediato si niños, mayores o personas con asma tienen dificultad para respirar.",
+      "actionNote": "Una mascarilla de tela holgada casi no filtra las partículas finas del humo forestal. Usa la toalla húmeda solo para traslados cortos sin mascarilla y nunca frotes ojos ni heridas con ceniza para prevenir infecciones.",
+      "svgFileName": "pr62-step-03.svg",
+      "svgLabels": [
+        "Mascarilla ajustada y ropa de algodón",
+        "1. Ajusta la mascarilla sobre nariz y boca",
+        "2. Usa manga larga de algodón, gorra y gafas",
+        "3. Respaldo: toalla húmeda doblada en capas",
+        "Clave: pide ayuda si cuesta respirar"
+      ],
+      "deepDive": {
+        "badge": "Vías y piel",
+        "title": "Por qué importa sellar la mascarilla y lavar la ceniza con agua limpia",
+        "text": "El humo forestal lleva partículas microscópicas que entran incluso por una rendija del ancho de un dedo junto a la mascarilla. Ajustar la tira nasal reduce muchísimo la inhalación. Además, la ceniza y las pavesas irritan ojos y piel, por lo que usar algodón y enjuagar sin frotar disminuye el riesgo de infección.",
+        "fieldSpecs": [
+          {
+            "name": "Persona en pasillo interior seguro usando mascarilla ajustada, gafas, gorra y camisa de algodón",
+            "categoryTag": "Protección",
+            "imageFileName": "id-wildfire-smoke-protect-breathing-skin.jpg",
+            "traits": [
+              {
+                "label": "Ajuste firme",
+                "value": "Aprieta la tira nasal con los dedos para no dejar huecos en mejillas ni barbilla."
+              },
+              {
+                "label": "Ropa de algodón",
+                "value": "Lleva manga larga, pantalón largo, gorra, gafas y calzado cerrado resistente."
+              },
+              {
+                "label": "Enjuague limpio",
+                "value": "Lava ojos o raspones con agua limpia sin frotar para reducir irritación e infección."
+              }
+            ],
+            "fieldUse": "Disminuye inhalación de humo, daño por chispas e irritaciones antes de evacuar"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-03-diagram.webp",
+      "diagramLegend": [
+        "Ajuste firme de la mascarilla, ropa de algodón de manga larga y reposo en pared interior",
+        "Coloca mascarilla ajustada junto a gafas, gorra, camisa y pantalón de algodón y zapatillas",
+        "Detalle ampliado: presiona el clip nasal con el dedo; la toalla húmeda es solo respaldo breve",
+        "Siéntate bajo junto a una pared interior sin ventanas con agua cerca vigilando la respiración",
+        "No frotes ojos ni heridas con ceniza; enjuaga con agua y pide urgencias si falta el aire."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Sigue los avisos oficiales y evacua por vías amplias lejos del humo",
+      "description": "1. Revisa continuamente alertas móviles y avisos de bomberos o autoridades locales; sal sin demora en cuanto ordenen evacuar. Lleva solo una mochila ligera con agua, documento de identidad, medicinas diarias, linterna y mascarillas extra.\n2. Aléjate del frente de humo y llamas avanzando por avenidas asfaltadas amplias en contra del viento o de costado. Evita laderas, senderos secos de bosque y callejones estrechos cubiertos de humo.\n3. Si evacuas en coche, sube todas las ventanillas por completo, activa la recirculación interior del aire y enciende luces delanteras y de emergencia mientras conduces despacio. Obedece los desvíos policiales y llama a emergencias ante bloqueos, quemaduras o asfixia.",
+      "actionNote": "Dudar tras la orden oficial para empacar cosas pesadas puede dejarte atrapado por el tráfico y el humo. Toma una mochila ligera y muévete enseguida por calles amplias que se alejen de la columna de humo.",
+      "svgFileName": "pr62-step-04.svg",
+      "svgLabels": [
+        "Evacuación segura lejos del humo",
+        "1. Lleva agua, ID, medicinas y linterna",
+        "2. Avanza por vías amplias lejos del humo",
+        "3. Auto: ventanas cerradas y recirculación",
+        "Clave: sal enseguida ante la orden oficial"
+      ],
+      "deepDive": {
+        "badge": "Ruta segura",
+        "title": "Por qué las avenidas cruzadas al viento y la recirculación protegen más",
+        "text": "El humo y las pavesas suben rápido por laderas y se concentran en callejones cerrados siguiendo el viento. Las vías amplias en ángulo lateral o a contraviento ofrecen aire más limpio y mejor visibilidad. En el auto, cerrar cristales y recircular aire reduce el humo interno, mientras luces e intermitentes hacen visible el vehículo en la neblina.",
+        "fieldSpecs": [
+          {
+            "name": "Persona con mascarilla y mochila ligera alejándose por vía amplia junto a un sedán con luces de emergencia",
+            "categoryTag": "Evacuación",
+            "imageFileName": "id-wildfire-smoke-evacuate-crosswind-path.jpg",
+            "traits": [
+              {
+                "label": "Carga ligera",
+                "value": "Solo agua, identificación, medicinas diarias, linterna y mascarillas de repuesto."
+              },
+              {
+                "label": "Vía abierta",
+                "value": "Evita montes y laderas; sigue avenidas amplias que se aparten del humo."
+              },
+              {
+                "label": "Auto seguro",
+                "value": "Ventanas cerradas, recirculación interior, faros y luces de emergencia encendidos."
+              }
+            ],
+            "fieldUse": "Criterio de traslado rápido y seguro al refugio designado tras la orden de evacuación"
+          }
+        ]
+      },
+      "imageFileName": "pr62-step-04-diagram.webp",
+      "diagramLegend": [
+        "Mochila ligera, ruta amplia alejándose del humo y conducción con ventanillas cerradas",
+        "Lleva únicamente agua, medicinas, documento, linterna y mascarilla extra en una mochila ligera",
+        "Avanza por la vía asfaltada amplia alejándote estrictamente de la colina con humo y fuego",
+        "Detalle ampliado: cierra todas las ventanas, activa recirculación y enciende faros e intermitentes",
+        "Sigue indicaciones de bomberos y policía; pide ayuda inmediata por quemaduras o ahogo."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Abrir ventanas para ventilar, retrasar la salida, entrar al bosque solo con toalla húmeda o frotar ceniza",
+    "description": "Abrir ventanas o extractores por olor a humo mete humos densos directamente dentro de casa. Una toalla húmeda no bloquea humo tóxico ni llamas, así que nunca demores una orden oficial de evacuación. Jamás frotes ceniza en los ojos ni en heridas abiertas: enjuaga suavemente con agua limpia para evitar arañazos e infección secundaria y llama a emergencias ante falta de aire o quemaduras.",
+    "consequence": "Inhalación intensa de humo, mareo y dificultad respiratoria, bloqueo en ruta, daño corneal, infección de heridas y quemaduras."
+  },
+  "faqs": [
+    {
+      "question": "Si no tengo mascarilla N95 ni KF94, ¿sirve una de tela o una toalla húmeda?",
+      "causeDiagnostic": "Cuando el humo llega de golpe, muchas familias notan que no tienen mascarillas de alta filtración.",
+      "resolution": "Las mascarillas de tela y las toallas húmedas filtran mucho menos las partículas finas. Aun así, cubrir nariz y boca con una toalla de algodón limpia doblada y ligeramente húmeda ayuda en un traslado breve hasta llegar al refugio y conseguir una mascarilla adecuada."
+    },
+    {
+      "question": "¿Encender el aire acondicionado refresca y limpia también el aire con humo?",
+      "causeDiagnostic": "Al mantener cerradas todas las ventanas sube el calor y apetece encender cualquier equipo de aire.",
+      "resolution": "Un aire acondicionado doméstico común que solo recircula el aire interno ayuda a refrescar con las ventanas cerradas. Apaga siempre cualquier modo de toma de aire fresco exterior para que el humo de la calle no entre."
+    },
+    {
+      "question": "¿Cómo limpio la ceniza al volver a casa cuando termina la evacuación?",
+      "causeDiagnostic": "Barrer ceniza seca a mano o con escoba vuelve a levantar polvo fino hacia pulmones y heridas.",
+      "resolution": "Regresa solo cuando las autoridades confirmen que es seguro y usa mascarilla ajustada, guantes y manga larga de algodón para limpiar con paños húmedos. Si ves brasas, olor a quemado o gas, no entres y avisa de inmediato a bomberos."
+    }
+  ],
+  "outcome": {
+    "title": "Cuatro pasos para proteger el aire interior y evacuar ante humo de incendio",
+    "description": "Cierra ventanas y extractores sellando rendijas con toallas húmedas y cinta de papel; despeja el balcón, almacena agua y cierra el gas en cruz; ajusta mascarilla con ropa de algodón, gorra y gafas; y evacua enseguida ante avisos oficiales con una mochila ligera por vías amplias lejos del humo.",
+    "svgFileName": "pr62-outcome.svg",
+    "svgLabels": [
+      "Protección ante humo y evacuación en 4 pasos",
+      "Paso 1 · Sellar",
+      "Ventanas, extractor y toalla",
+      "Paso 2 · Agua y gas",
+      "Balcón limpio y llave cerrada",
+      "Paso 3 · Protegerse",
+      "Mascarilla y ropa algodón",
+      "Paso 4 · Evacuar",
+      "Vía amplia lejos del humo",
+      "Clave: sella rendijas, prepara agua, ponte mascarilla y sal pronto"
+    ],
+    "imageFileName": "pr62-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen de cuatro pasos para proteger el aire interior y evacuar ante humo de incendio",
+      "Paso 1 · Cierra ventanas y extractores y sella rendijas con toallas húmedas y cinta de papel",
+      "Paso 2 · Despeja el balcón, llena recipientes de agua y cierra la llave de gas en perpendicular",
+      "Paso 3 · Ajusta bien la mascarilla y viste algodón de manga larga, gorra y gafas",
+      "Paso 4 · Lleva agua, ID y medicinas lejos del humo por vías amplias; auto con ventanas cerradas",
+      "No abras ventanas al humo ni tardes en salir; pide ayuda de urgencia ante ahogo o quemaduras."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Si abres ventanas o extractores cuando llega humo de incendio forestal, el humo entra mucho más rápido a tu sala.",
+    "body": "Sal enseguida si hay orden de evacuación y usa primero mascarillas N95 o KF94 y purificador de aire si los tienes. Mientras te preparas, sigue cuatro pasos. Uno, cierra ventanas y balcones, apaga campanas y extractores y sella bajos con toalla húmeda y cinta de papel. Dos, mete cajas y ropa del balcón, llena un barreño y bidones con agua y cierra el gas en cruz. Tres, ajusta el clip nasal de la mascarilla y viste manga larga de algodón, pantalón largo, gorra y gafas. Cuatro, lleva agua, ID y medicinas en una mochila ligera lejos del humo; en coche, ventanas cerradas, recirculación, faros e intermitentes.",
+    "outro": "No frotes ceniza en ojos ni heridas; enjuaga con agua limpia y llama a emergencias si te falta el aire."
+  },
+  "createdAt": "2026-12-26T12:10:00.000Z",
+  "updatedAt": "2026-12-26T12:14:10.122Z",
+  "contentHash": "7fd288bca48d651b"
+}
