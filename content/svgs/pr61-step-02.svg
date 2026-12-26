@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg61s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid61s2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg61s2)"/>
+  <rect width="400" height="400" fill="url(#grid61s2)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">해 진 뒤 맞바람 통로 열고 젖은 수건 걸기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 마주 보는 두 창문 활짝 열어 환기하기</text>
+
+  <!-- Room cross section -->
+  <rect x="38" y="114" width="204" height="142" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+  <!-- Left open window -->
+  <rect x="34" y="132" width="10" height="84" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Right open window -->
+  <rect x="236" y="132" width="10" height="84" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Hanging damp cotton towel -->
+  <line x1="62" y1="126" x2="88" y2="126" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M 66 126 Q 74 170 68 214 L 84 214 Q 90 170 84 126 Z" fill="#93c5fd" stroke="#e0f2fe" stroke-width="1.2"/>
+  <!-- Catch basin underneath towel -->
+  <path d="M 56 238 L 96 238 L 90 252 L 62 252 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="76" cy="226" r="2.2" fill="#38bdf8"/>
+  <!-- Cross breeze flow arrows -->
+  <path d="M 20 156 Q 110 144 260 156" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <path d="M 20 184 Q 115 196 260 184" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <polygon points="262,156 252,151 252,161" fill="#22d3ee"/>
+  <polygon points="262,184 252,179 252,189" fill="#38bdf8"/>
+
+  <!-- Zoom inset: window security latch -->
+  <circle cx="314" cy="176" r="52" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="314" cy="176" r="47" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="278" y="184" width="72" height="14" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="296" y="160" width="20" height="28" rx="3" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/>
+  <circle cx="306" cy="174" r="4" fill="#18181b"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 창 앞에 젖은 수건 걸고 아래 대야 두기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 저층은 방범 잠금 확인 후 틈만 열기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 장마철엔 젖은 천 없이 맞바람만 통하게</text>
+</svg>

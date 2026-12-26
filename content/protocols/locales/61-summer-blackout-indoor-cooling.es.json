@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-61",
+  "category": "SHELTER",
+  "title": "Cómo enfriar tu casa sin ventilador en un apagón de verano",
+  "iconFileName": "pr61-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Medidas prácticas para frenar el calor interior y evitar golpes de calor sin electricidad",
+  "summary": "Durante un apagón en verano, trasladarte a un centro público con aire acondicionado o refugio climático es siempre la opción más segura. Si cuentas con ventiladores recargables, compresas frías o sobres de rehidratación oral, úsalos primero.\n\nSi no puedes salir de inmediato o debes esperar en casa hasta que vuelva la luz, aún puedes bajar el bochorno con cortinas o periódicos secos, agua limpia y una tina amplia, toallas delgadas de algodón, agua potable y bocadillos ligeramente salados. Sigue estos cuatro pasos en orden: bloquea el sol diurno en las ventanas, abre ventanas opuestas al anochecer para crear corriente cruzada, refréscate con toallas húmedas y remojo de pies, y bebe agua con frecuencia decidiendo a tiempo si ir a un refugio.",
+  "timeRequired": "Unos 10-15 min para bloquear el sol y preparar el enfriamiento (revisión cada hora)",
+  "successRate": "Requiere ventanas cubiertas de día, corriente nocturna, cambio de toallas e hidratación constante",
+  "difficulty": "Fácil (usa cortinas, periódico, tina, toallas de algodón y abanico de papel)",
+  "outputPerHour": "Frena la subida térmica interior y reduce el riesgo de agotamiento por calor sin electricidad",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Cortinas gruesas o persianas con periódico seco y cartón",
+      "desc": "Cubre los vidrios orientados al sol durante el día para impedir que la radiación directa caliente el suelo y los muros."
+    },
+    {
+      "id": "mat-02",
+      "name": "Varias toallas delgadas de algodón y una tina ancha",
+      "desc": "Sirve para refrescar cuello, axilas y muñecas, colgar frente a la ventana nocturna sobre un recipiente o remojar los pies hasta los tobillos."
+    },
+    {
+      "id": "mat-03",
+      "name": "Abanico de papel doblado o libro grueso",
+      "desc": "Envía aire suave sobre la piel húmeda para que la evaporación retire el calor corporal mucho más rápido."
+    },
+    {
+      "id": "mat-04",
+      "name": "Agua potable fresca, bocadillos salados y bolso ligero",
+      "desc": "Permite hidratarse poco a poco antes de sentir sed y llevar lo esencial si hace falta trasladarse a un refugio fresco."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Bloquea el sol en las ventanas y desenchufa aparatos que dan calor",
+      "description": "1. En las horas de sol intenso, cierra por completo cortinas y persianas de ventanas orientadas al sur y al oeste. Si falta cortina, pega periódicos secos o cartón abierto en el marco interior con cinta de papel para detener los rayos directos.\n2. Mantén las ventanas cerradas mientras el aire exterior se sienta más caliente que el interior en el dorso de tu mano. Si percibes olor a gas o el ambiente se vuelve muy viciado, abre de inmediato para ventilar.\n3. Desenchufa aparatos que emiten calor en espera, como ollas arroceras, lámparas y cargadores, y opta por comidas frías sencillas sin encender la estufa mucho tiempo. Descansa en la habitación norte o en el suelo más sombreado.",
+      "actionNote": "Abrir las ventanas de par en par al mediodía deja entrar aire ardiente que recalienta la casa mucho más rápido. Frena primero el sol y los aparatos calientes, y permanece en la sombra interior.",
+      "svgFileName": "pr61-step-01.svg",
+      "svgLabels": [
+        "Bloquear sol diurno y quitar fuentes de calor",
+        "1. Cubrir ventanas al sol con cortina o cartón",
+        "2. Mantener ventanas cerradas si fuera quema",
+        "3. Desenchufar ollas, lámparas y cargadores",
+        "Clave: frenar sol y calor interior primero"
+      ],
+      "deepDive": {
+        "badge": "Sombra diurna",
+        "title": "Por qué cubrir vidrios y desenchufar equipos ayuda desde el inicio",
+        "text": "En viviendas de verano, el sol directo que cruza el vidrio es la principal vía por la que entra calor. Cuando paredes y suelos absorben energía al mediodía, siguen irradiando calor hasta bien entrada la noche. Bloquear los rayos en la ventana y evitar cocción larga facilita que la casa se refresque rápido al caer el sol.",
+        "fieldSpecs": [
+          {
+            "name": "Ventana cubierta con cortina, cartón y periódico junto a enchufes desconectados",
+            "categoryTag": "Bloqueo solar",
+            "imageFileName": "id-summer-blackout-block-window-sun.jpg",
+            "traits": [
+              {
+                "label": "Tapar vidrios",
+                "value": "Cierra cortinas al sol y pega cartón o periódico con cinta de papel en los huecos."
+              },
+              {
+                "label": "Control aire",
+                "value": "Mantén cerrado si el aire exterior arde; abre enseguida si el aire interior se vicia."
+              },
+              {
+                "label": "Desenchufar",
+                "value": "Quita ollas, lámparas y cargadores para cortar calor residual y picos al volver la luz."
+              }
+            ],
+            "fieldUse": "Primera defensa tras un corte para frenar el calentamiento solar y de aparatos en pleno día"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-01-diagram.webp",
+      "diagramLegend": [
+        "Bloqueo solar en ventanas diurnas y desconexión de aparatos que emiten calor",
+        "Cubre el interior del vidrio con cortinas, persianas o cartón y periódico para frenar el sol",
+        "Mantén cerrado el pestillo mientras afuera haga más calor (ventila si el aire se carga)",
+        "Detalle ampliado: desenchufa ollas, lámparas y cargadores de la toma para evitar calor y fallos",
+        "Prefiere comidas frías sin cocción larga para no calentar más el interior de la vivienda."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Abre ventanas opuestas al anochecer para sacar el aire caliente",
+      "description": "1. Cuando baje el sol y notes con el dorso de la mano que el aire exterior está más fresco que dentro, abre de par en par dos ventanas opuestas y las puertas interiores entre ellas. La corriente cruzada expulsa el calor mucho mejor que una sola ventana.\n2. Como muros y suelos aún conservan calor, cuelga una toalla o sábana fina de algodón húmeda y bien escurrida delante de una ventana abierta con mosquitero, con una tina debajo para recoger gotas. La brisa que cruza la tela sale más fresca. Si llueve o hay mucha humedad bochornosa, retira la toalla y deja solo la corriente de aire.\n3. Antes de dormir, abre ampliamente solo pisos altos seguros; en plantas bajas asegura los seguros del riel para dejar únicamente una rendija segura de ventilación.",
+      "actionNote": "Colgar toallas húmedas en noches lluviosas o muy bochornosas aumenta la sensación pesada de humedad. Cuando notes la piel pegajosa por el clima, quita el paño y usa solo ventilación cruzada.",
+      "svgFileName": "pr61-step-02.svg",
+      "svgLabels": [
+        "Corriente cruzada nocturna y toalla húmeda",
+        "1. Abrir dos ventanas opuestas al anochecer",
+        "2. Colgar toalla escurrida sobre una tina",
+        "3. Asegurar plantas bajas con traba segura",
+        "Clave: sin toalla húmeda en noches húmedas"
+      ],
+      "deepDive": {
+        "badge": "Brisa nocturna",
+        "title": "Cómo una toalla húmeda suaviza y refresca el aire al pasar",
+        "text": "Cuando la brisa nocturna atraviesa una tela fina de algodón húmeda, la evaporación del agua absorbe parte del calor del aire en movimiento. Abrir dos extremos opuestos crea un canal continuo que empuja hacia afuera el aire caliente acumulado en el techo. Si el ambiente ya está cargado de humedad, el agua casi no evapora y conviene ventilar sin tela.",
+        "fieldSpecs": [
+          {
+            "name": "Sábana húmeda de algodón ante ventana abierta con mosquitero y tina inferior al atardecer",
+            "categoryTag": "Corriente cruzada",
+            "imageFileName": "id-summer-blackout-cross-vent-evening.jpg",
+            "traits": [
+              {
+                "label": "Dos extremos",
+                "value": "Abre ventanas opuestas y puertas interiores para expulsar el calor atrapado adentro."
+              },
+              {
+                "label": "Tela húmeda",
+                "value": "Cuelga una toalla fina bien escurrida con una tina debajo para evitar charcos."
+              },
+              {
+                "label": "Seguridad",
+                "value": "Usa seguros en los rieles en pisos bajos para mantener solo una rendija segura."
+              }
+            ],
+            "fieldUse": "Desaloja el calor acumulado tras el atardecer y refresca la brisa que entra de noche"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-02-diagram.webp",
+      "diagramLegend": [
+        "Corriente cruzada al anochecer, toalla húmeda y seguro de ventana en pisos bajos",
+        "Abre ventanas opuestas y puertas interiores para que la brisa fresca recorra toda la casa",
+        "Cuelga una toalla fina húmeda frente al mosquitero con una tina debajo para las gotas",
+        "Detalle ampliado: coloca el seguro del riel en pisos bajos para dejar una abertura segura",
+        "En días lluviosos o muy húmedos, quita la toalla húmeda y mantén solo corriente de aire."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Refresca cuello, axilas, muñecas y tobillos con agua y abanico",
+      "description": "1. Ponte ropa suelta y clara de algodón y rodea la parte trasera del cuello, axilas, muñecas y tobillos con toallas finas húmedas en agua fresca. Reemplazarlas con frecuencia resulta mucho más seguro que echarse agua helada de golpe.\n2. Llena una tina amplia con agua fresca hasta los tobillos (unos 10 cm) para sumergir ambos pies y abaníca suavemente cuello y rostro con un abanico de papel o libro grueso. Renueva el agua cuando se entibie y seca salpicaduras enseguida con un trapo seco.\n3. Si alguien se marea o muestra piel caliente y enrojecida, recuéstalo a la sombra, llama a emergencias y sigue [Cómo bajar rápido la fiebre por insolación sin hielo ni luz](/protocol-39) con paños húmedos y aire constante. Nunca fuerces a beber agua a una persona confusa.",
+      "actionNote": "Echar agua muy fría de golpe sobre un cuerpo agotado puede provocar escalofríos y contraer los vasos de la piel. Baja el calor de forma continua cambiando toallas frescas antes de que se entibien.",
+      "svgFileName": "pr61-step-03.svg",
+      "svgLabels": [
+        "Enfriar el cuerpo con toallas y tina de agua",
+        "1. Paños frescos en cuello, axilas y muñecas",
+        "2. Remojar pies hasta el tobillo en agua fresca",
+        "3. Abanicar suave con papel doblado o libro",
+        "Clave: cambiar toallas seguido, sin agua helada"
+      ],
+      "deepDive": {
+        "badge": "Enfriamiento corporal",
+        "title": "Por qué enfriar cuello, muñecas y pies alivia tan rápido el calor",
+        "text": "En el cuello, las axilas, las muñecas y los tobillos pasan vasos sanguíneos grandes cerca de la piel. Colocar paños húmedos y abanicar acelera la evaporación y refresca la sangre que circula por todo el cuerpo. Sumergir los pies hasta el tobillo requiere poca agua pero reduce de inmediato la sensación de sofoco.",
+        "fieldSpecs": [
+          {
+            "name": "Adulto sentado con ropa holgada, toalla en el cuello, pies en tina y abanico de papel",
+            "categoryTag": "Alivio personal",
+            "imageFileName": "id-summer-blackout-cool-body-towel.jpg",
+            "traits": [
+              {
+                "label": "Puntos clave",
+                "value": "Coloca toallas húmedas en cuello, axilas, muñecas y tobillos y renueva seguido."
+              },
+              {
+                "label": "Remojo pies",
+                "value": "Llena la tina hasta el tobillo (unos 10 cm) y seca al instante las gotas del suelo."
+              },
+              {
+                "label": "Abanico",
+                "value": "Envía brisa continua sobre la piel húmeda para potenciar la evaporación."
+              }
+            ],
+            "fieldUse": "Método práctico con poca agua para bajar la sensación térmica sin ventilador eléctrico"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-03-diagram.webp",
+      "diagramLegend": [
+        "Toalla húmeda en cuello y muñecas, remojo de tobillos y abanico de papel",
+        "Usa ropa holgada de algodón y coloca toallas frescas en cuello, axilas y muñecas",
+        "Sumerge ambos pies hasta los tobillos en agua fresca dejando un trapo seco al lado",
+        "Detalle ampliado: mueve un abanico de papel o libro suave hacia el cuello húmedo",
+        "Si hay mareo o piel ardiente, recuesta a la persona en sombra y llama a emergencias."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Bebe agua seguido, vigila a vulnerables y ve a un refugio si sigue el calor",
+      "description": "1. Bebe agua clara en pequeños sorbos antes de sentir sed y añade caldo ligero con algo de sal o fruta fresca si sudas mucho. Evita bebidas azucaradas, alcohol y cafeína porque aceleran la pérdida de líquidos.\n2. Si aparecen dolor de cabeza, náuseas, sudor frío, calambres o piel caliente y roja, detente de inmediato, túmbate y refréscate. Vigila cada hora a adultos mayores solos, niños pequeños y mascotas, rellenando también su plato de agua.\n3. Si al anochecer la casa sigue muy calurosa o el corte se prolonga, consulta avisos locales y acude con tiempo a un refugio climático o edificio público climatizado. Lleva solo agua, teléfono, documento y medicamentos esenciales en un bolso ligero.",
+      "actionNote": "Aguantar encerrado no siempre es la decisión más segura. Si conviven mayores, niños o enfermos crónicos —o el calor no cede al llegar la noche— muévete a un refugio climatizado antes de que oscurezca.",
+      "svgFileName": "pr61-step-04.svg",
+      "svgLabels": [
+        "Hidratación y traslado a refugio fresco",
+        "1. Beber agua clara antes de tener sed",
+        "2. Revisar cada hora a mayores y mascotas",
+        "3. Llevar agua, móvil, documento y medicinas",
+        "Clave: evitar alcohol o azúcar y salir a tiempo"
+      ],
+      "deepDive": {
+        "badge": "Agua y refugio",
+        "title": "Por qué beber antes de la sed y moverse temprano al refugio",
+        "text": "Con calor intenso, sentir sed suele indicar que el cuerpo ya perdió bastante líquido. Los adultos mayores suelen percibir menos la sed, por lo que la deshidratación avanza en silencio. Esperar demasiado en un piso sofocante agota de noche, de modo que salir de día hacia un sitio fresco evita urgencias.",
+        "fieldSpecs": [
+          {
+            "name": "Mesa con vaso y jarra de agua, fruta fresca y bolso listo con botella, móvil y medicinas",
+            "categoryTag": "Refugio fresco",
+            "imageFileName": "id-summer-blackout-hydrate-shelter-check.jpg",
+            "traits": [
+              {
+                "label": "Sorbos fijos",
+                "value": "Bebe agua pura a menudo y suma fruta o un poco de sal si pierdes mucho sudor."
+              },
+              {
+                "label": "Revisión",
+                "value": "Comprueba cada hora a mayores, niños y mascotas; llama a emergencias ante alarmas."
+              },
+              {
+                "label": "Bolso ligero",
+                "value": "Empaca agua, teléfono, identificación y medicinas diarias para ir al refugio."
+              }
+            ],
+            "fieldUse": "Previene la deshidratación silenciosa y marca el momento seguro para ir a un refugio"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-04-diagram.webp",
+      "diagramLegend": [
+        "Hidratación con agua clara, control de mayores y mascotas y bolso de refugio",
+        "Bebe agua pura en pequeños sorbos antes de tener sed y acompaña con fruta fresca",
+        "Revisa cada hora a mayores y niños por mareos y mantén lleno el plato de la mascota",
+        "Detalle ampliado: prepara agua, teléfono, identificación y medicinas en un bolso ligero",
+        "Evita bebidas dulces o alcohol y sal pronto a un refugio fresco si el calor persiste."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Ventanas abiertas al mediodía, alcohol o refrescos dulces, forzar agua y aguantar de más",
+    "description": "Abrir las ventanas cuando afuera quema más que adentro mete calor de golpe y calienta toda la vivienda. Beber alcohol, cafeína o bebidas azucaradas empeora la deshidratación. Dar agua a la fuerza a alguien confuso o somnoliento puede provocar asfixia: llama de inmediato a emergencias y refresca la piel desde fuera con paños húmedos y aire.",
+    "consequence": "Deshidratación grave, agotamiento o golpe de calor, atragantamiento peligroso y urgencias médicas en mayores o niños pequeños."
+  },
+  "faqs": [
+    {
+      "question": "¿Conviene colgar toalla húmeda en la ventana en días lluviosos o muy húmedos?",
+      "causeDiagnostic": "Se suele pensar que cualquier paño mojado refresca aunque el aire ya esté saturado.",
+      "resolution": "Con humedad muy alta el agua casi no evapora y el cuarto se siente más pesado y pegajoso. Quita la toalla cuando llueva o haya bochorno húmedo, deja solo corriente cruzada y usa toallas frescas directamente sobre el cuello con abanico."
+    },
+    {
+      "question": "¿Puedo usar velas o una cocinilla de gas portátil adentro si no hay luz?",
+      "causeDiagnostic": "Al quedarse sin iluminación ni encendido eléctrico resulta tentador prender una llama pequeña.",
+      "resolution": "Incluso una llama pequeña sube el calor interior, consume oxígeno y multiplica el riesgo de incendio en verano. Usa linternas LED o la luz del teléfono y prefiere comidas frías que no requieran fuego."
+    },
+    {
+      "question": "¿Qué hago si además se corta el agua y no alcanza para mojar toallas?",
+      "causeDiagnostic": "Gastar el agua potable en toallas puede dejarte pronto sin agua limpia para beber.",
+      "resolution": "Reserva siempre el agua potable limpia primero para beber y humedece paños solo con agua doméstica guardada o reutilizada en pequeñas cantidades. Si el suministro escasea, no esperes en casa y muévete a un refugio climático."
+    }
+  ],
+  "outcome": {
+    "title": "Cuatro pasos para enfriar la casa en un apagón de verano",
+    "description": "Bloquea el sol en ventanas con cortinas o cartón y desenchufa aparatos calientes de día; abre ventanas opuestas al anochecer con toalla húmeda y seguro de riel; refresca cuello, muñecas y tobillos con paños, remojo de pies y abanico de papel; y bebe agua seguido yendo a un refugio fresco si el calor continúa.",
+    "svgFileName": "pr61-outcome.svg",
+    "svgLabels": [
+      "Enfriamiento del hogar en 4 pasos",
+      "Paso 1 · Tapar sol",
+      "Cortina y desenchufar",
+      "Paso 2 · Brisa cruzada",
+      "Toalla húmeda y traba",
+      "Paso 3 · Enfriar cuerpo",
+      "Paño, remojo y abanico",
+      "Paso 4 · Agua y refugio",
+      "Beber o ir al refugio",
+      "Clave: tapar de día, ventilar de noche, paños frescos, agua y refugio"
+    ],
+    "imageFileName": "pr61-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en cuatro pasos para mantener fresca la casa sin electricidad",
+      "Paso 1 · Cubre ventanas al sol con cortinas o cartón y desenchufa equipos que dan calor",
+      "Paso 2 · Abre ventanas opuestas al anochecer con toalla húmeda, tina y seguro de riel",
+      "Paso 3 · Coloca paños frescos en cuello y muñecas, remoja pies y usa abanico de papel",
+      "Paso 4 · Bebe agua seguido, vigila cada hora y ve a un refugio fresco si sigue el calor",
+      "Evita abrir al mediodía, el alcohol o bebidas dulces; pide auxilio médico ante mareos."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Abrir las ventanas al mediodía en un apagón de verano mete más calor adentro. Aquí van cuatro pasos para enfriarte sin ventilador.",
+    "body": "Si tienes acceso a un refugio climatizado, compresas frías o ventilador recargable, úsalos primero. Uno, cubre ventanas al sur y oeste con cortinas o cartón y desenchufa ollas, lámparas y cargadores. Dos, al bajar el sol abre dos ventanas opuestas para crear corriente y cuelga una toalla húmeda escurrida, salvo en noches lluviosas muy húmedas. Tres, usa ropa suelta, pon paños frescos en cuello y muñecas, remoja los pies hasta el tobillo y abaníca con papel. Cuatro, bebe agua pura antes de tener sed, vigila a mayores y mascotas cada hora y sal a un refugio con agua, documento y medicinas si el calor sigue de noche.",
+    "outro": "Evita alcohol y bebidas dulces, y nunca des agua a la fuerza a alguien confuso: llama a emergencias."
+  },
+  "createdAt": "2026-12-26T00:05:00.000Z",
+  "contentHash": "8e3005e21e1a4e9c"
+}

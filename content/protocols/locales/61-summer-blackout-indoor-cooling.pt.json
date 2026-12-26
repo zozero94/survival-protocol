@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-61",
+  "category": "SHELTER",
+  "title": "Como refrescar a casa sem ventilador em um apagão de verão",
+  "iconFileName": "pr61-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Medidas simples para conter o calor interno e evitar mal-estar térmico sem energia",
+  "summary": "Durante um apagão no verão, ir até um abrigo público climatizado ou local com ar-condicionado é sempre a opção mais segura. Se você já tiver ventiladores recarregáveis, compressas frias ou sais de reidratação oral, use esses itens primeiro.\n\nSe não for possível sair de imediato ou precisar aguardar em casa até a luz voltar, ainda dá para aliviar o calor com cortinas ou jornal seco, água limpa e uma bacia larga, toalhas finas de algodão, água potável e lanches levemente salgados. Siga os quatro passos em ordem: barrar o sol durante o dia, abrir janelas opostas ao anoitecer para criar corrente de ar, refrescar o corpo com toalhas úmidas e escalda-pés frio, e beber água com frequência avaliando a hora de ir a um abrigo.",
+  "timeRequired": "Cerca de 10-15 min para bloquear o sol e preparar o resfriamento (checagem a cada hora)",
+  "successRate": "Exige janelas cobertas de dia, vento cruzado à noite, troca de toalhas e hidratação constante",
+  "difficulty": "Fácil (usa cortinas, jornal, bacia, toalhas de algodão e leque de papel)",
+  "outputPerHour": "Reduz a subida térmica dentro de casa e diminui o risco de exaustão pelo calor",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Cortinas grossas ou persianas com jornal seco e papelão",
+      "desc": "Cobre os vidros voltados ao sol durante o dia para impedir que os raios diretos aqueçam o chão e as paredes."
+    },
+    {
+      "id": "mat-02",
+      "name": "Várias toalhas finas de algodão e uma bacia larga",
+      "desc": "Usadas para refrescar pescoço, axilas e pulsos, pendurar diante da janela à noite sobre a bacia ou mergulhar os pés até o tornozelo."
+    },
+    {
+      "id": "mat-03",
+      "name": "Leque de papel dobrado ou livro grosso",
+      "desc": "Empurra ar suave sobre a pele úmida para que a evaporação leve o calor embora mais depressa."
+    },
+    {
+      "id": "mat-04",
+      "name": "Água limpa potável, lanches salgados e bolsa leve",
+      "desc": "Garante pequenos goles antes da sede e deixa tudo pronto caso precise seguir para um abrigo climatizado."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Bloqueie o sol nas janelas de dia e desligue aparelhos que soltam calor",
+      "description": "1. Nas horas de sol forte, feche totalmente cortinas e persianas das janelas voltadas ao sol. Se faltar cortina, prenda jornais secos ou papelão aberto na parte interna com fita crepe para barrar a luz direta.\n2. Mantenha as janelas fechadas enquanto o ar lá fora estiver mais quente que dentro ao sentir com as costas da mão. Se notar cheiro de gás ou ar abafado demais, abra na hora para ventilar.\n3. Tire da tomada aparelhos que liberam calor em espera, como panelas elétricas, luminárias e carregadores, e prefira refeições frias sem usar o fogão por muito tempo. Descanse no cômodo menos ensolarado ou no chão fresco.",
+      "actionNote": "Escancarar janelas ao meio-dia deixa entrar ar escaldante que aquece a casa ainda mais rápido. Barre primeiro o sol e os aparelhos quentes e fique na sombra interna.",
+      "svgFileName": "pr61-step-01.svg",
+      "svgLabels": [
+        "Barrar sol diurno e tirar fontes de calor",
+        "1. Cobrir janelas ao sol com papelão",
+        "2. Fechar janelas se lá fora queimar mais",
+        "3. Tirar panela, luz e carregador da tomada",
+        "Ponto: segurar o sol e o calor interno primeiro"
+      ],
+      "deepDive": {
+        "badge": "Sombra diurna",
+        "title": "Por que cobrir vidros e desconectar aparelhos ajuda cedo",
+        "text": "Em casas e apartamentos no verão, o sol direto atravessando o vidro é o que mais rápido eleva a temperatura. Depois que pisos e paredes absorvem calor ao meio-dia, continuam liberando esse ar quente até de madrugada. Barrar a luz na janela e evitar fogo prolongado faz a casa esfriar bem mais rápido ao entardecer.",
+        "fieldSpecs": [
+          {
+            "name": "Janela protegida com cortina, papelão e jornal e plugues fora da tomada abaixo",
+            "categoryTag": "Bloqueio solar",
+            "imageFileName": "id-summer-blackout-block-window-sun.jpg",
+            "traits": [
+              {
+                "label": "Cobrir vidros",
+                "value": "Feche cortinas ao sol e fixe papelão ou jornal com fita nos vãos iluminados."
+              },
+              {
+                "label": "Abrir ou fechar",
+                "value": "Feche se o ar externo arder; abra logo se o ambiente interno ficar abafado."
+              },
+              {
+                "label": "Tirar plugues",
+                "value": "Desconectar aparelhos reduz calor residual e protege contra picos na volta da luz."
+              }
+            ],
+            "fieldUse": "Primeira barreira logo após o apagão para desacelerar o ganho de calor solar e elétrico"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-01-diagram.webp",
+      "diagramLegend": [
+        "Bloqueio solar nas janelas de dia e retirada de plugues que aquecem o quarto",
+        "Cubra o vidro interno com cortinas, persianas ou papelão/jornal para barrar sol direto",
+        "Mantenha o trinco fechado enquanto lá fora estiver mais quente (ventile se abafar)",
+        "Zoom: retire panelas elétricas, lâmpadas e carregadores da tomada para evitar calor",
+        "Prefira refeições frias rápidas para não esquentar ainda mais o ambiente interno."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Abra janelas opostas ao anoitecer para criar corrente de vento",
+      "description": "1. Quando o sol cair e o ar lá fora parecer mais fresco que dentro nas costas da mão, abra totalmente duas janelas opostas e as portas entre os cômodos. O vento atravessando em linha reta expulsa o ar quente muito melhor do que apenas uma janela aberta.\n2. Como paredes ainda soltam calor guardado, pendure uma toalha ou lençol fino de algodão úmido e bem torcido diante de uma janela aberta com tela, com uma bacia abaixo para aparar gotas. Em noites chuvosas ou muito úmidas, retire o pano e deixe apenas a corrente de ar.\n3. Antes de dormir, abra bem apenas andares altos seguros; no térreo ou andares baixos, trave o trilho da janela deixando somente uma fresta segura de ventilação.",
+      "actionNote": "Pendurar toalhas molhadas em noites de chuva ou muita umidade deixa o quarto ainda mais abafado e pesado. Se a pele estiver pegajosa pelo clima, tire o pano e use só vento cruzado.",
+      "svgFileName": "pr61-step-02.svg",
+      "svgLabels": [
+        "Vento cruzado à noite e toalha úmida",
+        "1. Abrir duas janelas opostas ao anoitecer",
+        "2. Pendurar toalha torcida sobre a bacia",
+        "3. Travar trilho em andares baixos",
+        "Ponto: sem pano molhado em noites úmidas"
+      ],
+      "deepDive": {
+        "badge": "Brisa noturna",
+        "title": "Como uma toalha úmida deixa o vento da noite mais fresco",
+        "text": "Quando a brisa passa por um pano fino umedecido, a evaporação da água retira parte do calor do ar em movimento. Abrir extremidades opostas cria um túnel natural que empurra para fora o ar quente acumulado junto ao teto. Quando o tempo já está muito úmido, quase não há evaporação, por isso ventilar sem pano rende mais.",
+        "fieldSpecs": [
+          {
+            "name": "Lençol fino úmido diante de janela aberta com tela e bacia no chão ao entardecer",
+            "categoryTag": "Vento cruzado",
+            "imageFileName": "id-summer-blackout-cross-vent-evening.jpg",
+            "traits": [
+              {
+                "label": "Túnel de ar",
+                "value": "Abra janelas opostas e portas internas para expulsar o calor preso durante o dia."
+              },
+              {
+                "label": "Pano úmido",
+                "value": "Pendure toalha bem torcida na frente da tela com uma bacia ampla embaixo."
+              },
+              {
+                "label": "Segurança",
+                "value": "Nos andares baixos use trava no trilho para deixar apenas uma fresta segura."
+              }
+            ],
+            "fieldUse": "Expulsa o calor guardado ao cair da tarde e suaviza a temperatura do vento noturno"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-02-diagram.webp",
+      "diagramLegend": [
+        "Corrente cruzada ao anoitecer, toalha úmida e trava de segurança no trilho",
+        "Abra janelas opostas e portas internas para a brisa fresca atravessar o ambiente",
+        "Pendure toalha fina úmida diante da tela com uma bacia larga no chão para gotas",
+        "Zoom: prenda a trava do trilho para garantir só uma fresta segura em andares baixos",
+        "Em dias chuvosos ou muito úmidos, retire a toalha e deixe apenas o vento cruzar."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Refresque pescoço, axilas, pulsos e tornozelos com água e leque",
+      "description": "1. Vista roupas leves e claras de algodão e coloque toalhas finas umedecidas em água fresca atrás do pescoço, nas axilas, nos pulsos e nos tornozelos. Trocar e umedecer sempre é mais seguro do que jogar água gelada de uma vez.\n2. Coloque água fresca até a altura do tornozelo (cerca de 10 cm) em uma bacia larga para apoiar os dois pés e abane com calma usando um leque de papel ou livro grosso. Troque a água quando amornar e seque respingos logo com um pano seco.\n3. Se alguém sentir tontura ou tiver pele quente e avermelhada, deite a pessoa na sombra, chame socorro e siga [Como baixar rápido a temperatura na insolação sem gelo ou luz](/protocol-39) com panos úmidos e vento contínuo. Nunca force água em quem estiver confuso.",
+      "actionNote": "Despejar água muito gelada de repente em um corpo cansado pode gerar calafrios e contrair os vasos da pele. Refresque de forma calma e contínua renovando as toalhas antes de amornarem.",
+      "svgFileName": "pr61-step-03.svg",
+      "svgLabels": [
+        "Esfriar o corpo com toalhas e bacia de água",
+        "1. Panos frescos no pescoço e nos pulsos",
+        "2. Mergulhar pés até o tornozelo na água",
+        "3. Abanar suave com leque de papel",
+        "Ponto: trocar toalha sempre, sem choque frio"
+      ],
+      "deepDive": {
+        "badge": "Alívio do corpo",
+        "title": "Por que resfriar pulsos e mergulhar os pés alivia rápido",
+        "text": "Pescoço, axilas, pulsos e tornozelos concentram vasos sanguíneos perto da pele. Com toalhas úmidas e vento leve, a evaporação refresca o sangue que circula pelo corpo inteiro. Um banho rápido de pés até o tornozelo gasta pouca água e alivia muito o sufoco em dias parados.",
+        "fieldSpecs": [
+          {
+            "name": "Adulto sentado com roupa leve, toalha no pescoço, pés em bacia e leque de papel",
+            "categoryTag": "Resfriamento",
+            "imageFileName": "id-summer-blackout-cool-body-towel.jpg",
+            "traits": [
+              {
+                "label": "Pontos-chave",
+                "value": "Aplique toalhas frescas no pescoço, axilas, pulsos e tornozelos e troque cedo."
+              },
+              {
+                "label": "Pés na bacia",
+                "value": "Encha até o tornozelo (10 cm) com água fresca e seque o chão para não escorregar."
+              },
+              {
+                "label": "Leque",
+                "value": "Mande vento constante sobre a pele úmida para acelerar a evaporação."
+              }
+            ],
+            "fieldUse": "Método prático com pouca água para aliviar a sensação de calor sem ventilador"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-03-diagram.webp",
+      "diagramLegend": [
+        "Toalha úmida no pescoço e pulsos, pés na bacia e abano com leque de papel",
+        "Use algodão leve e apoie toalhas frescas na nuca, nas axilas e nos pulsos",
+        "Apoie os pés até o tornozelo em água fresca mantendo um pano seco ao lado",
+        "Zoom: abane devagar com leque de papel ou livro em direção ao pescoço úmido",
+        "Se surgir tontura ou pele ardida, deite na sombra, resfrie e acione emergência."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Beba água seguido, observe a família e vá a um abrigo se precisar",
+      "description": "1. Beba água pura em pequenos goles antes de sentir sede e acrescente caldo leve salgado ou fruta fresca se suar bastante. Evite bebidas açucaradas, álcool e cafeína porque aceleram a perda de líquidos.\n2. Ao notar dor de cabeça, enjoo, suor frio, cãibras ou pele vermelha e quente, pare tudo, deite e resfrie. Observe de hora em hora idosos sozinhos, crianças e animais de estimação, trocando também a água do pote.\n3. Se o calor não der trégua à noite ou a queda de energia se estender, veja avisos locais e siga cedo para um espaço público climatizado. Leve apenas água, celular, documento e remédios essenciais em uma bolsa leve.",
+      "actionNote": "Resistir dentro de casa nem sempre é mais seguro. Com idosos, crianças ou pessoas com doenças crônicas — ou quando o ar segue abafado à noite — procure o abrigo ainda com luz do dia.",
+      "svgFileName": "pr61-step-04.svg",
+      "svgLabels": [
+        "Hidratação e ida ao abrigo climatizado",
+        "1. Beber água pura antes de ter sede",
+        "2. Checar idosos, crianças e pets toda hora",
+        "3. Levar água, celular, RG e remédios",
+        "Ponto: evitar álcool e açúcar e sair cedo"
+      ],
+      "deepDive": {
+        "badge": "Água e abrigo",
+        "title": "Por que beber antes da sede e sair cedo para um abrigo",
+        "text": "No calor forte, sentir sede costuma indicar que o corpo já perdeu bastante líquido. Idosos sentem menos sede, o que deixa a desidratação avançar sem alarde. Esperar demais num apartamento abafado esgota durante a noite; sair de dia rumo a um local fresco evita emergências.",
+        "fieldSpecs": [
+          {
+            "name": "Mesa com copo e jarra de água, melancia fatiada e bolsa com garrafa, celular e remédios",
+            "categoryTag": "Abrigo fresco",
+            "imageFileName": "id-summer-blackout-hydrate-shelter-check.jpg",
+            "traits": [
+              {
+                "label": "Goles curtos",
+                "value": "Tome água pura com frequência e inclua fruta ou pouco sal após suar muito."
+              },
+              {
+                "label": "A cada hora",
+                "value": "Acompanhe idosos, crianças e animais; acione emergência se houver sinais graves."
+              },
+              {
+                "label": "Bolsa leve",
+                "value": "Separe só água, celular, documento e remédios de uso diário para ir ao abrigo."
+              }
+            ],
+            "fieldUse": "Evita desidratação silenciosa e define o momento seguro de mudar para um abrigo"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-04-diagram.webp",
+      "diagramLegend": [
+        "Água pura, checagem de idosos e animais e bolsa pronta para o abrigo",
+        "Tome goles pequenos de água pura antes da sede e complemente com fruta fresca",
+        "Observe idosos e crianças a cada hora e mantenha água fresca no pote do pet",
+        "Zoom: deixe água, celular, documento e remédios numa bolsa leve de saída",
+        "Evite álcool ou bebidas doces e vá cedo a um abrigo se o calor continuar à noite."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Abrir janelas ao meio-dia, álcool ou doces, forçar água e insistir em casa",
+    "description": "Abrir janelas quando está mais quente lá fora puxa ar fervente diretamente para dentro. Bebidas alcoólicas, café e refrigerantes açucarados agravam a desidratação. Dar água à força para alguém confuso ou sonolento traz risco de engasgo: chame emergência imediatamente e resfrie por fora com panos úmidos e vento.",
+    "consequence": "Desidratação forte, exaustão ou insolação grave, engasgo perigoso e emergências com idosos ou crianças pequenas."
+  },
+  "faqs": [
+    {
+      "question": "Vale pendurar toalha úmida na janela em dias de chuva e muita umidade?",
+      "causeDiagnostic": "Muita gente deixa panos molhados achando que sempre vão refrescar o ar.",
+      "resolution": "Com umidade muito alta a água quase não evapora e o quarto fica mais pesado e pegajoso. Tire o pano da janela quando chover ou abafar demais, mantenha só vento cruzado e aplique toalha fresca no pescoço com leque."
+    },
+    {
+      "question": "Posso acender velas ou fogareiro a gás dentro de casa no apagão de verão?",
+      "causeDiagnostic": "Sem luz e sem acendedor elétrico dá vontade de recorrer a pequenas chamas.",
+      "resolution": "Mesmo uma chama pequena aquece rápido o ambiente, consome oxigênio e eleva o risco de incêndio. Use lanterna de mão LED ou luz do celular e prefira comidas frias prontas."
+    },
+    {
+      "question": "E se faltar água também e não sobrar para molhar as toalhas?",
+      "causeDiagnostic": "Gastar água potável nas toalhas pode acabar deixando você sem água limpa para beber.",
+      "resolution": "Reserve a água potável limpa primeiro para beber e umedeça panos apenas com pouca água doméstica guardada ou reutilizada. Se a água ficar curta, não espere em casa e vá logo para um abrigo climatizado."
+    }
+  ],
+  "outcome": {
+    "title": "Quatro passos para refrescar a casa num apagão de verão",
+    "description": "De dia barre o sol com cortinas ou papelão e tire aparelhos quentes da tomada; ao anoitecer abra janelas opostas com toalha úmida e trava; refresque pescoço, pulsos e pés com toalhas, bacia e leque de papel; e beba água pura seguido indo a um abrigo fresco se o calor persistir.",
+    "svgFileName": "pr61-outcome.svg",
+    "svgLabels": [
+      "Casa mais fresca em 4 passos",
+      "Passo 1 · Barrar sol",
+      "Cortina e sem tomada",
+      "Passo 2 · Vento cruzado",
+      "Toalha úmida e trava",
+      "Passo 3 · Esfriar corpo",
+      "Toalha, bacia e leque",
+      "Passo 4 · Água e abrigo",
+      "Beber ou ir ao abrigo",
+      "Ponto: cobrir de dia, ventilar à noite, toalha, água e abrigo"
+    ],
+    "imageFileName": "pr61-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em quatro passos para aliviar o calor sem energia elétrica",
+      "Passo 1 · Cubra janelas ao sol com cortinas ou papelão e desligue aparelhos quentes",
+      "Passo 2 · Abra janelas opostas à noite com toalha úmida, bacia e trava no trilho",
+      "Passo 3 · Refresque pescoço e pulsos, apoie pés na água e use leque de papel",
+      "Passo 4 · Beba água seguida, observe a família e vá ao abrigo se o calor ficar",
+      "Evite abrir ao meio-dia, álcool ou bebidas doces; peça socorro se houver tontura."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Escancarar janelas ao meio-dia num apagão de verão deixa a casa ainda mais quente. Veja quatro passos sem ventilador.",
+    "body": "Use antes um abrigo climatizado, compressa fria ou ventilador recarregável se tiver. Um, cubra janelas ao sol com cortinas ou papelão e tire panela elétrica, luz e carregador da tomada. Dois, quando cair a noite abra duas janelas opostas para ventilar e pendure toalha úmida torcida, exceto em noites chuvosas úmidas. Três, vista algodão leve, ponha panos frescos no pescoço e pulsos, deixe os pés até o tornozelo na bacia e abane com leque de papel. Quatro, beba água pura antes da sede, confira idosos e pets toda hora e saia para um abrigo com água, documento e remédios se continuar quente.",
+    "outro": "Evite álcool e açúcar, e nunca force água em quem estiver confuso — chame emergência na hora."
+  },
+  "createdAt": "2026-12-26T00:05:00.000Z",
+  "contentHash": "8e3005e21e1a4e9c"
+}

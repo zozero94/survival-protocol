@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg61s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid61s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg61s4)"/>
+  <rect width="400" height="400" fill="url(#grid61s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">수분 보충과 무더위 쉼터 이동 판단하기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 갈증 나기 전 맑은 물 조금씩 자주 마시기</text>
+
+  <!-- Glass of plain water and bottle -->
+  <rect x="44" y="148" width="32" height="62" rx="6" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+  <rect x="52" y="138" width="16" height="10" rx="2" fill="#e2e8f0"/>
+  <path d="M 92 174 L 120 174 L 116 210 L 96 210 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <!-- Small fruit dish -->
+  <ellipse cx="162" cy="204" rx="28" ry="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <path d="M 142 200 A 20 16 0 0 1 182 200 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
+  <!-- Pet water bowl below -->
+  <path d="M 76 238 L 136 238 L 128 256 L 84 256 Z" fill="#334155" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Zoom inset: lightweight shelter go-bag -->
+  <circle cx="298" cy="176" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="298" cy="176" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="266" y="158" width="64" height="52" rx="6" fill="#d6c5a5" stroke="#785e3d" stroke-width="1.6"/>
+  <path d="M 282 158 Q 298 134 314 158" fill="none" stroke="#785e3d" stroke-width="3"/>
+  <!-- Items peeking: phone, bottle, medicine case -->
+  <rect x="274" y="144" width="14" height="22" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="294" y="142" width="12" height="24" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>
+  <rect x="312" y="148" width="14" height="18" rx="2" fill="#f8fafc" stroke="#ef4444" stroke-width="1.2"/>
+
+  <line x1="196" y1="186" x2="242" y2="178" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 가족·어르신·반려동물 상태 자주 살피기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 물·휴대폰·신분증·약 챙겨 쉼터 이동하기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 단 음료·술 피하고 위험 시 바로 이동</text>
+</svg>

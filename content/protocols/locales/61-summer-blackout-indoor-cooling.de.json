@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-61",
+  "category": "SHELTER",
+  "title": "Wohnung bei Sommer-Stromausfall ohne Ventilator kühlen",
+  "iconFileName": "pr61-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Alltagstaugliche Schritte gegen Hitzestau in Innenräumen und Überhitzung bei Stromausfall",
+  "summary": "Vor oder während eines sommerlichen Stromausfalls ist der Gang in ein klimatisiertes öffentliches Gebäude oder eine Kühlstelle immer die sicherste Option. Sind aufladbare Handventilatoren, Kühlpacks oder Elektrolytpulver vorhanden, nutze diese Fertigprodukte zuerst.\n\nWenn du nicht sofort gehen kannst oder bis zur Rückkehr des Stroms zu Hause bleiben musst, helfen Vorhänge oder trockene Zeitungen, sauberes Wasser und eine breite Schüssel, dünne Baumwolltücher, Trinkwasser und etwas salzige Kost. Gehe in vier Schritten vor: tagsüber Fenster beschatten, nach Sonnenuntergang Querlüften, den Körper mit feuchten Tüchern und Fußbad kühlen sowie regelmäßig trinken und rechtzeitig eine Kühlstelle aufsuchen.",
+  "timeRequired": "Etwa 10–15 Min. zum Abdunkeln und Vorbereiten (stündlich Zustand prüfen)",
+  "successRate": "Erfordert tagsüber beschattete Fenster, nächtliches Querlüften, frische feuchte Tücher und regelmäßiges Trinken",
+  "difficulty": "Einfach (nutzt Vorhänge, Zeitungspapier, Schüssel, Baumwolltücher und Papierfächer)",
+  "outputPerHour": "Verlangsamt die Aufheizung der Räume und senkt das Risiko von Hitzebeschwerden",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Dicke Vorhänge oder Rollläden sowie trockene Zeitung und Karton",
+      "desc": "Deckt sonnenzugewandte Fenster tagsüber ab, damit direkte Strahlung Böden und Wände nicht aufheizt."
+    },
+    {
+      "id": "mat-02",
+      "name": "Mehrere dünne Baumwolltücher und eine breite Schüssel",
+      "desc": "Zum Kühlen von Nacken, Achseln und Handgelenken, zum Aufhängen vor dem Abendfenster über einer Auffangschüssel oder für ein Fußbad."
+    },
+    {
+      "id": "mat-03",
+      "name": "Gefalteter Papierfächer oder festes Buch",
+      "desc": "Fächert feuchter Haut ruhige Luft zu, damit die Verdunstung Körperwärme schneller abführt."
+    },
+    {
+      "id": "mat-04",
+      "name": "Klares Trinkwasser, leicht salzige Snacks und leichte Tasche",
+      "desc": "Sichert häufiges Trinken vor dem Durstgefühl und hält das Nötigste für den Weg in eine Kühlstelle bereit."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Tagsüber sonnige Fenster beschatten und warme Geräte ausstecken",
+      "description": "1. Schließe bei starker Sonne alle Vorhänge oder Rollläden an Süd- und Westfenstern. Fehlen Vorhänge, klebe trockene Zeitungen oder flachen Karton mit Papierklebeband von innen an den Fensterrahmen, um direkte Strahlen abzuhalten.\n2. Halte Fenster geschlossen, solange sich die Außenluft auf dem Handrücken wärmer anfühlt als die Raumluft. Riecht es nach Gas oder wirkt die Luft stickig, sofort öffnen und lüften.\n3. Ziehe Stecker von Geräten mit Stand-by-Wärme wie Reiskocher, Lampen und Ladegeräten und iss einfache kalte Speisen statt lange zu kochen. Ruhe im schattigsten Nordzimmer oder auf dem kühlen Boden.",
+      "actionNote": "Wer mittags die Fenster weit aufreißt, lässt heiße Außenluft hinein und heizt den Raum schneller auf. Stoppe zuerst Sonne und Wärmequellen und ruhe im kühlen Schatten.",
+      "svgFileName": "pr61-step-01.svg",
+      "svgLabels": [
+        "Tageslicht abhalten und Wärmequellen trennen",
+        "1. Süd- und Westfenster mit Karton beschatten",
+        "2. Bei heißer Außenluft Fenster geschlossen halten",
+        "3. Reiskocher, Lampen und Ladegeräte ausstecken",
+        "Kern: Zuerst Sonne und Raumwärme senken"
+      ],
+      "deepDive": {
+        "badge": "Tagesschatten",
+        "title": "Warum Abdunkeln und Ausstecken schon früh entscheidend sind",
+        "text": "In Sommerwohnungen entsteht die größte Aufheizung durch direktes Sonnenlicht hinter Fensterglas. Haben Wände und Böden tagsüber viel Wärme gespeichert, strahlen sie diese bis tief in die Nacht wieder ab. Wenn du die Strahlung direkt an der Scheibe stoppst und langes Kochen vermeidest, kühlt die Wohnung abends spürbar schneller aus.",
+        "fieldSpecs": [
+          {
+            "name": "Wohnungsfenster mit Vorhang, Karton und Zeitung sowie gezogenen Steckern darunter",
+            "categoryTag": "Sonnenschutz",
+            "imageFileName": "id-summer-blackout-block-window-sun.jpg",
+            "traits": [
+              {
+                "label": "Glas decken",
+                "value": "Vorhänge an sonnigen Fenstern schließen, Lücken mit Karton oder Zeitung abkleben."
+              },
+              {
+                "label": "Lüftungsregel",
+                "value": "Bei heißerer Außenluft geschlossen halten, bei stickiger Luft sofort kurz öffnen."
+              },
+              {
+                "label": "Ausstecken",
+                "value": "Stecker ziehen senkt Abwärme und mindert Schäden beim Wiedereinschalten des Stroms."
+              }
+            ],
+            "fieldUse": "Erste Schutzmaßnahme nach dem Ausfall gegen rasche Sonnen- und Geräteerwärmung"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-01-diagram.webp",
+      "diagramLegend": [
+        "Sonnige Fenster tagsüber abdunkeln und Wärmequellen vom Netz trennen",
+        "Vorhänge, Rollläden oder Karton/Zeitung innen am Fenster anbringen, um Sonne zu blockieren",
+        "Fensterriegel geschlossen halten, solange es draußen heißer ist (bei stickiger Luft lüften)",
+        "Zoom: Stecker von Reiskocher, Lampen und Ladegeräten ziehen, um Wärme und Stöße zu meiden",
+        "Mittags möglichst kalte Speisen essen, damit der Herd den Raum nicht weiter aufheizt."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Nach Sonnenuntergang gegenüberliegende Fenster zum Querlüften öffnen",
+      "description": "1. Sobald die Sonne untergeht und sich die Außenluft auf dem Handrücken kühler anfühlt als drinnen, öffne zwei gegenüberliegende Fenster und alle Zwischentüren weit. Durchzug führt gestaute Wärme deutlich besser ab als nur ein geöffnetes Fenster.\n2. Hänge vor ein offenes Fenster mit stabilem Fliegengitter ein feuchtes, fest ausgewrungenes dünnes Baumwolltuch über einer Auffangschüssel. Die Abendbrise fühlt sich spürbar milder an. Bei Regen oder sehr schwüler Luft das nasse Tuch abnehmen und nur querlüften.\n3. Vor dem Schlafen nur in sicheren oberen Stockwerken weit öffnen; im Erdgeschoss oder unteren Etagen Fenstersicherungen einhängen, sodass nur ein sicherer Lüftungsspalt bleibt.",
+      "actionNote": "Nasse Tücher bei schwülem Regenwetter machen das Zimmer noch drückender und feuchter. Fühlt sich die Haut bereits klebrig an, lass die Tücher weg und setze allein auf Durchzug.",
+      "svgFileName": "pr61-step-02.svg",
+      "svgLabels": [
+        "Querlüften am Abend und feuchtes Fenstertuch",
+        "1. Zwei gegenüberliegende Fenster weit öffnen",
+        "2. Feuchtes Tuch über einer Schüssel aufhängen",
+        "3. Unten Fenstersicherung für Spalt nutzen",
+        "Kern: Bei Schwüle nur ohne nasses Tuch lüften"
+      ],
+      "deepDive": {
+        "badge": "Nachtdurchzug",
+        "title": "Wie ein feuchtes Baumwolltuch den Abendwind sanft kühlt",
+        "text": "Streicht kühle Abendluft über ein feuchtes dünnes Tuch, entzieht das verdunstende Wasser der Luft spürbar Wärme. Gleichzeitig schiebt frische Luft von einer Seite die warme Deckenluft zur gegenüberliegenden Seite hinaus. Bei hoher Luftfeuchte verdunstet Wasser kaum, daher hilft dann allein freier Durchzug.",
+        "fieldSpecs": [
+          {
+            "name": "Feuchtes Baumwolltuch vor offenem Abendfenster mit Fliegengitter über Auffangschüssel",
+            "categoryTag": "Abendbrise",
+            "imageFileName": "id-summer-blackout-cross-vent-evening.jpg",
+            "traits": [
+              {
+                "label": "Durchzug",
+                "value": "Gegenüberliegende Fenster und Türen öffnen, um angestaute Wärme hinauszutreiben."
+              },
+              {
+                "label": "Tuchplatz",
+                "value": "Ausgewrungenes Tuch ans Gitter hängen und Schüssel gegen Tropfwasser unterstellen."
+              },
+              {
+                "label": "Einbruchschutz",
+                "value": "In unteren Etagen Schiebesicherungen anbringen und nur einen schmalen Spalt lassen."
+              }
+            ],
+            "fieldUse": "Leitet Tageswärme abends hinaus und senkt die gefühlte Temperatur der einströmenden Luft"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-02-diagram.webp",
+      "diagramLegend": [
+        "Abendlicher Durchzug, feuchtes Baumwolltuch und Fenstersicherung",
+        "Gegenüberliegende Fenster und Zimmertüren öffnen, damit kühle Nachtluft durchzieht",
+        "Fest ausgewrungenes Tuch vor dem Fliegengitter über einer Auffangschüssel aufhängen",
+        "Zoom: Schiebesicherung am Fensterrahmen setzen, damit unten nur ein sicherer Spalt bleibt",
+        "Bei Regen oder hoher Luftfeuchte das nasse Tuch entfernen und rein querlüften."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Nacken, Achseln, Handgelenke und Knöchel mit Wasser und Fächer kühlen",
+      "description": "1. Zieh weite, helle Baumwollkleidung an und lege kühle, feuchte Baumwolltücher auf Nacken, Achseln, Handgelenke und Knöchel. Regelmäßiges Nachbefeuchten schont den Körper deutlich besser als plötzliches eiskaltes Übergießen.\n2. Fülle eine breite Schüssel knöchelhoch (etwa 10 cm) mit kühlem Wasser für beide Füße und fächle mit einem Papierfächer oder Buch ruhige Luft zu Nacken und Gesicht. Wechsle erwärmtes Wasser aus und wische Spritzer sofort trocken.\n3. Wirkt jemand schwindlig oder zeigt heiße, gerötete Haut, lege die Person sofort in den Schatten, rufe Hilfe und folge [Bei Hitzschlag im Freien das Fieber schnell ohne Strom senken](/protocol-39) mit feuchten Tüchern und Fächeln. Niemals einer verwirrten Person Wasser einflößen.",
+      "actionNote": "Eiskaltes Übergießen bei Erschöpfung kann Zittern und verengte Hautgefäße auslösen. Kühle sanft und beständig, indem du feuchte Tücher rechtzeitig vor dem Aufwärmen neu auswringst.",
+      "svgFileName": "pr61-step-03.svg",
+      "svgLabels": [
+        "Körper mit Tüchern und Fußbad kühlen",
+        "1. Feuchte Tücher an Nacken und Handgelenk",
+        "2. Füße knöchelhoch in kühles Wasser stellen",
+        "3. Mit Papierfächer ruhige Luft zufächern",
+        "Kern: Tücher oft wechseln statt Eisschock"
+      ],
+      "deepDive": {
+        "badge": "Körperkühlung",
+        "title": "Warum Pulspunkte und Fußbad rasch spürbare Entlastung bringen",
+        "text": "An Nacken, Achseln, Handgelenken und Knöcheln liegen große Blutgefäße dicht unter der Haut. Feuchte Tücher und leichter Luftzug fördern die Verdunstung und kühlen das zirkulierende Blut effektiv ab. Ein knöchelhohes Fußbad braucht wenig Wasser und senkt die empfundene Hitze trotzdem deutlich.",
+        "fieldSpecs": [
+          {
+            "name": "Erwachsener in weiter Baumwollkleidung mit Nackentuch, Fußbad und Papierfächer",
+            "categoryTag": "Eigenkühlung",
+            "imageFileName": "id-summer-blackout-cool-body-towel.jpg",
+            "traits": [
+              {
+                "label": "Tuchstellen",
+                "value": "Feuchte Tücher auf Nacken, Achseln, Handgelenke und Knöchel legen und oft erneuern."
+              },
+              {
+                "label": "Fußbad",
+                "value": "Schüssel knöchelhoch (etwa 10 cm) mit kühlem Wasser füllen, Spritzer trocken wischen."
+              },
+              {
+                "label": "Fächern",
+                "value": "Mit Papierfächer oder Buch ruhige Luft über die feuchte Haut bewegen."
+              }
+            ],
+            "fieldUse": "Wassersparende Methode, um die gefühlte Temperatur ohne Ventilator schnell zu senken"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-03-diagram.webp",
+      "diagramLegend": [
+        "Nacken- und Handgelenktücher, knöchelhohes Fußbad und Papierfächer",
+        "Lockere helle Baumwolle tragen und feuchte Tücher auf Nacken, Achseln und Handgelenke legen",
+        "Beide Füße knöchelhoch in kühles Wasser stellen und ein trockenes Tuch gegen Rutschen bereitlegen",
+        "Zoom: mit gefaltetem Papierfächer oder Buch sanft Luft Richtung feuchtem Nacken fächern",
+        "Bei Schwindel oder heißer Haut sofort im Schatten kühlen und den Notruf wählen."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Regelmäßig trinken, Angehörige prüfen und bei Bedarf Kühlstelle aufsuchen",
+      "description": "1. Trinke klares Wasser in kleinen Schlucken schon vor dem Durst und ergänze bei starkem Schwitzen leichte salzige Brühe oder frisches Obst. Meide süße Getränke, Alkohol und Koffein, da sie den Flüssigkeitsverlust beschleunigen.\n2. Bei Kopfschmerzen, Übelkeit, kaltem Schweiß, Krämpfen oder heißer roter Haut sofort hinlegen und kühlen. Prüfe stündlich alleinlebende Ältere, Kinder und Haustiere samt deren Wassernapf.\n3. Bleibt es auch nachts unerträglich heiß oder dauert der Ausfall lange an, informiere dich über lokale Hinweise und suche frühzeitig eine klimatisierte Kühlstelle auf. Packe nur Wasser, Telefon, Ausweis und wichtige Medikamente ein.",
+      "actionNote": "Drinnen auszuharren ist nicht immer die sicherste Wahl. Mit Älteren, Kindern oder Vorerkrankten — oder wenn die Hitze abends nicht weicht — solltest du noch bei Tageslicht umziehen.",
+      "svgFileName": "pr61-step-04.svg",
+      "svgLabels": [
+        "Trinken und Wechsel in eine Kühlstelle",
+        "1. Klares Wasser schon vor dem Durst trinken",
+        "2. Familie, Ältere und Tiere stündlich prüfen",
+        "3. Wasser, Handy, Ausweis und Medizin packen",
+        "Kern: Ohne Alkohol und Zucker früh gehen"
+      ],
+      "deepDive": {
+        "badge": "Wasser & Kühlstelle",
+        "title": "Warum frühes Trinken und rechtzeitiger Ortswechsel schützen",
+        "text": "Bei großer Hitze bedeutet Durst oft, dass dem Körper bereits reichlich Wasser fehlt. Ältere Menschen spüren Durst häufig schwächer, sodass Flüssigkeitsmangel unbemerkt entsteht. Zu langes Warten in einer überhitzten Wohnung erschöpft nachts stark — der rechtzeitige Weg vor Dunkelheit in eine kühle Einrichtung ist sicherer.",
+        "fieldSpecs": [
+          {
+            "name": "Tisch mit Wasserglas, Karaffe, Obstteller und leichter Tasche für die Kühlstelle",
+            "categoryTag": "Schutzraum",
+            "imageFileName": "id-summer-blackout-hydrate-shelter-check.jpg",
+            "traits": [
+              {
+                "label": "Schluckweise",
+                "value": "Oft kleines Wasser trinken, bei viel Schweiß Obst oder etwas Salz ergänzen."
+              },
+              {
+                "label": "Stündlich",
+                "value": "Ältere, Kinder und Haustiere jede Stunde prüfen und bei Alarmzeichen Hilfe rufen."
+              },
+              {
+                "label": "Leichtgepäck",
+                "value": "Nur Wasser, Telefon, Ausweis und tägliche Medikamente in einer kleinen Tasche mitnehmen."
+              }
+            ],
+            "fieldUse": "Verhindert unbemerkte Austrocknung und gibt eine klare Regel für den rechtzeitigen Wechsel"
+          }
+        ]
+      },
+      "imageFileName": "pr61-step-04-diagram.webp",
+      "diagramLegend": [
+        "Klares Trinkwasser, Prüfung von Älteren und Tier sowie Notfalltasche",
+        "Regelmäßig klares Wasser vor dem Durst trinken und Obst als leichte Stärkung bereithalten",
+        "Ältere Menschen stündlich auf Schwindel prüfen und den Wassernapf des Tiers nachfüllen",
+        "Zoom: Trinkwasser, Telefon, Ausweis und wichtige Medikamente in leichter Tasche griffbereit halten",
+        "Süße Getränke oder Alkohol meiden und bei anhaltender Hitze früh in eine Kühlstelle wechseln."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Mittags weit lüften, Alkohol oder Limonade, Wasser erzwingen und zu lange bleiben",
+    "description": "Wer Fenster öffnet, während es draußen heißer ist als drinnen, holt die Gluthitze direkt ins Zimmer. Alkohol, Koffein und stark gesüßte Getränke verstärken den Wasserverlust. Einer verwirrten oder schläfrigen Person Wasser einzuflößen kann zu gefährlichem Verschlucken führen — sofort Notruf wählen und von außen mit feuchten Tüchern und Luft kühlen.",
+    "consequence": "Schwere Austrocknung, Hitzeerschöpfung oder Hitzschlag, Verschluckungsgefahr und Notfälle bei Älteren oder Kleinkindern."
+  },
+  "faqs": [
+    {
+      "question": "Sollte ich auch an regnerischen, schwülen Tagen ein feuchtes Tuch ans Fenster hängen?",
+      "causeDiagnostic": "Viele lassen feuchte Tücher aus Gewohnheit auch bei sehr hoher Luftfeuchte hängen.",
+      "resolution": "An sehr schwülen Tagen verdunstet Wasser kaum und der Raum fühlt sich noch schwerer und stickiger an. Nimm das Tuch bei Regen oder Schwüle ab, halte nur Durchzug offen und kühle direkt den Nacken mit feuchten Tüchern und Fächer."
+    },
+    {
+      "question": "Darf ich bei Stromausfall drinnen Kerzen oder einen Campingkocher anzünden?",
+      "causeDiagnostic": "Ohne Licht und E-Zündung erscheinen kleine offene Flammen als bequemer Ersatz.",
+      "resolution": "Schon eine kleine Flamme heizt einen Sommerraum weiter auf, verbraucht Sauerstoff und erhöht die Brandgefahr stark. Nutze besser eine LED-Handleuchte oder das Telefonlicht und iss kalte, einfache Speisen."
+    },
+    {
+      "question": "Was tun, wenn gleichzeitig das Wasser ausfällt und die Tücher knapp bleiben?",
+      "causeDiagnostic": "Unkontrolliertes Befeuchten von Tüchern kann das knappe Trinkwasser rasch aufbrauchen.",
+      "resolution": "Reserviere sauberes Trinkwasser unbedingt zuerst zum Trinken und nutze für Kühltücher nur sparsam bereits gespeichertes Brauchwasser. Wird Wasser knapp, nicht lange ausharren, sondern sofort eine öffentliche Kühlstelle aufsuchen."
+    }
+  ],
+  "outcome": {
+    "title": "Vier Schritte zum Kühlen der Wohnung ohne Ventilator",
+    "description": "Tagsüber sonnige Fenster mit Vorhang oder Karton beschatten und Wärmegeräte ausstecken; nach Sonnenuntergang gegenüberliegende Fenster mit feuchtem Tuch und Sicherung querlüften; Nacken, Handgelenke und Füße mit Tüchern, Fußbad und Papierfächer kühlen; und regelmäßig klares Wasser trinken sowie bei Bedarf früh eine Kühlstelle aufsuchen.",
+    "svgFileName": "pr61-outcome.svg",
+    "svgLabels": [
+      "Wohnungskühlung in 4 Schritten",
+      "Schritt 1 · Beschatten",
+      "Vorhang & Stecker raus",
+      "Schritt 2 · Querlüften",
+      "Feuchtes Tuch & Riegel",
+      "Schritt 3 · Körper kühlen",
+      "Tuch, Fußbad & Fächer",
+      "Schritt 4 · Wasser & Ziel",
+      "Trinken oder Kühlstelle",
+      "Kern: Tagsüber abdunkeln, nachts lüften, kühlen, trinken und wechseln"
+    ],
+    "imageFileName": "pr61-outcome-diagram.webp",
+    "diagramLegend": [
+      "Vier Schritte im Überblick für kühlere Räume bei Sommer-Stromausfall",
+      "Schritt 1 · Sonnige Fenster mit Vorhang oder Karton decken und Wärmegeräte ausstecken",
+      "Schritt 2 · Abends gegenüberliegende Fenster mit feuchtem Tuch, Schüssel und Sicherung öffnen",
+      "Schritt 3 · Nacken und Handgelenke kühlen, Fußbad nehmen und mit Papierfächer Luft senden",
+      "Schritt 4 · Klares Wasser trinken, Angehörige prüfen und bei anhaltender Hitze wechseln",
+      "Mittags nicht aufreißen, Alkohol meiden und bei Schwindel oder heißer Haut Hilfe rufen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Wer beim Sommer-Stromausfall mittags die Fenster aufreißt, holt die Hitze erst recht herein. So bleibst du in vier Schritten kühler.",
+    "body": "Nutze zuerst Kühlstellen, Kühlpacks oder Akkuventilatoren, wenn vorhanden. Erstens: tagsüber Süd- und Westfenster mit Vorhang oder Karton abdunkeln und Reiskocher, Lampen sowie Ladegeräte ausstecken. Zweitens: abends zwei gegenüberliegende Fenster zum Querlüften öffnen und ein feuchtes Tuch aufhängen — bei Schwüle weglassen. Drittens: weite Baumwolle tragen, feuchte Tücher an Nacken und Handgelenke legen, Füße knöchelhoch baden und fächern. Viertens: vor dem Durst klares Wasser trinken, Ältere und Tiere stündlich prüfen und notfalls früh mit Wasser, Ausweis und Medizin in eine Kühlstelle gehen.",
+    "outro": "Kein Alkohol oder Zuckerwasser, und verwirrten Personen niemals Wasser aufzwingen — sofort den Notruf wählen."
+  },
+  "createdAt": "2026-12-26T00:05:00.000Z",
+  "contentHash": "8e3005e21e1a4e9c"
+}

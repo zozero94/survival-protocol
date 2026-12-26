@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg61s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid61s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg61s3)"/>
+  <rect width="400" height="400" fill="url(#grid61s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">젖은 수건과 물 대야로 몸 열기 식히기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 목·겨드랑이·손목에 젖은 면 수건 대기</text>
+
+  <!-- Seated person on mat -->
+  <rect x="46" y="236" width="160" height="12" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="102" cy="126" r="18" fill="#e5c199" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Damp towel on neck -->
+  <path d="M 84 142 Q 102 152 120 142 L 122 156 Q 102 166 82 156 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/>
+  <!-- Loose light cotton shirt -->
+  <rect x="82" y="152" width="40" height="58" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <!-- Legs reaching basin -->
+  <path d="M 116 204 L 160 204 L 172 230" fill="none" stroke="#e5c199" stroke-width="12" stroke-linecap="round"/>
+  <!-- Cool water foot basin -->
+  <path d="M 140 218 L 210 218 L 200 248 L 150 248 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+  <path d="M 146 226 Q 175 220 204 226" fill="none" stroke="#e0f2fe" stroke-width="1.4"/>
+
+  <!-- Zoom inset: folded paper fan -->
+  <circle cx="300" cy="172" r="54" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="300" cy="172" r="49" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <path d="M 300 202 L 266 154 Q 300 132 334 154 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="300" y1="202" x2="282" y2="146" stroke="#d97706" stroke-width="1"/>
+  <line x1="300" y1="202" x2="300" y2="142" stroke="#d97706" stroke-width="1"/>
+  <line x1="300" y1="202" x2="318" y2="146" stroke="#d97706" stroke-width="1"/>
+  <path d="M 260 176 Q 274 170 288 176" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <line x1="126" y1="150" x2="246" y2="162" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 시원한 물 대야에 발목까지 발 담그기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 종이 부채로 가볍게 바람 보내 식히기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 얼음물 들이붓기보다 수건을 자주 교체</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg61s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid61s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg61s1)"/>
+  <rect width="400" height="400" fill="url(#grid61s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">낮 시간 햇빛 차단과 열 나는 기구 끄기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="9">1. 커튼·신문지로 남쪽·서쪽 창문 햇빛 막기</text>
+
+  <!-- Window frame and blocked sun rays -->
+  <circle cx="52" cy="128" r="18" fill="#f59e0b" opacity="0.9"/>
+  <path d="M 76 122 L 98 134 M 76 140 L 98 146 M 72 156 L 94 156" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="102" y="106" width="110" height="148" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Closed blinds / curtain / cardboard -->
+  <rect x="108" y="112" width="46" height="136" fill="#d6c5a5" stroke="#927d5a" stroke-width="1.2"/>
+  <rect x="158" y="112" width="48" height="136" fill="#9a7b56" stroke="#785e3d" stroke-width="1.2"/>
+  <line x1="108" y1="138" x2="154" y2="138" stroke="#927d5a" stroke-width="1"/>
+  <line x1="108" y1="164" x2="154" y2="164" stroke="#927d5a" stroke-width="1"/>
+  <line x1="108" y1="190" x2="154" y2="190" stroke="#927d5a" stroke-width="1"/>
+  <line x1="108" y1="216" x2="154" y2="216" stroke="#927d5a" stroke-width="1"/>
+  <!-- Window latch lock indicator -->
+  <rect x="153" y="170" width="8" height="22" rx="2" fill="#22d3ee" stroke="#083344" stroke-width="1"/>
+
+  <!-- Zoom inset: unplugged power cords -->
+  <circle cx="300" cy="176" r="56" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="300" cy="176" r="51" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="272" y="144" width="56" height="36" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="288" cy="162" r="5" fill="#1e293b"/>
+  <circle cx="312" cy="162" r="5" fill="#1e293b"/>
+  <!-- Unplugged cord below -->
+  <rect x="289" y="192" width="22" height="16" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="295" y1="184" x2="295" y2="192" stroke="#f8fafc" stroke-width="2"/>
+  <line x1="305" y1="184" x2="305" y2="192" stroke="#f8fafc" stroke-width="2"/>
+  <path d="M 300 208 Q 300 222 280 222" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+
+  <line x1="214" y1="182" x2="244" y2="176" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="9">2. 더운 낮에는 창문을 닫아 열기 막기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="9">3. 밥솥·조명·충전기 플러그 미리 뽑기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="9" font-weight="bold">핵심: 햇빛과 실내 열부터 먼저 줄이세요</text>
+</svg>
