@@ -1,20 +1,19 @@
-import { CLIENT_LOCALE_DETECTOR_BODY } from '../i18n/locales.ts';
 import { UI_STRINGS } from '../i18n/ui-strings.ts';
-import { FEED_CATEGORY_KEYS, FEED_SORT_OPTIONS } from '../types/protocol.types.ts';
+import { FEED_SORT_OPTIONS } from '../types/protocol.types.ts';
 import { escapeJsonForScript } from '../utils/sanitize.util.ts';
 
 /**
  * [State / ViewModel Layer]
- * 인덱스 피드 페이지의 5개 단위 페이징, 5대 분과 카테고리 필터링, 5종 전술 정렬 및
- * Subdirectory SSG 기반 경로·UI 상태를 제어하는 클라이언트 런타임 스크립트
+ * 정적 아카이브(SSG) 홈 및 분과별 목록 페이지용 5종 정렬 컨트롤 & 지연 카탈로그 페이징 런타임.
+ * - 기본 정렬(latest)은 초기 SSR HTML 10개 카드와 정적 페이지네이션을 그대로 유지한다.
+ * - 다른 정렬 기준 선택 또는 ?sort= 진입 시에만 /assets/feed-catalog-{slug}.json 을 지연 로드한다.
+ * - Popover / Invoker Commands / focusgroup / CSS Anchor Positioning을 지원하고
+ *   구형 브라우저 및 오프라인 환경에서는 안전하게 폴백한다.
  */
 export function getFeedRuntimeScript(): string {
-  const validCategoriesJson = escapeJsonForScript(FEED_CATEGORY_KEYS);
   const validSortsJson = escapeJsonForScript(FEED_SORT_OPTIONS.map((opt) => opt.id));
-  const metricSortAttrsJson = escapeJsonForScript(
-    Object.fromEntries(
-      FEED_SORT_OPTIONS.filter((opt) => opt.isMetric).map((opt) => [opt.id, `data-${opt.id}`])
-    )
+  const metricSortsJson = escapeJsonForScript(
+    Object.fromEntries(FEED_SORT_OPTIONS.filter((opt) => opt.isMetric).map((opt) => [opt.id, true]))
   );
   const sortFallbackLabelsJson = escapeJsonForScript(
     Object.fromEntries(FEED_SORT_OPTIONS.map((opt) => [opt.id, UI_STRINGS.ko[opt.i18nKey]]))
@@ -22,646 +21,863 @@ export function getFeedRuntimeScript(): string {
 
   return `
     (function () {
-      var PAGE_SIZE = 5;
-      var currentPage = 1;
-      var currentCategory = 'ALL';
-      var currentSort = 'latest';
-      var currentLang = 'ko';
-      var isSortMenuOpen = false;
-      var lastRenderedOrderKey = '';
-      var FEED_INDEX_PATH_MAP = { ko: '/', en: '/en', ja: '/ja', es: '/es', de: '/de', pt: '/pt', 'zh-TW': '/zh-tw' };
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-      function getCanonicalFeedBasePath(loc) {
-        if (loc && Object.prototype.hasOwnProperty.call(FEED_INDEX_PATH_MAP, loc)) {
-          return FEED_INDEX_PATH_MAP[loc];
-        }
-        return '/';
-      }
-
-      var allCards = Array.from(document.querySelectorAll('[data-protocol-card]'));
       var feedContainer = document.getElementById('protocol-feed-container');
-      var paginationNav = document.getElementById('pagination-nav');
-      var rangeLabel = document.getElementById('pagination-range-label');
-      var totalItemsLabel = document.getElementById('pagination-total-items-label');
-      var pagesContainer = document.getElementById('pagination-pages-container');
-      var prevBtn = document.getElementById('pagination-prev-btn');
-      var nextBtn = document.getElementById('pagination-next-btn');
+      var sortToggleBtn = document.getElementById('sort-toggle-btn');
+      if (!feedContainer || !sortToggleBtn) return;
 
       var sortMenuEl = document.getElementById('sort-dropdown-menu');
-      var sortToggleBtn = document.getElementById('sort-toggle-btn');
       var sortToggleLabel = document.getElementById('sort-toggle-label');
-      var sortToggleArrow = document.getElementById('sort-toggle-arrow');
+      var sortLiveStatus = document.getElementById('sort-live-status');
       var sortOptionBtns = Array.from(document.querySelectorAll('[data-action="select-sort"]'));
+      var menuGroupEl = sortMenuEl ? sortMenuEl.querySelector('[focusgroup~="menu"]') : null;
+      var paginationNav = document.getElementById('pagination-nav');
+      var feedHeadingEl = document.getElementById('feed-list-heading');
 
-      var VALID_CATEGORIES = ${validCategoriesJson};
       var VALID_SORTS = ${validSortsJson};
-      var METRIC_SORT_ATTRS = ${metricSortAttrsJson};
+      var METRIC_SORT_SET = ${metricSortsJson};
       var SORT_FALLBACK_LABELS = ${sortFallbackLabelsJson};
+      var SAFE_ICON_FILE_RE = /^[a-zA-Z0-9._-]+\\.(?:webp|png|svg)$/i;
+      var SAFE_RELATIVE_HREF_RE = /^\\/(?![\\/\\\\])/;
+      var SVG_NS = 'http://www.w3.org/2000/svg';
 
-      // 카드별 불변 정적 메타데이터(작성일 타임스탬프, 프로토콜 번호)를 초기화 시 1회 파싱
-      function parseCardTimestamp(dateStr) {
-        if (!dateStr) return 0;
-        var parsed = Date.parse(dateStr);
-        return isNaN(parsed) ? 0 : parsed;
+      var locale = feedContainer.getAttribute('data-feed-locale') || 'ko';
+      var localeSlug = feedContainer.getAttribute('data-feed-locale-slug') || 'ko';
+      var activeCategory = feedContainer.getAttribute('data-feed-category') || 'ALL';
+      var baseArchivePath = feedContainer.getAttribute('data-feed-base-path') || '/';
+      var currentPage = parseInt(feedContainer.getAttribute('data-feed-page') || '1', 10) || 1;
+      var pageSize = parseInt(feedContainer.getAttribute('data-feed-page-size') || '10', 10) || 10;
+      var currentSort = 'latest';
+      var hasClientRendered = false;
+      var lastRenderUsedDomFallback = false;
+      var lastRenderKey = '';
+
+      var catalogCache = null;
+      var catalogPromise = null;
+      var CATALOG_URL = '/assets/feed-catalog-' + encodeURIComponent(localeSlug) + '.json';
+
+      var initialDomCards = Array.from(feedContainer.querySelectorAll('[data-protocol-card]'));
+      var domCardByPid = Object.create(null);
+      for (var ic = 0; ic < initialDomCards.length; ic++) {
+        var initCard = initialDomCards[ic];
+        var initPid = initCard.getAttribute('data-protocol-card');
+        if (initPid) domCardByPid[initPid] = initCard;
       }
 
-      function parseCardNumber(pidStr) {
-        var digits = String(pidStr || '').replace(/[^0-9]/g, '');
-        var parsed = parseInt(digits || '0', 10);
-        return isNaN(parsed) ? 0 : parsed;
+      var supportsPopover = Boolean(
+        typeof HTMLElement !== 'undefined' &&
+        Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover') &&
+        sortMenuEl &&
+        typeof sortMenuEl.showPopover === 'function' &&
+        typeof sortMenuEl.hidePopover === 'function'
+      );
+      var supportsInvoker = Boolean(
+        typeof HTMLButtonElement !== 'undefined' &&
+        'commandForElement' in HTMLButtonElement.prototype
+      );
+      var supportsFocusGroup = Boolean(
+        typeof HTMLElement !== 'undefined' &&
+        'focusGroup' in HTMLElement.prototype
+      );
+      var supportsAnchorPos = Boolean(
+        window.CSS &&
+        typeof window.CSS.supports === 'function' &&
+        window.CSS.supports('position-area', 'block-end')
+      );
+
+      var lastOpenWasPointer = false;
+      var enterOnOpen = false;
+      var isSortMenuOpen = false;
+
+      function getUiStrings() {
+        var all = window.__UI_STRINGS__;
+        if (all && all[locale]) return all[locale];
+        if (all && all.ko) return all.ko;
+        return {};
       }
 
-      var cardMetaList = allCards.map(function (card) {
-        return {
-          el: card,
-          pid: card.getAttribute('data-protocol-card') || '',
-          category: card.getAttribute('data-category') || '',
-          time: parseCardTimestamp(card.getAttribute('data-created-at') || ''),
-          num: parseCardNumber(card.getAttribute('data-protocol-card') || '')
-        };
-      });
+      function getSortLabel(sortMode) {
+        var ui = getUiStrings();
+        return ui['sort_' + sortMode] || SORT_FALLBACK_LABELS[sortMode] || '최신순';
+      }
 
-      function getNumericAttr(card, attrName) {
-        var raw = card.getAttribute(attrName);
+      function immutableSort(list, compareFn) {
+        return typeof list.toSorted === 'function'
+          ? list.toSorted(compareFn)
+          : list.slice().sort(compareFn);
+      }
+
+      function replaceChildrenSafe(container, nodes) {
+        if (!container) return;
+        if (typeof container.replaceChildren === 'function') {
+          container.replaceChildren.apply(container, nodes);
+          return;
+        }
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
+        }
+        for (var i = 0; i < nodes.length; i++) {
+          container.appendChild(nodes[i]);
+        }
+      }
+
+      function sanitizeCardIconFile(fileName) {
+        if (typeof fileName !== 'string') return '';
+        if (!SAFE_ICON_FILE_RE.test(fileName) || fileName.indexOf('..') !== -1) return '';
+        return fileName;
+      }
+
+      function sanitizeCardHref(href) {
+        if (typeof href !== 'string') return '/';
+        return SAFE_RELATIVE_HREF_RE.test(href) ? href : '/';
+      }
+
+      function getNumericAttr(el, attrName) {
+        if (!el || typeof el.getAttribute !== 'function') return 0;
+        var raw = el.getAttribute(attrName);
         if (!raw) return 0;
         var n = Number(raw);
         return (isFinite(n) && n > 0) ? Math.floor(n) : 0;
       }
 
-      function compareByLatest(timeA, timeB, numA, numB) {
-        if (timeB !== timeA) return timeB - timeA;
-        return numB - numA;
-      }
-
-      function sortCardMeta(metaList, sortMode) {
-        var metricAttr = METRIC_SORT_ATTRS[sortMode];
-        if (metricAttr) {
-          for (var i = 0; i < metaList.length; i++) {
-            metaList[i].metric = getNumericAttr(metaList[i].el, metricAttr);
+      function getMetricValue(pid, fieldName) {
+        if (typeof window.__getFeedMetric__ === 'function') {
+          var liveVal = Number(window.__getFeedMetric__(pid, fieldName));
+          if (isFinite(liveVal) && liveVal > 0) return Math.floor(liveVal);
+          if (typeof window.__hasFeedMetric__ === 'function' && window.__hasFeedMetric__(pid, fieldName)) {
+            return 0;
           }
         }
-        return metaList.slice().sort(function (a, b) {
-          if (metricAttr) {
-            var metricDiff = b.metric - a.metric;
-            if (metricDiff !== 0) return metricDiff;
-            return compareByLatest(a.time, b.time, a.num, b.num);
+        var existingCard = domCardByPid[pid];
+        if (existingCard) {
+          return getNumericAttr(existingCard, 'data-' + fieldName);
+        }
+        return 0;
+      }
+
+      function compareByLatest(a, b) {
+        if (b.createdMs !== a.createdMs) return b.createdMs - a.createdMs;
+        return b.num - a.num;
+      }
+
+      function sortCatalogItems(items, sortMode) {
+        return immutableSort(items, function (a, b) {
+          if (METRIC_SORT_SET[sortMode]) {
+            var diff = getMetricValue(b.id, sortMode) - getMetricValue(a.id, sortMode);
+            if (diff !== 0) return diff;
+            return compareByLatest(a, b);
           }
           if (sortMode === 'oldest') {
-            return compareByLatest(b.time, a.time, b.num, a.num);
+            if (a.createdMs !== b.createdMs) return a.createdMs - b.createdMs;
+            return a.num - b.num;
           }
-          return compareByLatest(a.time, b.time, a.num, b.num);
+          return compareByLatest(a, b);
         });
       }
 
-      function setSortMenuOpen(isOpen, shouldFocusTrigger) {
-        if (!sortMenuEl || !sortToggleBtn) return;
-        if (isSortMenuOpen === isOpen) return;
-        isSortMenuOpen = isOpen;
-        if (isOpen) {
-          sortMenuEl.classList.remove('hidden');
-          sortToggleBtn.setAttribute('aria-expanded', 'true');
-          if (sortToggleArrow) sortToggleArrow.textContent = '▲';
-          var selectedOpt = null;
-          for (var i = 0; i < sortOptionBtns.length; i++) {
-            if (sortOptionBtns[i].getAttribute('data-sort-value') === currentSort) {
-              selectedOpt = sortOptionBtns[i];
-              break;
-            }
+      function parseCardNumber(pid) {
+        var digits = String(pid || '').replace(/[^0-9]/g, '');
+        var n = parseInt(digits || '0', 10);
+        return isNaN(n) ? 0 : n;
+      }
+
+      function parseCardTimestamp(rawDate) {
+        if (!rawDate) return 0;
+        var ms = Date.parse(rawDate);
+        return isFinite(ms) ? ms : 0;
+      }
+
+      function sortDomCardsFallback(sortMode) {
+        var wrapped = initialDomCards.map(function (el) {
+          var pid = el.getAttribute('data-protocol-card') || '';
+          return {
+            el: el,
+            id: pid,
+            num: parseCardNumber(pid),
+            createdMs: parseCardTimestamp(el.getAttribute('data-created-at') || '')
+          };
+        });
+        var sorted = sortCatalogItems(wrapped, sortMode);
+        var els = sorted.map(function (w) { return w.el; });
+        var key = 'dom|' + sortMode + '|' + sorted.map(function (w) { return w.id; }).join(',');
+        if (key === lastRenderKey) return;
+        lastRenderKey = key;
+        lastRenderUsedDomFallback = true;
+        hasClientRendered = true;
+        replaceChildrenSafe(feedContainer, els);
+        if (typeof window.__syncFeedMetricsDom__ === 'function') {
+          window.__syncFeedMetricsDom__();
+        }
+      }
+
+      function createSvgElement(tag, attrs) {
+        var el = document.createElementNS
+          ? document.createElementNS(SVG_NS, tag)
+          : document.createElement(tag);
+        if (attrs) {
+          var keys = Object.keys(attrs);
+          for (var i = 0; i < keys.length; i++) {
+            el.setAttribute(keys[i], attrs[keys[i]]);
           }
-          if (!selectedOpt && sortOptionBtns.length > 0) selectedOpt = sortOptionBtns[0];
-          if (selectedOpt && typeof selectedOpt.focus === 'function') {
-            selectedOpt.focus();
-          }
+        }
+        return el;
+      }
+
+      function createElementWithClass(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      }
+
+      function createFallbackCategorySvg() {
+        var svg = createSvgElement('svg', {
+          'class': 'w-6 h-6 text-[#9ca3af]',
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': '1.75',
+          'aria-hidden': 'true'
+        });
+        var rect = createSvgElement('rect', { x: '4', y: '4', width: '16', height: '16', rx: '3' });
+        var line1 = createSvgElement('path', { d: 'M8 9h8M8 13h8M8 17h5' });
+        svg.appendChild(rect);
+        svg.appendChild(line1);
+        return svg;
+      }
+
+      function createMetricIcon(type) {
+        var svg = createSvgElement('svg', {
+          'class': 'w-3 h-3 shrink-0',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': '2',
+          viewBox: '0 0 24 24',
+          'aria-hidden': 'true'
+        });
+        if (type === 'views') {
+          svg.appendChild(createSvgElement('path', { d: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z' }));
+          svg.appendChild(createSvgElement('circle', { cx: '12', cy: '12', r: '3' }));
+        } else if (type === 'likes') {
+          svg.appendChild(createSvgElement('path', { d: 'M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3' }));
         } else {
-          sortMenuEl.classList.add('hidden');
-          sortToggleBtn.setAttribute('aria-expanded', 'false');
-          if (sortToggleArrow) sortToggleArrow.textContent = '▼';
-          if (shouldFocusTrigger && typeof sortToggleBtn.focus === 'function') {
-            sortToggleBtn.focus();
-          }
+          svg.appendChild(createSvgElement('path', { d: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' }));
         }
+        return svg;
       }
 
-      function applySortUI(sortMode) {
-        var uiStrings = (window.__UI_STRINGS__ && window.__UI_STRINGS__[currentLang]) || (window.__UI_STRINGS__ && window.__UI_STRINGS__['ko']) || {};
-        var i18nKey = 'sort_' + sortMode;
-
-        if (sortToggleBtn) {
-          sortToggleBtn.setAttribute('data-sort', sortMode);
-        }
-        if (sortToggleLabel) {
-          sortToggleLabel.setAttribute('data-i18n', i18nKey);
-          sortToggleLabel.textContent = uiStrings[i18nKey] || SORT_FALLBACK_LABELS[sortMode] || '최신순';
-        }
-
-        sortOptionBtns.forEach(function (optionEl) {
-          var sortValue = optionEl.getAttribute('data-sort-value');
-          var isSelected = sortValue === sortMode;
-          optionEl.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          optionEl.className = 'flex items-center justify-between gap-3 whitespace-nowrap px-3 py-3 sm:py-2 min-h-[44px] sm:min-h-0 border-b last:border-b-0 cursor-pointer text-left transition-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#fde68a] ' +
-            (isSelected
-              ? 'bg-[#2a2a2a] text-white font-bold border-[#303030]'
-              : 'text-neutral-400 hover:bg-[#1f1f1f] hover:text-white border-[#252525]');
-
-          var checkEl = optionEl.querySelector('[data-sort-check]');
-          if (checkEl) {
-            checkEl.classList.toggle('invisible', !isSelected);
-          }
-          var badgeEl = optionEl.querySelector('[data-sort-badge]');
-          if (badgeEl) {
-            badgeEl.className = 'text-[10px] ' + (isSelected ? 'text-neutral-300' : 'text-neutral-400');
-          }
-        });
+      function createMetricItem(pid, type, i18nKey, labelText, initialText) {
+        var wrap = createElementWithClass('span', 'inline-flex items-center gap-1');
+        wrap.setAttribute('title', labelText);
+        wrap.appendChild(createMetricIcon(type));
+        var sr = createElementWithClass('span', 'sr-only', labelText);
+        sr.setAttribute('data-i18n', i18nKey);
+        wrap.appendChild(sr);
+        var val = createElementWithClass('span', 'tabular-nums', initialText);
+        val.setAttribute('data-feed-' + type, pid);
+        wrap.appendChild(val);
+        return wrap;
       }
 
-      function syncFeedUrl() {
-        try {
-          if (!window.history || typeof window.history.replaceState !== 'function') return;
-          var params = new URLSearchParams(window.location.search);
-          if (currentCategory && currentCategory !== 'ALL') {
-            params.set('cat', currentCategory);
+      function createProtocolCardElement(item) {
+        var ui = getUiStrings();
+        var pid = String(item.id || '');
+        var safeHref = sanitizeCardHref(item.href);
+        var safeIcon = sanitizeCardIconFile(item.iconFileName);
+        var category = String(item.category || 'FOOD');
+        var categoryLabel = ui['cat_' + category] || category;
+
+        var article = createElementWithClass(
+          'article',
+          'rounded-xl bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] p-5 flex flex-col gap-3.5 transition-colors group cursor-pointer'
+        );
+        article.setAttribute('data-protocol-card', pid);
+        article.setAttribute('data-protocol-href', safeHref);
+        article.setAttribute('data-category', category);
+        article.setAttribute('data-created-at', String(item.createdAt || ''));
+        var viewsVal = getMetricValue(pid, 'views');
+        var likesVal = getMetricValue(pid, 'likes');
+        var commentsVal = getMetricValue(pid, 'comments');
+        var hasViews = typeof window.__hasFeedMetric__ === 'function' ? window.__hasFeedMetric__(pid, 'views') : false;
+        article.setAttribute('data-views', String(viewsVal));
+        article.setAttribute('data-likes', String(likesVal));
+        article.setAttribute('data-comments', String(commentsVal));
+
+        var outerRow = createElementWithClass('div', 'flex items-start gap-4');
+
+        var iconBox;
+        if (safeIcon) {
+          iconBox = createElementWithClass('div', 'shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-[#0b0d10] border border-[#262b33] overflow-hidden');
+          iconBox.setAttribute('aria-hidden', 'true');
+          var img = createElementWithClass('img', 'w-full h-full object-cover block');
+          img.setAttribute('src', '/images/' + safeIcon);
+          img.setAttribute('alt', '');
+          img.setAttribute('width', '56');
+          img.setAttribute('height', '56');
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+          iconBox.appendChild(img);
+        } else {
+          iconBox = createElementWithClass('div', 'shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center bg-[#13161a] border border-[#262b33]');
+          iconBox.setAttribute('aria-hidden', 'true');
+          iconBox.appendChild(createFallbackCategorySvg());
+        }
+        outerRow.appendChild(iconBox);
+
+        var body = createElementWithClass('div', 'flex-1 min-w-0 space-y-2');
+
+        var topRow = createElementWithClass('div', 'flex items-center justify-between gap-2 flex-wrap');
+        var metaLeft = createElementWithClass('div', 'flex items-center gap-2 text-xs text-[#9ca3af] flex-wrap');
+        var catSpan = createElementWithClass('span', 'font-medium text-neutral-300', categoryLabel);
+        catSpan.setAttribute('data-i18n', 'cat_' + category);
+        metaLeft.appendChild(catSpan);
+
+        if (item.dateStr) {
+          var sep1 = createElementWithClass('span', 'text-[#4b5563]', '·');
+          sep1.setAttribute('aria-hidden', 'true');
+          metaLeft.appendChild(sep1);
+          var dateSpan = createElementWithClass('span', '', String(item.dateStr));
+          dateSpan.setAttribute('data-card-date', pid);
+          metaLeft.appendChild(dateSpan);
+        }
+
+        var sep2 = createElementWithClass('span', 'text-[#4b5563] hidden sm:inline', '·');
+        sep2.setAttribute('aria-hidden', 'true');
+        metaLeft.appendChild(sep2);
+
+        var metricsWrap = createElementWithClass('div', 'hidden sm:flex items-center gap-2.5 text-[11px] text-[#8b929e]');
+        metricsWrap.appendChild(createMetricItem(pid, 'views', 'metricViews', ui.metricViews || '조회수', hasViews ? viewsVal.toLocaleString('en-US') : '-'));
+        metricsWrap.appendChild(createMetricItem(pid, 'likes', 'metricLikes', ui.metricLikes || '추천', likesVal.toLocaleString('en-US')));
+        metricsWrap.appendChild(createMetricItem(pid, 'comments', 'metricComments', ui.metricComments || '댓글', commentsVal.toLocaleString('en-US')));
+        metaLeft.appendChild(metricsWrap);
+        topRow.appendChild(metaLeft);
+
+        var threatBadge;
+        if (item.threatLevel === 'CRITICAL') {
+          threatBadge = createElementWithClass('span', 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 border border-red-500/30 text-red-300', ui.threat_CRITICAL || '긴급');
+          threatBadge.setAttribute('data-i18n', 'threat_CRITICAL');
+        } else if (item.threatLevel === 'HIGH') {
+          threatBadge = createElementWithClass('span', 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300', ui.threat_HIGH || '주의');
+          threatBadge.setAttribute('data-i18n', 'threat_HIGH');
+        } else {
+          threatBadge = createElementWithClass('span', 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#13161a] border border-[#262b33] text-[#9ca3af]', ui.threat_MODERATE || '보통');
+          threatBadge.setAttribute('data-i18n', 'threat_MODERATE');
+        }
+        topRow.appendChild(threatBadge);
+        body.appendChild(topRow);
+
+        var h2 = createElementWithClass('h2', 'text-base sm:text-lg font-bold text-[#f3f4f6] group-hover:text-amber-300 transition-colors leading-snug');
+        var titleLink = createElementWithClass('a', 'block focus:outline-none', String(item.title || ''));
+        titleLink.setAttribute('href', safeHref);
+        titleLink.setAttribute('data-card-title', pid);
+        h2.appendChild(titleLink);
+        body.appendChild(h2);
+
+        var summaryEl = createElementWithClass('p', 'text-sm text-[#d1d5db] leading-relaxed line-clamp-2', String(item.summary || ''));
+        body.appendChild(summaryEl);
+
+        var bottomRow = createElementWithClass('div', 'flex items-center justify-between gap-3 pt-1 flex-wrap');
+        var matWrap = createElementWithClass('div', 'flex items-center gap-1.5 flex-wrap');
+        var mats = Array.isArray(item.materials) ? item.materials : [];
+        for (var mIdx = 0; mIdx < mats.length; mIdx++) {
+          matWrap.appendChild(createElementWithClass('span', 'text-xs text-[#9ca3af] bg-[#13161a] border border-[#262b33] rounded-md px-2 py-0.5', String(mats[mIdx])));
+        }
+        bottomRow.appendChild(matWrap);
+
+        var ctaLink = createElementWithClass('a', 'text-xs font-semibold text-amber-300 group-hover:translate-x-0.5 transition-transform whitespace-nowrap shrink-0', ui.readProtocolBtn || '자세히 보기 →');
+        ctaLink.setAttribute('href', safeHref);
+        ctaLink.setAttribute('tabindex', '-1');
+        ctaLink.setAttribute('aria-hidden', 'true');
+        ctaLink.setAttribute('data-i18n', 'readProtocolBtn');
+        bottomRow.appendChild(ctaLink);
+        body.appendChild(bottomRow);
+
+        outerRow.appendChild(body);
+        article.appendChild(outerRow);
+        return article;
+      }
+
+      function buildLocalizedArchiveHref(pageNum) {
+        var cleanBase = baseArchivePath === '/' ? '' : String(baseArchivePath || '').replace(/\\/+$/, '');
+        var archivePath = pageNum <= 1 ? (cleanBase || '/') : (cleanBase + '/page/' + pageNum);
+        var slugPrefix = (localeSlug && localeSlug !== 'ko') ? ('/' + localeSlug) : '';
+        if (!slugPrefix) return archivePath;
+        return archivePath === '/' ? slugPrefix : (slugPrefix + archivePath);
+      }
+
+      function updatePaginationUi(pageNum, totalItems, totalPages) {
+        if (!paginationNav) return;
+        var linksBox = paginationNav.querySelector('[data-pagination-links]');
+        var rangeBox = paginationNav.querySelector('[data-pagination-range]');
+        var ui = getUiStrings();
+        var prevLabel = locale === 'ko' ? '이전' : 'Prev';
+        var nextLabel = locale === 'ko' ? '다음' : 'Next';
+
+        if (linksBox) {
+          var linkNodes = [];
+          if (pageNum <= 1) {
+            var prevDisabled = createElementWithClass('span', 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed', prevLabel);
+            prevDisabled.setAttribute('aria-disabled', 'true');
+            linkNodes.push(prevDisabled);
           } else {
-            params.delete('cat');
+            var prevA = createElementWithClass('a', 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors', prevLabel);
+            prevA.setAttribute('rel', 'prev');
+            prevA.setAttribute('data-page-target', String(pageNum - 1));
+            prevA.setAttribute('href', buildLocalizedArchiveHref(pageNum - 1));
+            linkNodes.push(prevA);
           }
-          if (currentSort && currentSort !== 'latest') {
-            params.set('sort', currentSort);
+
+          for (var i = 1; i <= totalPages; i++) {
+            var isCurrent = i === pageNum;
+            var pageA = createElementWithClass(
+              'a',
+              'inline-flex items-center justify-center min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs transition-colors ' + (
+                isCurrent
+                  ? 'bg-amber-400 text-[#111315] font-bold border border-amber-400'
+                  : 'bg-[#181b20] text-[#d1d5db] hover:text-white border border-[#262b33] hover:border-[#3f4754]'
+              ),
+              String(i)
+            );
+            pageA.setAttribute('data-page-target', String(i));
+            pageA.setAttribute('href', buildLocalizedArchiveHref(i));
+            if (isCurrent) pageA.setAttribute('aria-current', 'page');
+            linkNodes.push(pageA);
+          }
+
+          if (pageNum >= totalPages) {
+            var nextDisabled = createElementWithClass('span', 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed', nextLabel);
+            nextDisabled.setAttribute('aria-disabled', 'true');
+            linkNodes.push(nextDisabled);
+          } else {
+            var nextA = createElementWithClass('a', 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors', nextLabel);
+            nextA.setAttribute('rel', 'next');
+            nextA.setAttribute('data-page-target', String(pageNum + 1));
+            nextA.setAttribute('href', buildLocalizedArchiveHref(pageNum + 1));
+            linkNodes.push(nextA);
+          }
+
+          replaceChildrenSafe(linksBox, linkNodes);
+        }
+
+        if (rangeBox) {
+          var startIdx = totalItems > 0 ? (pageNum - 1) * pageSize + 1 : 0;
+          var endIdx = Math.min(pageNum * pageSize, totalItems);
+          var rangeSpan = rangeBox.querySelector('[data-pagination-range-span]');
+          var totalSpan = rangeBox.querySelector('[data-pagination-total-span]');
+          if (rangeSpan && totalSpan) {
+            rangeSpan.textContent = startIdx + ' - ' + endIdx;
+            totalSpan.textContent = String(totalItems);
+          } else {
+            rangeBox.textContent = startIdx + ' - ' + endIdx + ' ' + (ui.paginationTotalPrefix || '/') + ' ' + totalItems + (ui.paginationTotalSuffix || '');
+          }
+        }
+
+        feedContainer.setAttribute('data-feed-page', String(pageNum));
+        feedContainer.setAttribute('data-feed-total', String(totalItems));
+      }
+
+      function syncSortUrl(pageNum, sortMode) {
+        if (!window.history || typeof window.history.replaceState !== 'function' || !window.location) return;
+        try {
+          var targetPath = buildLocalizedArchiveHref(pageNum);
+          var params = new URLSearchParams(window.location.search || '');
+          if (sortMode && sortMode !== 'latest') {
+            params.set('sort', sortMode);
           } else {
             params.delete('sort');
           }
-          if (currentPage > 1) {
-            params.set('page', String(currentPage));
-          } else {
-            params.delete('page');
-          }
           var qs = params.toString();
-          var rawHash = window.location.hash || '';
-          var cleanHash = rawHash.indexOf('#cat=') === 0 ? '' : rawHash;
-          var nextUrl = getCanonicalFeedBasePath(currentLang) + (qs ? '?' + qs : '') + cleanHash;
-          window.history.replaceState(null, '', nextUrl);
+          var hash = window.location.hash || '';
+          window.history.replaceState(null, '', targetPath + (qs ? '?' + qs : '') + hash);
         } catch (e) {}
       }
 
-      function escapeFeedHtml(str) {
-        if (!str) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function detectInitialFeedLocale() {
-        ${CLIENT_LOCALE_DETECTOR_BODY}
-        return (window.__FEED_LOCALE__) || (lang && window.__UI_STRINGS__ && window.__UI_STRINGS__[lang] ? lang : 'ko');
-      }
-
-      function renderHighlightTermsClient(text) {
-        if (!text) return '';
-        var safe = escapeFeedHtml(text);
-        var withLinks = safe.replace(/\\\[([^\\\]]+)\\\]\\(([^)]+)\\)/g, function(_m, label, url) {
-          var safeUrl = (/^(?:https?:\\/\\/|\\/(?![\\/\\\\])|#)/i.test(url)) ? url : '#';
-          return '<a data-proto="crosslink" href="' + safeUrl + '" class="inline-flex items-center gap-0.5 text-[#fde68a] font-mono font-bold underline decoration-[#fde68a]/60 underline-offset-4 bg-[#221f14] hover:bg-[#fde68a] hover:text-black px-1.5 py-0.5 border border-[#4a3b1a] transition-colors">' + label + ' ↗</a>';
-        });
-        return withLinks.replace(/\\*\\*(.*?)\\*\\*/g, function(_m, p1) {
-          var isMetric = /\\d+|cm|mm|kg|℃|도|분|초|방울|리터|ml|컵/i.test(p1) || /(?:^|[^a-zA-Z])L(?:$|[^a-zA-Z])/.test(p1);
-          if (isMetric) {
-            return '<strong data-proto="highlight" class="text-[#fde68a] font-mono font-bold bg-[#221f14] px-1 py-0.5 border border-[#4a3b1a] select-text">' + p1 + '</strong>';
-          }
-          return '<strong data-proto="highlight" class="text-white font-bold bg-[#262626] px-1 py-0.5 border border-[#383838] select-text">' + p1 + '</strong>';
-        });
-      }
-
-      function switchFeedLocale(targetLocale) {
-        try {
-          var ui = window.__UI_STRINGS__ && window.__UI_STRINGS__[targetLocale];
-          if (!ui) return;
-          currentLang = targetLocale;
-          document.documentElement.lang = targetLocale;
-
-          if (ui.indexPageTitle || ui.feedHeaderTitle) {
-            document.title = ui.indexPageTitle || ui.feedHeaderTitle;
-          }
-
-          // 1. UI 정적 문자열 전수 핫스왑 (헤더, 선언문, 카테고리 탭, 위험 배지, 열람 버튼, 페이징, 푸터, 오프라인 배너, 지표 라벨)
-          document.querySelectorAll('[data-i18n]').forEach(function (el) {
-            var key = el.getAttribute('data-i18n');
-            if (ui[key] !== undefined) {
-              el.textContent = ui[key];
-            }
-          });
-          document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-            var key = el.getAttribute('data-i18n-placeholder');
-            if (ui[key] !== undefined) {
-              el.placeholder = ui[key];
-            }
-          });
-
-          // 2. 프로토콜 피드 카드별 다국어 제목, 요약, 준비물 칩 핫스왑
-          var feedMap = (window.__FEED_PROTOCOLS__ && window.__FEED_PROTOCOLS__[targetLocale]) || {};
-          document.querySelectorAll('[data-card-title]').forEach(function (el) {
-            var pid = el.getAttribute('data-card-title');
-            if (feedMap[pid] && feedMap[pid].title) {
-              el.textContent = feedMap[pid].title;
-            }
-          });
-          document.querySelectorAll('[data-card-summary]').forEach(function (el) {
-            var pid = el.getAttribute('data-card-summary');
-            if (feedMap[pid] && feedMap[pid].summary) {
-              el.innerHTML = renderHighlightTermsClient(feedMap[pid].summary);
-            }
-          });
-          document.querySelectorAll('[data-card-mat]').forEach(function (el) {
-            var pid = el.getAttribute('data-card-mat');
-            var mIdx = parseInt(el.getAttribute('data-mat-idx'), 10);
-            if (feedMap[pid] && Array.isArray(feedMap[pid].materials) && feedMap[pid].materials[mIdx]) {
-              el.textContent = '[' + feedMap[pid].materials[mIdx] + ']';
-            }
-          });
-        } catch (err) {
-          console.error('[Feed i18n] Switch error:', err);
-        } finally {
-          document.documentElement.removeAttribute('data-fouc');
+      function loadFeedCatalog() {
+        if (catalogCache) return Promise.resolve(catalogCache);
+        if (catalogPromise) return catalogPromise;
+        if (typeof fetch !== 'function') {
+          return Promise.reject(new Error('fetch unavailable'));
         }
-      }
-
-      function getFilteredCardMeta() {
-        var filtered = cardMetaList;
-        if (currentCategory !== 'ALL') {
-          filtered = cardMetaList.filter(function (meta) {
-            return meta.category === currentCategory;
+        catalogPromise = fetch(CATALOG_URL, { credentials: 'same-origin' })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error('catalog fetch failed');
+            return res.json();
+          })
+          .then(function (data) {
+            if (!Array.isArray(data)) throw new Error('invalid catalog payload');
+            catalogCache = data;
+            return catalogCache;
+          })
+          .catch(function (err) {
+            catalogPromise = null;
+            throw err;
           });
-        }
-        return sortCardMeta(filtered, currentSort);
+        return catalogPromise;
       }
 
-      function updateFeed() {
-        var filtered = getFilteredCardMeta();
-        var totalPages = Math.ceil(filtered.length / PAGE_SIZE) || 1;
+      function renderFromCatalog(items, force) {
+        var filtered = activeCategory === 'ALL'
+          ? items
+          : items.filter(function (item) { return item && item.category === activeCategory; });
+        var sorted = sortCatalogItems(filtered, currentSort);
+        var totalItems = sorted.length;
+        var totalPages = Math.ceil(totalItems / pageSize) || 1;
         if (currentPage > totalPages) currentPage = totalPages;
         if (currentPage < 1) currentPage = 1;
 
-        var startIndex = (currentPage - 1) * PAGE_SIZE;
-        var endIndex = startIndex + PAGE_SIZE;
-        var pageMeta = filtered.slice(startIndex, endIndex);
-        var pageIds = pageMeta.map(function (m) { return m.pid; }).join(',');
-        var renderKey = currentCategory + '|' + currentSort + '|' + currentPage + '|' + filtered.length + '|' + pageIds;
+        var startIdx = (currentPage - 1) * pageSize;
+        var slice = sorted.slice(startIdx, startIdx + pageSize);
+        var pageIds = slice.map(function (it) { return it.id; }).join(',');
+        var renderKey = currentSort + '|' + activeCategory + '|' + currentPage + '|' + totalItems + '|' + pageIds;
+        if (!force && renderKey === lastRenderKey) return;
+        lastRenderKey = renderKey;
+        lastRenderUsedDomFallback = false;
+        hasClientRendered = true;
 
-        if (renderKey === lastRenderedOrderKey) return;
-        lastRenderedOrderKey = renderKey;
+        var cardNodes = slice.map(createProtocolCardElement);
+        replaceChildrenSafe(feedContainer, cardNodes);
+        updatePaginationUi(currentPage, totalItems, totalPages);
+        if (typeof window.__syncFeedMetricsDom__ === 'function') {
+          window.__syncFeedMetricsDom__();
+        }
+      }
 
-        // 전체 카드 숨김 후 현재 페이지 범위만 표시 및 DOM 재배치
-        allCards.forEach(function (card) { card.style.display = 'none'; });
-        pageMeta.forEach(function (meta) {
-          meta.el.style.display = '';
-          if (feedContainer) {
-            feedContainer.appendChild(meta.el);
+      function renderSortedFeed(force) {
+        if (catalogCache) {
+          renderFromCatalog(catalogCache, force);
+          return Promise.resolve();
+        }
+        return loadFeedCatalog()
+          .then(function (items) {
+            renderFromCatalog(items, force);
+          })
+          .catch(function () {
+            sortDomCardsFallback(currentSort);
+          });
+      }
+
+      function applySortUi(sortMode) {
+        var label = getSortLabel(sortMode);
+        var i18nKey = 'sort_' + sortMode;
+        sortToggleBtn.setAttribute('data-sort', sortMode);
+        if (sortToggleLabel) {
+          sortToggleLabel.setAttribute('data-i18n', i18nKey);
+          sortToggleLabel.textContent = label;
+        }
+        for (var i = 0; i < sortOptionBtns.length; i++) {
+          var btn = sortOptionBtns[i];
+          var val = btn.getAttribute('data-sort-value');
+          var isSelected = val === sortMode;
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          btn.className = 'flex items-center gap-2 w-full text-left px-2.5 py-2 min-h-[40px] sm:min-h-[34px] rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap ' + (
+            isSelected
+              ? 'bg-amber-500/15 text-amber-300 font-semibold'
+              : 'text-[#d1d5db] hover:bg-white/5 hover:text-white'
+          );
+        }
+        if (sortLiveStatus) {
+          var prefix = (getUiStrings().sortPrefix || '정렬:').replace(/[:：\\s]+$/, '');
+          sortLiveStatus.textContent = prefix + ' ' + label;
+        }
+      }
+
+      function isMenuOpen() {
+        if (!sortMenuEl) return false;
+        if (supportsPopover && typeof sortMenuEl.matches === 'function') {
+          try {
+            return sortMenuEl.matches(':popover-open');
+          } catch (e) {}
+        }
+        return sortMenuEl.getAttribute('data-fallback-open') === 'true';
+      }
+
+      function setExpandedState(open) {
+        isSortMenuOpen = Boolean(open);
+        sortToggleBtn.setAttribute('aria-expanded', isSortMenuOpen ? 'true' : 'false');
+      }
+
+      function focusOption(btn) {
+        if (!btn || typeof btn.focus !== 'function') return;
+        try {
+          btn.focus({ preventScroll: true });
+        } catch (e) {
+          btn.focus();
+        }
+      }
+
+      function focusSelectedOrFirstOption() {
+        if (sortOptionBtns.length === 0) return;
+        var target = null;
+        for (var i = 0; i < sortOptionBtns.length; i++) {
+          if (sortOptionBtns[i].getAttribute('data-sort-value') === currentSort) {
+            target = sortOptionBtns[i];
+            break;
           }
-        });
-
-        // 범위 레이블 업데이트
-        if (rangeLabel) {
-          var displayStart = filtered.length > 0 ? startIndex + 1 : 0;
-          var displayEnd = Math.min(endIndex, filtered.length);
-          rangeLabel.textContent = displayStart + ' - ' + displayEnd;
         }
-        if (totalItemsLabel) {
-          totalItemsLabel.textContent = filtered.length;
-        }
+        focusOption(target || sortOptionBtns[0]);
+      }
 
-        // 페이지 네비게이션 가시성
-        if (paginationNav) {
-          paginationNav.style.display = filtered.length === 0 ? 'none' : '';
-        }
-
-        function getFeedBasePath() {
-          return getCanonicalFeedBasePath(currentLang);
-        }
-
-        function buildFeedPageHref(pageNum) {
-          var p = new URLSearchParams();
-          if (currentCategory && currentCategory !== 'ALL') p.set('cat', currentCategory);
-          if (currentSort && currentSort !== 'latest') p.set('sort', currentSort);
-          if (pageNum && pageNum > 1) p.set('page', String(pageNum));
-          var qs = p.toString();
-          var base = getFeedBasePath();
-          return qs ? (base + '?' + qs) : base;
-        }
-
-        // 페이지 번호 링크 재생성 ([01], [02], ...)
-        if (pagesContainer) {
-          pagesContainer.innerHTML = '';
-          for (var i = 1; i <= totalPages; i++) {
-            var btn = document.createElement('a');
-            btn.setAttribute('href', buildFeedPageHref(i));
-            btn.setAttribute('data-action', 'goto-page');
-            btn.setAttribute('data-page-target', i);
-            if (i === currentPage) btn.setAttribute('aria-current', 'page');
-            var padNum = (i < 10 ? '0' : '') + i;
-            btn.className = 'inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none ' +
-              (i === currentPage
-                ? 'bg-white text-black font-bold border border-white'
-                : 'bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800');
-            btn.textContent = padNum;
-            pagesContainer.appendChild(btn);
+      function positionMenuFallback() {
+        if (supportsAnchorPos || !sortMenuEl || typeof sortToggleBtn.getBoundingClientRect !== 'function') return;
+        try {
+          var triggerRect = sortToggleBtn.getBoundingClientRect();
+          var menuRect = typeof sortMenuEl.getBoundingClientRect === 'function'
+            ? sortMenuEl.getBoundingClientRect()
+            : { width: 184, height: 196 };
+          var menuW = menuRect.width || 184;
+          var menuH = menuRect.height || 196;
+          var vw = window.innerWidth || 1024;
+          var vh = window.innerHeight || 768;
+          var left = triggerRect.right - menuW;
+          if (left > vw - menuW - 16) left = vw - menuW - 16;
+          if (left < 16) left = 16;
+          var top = triggerRect.bottom + 6;
+          if (top + menuH > vh - 16 && triggerRect.top - 6 - menuH >= 16) {
+            top = triggerRect.top - 6 - menuH;
           }
-        }
+          sortMenuEl.style.left = Math.round(left) + 'px';
+          sortMenuEl.style.top = Math.round(top) + 'px';
+        } catch (e) {}
+      }
 
-        // 이전/다음 버튼 상태 및 대상 페이지 동적 업데이트 (2페이지 진입 시 좌측 화살표 정상 활성화)
-        if (prevBtn) {
-          var prevTarget = currentPage - 1;
-          prevBtn.setAttribute('data-page-target', prevTarget);
-          if (currentPage <= 1) {
-            prevBtn.setAttribute('disabled', 'true');
-            prevBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed';
-          } else {
-            prevBtn.removeAttribute('disabled');
-            prevBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
+      function openMenu(enterMenu) {
+        if (!sortMenuEl) return;
+        enterOnOpen = Boolean(enterMenu);
+        if (supportsPopover) {
+          if (!isMenuOpen()) {
+            try {
+              sortMenuEl.showPopover();
+            } catch (e) {}
+          } else if (enterOnOpen) {
+            enterOnOpen = false;
+            focusSelectedOrFirstOption();
           }
-        }
-
-        if (nextBtn) {
-          var nextTarget = currentPage + 1;
-          nextBtn.setAttribute('data-page-target', nextTarget);
-          if (currentPage >= totalPages) {
-            nextBtn.setAttribute('disabled', 'true');
-            nextBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-black text-neutral-600 border border-neutral-900 cursor-not-allowed';
-          } else {
-            nextBtn.removeAttribute('disabled');
-            nextBtn.className = 'min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs transition-none bg-[#1c1b1b] text-neutral-400 hover:text-white border border-neutral-800';
+        } else {
+          sortMenuEl.setAttribute('data-fallback-open', 'true');
+          setExpandedState(true);
+          positionMenuFallback();
+          if (enterOnOpen) {
+            enterOnOpen = false;
+            focusSelectedOrFirstOption();
           }
         }
       }
 
-      // 이벤트 위임 처리
+      function closeMenu(restoreFocus) {
+        if (!sortMenuEl) return;
+        enterOnOpen = false;
+        if (supportsPopover) {
+          if (isMenuOpen()) {
+            try {
+              sortMenuEl.hidePopover();
+            } catch (e) {}
+          }
+          setExpandedState(false);
+        } else {
+          sortMenuEl.removeAttribute('data-fallback-open');
+          setExpandedState(false);
+        }
+        if (restoreFocus) {
+          focusOption(sortToggleBtn);
+        }
+      }
+
+      function selectSort(nextSort, restoreFocus) {
+        if (!nextSort || VALID_SORTS.indexOf(nextSort) === -1) return;
+        var changed = nextSort !== currentSort;
+        currentSort = nextSort;
+        applySortUi(currentSort);
+        closeMenu(restoreFocus);
+
+        if (METRIC_SORT_SET[currentSort] && typeof window.__ensureFeedMetricsLoaded__ === 'function') {
+          window.__ensureFeedMetricsLoaded__();
+        }
+        if (!changed) return;
+
+        if (currentSort === 'latest' && !hasClientRendered) {
+          syncSortUrl(currentPage, 'latest');
+          return;
+        }
+        currentPage = 1;
+        syncSortUrl(currentPage, currentSort);
+        renderSortedFeed(false);
+      }
+
+      if (menuGroupEl && !supportsFocusGroup) {
+        menuGroupEl.setAttribute('role', 'menu');
+      }
+
+      sortToggleBtn.addEventListener('pointerdown', function () {
+        lastOpenWasPointer = true;
+      });
+
+      if (supportsPopover && sortMenuEl) {
+        sortMenuEl.addEventListener('toggle', function (e) {
+          var isOpen = e && e.newState ? e.newState === 'open' : isMenuOpen();
+          setExpandedState(isOpen);
+          if (isOpen) {
+            positionMenuFallback();
+            if (enterOnOpen) {
+              enterOnOpen = false;
+              focusSelectedOrFirstOption();
+            }
+          } else {
+            enterOnOpen = false;
+          }
+        });
+      }
+
+      if (!supportsInvoker || !supportsPopover) {
+        sortToggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var fromPointer = lastOpenWasPointer;
+          lastOpenWasPointer = false;
+          if (isMenuOpen()) {
+            closeMenu(false);
+          } else {
+            openMenu(!fromPointer);
+          }
+        });
+      }
+
+      sortToggleBtn.addEventListener('keydown', function (e) {
+        var key = e.key;
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          lastOpenWasPointer = false;
+          enterOnOpen = !isMenuOpen();
+        } else if (key === 'ArrowDown') {
+          e.preventDefault();
+          lastOpenWasPointer = false;
+          if (isMenuOpen()) {
+            focusSelectedOrFirstOption();
+          } else if (supportsPopover && supportsInvoker) {
+            enterOnOpen = true;
+            sortToggleBtn.click();
+          } else {
+            openMenu(true);
+          }
+        }
+      });
+
       document.addEventListener('click', function (e) {
-        var rawTarget = e.target;
-        var target = (rawTarget && rawTarget.nodeType === 3) ? rawTarget.parentElement : rawTarget;
-        if (!target || typeof target.closest !== 'function') return;
+        var rawTarget = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+        if (!rawTarget || typeof rawTarget.closest !== 'function') return;
 
-        var wasSortMenuOpen = isSortMenuOpen;
-        var clickedInsideSort = Boolean(target.closest('#sort-control-wrapper'));
-        if (wasSortMenuOpen && !clickedInsideSort) {
-          setSortMenuOpen(false, false);
-        }
-
-        var pageBtn = target.closest('[data-action="goto-page"]');
-        if (pageBtn && !pageBtn.disabled) {
-          if (!e.metaKey && !e.ctrlKey && typeof e.preventDefault === 'function') e.preventDefault();
-          var targetPage = parseInt(pageBtn.getAttribute('data-page-target'), 10);
-          if (!isNaN(targetPage) && targetPage !== currentPage) {
-            currentPage = targetPage;
-            syncFeedUrl();
-            updateFeed();
-            if (typeof window.scrollTo === 'function') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }
+        var optBtn = rawTarget.closest('[data-action="select-sort"]');
+        if (optBtn) {
+          var nextSort = optBtn.getAttribute('data-sort-value');
+          var restoreFocus = !(e.detail && e.detail > 0);
+          selectSort(nextSort, restoreFocus);
           return;
         }
 
-        var catBtn = target.closest('[data-action="filter-category"]');
-        if (catBtn) {
-          if (!e.metaKey && !e.ctrlKey && typeof e.preventDefault === 'function') e.preventDefault();
-          var newCat = catBtn.getAttribute('data-category');
-          if (newCat && newCat !== currentCategory) {
-            currentCategory = newCat;
-            currentPage = 1;
-            applyCategoryUI(currentCategory);
-
-            syncFeedUrl();
-            updateFeed();
-          }
-          return;
-        }
-
-        var sortOptionBtn = target.closest('[data-action="select-sort"]');
-        if (sortOptionBtn) {
-          var nextSort = sortOptionBtn.getAttribute('data-sort-value');
-          if (nextSort && VALID_SORTS.indexOf(nextSort) !== -1) {
-            if (nextSort === currentSort) {
-              setSortMenuOpen(false, true);
-              return;
-            }
-            currentSort = nextSort;
-            applySortUI(currentSort);
-            setSortMenuOpen(false, true);
-            currentPage = 1;
-            syncFeedUrl();
-            updateFeed();
-          }
-          return;
-        }
-
-        var sortBtn = target.closest('[data-action="toggle-sort"]');
-        if (sortBtn) {
-          setSortMenuOpen(!isSortMenuOpen, false);
-          return;
-        }
-
-        // 드롭다운을 방금 닫은 외부 클릭이 카드 영역 위였다면 오클릭 상세 이동을 차단
-        if (wasSortMenuOpen && !clickedInsideSort) {
-          return;
-        }
-
-        // 크로스링크 클릭 시 해당 링크로 직접 이동
-        var crosslink = target.closest('a[data-proto="crosslink"]');
-        if (crosslink) {
-          var crossHref = crosslink.getAttribute('href');
-          if (crossHref) {
-            if (e.metaKey || e.ctrlKey) return;
-            e.preventDefault();
-            window.location.href = crossHref;
-            return;
-          }
-        }
-
-        // 피드 카드 어디를 클릭/터치해도 상세페이지로 즉시 랜딩 (텍스트 드래그 선택 및 새 탭 단축키 존중)
-        var card = target.closest('[data-protocol-href]');
-        if (card && !target.closest('button') && !target.closest('a')) {
-          var selText = (window.getSelection && window.getSelection().toString()) || '';
-          if (selText) return;
-          var href = card.getAttribute('data-protocol-href');
-          if (href) {
-            if (e.metaKey || e.ctrlKey) {
-              window.open(href, '_blank', 'noopener');
-            } else {
-              window.location.href = href;
+        if (currentSort !== 'latest' && paginationNav) {
+          var pageLink = rawTarget.closest('#pagination-nav a[data-page-target]');
+          if (pageLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+            var targetPage = parseInt(pageLink.getAttribute('data-page-target') || '1', 10);
+            if (!isNaN(targetPage) && targetPage >= 1) {
+              e.preventDefault();
+              currentPage = targetPage;
+              syncSortUrl(currentPage, currentSort);
+              renderSortedFeed(false);
+              if (feedHeadingEl && typeof feedHeadingEl.scrollIntoView === 'function') {
+                var reduceMotion = Boolean(
+                  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                );
+                feedHeadingEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+              }
             }
             return;
           }
         }
+
+        if (!supportsPopover && isMenuOpen() && !rawTarget.closest('#sort-control-wrapper')) {
+          closeMenu(false);
+        }
+      });
+
+      document.addEventListener('focusin', function (e) {
+        if (!isMenuOpen()) return;
+        var target = e.target;
+        if (target && typeof target.closest === 'function' && target.closest('#sort-control-wrapper')) {
+          return;
+        }
+        closeMenu(false);
       });
 
       document.addEventListener('keydown', function (e) {
         var key = e.key;
-        // 검색 모달 단축키 진입 시 열린 정렬 드롭다운 자동 닫기
-        if ((e.metaKey || e.ctrlKey) && key && key.toLowerCase() === 'k') {
-          if (isSortMenuOpen) setSortMenuOpen(false, false);
-          return;
-        }
-        var activeEl = document.activeElement;
-        var activeTag = activeEl && activeEl.tagName ? activeEl.tagName.toLowerCase() : '';
-        if (key === '/' && activeTag !== 'input' && activeTag !== 'textarea') {
-          if (isSortMenuOpen) setSortMenuOpen(false, false);
+        var target = e.target;
+        var tag = target && target.tagName ? String(target.tagName).toLowerCase() : '';
+        var isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(target && target.isContentEditable);
+
+        if (!isTyping && (key === '/' || ((e.metaKey || e.ctrlKey) && String(key).toLowerCase() === 'k'))) {
+          if (isMenuOpen()) closeMenu(false);
           return;
         }
 
-        if (isSortMenuOpen) {
-          if (key === 'Escape') {
-            e.preventDefault();
-            setSortMenuOpen(false, true);
-            return;
-          }
-          if (key === 'Tab') {
-            setSortMenuOpen(false, false);
-            return;
-          }
-          if (sortOptionBtns.length > 0 && (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Home' || key === 'End')) {
-            e.preventDefault();
-            var curIdx = sortOptionBtns.indexOf(activeEl);
-            var nextIdx = 0;
-            if (key === 'Home') {
-              nextIdx = 0;
-            } else if (key === 'End') {
-              nextIdx = sortOptionBtns.length - 1;
-            } else if (key === 'ArrowDown') {
-              nextIdx = curIdx === -1 ? 0 : (curIdx + 1) % sortOptionBtns.length;
-            } else if (key === 'ArrowUp') {
-              nextIdx = curIdx === -1 ? sortOptionBtns.length - 1 : (curIdx - 1 + sortOptionBtns.length) % sortOptionBtns.length;
-            }
-            if (sortOptionBtns[nextIdx] && typeof sortOptionBtns[nextIdx].focus === 'function') {
-              sortOptionBtns[nextIdx].focus();
-            }
-          }
-          return;
-        }
+        if (!isMenuOpen()) return;
 
-        if (key === 'ArrowDown' && sortToggleBtn && activeEl === sortToggleBtn) {
+        if (key === 'Escape') {
           e.preventDefault();
-          setSortMenuOpen(true, false);
+          closeMenu(true);
+          return;
+        }
+        if (key === 'Tab') {
+          closeMenu(false);
+          return;
+        }
+
+        var inMenu = Boolean(target && typeof target.closest === 'function' && target.closest('#sort-dropdown-menu'));
+        if (!inMenu && key !== 'ArrowDown') return;
+
+        if (sortOptionBtns.length > 0 && (key === 'Home' || key === 'End' || (!supportsFocusGroup && (key === 'ArrowDown' || key === 'ArrowUp')))) {
+          e.preventDefault();
+          var curIdx = sortOptionBtns.indexOf(document.activeElement);
+          var nextIdx = 0;
+          if (key === 'Home') {
+            nextIdx = 0;
+          } else if (key === 'End') {
+            nextIdx = sortOptionBtns.length - 1;
+          } else if (key === 'ArrowDown') {
+            nextIdx = curIdx < 0 ? 0 : (curIdx + 1) % sortOptionBtns.length;
+          } else {
+            nextIdx = curIdx < 0 ? sortOptionBtns.length - 1 : (curIdx - 1 + sortOptionBtns.length) % sortOptionBtns.length;
+          }
+          focusOption(sortOptionBtns[nextIdx]);
         }
       });
 
       if (typeof window.addEventListener === 'function') {
-        window.addEventListener('scroll', function () {
-          if (isSortMenuOpen) setSortMenuOpen(false, false);
+        window.addEventListener('resize', function () {
+          if (isMenuOpen()) positionMenuFallback();
         }, { passive: true });
       }
 
       window.__refreshFeedSort__ = function (changedFields) {
-        if (!METRIC_SORT_ATTRS[currentSort]) return;
+        if (currentSort === 'latest') return;
         if (Array.isArray(changedFields) && changedFields.indexOf(currentSort) === -1) return;
-        updateFeed();
+        if (catalogCache) {
+          renderFromCatalog(catalogCache, false);
+        } else if (lastRenderUsedDomFallback) {
+          sortDomCardsFallback(currentSort);
+        }
       };
 
-      function parseHashCategory() {
-        try {
-          var m = /^#cat=([a-zA-Z]+)$/.exec(window.location.hash || '');
-          if (!m) return '';
-          var candidate = m[1].toUpperCase();
-          return VALID_CATEGORIES.indexOf(candidate) !== -1 ? candidate : '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function applyCategoryUI(cat) {
-        document.querySelectorAll('[data-action="filter-category"]').forEach(function (btn) {
-          var isSel = btn.getAttribute('data-category') === cat;
-          if (isSel) {
-            btn.setAttribute('aria-current', 'true');
-            btn.className = 'cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-white text-black font-bold transition-none';
-          } else {
-            btn.removeAttribute('aria-current');
-            btn.className = 'cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 py-1.5 font-mono text-xs uppercase tracking-wider shrink-0 bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800 transition-none';
-          }
-        });
-      }
-
-      window.addEventListener('hashchange', function () {
-        var hashCat = parseHashCategory();
-        if (hashCat && hashCat !== currentCategory) {
-          currentCategory = hashCat;
-          currentPage = 1;
-          applyCategoryUI(currentCategory);
-          syncFeedUrl();
-          updateFeed();
-          if (typeof window.scrollTo === 'function') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }
-      });
-
-      // 초기 실행 (URL ?cat=, #cat=, ?sort=, ?page= 파라미터 지원)
+      // 초기 URL ?sort= 진입 처리 (기본값 latest일 때는 정적 SSR 카드·페이징을 전혀 건드리지 않음)
       try {
-        var urlParams = new URLSearchParams(window.location.search);
-        var catParam = urlParams.get('cat') || parseHashCategory();
-        if (catParam && VALID_CATEGORIES.indexOf(catParam) !== -1) {
-          currentCategory = catParam;
-          applyCategoryUI(currentCategory);
-        }
-        var sortParam = urlParams.get('sort');
-        if (sortParam && VALID_SORTS.indexOf(sortParam) !== -1) {
-          currentSort = sortParam;
-        }
-        var pageParam = parseInt(urlParams.get('page') || '', 10);
-        if (!isNaN(pageParam) && pageParam > 0) {
-          currentPage = pageParam;
+        var initParams = new URLSearchParams((window.location && window.location.search) || '');
+        var initSort = initParams.get('sort');
+        if (initSort && VALID_SORTS.indexOf(initSort) !== -1 && initSort !== 'latest') {
+          currentSort = initSort;
+          applySortUi(currentSort);
+          if (METRIC_SORT_SET[currentSort] && typeof window.__ensureFeedMetricsLoaded__ === 'function') {
+            window.__ensureFeedMetricsLoaded__();
+          }
+          renderSortedFeed(true);
         }
       } catch (e) {}
-      var initLang = detectInitialFeedLocale();
-      currentLang = initLang || 'ko';
-      var curDocLang = (document.documentElement && (document.documentElement.lang || (document.documentElement.getAttribute && document.documentElement.getAttribute('lang')))) || 'ko';
-      applySortUI(currentSort);
-      updateFeed();
-      if (initLang && window.__FEED_PROTOCOLS__ && Object.prototype.hasOwnProperty.call(window.__FEED_PROTOCOLS__, initLang) && initLang !== curDocLang) {
-        switchFeedLocale(initLang);
-      } else {
-        document.documentElement.removeAttribute('data-fouc');
-      }
-      setTimeout(function () {
-        document.documentElement.removeAttribute('data-fouc');
-      }, 150);
-
-      function closeLangDropdowns(restoreFocus) {
-        if (typeof document.querySelectorAll !== 'function') return;
-        document.querySelectorAll('details[data-lang-switcher][open]').forEach(function (d) {
-          d.removeAttribute('open');
-          if (restoreFocus && typeof d.querySelector === 'function') {
-            var sum = d.querySelector('summary');
-            if (sum && typeof sum.focus === 'function') sum.focus();
-          }
-        });
-      }
-      document.addEventListener('click', function (e) {
-        var t = e.target;
-        var link = t && typeof t.closest === 'function' ? t.closest('a[data-locale-link]') : null;
-        if (link && typeof window.location !== 'undefined') {
-          try {
-            var targetHref = link.getAttribute('href') || '/';
-            var p = new URLSearchParams(window.location.search || '');
-            p.delete('lang');
-            var qs = p.toString();
-            var hash = window.location.hash || '';
-            if (qs || hash) {
-              link.setAttribute('href', targetHref.split('?')[0].split('#')[0] + (qs ? '?' + qs : '') + hash);
-            }
-          } catch (err) {}
-          return;
-        }
-        if (!t || typeof t.closest !== 'function' || !t.closest('details[data-lang-switcher]')) {
-          closeLangDropdowns(false);
-        }
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeLangDropdowns(true);
-      });
-      if (typeof window.addEventListener === 'function') {
-        window.addEventListener('scroll', function () {
-          closeLangDropdowns(false);
-        }, { passive: true });
-      }
     })();
   `.trim();
 }

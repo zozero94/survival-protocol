@@ -92,12 +92,12 @@ primitive-survival/
 │   ├── components/              # [Presentational Layer] 순수 UI 컴포넌트
 │   │   ├── icons.ts             # Stitch 브랜드 엠블럼 & 5대 카테고리 SVG 아이코노그래피 SSOT
 │   │   ├── layout/              # GlobalNav, Header, LanguageSwitcher, StickyActionBar(in-flow), SearchModal, CrosslinkPopover, Footer
-│   │   ├── feed/                # FeedHeader, QuickScenarioHub, ProtocolCard, Pagination
+│   │   ├── feed/                # FeedHeader, QuickScenarioHub, ProtocolCard, Pagination, SortControl
 │   │   └── protocol/            # HeroSection, OutcomePreview, Checklist, StepCard, FatalWarning, FaqSection, KoreanAffiliateGear, ReferenceSafetySection, RelatedProtocols, CommentSection
 │   ├── content/                 # category-meta.ts (5대 정적 카테고리 메타), protocol-faqs.ts (전편 FAQ)
 │   ├── state/                   # [State Layer] 외장 런타임 번들(`runtime-bundles.ts`) + 상태 모듈
 │   │   ├── search.state.ts      # Fuse.js 인스턴스 싱글톤 캐시, 카테고리 필터 칩, IME 방어, 키보드 단축키 런타임
-│   │   ├── feed.state.ts        # 동적 피드 페이징 및 정렬 상태 관리
+│   │   ├── feed.state.ts        # 정적 아카이브 5종 정렬 컨트롤(Popover/focusgroup) 및 feed-catalog-*.json 지연 로드·페이징 상태 관리
 │   │   ├── locale.state.ts      # 7개국어 Subdirectory 경로 라우팅 및 언어 드롭다운 상태 관리 엔진
 │   │   ├── crosslink.state.ts   # a[data-proto="crosslink"] 호버 프리뷰 싱글톤 HUD 팝오버 런타임
 │   │   ├── comment.state.ts     # Firebase RTDB 2FA 댓글·1단 대댓글·스팸 차단·1-클릭 번역 런타임

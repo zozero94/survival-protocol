@@ -10,10 +10,13 @@ import {
   PROTOCOL_CATEGORIES,
   CATEGORY_SLUG_MAP,
   STATIC_FEED_PAGE_SIZE,
+  FEED_SORT_OPTIONS,
 } from '../src/types/protocol.types.ts';
 import { renderFeedHeader } from '../src/components/feed/FeedHeader.ts';
 import { renderFooter } from '../src/components/layout/Footer.ts';
 import { renderProtocolCard } from '../src/components/feed/ProtocolCard.ts';
+import { renderSortControl } from '../src/components/feed/SortControl.ts';
+import { getFeedRuntimeScript } from '../src/state/feed.state.ts';
 import { buildFeedRuntimeJs } from '../src/state/runtime-bundles.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -147,5 +150,374 @@ describe('📑 [Suite 5: 메인 인덱스 · 정적 페이지네이션 · 5대 �
     for (const locale of Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]) {
       assert.ok(UI_STRINGS[locale].feedHeroHeadline.length > 0);
     }
+  });
+
+  test('SortControl 컴포넌트가 7개국어 모두 5종 menuitemradio·Popover/focusgroup 속성을 갖추고 <a>/?sort= 링크를 포함하지 않아야 한다', () => {
+    for (const locale of Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]) {
+      const html = renderSortControl(locale);
+      assert.ok(html.includes('id="sort-control-wrapper"'), `${locale}: #sort-control-wrapper 필수`);
+      assert.ok(html.includes('id="sort-toggle-btn"'), `${locale}: #sort-toggle-btn 필수`);
+      assert.ok(html.includes('id="sort-dropdown-menu"'), `${locale}: #sort-dropdown-menu 필수`);
+      assert.ok(html.includes('popover="auto"'), `${locale}: popover="auto" 필수`);
+      assert.ok(html.includes('focusgroup="menu nomemory"'), `${locale}: focusgroup="menu nomemory" 필수`);
+      assert.ok(html.includes('commandfor="sort-dropdown-menu"'), `${locale}: commandfor 필수`);
+      assert.ok(html.includes('command="toggle-popover"'), `${locale}: command="toggle-popover" 필수`);
+      assert.equal(html.includes('<a '), false, `${locale}: SortControl에 <a> 링크 금지`);
+      assert.equal(html.includes('?sort='), false, `${locale}: SortControl에 ?sort= 링크 금지`);
+      const radios = html.match(/role="menuitemradio"/g) || [];
+      assert.equal(radios.length, FEED_SORT_OPTIONS.length, `${locale}: 정렬 옵션 5개 필수`);
+      for (const opt of FEED_SORT_OPTIONS) {
+        assert.ok(html.includes(`data-sort-value="${opt.id}"`), `${locale}: ${opt.id} 옵션 필수`);
+      }
+      assert.ok(html.includes('aria-checked="true"'), `${locale}: 기본 선택 aria-checked="true" 필수`);
+    }
+  });
+
+  test('빌드 산출물에 정렬 UI, 7개국어 feed-catalog JSON, sw.js 프리캐시 및 .sort-menu-popover CSS가 반영되어야 한다', () => {
+    const protocolsDir = path.resolve(__dirname, '../content/protocols');
+    const masterCount = fs.readdirSync(protocolsDir).filter((f) => f.endsWith('.json')).length;
+
+    for (const rel of ['index.html', 'page/2.html', 'category/food.html']) {
+      const html = fs.readFileSync(path.join(publicDir, rel), 'utf-8');
+      assert.ok(Buffer.byteLength(html, 'utf-8') < 120 * 1024, `${rel} 용량 120KB 미만 유지`);
+      assert.ok(html.includes('id="sort-control-wrapper"'), `${rel} 정렬 컨트롤 포함 필수`);
+      assert.ok(html.includes('data-feed-locale-slug='), `${rel} data-feed-locale-slug 포함 필수`);
+      assert.equal(/href="[^"]*\?sort=/.test(html), false, `${rel}에 ?sort= href 링크 금지`);
+      const cards = html.match(/<article\b[^>]*data-protocol-card="/g) || [];
+      assert.ok(cards.length >= 1 && cards.length <= STATIC_FEED_PAGE_SIZE, `${rel} 카드 개수 적정`);
+    }
+
+    for (const slug of ['ko', 'en', 'ja', 'es', 'de', 'pt', 'zh-tw']) {
+      const catalogPath = path.join(publicDir, 'assets', `feed-catalog-${slug}.json`);
+      assert.ok(fs.existsSync(catalogPath), `${catalogPath} 생성 필수`);
+      const items = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
+      assert.ok(Array.isArray(items), `${slug} 카탈로그는 배열이어야 함`);
+      assert.equal(items.length, masterCount, `${slug} 카탈로그 편수가 마스터(${masterCount})와 일치해야 함`);
+    }
+
+    const sw = fs.readFileSync(swPath, 'utf-8');
+    assert.ok(sw.includes('"/assets/feed-catalog-ko.json"'), 'sw.js에 한국어 카탈로그 JSON 프리캐시 필수');
+    assert.ok(sw.includes('/assets/feed-catalog-'), 'sw.js에 feed-catalog SWR 규칙 필수');
+
+    const css = fs.readFileSync(path.join(publicDir, 'assets/tailwind.min.css'), 'utf-8');
+    assert.ok(css.includes('.sort-menu-popover'), 'tailwind.min.css에 .sort-menu-popover 규칙 포함 필수');
+  });
+
+  test('feed.state.ts 런타임이 교차 페이지 정렬·카테고리 필터·정렬 페이징·지표 갱신·오프라인 폴백·보안·키보드 조작을 정확히 수행해야 한다', async () => {
+    const script = getFeedRuntimeScript();
+    assert.doesNotThrow(() => new vm.Script(script, { filename: 'feed.state.runtime.js' }));
+
+    function makeEl(tag: string, attrs: Record<string, string> = {}) {
+      const el: any = {
+        tagName: tag.toUpperCase(),
+        nodeType: 1,
+        attrs: { ...attrs },
+        className: '',
+        textContent: '',
+        style: {},
+        children: [] as any[],
+        listeners: new Map<string, Array<(e: any) => void>>(),
+        setAttribute(k: string, v: string) {
+          this.attrs[k] = String(v);
+        },
+        getAttribute(k: string) {
+          return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null;
+        },
+        removeAttribute(k: string) {
+          delete this.attrs[k];
+        },
+        appendChild(child: any) {
+          this.children.push(child);
+          return child;
+        },
+        replaceChildren(...nodes: any[]) {
+          this.children = [...nodes];
+        },
+        removeChild(child: any) {
+          this.children = this.children.filter((c: any) => c !== child);
+        },
+        get firstChild() {
+          return this.children[0] || null;
+        },
+        addEventListener(type: string, fn: (e: any) => void) {
+          if (!this.listeners.has(type)) this.listeners.set(type, []);
+          this.listeners.get(type)!.push(fn);
+        },
+        dispatchEvent(type: string, event: any) {
+          const list = this.listeners.get(type) || [];
+          for (const fn of list) fn(event);
+        },
+        focus() {
+          doc.activeElement = el;
+        },
+        click() {},
+        scrollIntoView() {},
+        getBoundingClientRect() {
+          return { top: 100, bottom: 136, left: 200, right: 320, width: 120, height: 36 };
+        },
+        querySelector(sel: string) {
+          if (sel === '[data-pagination-links]') return paginationLinks;
+          if (sel === '[data-pagination-range]') return paginationRange;
+          if (sel === '[data-pagination-range-span]') return rangeSpan;
+          if (sel === '[data-pagination-total-span]') return totalSpan;
+          if (sel === '[focusgroup~="menu"]') return menuGroup;
+          return null;
+        },
+        querySelectorAll(sel: string) {
+          if (sel === '[data-protocol-card]') return this.children;
+          return [];
+        },
+        closest(sel: string) {
+          if (sel === '[data-action="select-sort"]' && this.attrs['data-action'] === 'select-sort') return this;
+          if (sel === '#sort-control-wrapper' && this._inSortWrapper) return sortWrapper;
+          if (sel === '#sort-dropdown-menu' && this._inMenu) return sortMenu;
+          if (sel === '#pagination-nav a[data-page-target]' && this.tagName === 'A' && this.attrs['data-page-target']) return this;
+          return null;
+        },
+      };
+      return el;
+    }
+
+    const catalogData = [
+      { id: 'PR-03', num: 3, category: 'FOOD', title: '셋째', summary: 's3', iconFileName: '../bad.webp', threatLevel: 'HIGH', materials: ['물'], createdAt: '2026-01-03T00:00:00.000Z', createdMs: Date.parse('2026-01-03T00:00:00.000Z'), dateStr: '2026.01.03', href: 'javascript:alert(1)' },
+      { id: 'PR-02', num: 2, category: 'TOOLS', title: '둘째', summary: 's2', iconFileName: 'pr02-icon.webp', threatLevel: 'LOW', materials: ['칼'], createdAt: '2026-01-02T00:00:00.000Z', createdMs: Date.parse('2026-01-02T00:00:00.000Z'), dateStr: '2026.01.02', href: '/protocol-02' },
+      { id: 'PR-01', num: 1, category: 'FOOD', title: '첫째', summary: 's1', iconFileName: 'pr01-icon.webp', threatLevel: 'CRITICAL', materials: ['숯'], createdAt: '2026-01-01T00:00:00.000Z', createdMs: Date.parse('2026-01-01T00:00:00.000Z'), dateStr: '2026.01.01', href: '/protocol-01' },
+    ];
+
+    const docListeners = new Map<string, Array<(e: any) => void>>();
+    const metrics: Record<string, Record<string, number>> = {
+      'PR-01': { views: 50, likes: 1, comments: 2 },
+      'PR-02': { views: 20, likes: 30, comments: 0 },
+      'PR-03': { views: 10, likes: 5, comments: 10 },
+    };
+    let ensureLoadedCalls = 0;
+    let lastUrl = '';
+    const feedContainer = makeEl('div', {
+      'data-feed-locale': 'ko',
+      'data-feed-locale-slug': 'ko',
+      'data-feed-category': 'ALL',
+      'data-feed-base-path': '/',
+      'data-feed-page': '1',
+      'data-feed-page-size': '2',
+      'data-feed-total': '3',
+    });
+    const initCard3 = makeEl('article', { 'data-protocol-card': 'PR-03', 'data-created-at': '2026-01-03T00:00:00.000Z', 'data-views': '10' });
+    const initCard2 = makeEl('article', { 'data-protocol-card': 'PR-02', 'data-created-at': '2026-01-02T00:00:00.000Z', 'data-views': '20' });
+    feedContainer.children = [initCard3, initCard2];
+
+    const sortWrapper = makeEl('div');
+    const sortToggleBtn = makeEl('button', { 'data-sort': 'latest', 'aria-expanded': 'false' });
+    sortToggleBtn._inSortWrapper = true;
+    const sortToggleLabel = makeEl('span');
+    const sortLiveStatus = makeEl('span');
+    const sortMenu = makeEl('div');
+    sortMenu._inSortWrapper = true;
+    sortMenu._inMenu = true;
+    const menuGroup = makeEl('div');
+    const paginationNav = makeEl('nav');
+    const paginationLinks = makeEl('div');
+    const paginationRange = makeEl('div');
+    const rangeSpan = makeEl('span');
+    const totalSpan = makeEl('span');
+    const feedHeading = makeEl('h2');
+
+    const sortOptionBtns = FEED_SORT_OPTIONS.map((opt) => {
+      const b = makeEl('button', { 'data-action': 'select-sort', 'data-sort-value': opt.id, 'aria-checked': opt.id === 'latest' ? 'true' : 'false' });
+      b._inSortWrapper = true;
+      b._inMenu = true;
+      return b;
+    });
+
+    const doc: any = {
+      activeElement: sortToggleBtn,
+      getElementById(id: string) {
+        return ({
+          'protocol-feed-container': feedContainer,
+          'sort-toggle-btn': sortToggleBtn,
+          'sort-dropdown-menu': sortMenu,
+          'sort-toggle-label': sortToggleLabel,
+          'sort-live-status': sortLiveStatus,
+          'pagination-nav': paginationNav,
+          'feed-list-heading': feedHeading,
+        } as Record<string, any>)[id] || null;
+      },
+      querySelectorAll(sel: string) {
+        if (sel === '[data-action="select-sort"]') return sortOptionBtns;
+        return [];
+      },
+      createElement: (tag: string) => makeEl(tag),
+      createElementNS: (_ns: string, tag: string) => makeEl(tag),
+      addEventListener(type: string, fn: (e: any) => void) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type)!.push(fn);
+      },
+    };
+    const emitDoc = (type: string, event: any) => {
+      for (const fn of docListeners.get(type) || []) fn(event);
+    };
+
+    const win: Record<string, any> = {
+      location: { search: '?sort=views', hash: '' },
+      history: { replaceState: (_s: any, _t: string, url: string) => { lastUrl = url; } },
+      matchMedia: () => ({ matches: true }),
+      innerWidth: 1024,
+      innerHeight: 768,
+      addEventListener() {},
+      __UI_STRINGS__: UI_STRINGS,
+      __getFeedMetric__: (pid: string, field: string) => metrics[pid]?.[field] ?? 0,
+      __hasFeedMetric__: (pid: string, field: string) => metrics[pid]?.[field] !== undefined,
+      __syncFeedMetricsDom__: () => {},
+      __ensureFeedMetricsLoaded__: () => { ensureLoadedCalls++; },
+    };
+    win.window = win;
+
+    const flush = () => new Promise((r) => setImmediate(r));
+
+    // 1) 초기 ?sort=views 진입: 카탈로그 fetch 후 페이지 경계 넘어 PR-01(50), PR-02(20) 순 정렬 + 보안 치환 검증
+    vm.runInNewContext(script, {
+      window: win,
+      document: doc,
+      URLSearchParams,
+      HTMLElement: function () {},
+      HTMLButtonElement: function () {},
+      fetch: async () => ({ ok: true, json: async () => catalogData }),
+    });
+    await flush();
+    await flush();
+
+    assert.equal(ensureLoadedCalls, 1, '?sort=views 초기 진입 시 원격 지표 로드가 즉시 요청되어야 함');
+    assert.deepEqual(
+      feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')),
+      ['PR-01', 'PR-02'],
+      '조회수순 1페이지는 PR-01(50), PR-02(20) 순이어야 함'
+    );
+
+    // 2) 페이지 2 이동 -> PR-03 노출 + unsafe href/iconFileName 차단 확인
+    const page2Link = paginationLinks.children.find((n: any) => n.getAttribute('data-page-target') === '2');
+    assert.ok(page2Link, '페이지 2 링크가 생성되어야 함');
+    assert.equal(page2Link.getAttribute('href'), '/page/2', '정렬 시에도 페이지네이션 href는 클린 URL이어야 함');
+    emitDoc('click', { target: page2Link, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, preventDefault() {} });
+    await flush();
+    assert.deepEqual(
+      feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')),
+      ['PR-03']
+    );
+    assert.equal(feedContainer.children[0].getAttribute('data-protocol-href'), '/', 'javascript: URL 차단 필수');
+    const serializedPage2 = JSON.stringify(feedContainer.children[0]);
+    assert.equal(serializedPage2.includes('../bad.webp'), false, '안전하지 않은 iconFileName 차단 필수');
+    assert.equal(lastUrl, '/page/2?sort=views');
+
+    // 3) 비동기 지표 변경 시 __refreshFeedSort__로 자동 재정렬 (PR-03 views 999 상승 → PR-03, PR-01, PR-02 순)
+    metrics['PR-03'].views = 999;
+    win.__refreshFeedSort__(['views']);
+    assert.deepEqual(
+      feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')),
+      ['PR-02'],
+      '2페이지 마지막 카드가 PR-02로 재정렬되어야 함'
+    );
+
+    // 4) likes -> comments -> oldest -> latest(URL ?sort= 제거) 전환 검증
+    emitDoc('click', { target: sortOptionBtns.find((b) => b.getAttribute('data-sort-value') === 'likes'), detail: 1 });
+    assert.deepEqual(feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')), ['PR-02', 'PR-03']);
+    emitDoc('click', { target: sortOptionBtns.find((b) => b.getAttribute('data-sort-value') === 'comments'), detail: 1 });
+    assert.deepEqual(feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')), ['PR-03', 'PR-01']);
+    emitDoc('click', { target: sortOptionBtns.find((b) => b.getAttribute('data-sort-value') === 'oldest'), detail: 1 });
+    assert.deepEqual(feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')), ['PR-01', 'PR-02']);
+    emitDoc('click', { target: sortOptionBtns.find((b) => b.getAttribute('data-sort-value') === 'latest'), detail: 1 });
+    assert.deepEqual(feedContainer.children.map((c: any) => c.getAttribute('data-protocol-card')), ['PR-03', 'PR-02']);
+    assert.equal(lastUrl, '/', '최신순 복귀 시 ?sort= 파라미터가 제거되어야 함');
+
+    // 5) focusGroup 미지원 브라우저 키보드 조작(ArrowDown, Home, End, Escape) 검증
+    assert.equal(menuGroup.getAttribute('role'), 'menu', 'focusGroup 미지원 시 role="menu" 폴백 필수');
+    sortToggleBtn.dispatchEvent('keydown', { key: 'ArrowDown', preventDefault() {} });
+    assert.equal(sortToggleBtn.getAttribute('aria-expanded'), 'true');
+    emitDoc('keydown', { key: 'End', target: doc.activeElement, preventDefault() {} });
+    assert.equal(doc.activeElement, sortOptionBtns[sortOptionBtns.length - 1]);
+    emitDoc('keydown', { key: 'Home', target: doc.activeElement, preventDefault() {} });
+    assert.equal(doc.activeElement, sortOptionBtns[0]);
+    emitDoc('keydown', { key: 'ArrowDown', target: doc.activeElement, preventDefault() {} });
+    assert.equal(doc.activeElement, sortOptionBtns[1]);
+    emitDoc('keydown', { key: 'ArrowUp', target: doc.activeElement, preventDefault() {} });
+    assert.equal(doc.activeElement, sortOptionBtns[0]);
+    emitDoc('keydown', { key: 'Escape', target: doc.activeElement, preventDefault() {} });
+    assert.equal(sortToggleBtn.getAttribute('aria-expanded'), 'false');
+    assert.equal(doc.activeElement, sortToggleBtn);
+
+    // 6) 카테고리 스코프(FOOD) 카탈로그 필터 검증
+    const catContainer = makeEl('div', {
+      'data-feed-locale': 'ko',
+      'data-feed-locale-slug': 'ko',
+      'data-feed-category': 'FOOD',
+      'data-feed-base-path': '/category/food',
+      'data-feed-page': '1',
+      'data-feed-page-size': '10',
+      'data-feed-total': '2',
+    });
+    const domA = makeEl('article', { 'data-protocol-card': 'PR-03', 'data-created-at': '2026-01-03T00:00:00.000Z', 'data-views': '10' });
+    const domB = makeEl('article', { 'data-protocol-card': 'PR-01', 'data-created-at': '2026-01-01T00:00:00.000Z', 'data-views': '50' });
+    catContainer.children = [domA, domB];
+    const docCat = {
+      ...doc,
+      getElementById: (id: string) => (id === 'protocol-feed-container' ? catContainer : doc.getElementById(id)),
+    };
+    const catWin: Record<string, any> = {
+      ...win,
+      location: { search: '?sort=views', hash: '' },
+    };
+    catWin.window = catWin;
+    metrics['PR-03'].views = 10;
+    vm.runInNewContext(script, {
+      window: catWin,
+      document: docCat,
+      URLSearchParams,
+      HTMLElement: function () {},
+      HTMLButtonElement: function () {},
+      fetch: async () => ({ ok: true, json: async () => catalogData }),
+    });
+    await flush();
+    await flush();
+    assert.deepEqual(
+      catContainer.children.map((c: any) => c.getAttribute('data-protocol-card')),
+      ['PR-01', 'PR-03'],
+      'FOOD 카테고리 아카이브에서는 TOOLS(PR-02)가 제외되고 FOOD 2건만 정렬되어야 함'
+    );
+
+    // 7) 오프라인 fetch 실패 시 DOM 폴백 정렬 검증
+    const offlineContainer = makeEl('div', {
+      'data-feed-locale': 'ko',
+      'data-feed-locale-slug': 'ko',
+      'data-feed-category': 'FOOD',
+      'data-feed-base-path': '/category/food',
+      'data-feed-page': '1',
+      'data-feed-page-size': '10',
+      'data-feed-total': '2',
+    });
+    const offA = makeEl('article', { 'data-protocol-card': 'PR-03', 'data-created-at': '2026-01-03T00:00:00.000Z', 'data-views': '10' });
+    const offB = makeEl('article', { 'data-protocol-card': 'PR-01', 'data-created-at': '2026-01-01T00:00:00.000Z', 'data-views': '50' });
+    offlineContainer.children = [offA, offB];
+    const docOffline = {
+      ...doc,
+      getElementById: (id: string) => (id === 'protocol-feed-container' ? offlineContainer : doc.getElementById(id)),
+    };
+    const offlineWin: Record<string, any> = {
+      ...win,
+      location: { search: '?sort=oldest', hash: '' },
+    };
+    offlineWin.window = offlineWin;
+    vm.runInNewContext(script, {
+      window: offlineWin,
+      document: docOffline,
+      URLSearchParams,
+      HTMLElement: function () {},
+      HTMLButtonElement: function () {},
+      fetch: async () => { throw new Error('offline'); },
+    });
+    await flush();
+    await flush();
+    assert.deepEqual(
+      offlineContainer.children.map((c: any) => c.getAttribute('data-protocol-card')),
+      ['PR-01', 'PR-03'],
+      '오프라인 fetch 실패 시 현재 DOM 카드 폴백 정렬이 동작해야 함'
+    );
   });
 });

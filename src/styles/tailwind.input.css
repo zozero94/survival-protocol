@@ -56,3 +56,90 @@ details.editorial-faq[open] > summary::after {
   transform: rotate(225deg);
   border-color: #fbbf24;
 }
+
+/* Sort dropdown popover (Stitch editorial surface + progressive enhancement) */
+#sort-toggle-btn[aria-expanded="true"] {
+  border-color: #3f4754;
+}
+#sort-toggle-btn[aria-expanded="true"] #sort-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.sort-menu-popover {
+  margin: 0;
+  padding: 0.25rem;
+  inset: auto;
+  color: #d1d5db;
+  background-color: #181b20;
+  border: 1px solid #262b33;
+  border-radius: 0.5rem;
+  min-width: 11.5rem;
+  max-width: calc(100vw - 2rem);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+}
+
+@supports (position-area: block-end) {
+  .sort-menu-popover {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-top: 0.375rem;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .sort-menu-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+@supports not selector(:popover-open) {
+  .sort-menu-popover:not([data-fallback-open="true"]) {
+    display: none;
+  }
+  .sort-menu-popover[data-fallback-open="true"] {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.375rem);
+    z-index: 50;
+  }
+}
+
+.sort-menu-popover [focusgroup~="menu"] [role="menuitemradio"]::before {
+  content: "";
+  flex: none;
+  inline-size: 1rem;
+  text-align: center;
+}
+
+.sort-menu-popover [focusgroup~="menu"] [role="menuitemradio"][aria-checked="true"]::before {
+  content: "✓";
+  content: "✓" / "";
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(:popover-open) {
+    .sort-menu-popover {
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition: opacity, translate, display, overlay;
+      transition-duration: 0.15s;
+      transition-behavior: allow-discrete;
+    }
+    .sort-menu-popover:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: 0.1s;
+    }
+    @starting-style {
+      .sort-menu-popover:popover-open {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+}

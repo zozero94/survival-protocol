@@ -276,3 +276,128 @@ test('Telemetry Suite 17-5: Firebase 보안 규칙(database.rules.json) 및 fire
   const fbConfig = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
   assert.equal(fbConfig.database.rules, 'database.rules.json', 'firebase.json이 database.rules.json을 참조해야 합니다.');
 });
+
+test('Telemetry Suite 17-6: 피드 모드 전체 카탈로그 지표 캐시(_all: 1) 및 비마운트 프로토콜 조회 검증', () => {
+  const feedScript = getFirebaseRuntimeScript('feed');
+  const store = new Map<string, string>();
+  const domCard = {
+    getAttribute(k: string) { return k === 'data-protocol-card' ? 'PR-01' : null; },
+    setAttribute() {},
+    querySelector() { return null; },
+  };
+  const win: Record<string, any> = {
+    addEventListener() {},
+    requestIdleCallback: undefined,
+  };
+  win.window = win;
+
+  // 1) 부분 캐시(상세 페이지 방문으로 PR-01만 저장, _all 없음) 상태에서도 비마운트 PR-50 조회 가능 & 초기 값은 0
+  store.set('ps_feed_metrics_v1', JSON.stringify({
+    _ts: Date.now(),
+    'PR-01': { v: 10, l: 2, c: 1 },
+    'PR-50': { v: 99, l: 15, c: 4 },
+  }));
+  vm.runInNewContext(feedScript, {
+    window: win,
+    document: {
+      documentElement: { getAttribute: () => 'ko' },
+      querySelectorAll(sel: string) { return sel === '[data-protocol-card]' ? [domCard] : []; },
+      querySelector() { return null; },
+      getElementById() { return null; },
+    },
+    localStorage: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    },
+    navigator: { onLine: false },
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+  });
+
+  assert.equal(typeof win.__getFeedMetric__, 'function', '__getFeedMetric__ 전역 함수가 노출되어야 합니다.');
+  assert.equal(typeof win.__hasFeedMetric__, 'function', '__hasFeedMetric__ 전역 함수가 노출되어야 합니다.');
+  assert.equal(typeof win.__syncFeedMetricsDom__, 'function', '__syncFeedMetricsDom__ 전역 함수가 노출되어야 합니다.');
+  assert.equal(typeof win.__ensureFeedMetricsLoaded__, 'function', '__ensureFeedMetricsLoaded__ 전역 함수가 노출되어야 합니다.');
+  assert.equal(win.__getFeedMetric__('PR-50', 'views'), 99, '비마운트 프로토콜 PR-50 조회수가 반환되어야 합니다.');
+  assert.equal(win.__getFeedMetric__('PR-50', 'likes'), 15, '비마운트 프로토콜 PR-50 추천수가 반환되어야 합니다.');
+  assert.equal(win.__getFeedMetric__('PR-50', 'comments'), 4, '비마운트 프로토콜 PR-50 댓글수가 반환되어야 합니다.');
+  assert.equal(win.__hasFeedMetric__('PR-50', 'views'), true);
+  assert.equal(win.__hasFeedMetric__('PR-99', 'views'), false);
+
+  // 2) initFeedRemote가 마운트되지 않은 전체 RTDB 키를 캐시에 기록하고 _all: 1을 유지하는지,
+  //    부분 캐시(_all 없음)에서는 재조회를 생략하지 않는지 함수 단위 vm 검증
+  const initFnMatch = feedScript.match(/function initFeedRemote\(db, ref, onValue\)[\s\S]*?\n      \}/);
+  assert.ok(initFnMatch, 'feedScript 내에 initFeedRemote 함수가 정의되어야 합니다.');
+
+  const fetchedPaths: string[] = [];
+  const callbacks = new Map<string, (snap: any) => void>();
+  const runInitFeedRemote = (initialCache: Record<string, any>) => {
+    fetchedPaths.length = 0;
+    callbacks.clear();
+    let cacheRef: Record<string, any> = { ...initialCache };
+    const liveMap: Record<string, Record<string, number>> = Object.create(null);
+    const fn = vm.runInNewContext(`(${initFnMatch[0]})`, {
+      VALID_PID_RE: /^PR-[0-9]{2,4}$/,
+      FEED_METRICS_TTL_MS: 5 * 60 * 1000,
+      feedDomMap: null,
+      getFeedDomMap: () => ({ 'PR-01': { card: domCard, views: null, likes: null, comments: null } }),
+      document: { querySelectorAll: () => [] },
+      readFeedMetricsCache: () => ({ ...cacheRef }),
+      writeFeedMetricsCache: (obj: Record<string, any>) => { cacheRef = obj; },
+      sanitizeMetric: (v: unknown) => {
+        const n = Number(v);
+        return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+      },
+      setLiveMetric: (pid: string, k: string, v: number) => {
+        if (!liveMap[pid]) liveMap[pid] = {};
+        liveMap[pid][k] = v;
+      },
+      applyFeedMetric: () => {},
+      countValidComments: (m: any) => (m && typeof m === 'object' ? Object.keys(m).length : 0),
+      refreshFeedSortIfAvailable: () => {},
+    }) as (db: any, ref: any, onValue: any) => void;
+
+    fn(
+      {},
+      (_db: any, p: string) => p,
+      (p: string, cb: (snap: any) => void) => {
+        fetchedPaths.push(p);
+        callbacks.set(p, cb);
+      }
+    );
+    return {
+      getCache: () => cacheRef,
+      liveMap,
+    };
+  };
+
+  // 부분 캐시(_all 없음) -> 반드시 protocol_stats / protocol_comments 조회 수행
+  const partialRun = runInitFeedRemote({ _ts: Date.now(), 'PR-01': { v: 1, l: 1, c: 1 } });
+  assert.deepEqual(fetchedPaths, ['protocol_stats', 'protocol_comments'], '부분 캐시(_all 없음)에서는 전체 RTDB 재조회를 생략하면 안 됩니다.');
+
+  callbacks.get('protocol_stats')?.({
+    exists: () => true,
+    val: () => ({
+      'PR-01': { views: 10, likes: 2 },
+      'PR-55': { views: 777, likes: 88 },
+    }),
+  });
+  callbacks.get('protocol_comments')?.({
+    exists: () => true,
+    val: () => ({
+      'PR-55': { c_1: {}, c_2: {}, c_3: {} },
+    }),
+  });
+
+  const updatedCache = partialRun.getCache();
+  assert.equal(updatedCache._all, 1, 'protocol_stats 수신 후 _all: 1 플래그가 설정되어야 합니다.');
+  assert.equal(updatedCache['PR-55'].v, 777, '비마운트 PR-55 조회수가 캐시에 저장되어야 합니다.');
+  assert.equal(updatedCache['PR-55'].l, 88, '비마운트 PR-55 추천수가 캐시에 저장되어야 합니다.');
+  assert.equal(updatedCache['PR-55'].c, 3, '비마운트 PR-55 댓글수가 캐시에 저장되어야 합니다.');
+  assert.equal(partialRun.liveMap['PR-55'].v, 777, 'in-memory liveMetricsMap에도 PR-55가 저장되어야 합니다.');
+
+  // 신선한 전체 캐시(_all: 1) -> 원격 재조회 생략
+  runInitFeedRemote(updatedCache);
+  assert.deepEqual(fetchedPaths, [], '신선한 전체 캐시(_all === 1)가 있으면 RTDB 재조회를 생략해야 합니다.');
+});

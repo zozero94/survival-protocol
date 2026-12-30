@@ -1139,6 +1139,9 @@ function updateChecklist() {
             var tsNum = sanitizeMetric(parsed._ts);
             if (tsNum > 0) clean._ts = tsNum;
           }
+          if (parsed._all === 1) {
+            clean._all = 1;
+          }
           var keys = Object.keys(parsed);
           for (var i = 0; i < keys.length; i++) {
             var k = keys[i];

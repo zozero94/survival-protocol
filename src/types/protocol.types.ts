@@ -108,6 +108,21 @@ export const FEED_SORT_OPTIONS = [
 ] as const;
 export type FeedSortMode = (typeof FEED_SORT_OPTIONS)[number]['id'];
 
+export interface FeedCatalogItem {
+  id: string;
+  num: number;
+  category: ProtocolCategory;
+  title: string;
+  summary: string;
+  iconFileName?: string;
+  threatLevel: ThreatLevel;
+  materials: string[];
+  createdAt: string;
+  createdMs: number;
+  dateStr: string;
+  href: string;
+}
+
 export function isProtocolCategory(value: unknown): value is ProtocolCategory {
   return typeof value === 'string' && (PROTOCOL_CATEGORIES as readonly string[]).includes(value);
 }

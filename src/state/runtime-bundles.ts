@@ -6,6 +6,7 @@ import { getSearchRuntimeScript } from './search.state.ts';
 import { getCrosslinkRuntimeScript } from './crosslink.state.ts';
 import { getFirebaseRuntimeScript } from './firebase.state.ts';
 import { getCommentRuntimeScript } from './comment.state.ts';
+import { getFeedRuntimeScript } from './feed.state.ts';
 
 /**
  * [Runtime Asset Bundles]
@@ -76,6 +77,7 @@ ${getPwaRuntimeScript()}
 ${getSearchRuntimeScript()}
 ${getCrosslinkRuntimeScript()}
 ${getFirebaseRuntimeScript('feed')}
+${getFeedRuntimeScript()}
 ${getLangSwitcherUxScript()}
 
 (function() {

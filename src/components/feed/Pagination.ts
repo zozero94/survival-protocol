@@ -38,18 +38,18 @@ export function renderPagination(
 
   const prevControl = prevDisabled
     ? `<span aria-disabled="true" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed">${escapeHtml(prevLabel)}</span>`
-    : `<a rel="prev" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage - 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(prevLabel)}</a>`;
+    : `<a rel="prev" data-page-target="${currentPage - 1}" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage - 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(prevLabel)}</a>`;
 
   const nextControl = nextDisabled
     ? `<span aria-disabled="true" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#6b7280] bg-[#13161a] border border-[#1f242c] cursor-not-allowed">${escapeHtml(nextLabel)}</span>`
-    : `<a rel="next" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage + 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(nextLabel)}</a>`;
+    : `<a rel="next" data-page-target="${currentPage + 1}" href="${escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, currentPage + 1), locale))}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs text-[#d1d5db] bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] hover:text-white transition-colors">${escapeHtml(nextLabel)}</a>`;
 
   const pageLinks: string[] = [];
   for (let i = 1; i <= safeTotalPages; i++) {
     const isCurrent = i === currentPage;
     const href = escapeHtml(getLocalizedPath(buildStaticArchivePagePath(baseArchivePath, i), locale));
     pageLinks.push(
-      `<a href="${href}" ${isCurrent ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+      `<a data-page-target="${i}" href="${href}" ${isCurrent ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
         isCurrent
           ? 'bg-amber-400 text-[#111315] font-bold border border-amber-400'
           : 'bg-[#181b20] text-[#d1d5db] hover:text-white border border-[#262b33] hover:border-[#3f4754]'
@@ -62,13 +62,13 @@ export function renderPagination(
 
   return `
 <nav id="pagination-nav" aria-label="${locale === 'ko' ? '페이지 이동' : 'Pagination'}" class="no-print pt-8 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#262b33] text-xs mt-8">
-  <div class="flex flex-wrap items-center justify-center gap-1.5">
+  <div data-pagination-links="true" class="flex flex-wrap items-center justify-center gap-1.5">
     ${prevControl}
     ${pageLinks.join('\n    ')}
     ${nextControl}
   </div>
-  <div class="text-[#9ca3af] tabular-nums">
-    <span class="text-[#f3f4f6] font-medium">${startIdx} - ${endIdx}</span> ${escapeHtml(ui.paginationTotalPrefix)} <span class="text-[#f3f4f6] font-medium">${totalItems}</span>${escapeHtml(ui.paginationTotalSuffix)}
+  <div data-pagination-range="true" class="text-[#9ca3af] tabular-nums">
+    <span data-pagination-range-span class="text-[#f3f4f6] font-medium">${startIdx} - ${endIdx}</span> ${escapeHtml(ui.paginationTotalPrefix)} <span data-pagination-total-span class="text-[#f3f4f6] font-medium">${totalItems}</span>${escapeHtml(ui.paginationTotalSuffix)}
   </div>
 </nav>
   `.trim();

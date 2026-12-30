@@ -31,7 +31,7 @@ import {
   buildFeedRuntimeJs,
   buildPolicyRuntimeJs,
 } from './state/runtime-bundles.ts';
-import { selectRelatedProtocolIds, buildProtocolOutboundMap } from './components/index.ts';
+import { selectRelatedProtocolIds, buildProtocolOutboundMap, buildFeedCatalogItem } from './components/index.ts';
 import { ShortsService } from './services/shorts.service.ts';
 import { TopicCuratorService } from './services/topic-curator.service.ts';
 import { PwaService } from './services/pwa.service.ts';
@@ -332,6 +332,20 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
   fs.writeFileSync(uiStringsPath, uiStringsJs, 'utf-8');
   precacheEntries.push({ url: '/assets/ui-strings.js', content: uiStringsJs });
 
+  // 3-3-1a. 언어별 경량 피드 정렬 카탈로그 JSON 배포 (기본 latest에서는 요청하지 않고 정렬 변경 시에만 지연 로드)
+  for (const lang of allLocales) {
+    const slug = LOCALE_URL_SLUG[lang] || 'ko';
+    const catalogItems = sortedForFeed.map((p) =>
+      buildFeedCatalogItem(localesByProtocolId[p.protocolId]?.[lang] || p, lang)
+    );
+    const catalogJson = JSON.stringify(catalogItems);
+    const catalogFileName = `feed-catalog-${slug}.json`;
+    fs.writeFileSync(path.join(fuseAssetDir, catalogFileName), catalogJson, 'utf-8');
+    if (lang === 'ko') {
+      precacheEntries.push({ url: `/assets/${catalogFileName}`, content: catalogJson });
+    }
+  }
+
   // 3-3-1b. 외장 런타임 JS 번들 3종 배포 (상세/피드/정책 페이지 인라인 <script> ~185KB → <1KB 다이어트)
   const runtimeBundles = [
     { name: 'protocol-runtime.js', content: buildProtocolRuntimeJs() },
@@ -342,7 +356,7 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     fs.writeFileSync(path.join(fuseAssetDir, bundle.name), bundle.content, 'utf-8');
     precacheEntries.push({ url: `/assets/${bundle.name}`, content: bundle.content });
   }
-  log(`🔍 [Search & i18n] 정적 번들 배포 완료: fuse.basic.min.js, search-index.js, ui-strings.js & 런타임 3종`);
+  log(`🔍 [Search & i18n] 정적 번들 배포 완료: fuse.basic.min.js, search-index.js, ui-strings.js, feed-catalog-*.json(7개국어) & 런타임 3종`);
 
   const activeProtoFiles = new Set(
     allMasterProtocols.map((p) => `protocol-${p.protocolId.replace(/[^0-9]/g, '').padStart(2, '0')}.html`)
@@ -547,6 +561,10 @@ export async function buildSite(options: { rootDir?: string; silent?: boolean } 
     '',
     '/assets/*.js',
     '  Content-Type: application/javascript; charset=utf-8',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/assets/*.json',
+    '  Content-Type: application/json; charset=utf-8',
     '  Cache-Control: public, max-age=3600',
     '',
     '/manifest.webmanifest',

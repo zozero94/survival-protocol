@@ -23,6 +23,52 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
   const feedPhase1Block = includeFeed
     ? `
       var feedDomMap = null;
+      var liveMetricsMap = Object.create(null);
+
+      function fieldToShortKey(fieldName) {
+        if (fieldName === 'views') return 'v';
+        if (fieldName === 'likes') return 'l';
+        if (fieldName === 'comments') return 'c';
+        return '';
+      }
+
+      function setLiveMetric(protocolId, shortKey, numVal) {
+        if (!VALID_PID_RE.test(protocolId) || !shortKey) return;
+        if (!liveMetricsMap[protocolId] || typeof liveMetricsMap[protocolId] !== 'object') {
+          liveMetricsMap[protocolId] = {};
+        }
+        liveMetricsMap[protocolId][shortKey] = sanitizeMetric(numVal);
+      }
+
+      function getLiveMetric(protocolId, fieldName) {
+        if (!VALID_PID_RE.test(protocolId)) return 0;
+        var shortKey = fieldToShortKey(fieldName);
+        if (!shortKey) return 0;
+        var mem = liveMetricsMap[protocolId];
+        if (mem && Object.prototype.hasOwnProperty.call(mem, shortKey)) {
+          return sanitizeMetric(mem[shortKey]);
+        }
+        var cacheObj = readFeedMetricsCache();
+        var cached = cacheObj[protocolId];
+        if (cached && Object.prototype.hasOwnProperty.call(cached, shortKey)) {
+          var val = sanitizeMetric(cached[shortKey]);
+          setLiveMetric(protocolId, shortKey, val);
+          return val;
+        }
+        return 0;
+      }
+
+      function hasLiveMetric(protocolId, fieldName) {
+        if (!VALID_PID_RE.test(protocolId)) return false;
+        var shortKey = fieldToShortKey(fieldName);
+        if (!shortKey) return false;
+        var mem = liveMetricsMap[protocolId];
+        if (mem && Object.prototype.hasOwnProperty.call(mem, shortKey)) return true;
+        var cacheObj = readFeedMetricsCache();
+        var cached = cacheObj[protocolId];
+        return Boolean(cached && Object.prototype.hasOwnProperty.call(cached, shortKey));
+      }
+
       function getFeedDomMap() {
         if (feedDomMap) return feedDomMap;
         feedDomMap = Object.create(null);
@@ -63,9 +109,11 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
         return validCount;
       }
 
-      function applyFeedMetric(protocolId, fieldName, numVal) {
+      function applyFeedMetric(protocolId, fieldName, numVal, skipFallbackQuery) {
         if (!VALID_PID_RE.test(protocolId)) return;
         var safeNum = sanitizeMetric(numVal);
+        var shortKey = fieldToShortKey(fieldName);
+        if (shortKey) setLiveMetric(protocolId, shortKey, safeNum);
         var entry = getFeedDomMap()[protocolId];
         if (entry) {
           if (entry[fieldName]) {
@@ -74,6 +122,7 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
           entry.card.setAttribute('data-' + fieldName, String(safeNum));
           return;
         }
+        if (skipFallbackQuery) return;
         var el = document.querySelector('[data-feed-' + fieldName + '="' + protocolId + '"]');
         if (el) {
           el.textContent = formatNumber(safeNum);
@@ -90,11 +139,24 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
         }
       }
 
-      function hydrateFeedMetricsFromCache() {
+      function hydrateFeedMetricsFromCache(skipSortRefresh) {
+        if (skipSortRefresh) feedDomMap = null;
         var cacheObj = readFeedMetricsCache();
+        var cacheKeys = Object.keys(cacheObj);
+        for (var k = 0; k < cacheKeys.length; k++) {
+          var cachePid = cacheKeys[k];
+          if (!VALID_PID_RE.test(cachePid)) continue;
+          var cachedEntry = cacheObj[cachePid];
+          if (cachedEntry && typeof cachedEntry === 'object' && !Array.isArray(cachedEntry)) {
+            if (cachedEntry.v !== undefined) setLiveMetric(cachePid, 'v', cachedEntry.v);
+            if (cachedEntry.l !== undefined) setLiveMetric(cachePid, 'l', cachedEntry.l);
+            if (cachedEntry.c !== undefined) setLiveMetric(cachePid, 'c', cachedEntry.c);
+          }
+        }
         var domMap = getFeedDomMap();
         var pidList = Object.keys(domMap);
-        if (pidList.length === 0) {
+        var hasDomCards = pidList.length > 0;
+        if (!hasDomCards) {
           var viewEls = document.querySelectorAll('[data-feed-views]');
           for (var j = 0; j < viewEls.length; j++) {
             var fallbackPid = viewEls[j].getAttribute('data-feed-views');
@@ -103,15 +165,28 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
         }
         for (var i = 0; i < pidList.length; i++) {
           var protocolId = pidList[i];
-          var entry = cacheObj[protocolId];
+          var entry = liveMetricsMap[protocolId] || cacheObj[protocolId];
           if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
-            if (entry.v !== undefined) applyFeedMetric(protocolId, 'views', entry.v);
-            if (entry.l !== undefined) applyFeedMetric(protocolId, 'likes', entry.l);
-            if (entry.c !== undefined) applyFeedMetric(protocolId, 'comments', entry.c);
+            if (entry.v !== undefined) applyFeedMetric(protocolId, 'views', entry.v, hasDomCards);
+            if (entry.l !== undefined) applyFeedMetric(protocolId, 'likes', entry.l, hasDomCards);
+            if (entry.c !== undefined) applyFeedMetric(protocolId, 'comments', entry.c, hasDomCards);
           }
         }
-        refreshFeedSortIfAvailable();
+        if (!skipSortRefresh) {
+          refreshFeedSortIfAvailable();
+        }
       }
+
+      window.__getFeedMetric__ = getLiveMetric;
+      window.__hasFeedMetric__ = hasLiveMetric;
+      window.__syncFeedMetricsDom__ = function () {
+        hydrateFeedMetricsFromCache(true);
+      };
+      window.__ensureFeedMetricsLoaded__ = function () {
+        if (isConfigValid && typeof startRemoteTelemetry === 'function') {
+          startRemoteTelemetry();
+        }
+      };
     `
     : '';
 
@@ -263,9 +338,9 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
         }
         if (activePids.length === 0) return;
 
-        // TTL(5분) 이내이고 전체 카드 지표가 캐시에 모두 있으면 원격 RTDB 재조회 생략
+        // TTL(5분) 이내이고 전체 카탈로그 지표(_all === 1)가 캐시에 모두 있으면 원격 RTDB 재조회 생략
         var existingCache = readFeedMetricsCache();
-        var isCacheFresh = Boolean(existingCache._ts && (Date.now() - existingCache._ts) < FEED_METRICS_TTL_MS);
+        var isCacheFresh = Boolean(existingCache._ts && (Date.now() - existingCache._ts) < FEED_METRICS_TTL_MS && existingCache._all === 1);
         if (isCacheFresh) {
           var allCovered = true;
           for (var cIdx = 0; cIdx < activePids.length; cIdx++) {
@@ -283,21 +358,43 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
             var rawVal = (snap && snap.exists()) ? snap.val() : null;
             var allStats = (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal)) ? rawVal : {};
             var cacheObj = readFeedMetricsCache();
-            for (var idx = 0; idx < activePids.length; idx++) {
-              var protocolId = activePids[idx];
+            var unionMap = Object.create(null);
+            var pidUnion = [];
+            for (var aIdx = 0; aIdx < activePids.length; aIdx++) {
+              var apid = activePids[aIdx];
+              if (!unionMap[apid]) {
+                unionMap[apid] = true;
+                pidUnion.push(apid);
+              }
+            }
+            var statKeys = Object.keys(allStats);
+            for (var sIdx = 0; sIdx < statKeys.length; sIdx++) {
+              var spid = statKeys[sIdx];
+              if (VALID_PID_RE.test(spid) && !unionMap[spid]) {
+                unionMap[spid] = true;
+                pidUnion.push(spid);
+              }
+            }
+            feedDomMap = null;
+            var hasDomCards = Object.keys(getFeedDomMap()).length > 0;
+            for (var idx = 0; idx < pidUnion.length; idx++) {
+              var protocolId = pidUnion[idx];
               var stats = (Object.prototype.hasOwnProperty.call(allStats, protocolId) && allStats[protocolId] && typeof allStats[protocolId] === 'object' && !Array.isArray(allStats[protocolId]))
                 ? allStats[protocolId]
                 : null;
               var viewsVal = (stats && stats.views !== undefined) ? sanitizeMetric(stats.views) : 0;
               var likesVal = (stats && stats.likes !== undefined) ? sanitizeMetric(stats.likes) : 0;
-              applyFeedMetric(protocolId, 'views', viewsVal);
-              applyFeedMetric(protocolId, 'likes', likesVal);
+              setLiveMetric(protocolId, 'v', viewsVal);
+              setLiveMetric(protocolId, 'l', likesVal);
+              applyFeedMetric(protocolId, 'views', viewsVal, hasDomCards);
+              applyFeedMetric(protocolId, 'likes', likesVal, hasDomCards);
               if (!cacheObj[protocolId] || typeof cacheObj[protocolId] !== 'object' || Array.isArray(cacheObj[protocolId])) {
                 cacheObj[protocolId] = {};
               }
               cacheObj[protocolId].v = viewsVal;
               cacheObj[protocolId].l = likesVal;
             }
+            cacheObj._all = 1;
             cacheObj._ts = Date.now();
             writeFeedMetricsCache(cacheObj);
             refreshFeedSortIfAvailable(['views', 'likes']);
@@ -309,11 +406,39 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
             var rawVal = (snap && snap.exists()) ? snap.val() : null;
             var allComments = (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal)) ? rawVal : {};
             var cacheObj = readFeedMetricsCache();
-            for (var idx = 0; idx < activePids.length; idx++) {
-              var protocolId = activePids[idx];
+            var unionMap = Object.create(null);
+            var pidUnion = [];
+            for (var aIdx = 0; aIdx < activePids.length; aIdx++) {
+              var apid = activePids[aIdx];
+              if (!unionMap[apid]) {
+                unionMap[apid] = true;
+                pidUnion.push(apid);
+              }
+            }
+            var commentKeys = Object.keys(allComments);
+            for (var cmIdx = 0; cmIdx < commentKeys.length; cmIdx++) {
+              var cpid = commentKeys[cmIdx];
+              if (VALID_PID_RE.test(cpid) && !unionMap[cpid]) {
+                unionMap[cpid] = true;
+                pidUnion.push(cpid);
+              }
+            }
+            var cachedKeys = Object.keys(cacheObj);
+            for (var ckIdx = 0; ckIdx < cachedKeys.length; ckIdx++) {
+              var kpid = cachedKeys[ckIdx];
+              if (VALID_PID_RE.test(kpid) && !unionMap[kpid]) {
+                unionMap[kpid] = true;
+                pidUnion.push(kpid);
+              }
+            }
+            feedDomMap = null;
+            var hasDomCards = Object.keys(getFeedDomMap()).length > 0;
+            for (var idx = 0; idx < pidUnion.length; idx++) {
+              var protocolId = pidUnion[idx];
               var commentsMap = Object.prototype.hasOwnProperty.call(allComments, protocolId) ? allComments[protocolId] : null;
               var commentCount = sanitizeMetric(countValidComments(commentsMap));
-              applyFeedMetric(protocolId, 'comments', commentCount);
+              setLiveMetric(protocolId, 'c', commentCount);
+              applyFeedMetric(protocolId, 'comments', commentCount, hasDomCards);
               if (!cacheObj[protocolId] || typeof cacheObj[protocolId] !== 'object' || Array.isArray(cacheObj[protocolId])) {
                 cacheObj[protocolId] = {};
               }
@@ -521,6 +646,9 @@ export function getFirebaseRuntimeScript(mode: FirebaseRuntimeMode = 'all'): str
           if (parsed._ts !== undefined) {
             var tsNum = sanitizeMetric(parsed._ts);
             if (tsNum > 0) clean._ts = tsNum;
+          }
+          if (parsed._all === 1) {
+            clean._all = 1;
           }
           var keys = Object.keys(parsed);
           for (var i = 0; i < keys.length; i++) {

@@ -5,7 +5,7 @@ import {
   type ProtocolCategory,
 } from './types/index.ts';
 import type { SupportedLocale } from './i18n/locales.ts';
-import { LOCALE_OG_CODE, getLocalizedPath } from './i18n/locales.ts';
+import { LOCALE_OG_CODE, LOCALE_URL_SLUG, getLocalizedPath } from './i18n/locales.ts';
 import { SITE_META, PWA_PATHS, SEO_CONFIG, EXTERNAL_RUNTIME_ASSETS } from './site.config.ts';
 import { SeoService } from './services/seo.service.ts';
 import { UI_STRINGS } from './i18n/ui-strings.ts';
@@ -16,6 +16,7 @@ import {
   renderQuickScenarioHub,
   renderProtocolCard,
   renderPagination,
+  renderSortControl,
   buildStaticArchivePagePath,
   renderSearchModal,
   renderCrosslinkPopover,
@@ -182,10 +183,11 @@ export function renderIndexPage(
     ${quickHubHtml}
 
     <section aria-labelledby="feed-list-heading" class="space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-1">
+      <div class="flex items-center justify-between gap-3 pb-1 flex-wrap">
         <h2 id="feed-list-heading" class="text-lg font-bold text-[#f3f4f6] tracking-tight">${escapeHtml(listHeadingText)}</h2>
+        ${renderSortControl(locale)}
       </div>
-      <div id="protocol-feed-container" class="flex flex-col gap-3.5">
+      <div id="protocol-feed-container" class="flex flex-col gap-3.5" data-feed-locale="${escapeHtml(locale)}" data-feed-locale-slug="${escapeHtml(LOCALE_URL_SLUG[locale] || 'ko')}" data-feed-category="${escapeHtml(activeCat || 'ALL')}" data-feed-base-path="${escapeHtml(baseArchivePath)}" data-feed-page="${currentPage}" data-feed-page-size="${pageSize}" data-feed-total="${totalItems}">
         ${cardsHtml}
       </div>
     </section>

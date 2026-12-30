@@ -1,4 +1,4 @@
-import type { Protocol } from '../../types/protocol.types.ts';
+import type { FeedCatalogItem, Protocol } from '../../types/protocol.types.ts';
 import type { SupportedLocale } from '../../i18n/locales.ts';
 import { getLocalizedPath } from '../../i18n/locales.ts';
 import { UI_STRINGS } from '../../i18n/ui-strings.ts';
@@ -6,7 +6,7 @@ import { SeoService } from '../../services/seo.service.ts';
 import { escapeHtml, isSafeAssetFileName } from '../../utils/sanitize.util.ts';
 import { CATEGORY_CARD_FALLBACK_ICONS } from '../icons.ts';
 
-function formatDate(iso?: string): string {
+export function formatCardDate(iso?: string): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return '';
@@ -17,6 +17,44 @@ function formatDate(iso?: string): string {
   return `${y}.${m}.${day}`;
 }
 
+export function buildFeedCatalogItem(
+  protocol: Protocol,
+  locale: SupportedLocale = 'ko'
+): FeedCatalogItem {
+  const safeIconFile =
+    isSafeAssetFileName(protocol.iconFileName) && /\.(?:webp|png|svg)$/i.test(protocol.iconFileName!)
+      ? protocol.iconFileName!
+      : undefined;
+  const materials = (protocol.materials || []).slice(0, 3).map((m) => {
+    const shortChip = m.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+    return shortChip.length > 18 ? `${shortChip.slice(0, 18)}…` : shortChip;
+  });
+  const digits = protocol.protocolId.replace(/[^0-9]/g, '');
+  const numPadded = digits.padStart(2, '0') || '01';
+  const num = parseInt(digits || '0', 10) || 0;
+  const createdAt = protocol.createdAt || '';
+  const parsedMs = createdAt ? Date.parse(createdAt) : 0;
+  const createdMs = Number.isFinite(parsedMs) ? parsedMs : 0;
+
+  const item: FeedCatalogItem = {
+    id: protocol.protocolId,
+    num,
+    category: protocol.category,
+    title: protocol.title,
+    summary: SeoService.truncateMetaDescription(SeoService.stripMarkdown(protocol.summary), 130),
+    threatLevel: protocol.threatLevel,
+    materials,
+    createdAt,
+    createdMs,
+    dateStr: formatCardDate(protocol.createdAt),
+    href: getLocalizedPath(`/protocol-${numPadded}`, locale),
+  };
+  if (safeIconFile) {
+    item.iconFileName = safeIconFile;
+  }
+  return item;
+}
+
 /**
  * [Presentational Component]
  * 에디토리얼 가이드 목록 카드 (Stitch Screen 1 & Screen 3)
@@ -25,42 +63,33 @@ function formatDate(iso?: string): string {
  */
 export function renderProtocolCard(protocol: Protocol, locale: SupportedLocale = 'ko'): string {
   const ui = UI_STRINGS[locale] || UI_STRINGS.ko;
-  const catKey = `cat_${protocol.category}` as keyof typeof ui;
-  const categoryLabel = (ui[catKey] as string) || protocol.category;
-  const safeIconFile =
-    isSafeAssetFileName(protocol.iconFileName) && /\.(?:webp|png|svg)$/i.test(protocol.iconFileName!)
-      ? protocol.iconFileName!
-      : '';
-  const iconBoxHtml = safeIconFile
-    ? `<div aria-hidden="true" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-[#0b0d10] border border-[#262b33] overflow-hidden"><img src="/images/${escapeHtml(safeIconFile)}" alt="" width="56" height="56" loading="lazy" decoding="async" class="w-full h-full object-cover block" /></div>`
+  const item = buildFeedCatalogItem(protocol, locale);
+  const catKey = `cat_${item.category}` as keyof typeof ui;
+  const categoryLabel = (ui[catKey] as string) || item.category;
+  const iconBoxHtml = item.iconFileName
+    ? `<div aria-hidden="true" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-[#0b0d10] border border-[#262b33] overflow-hidden"><img src="/images/${escapeHtml(item.iconFileName)}" alt="" width="56" height="56" loading="lazy" decoding="async" class="w-full h-full object-cover block" /></div>`
     : `<div aria-hidden="true" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center bg-[#13161a] border border-[#262b33]">${
-        protocol.iconSvg || CATEGORY_CARD_FALLBACK_ICONS[protocol.category] || CATEGORY_CARD_FALLBACK_ICONS.FOOD
+        protocol.iconSvg || CATEGORY_CARD_FALLBACK_ICONS[item.category] || CATEGORY_CARD_FALLBACK_ICONS.FOOD
       }</div>`;
 
   const threatBadge =
-    protocol.threatLevel === 'CRITICAL'
+    item.threatLevel === 'CRITICAL'
       ? `<span data-i18n="threat_CRITICAL" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 border border-red-500/30 text-red-300">${escapeHtml(ui.threat_CRITICAL)}</span>`
-      : protocol.threatLevel === 'HIGH'
+      : item.threatLevel === 'HIGH'
       ? `<span data-i18n="threat_HIGH" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300">${escapeHtml(ui.threat_HIGH)}</span>`
       : `<span data-i18n="threat_MODERATE" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#13161a] border border-[#262b33] text-[#9ca3af]">${escapeHtml(ui.threat_MODERATE)}</span>`;
 
-  const materialsHtml = (protocol.materials || [])
-    .slice(0, 3)
-    .map((m) => {
-      const shortChip = m.name.replace(/\s*\(.*?\)\s*/g, '').trim();
-      const clipped = shortChip.length > 18 ? `${shortChip.slice(0, 18)}…` : shortChip;
-      return `<span class="text-xs text-[#9ca3af] bg-[#13161a] border border-[#262b33] rounded-md px-2 py-0.5">${escapeHtml(clipped)}</span>`;
-    })
+  const materialsHtml = item.materials
+    .map((clipped) => `<span class="text-xs text-[#9ca3af] bg-[#13161a] border border-[#262b33] rounded-md px-2 py-0.5">${escapeHtml(clipped)}</span>`)
     .join('');
 
-  const num = protocol.protocolId.replace(/[^0-9]/g, '').padStart(2, '0') || '01';
-  const detailLink = getLocalizedPath(`/protocol-${num}`, locale);
-  const dateStr = formatDate(protocol.createdAt);
-  const cleanSummary = SeoService.truncateMetaDescription(SeoService.stripMarkdown(protocol.summary), 130);
-  const pid = escapeHtml(protocol.protocolId);
+  const detailLink = item.href;
+  const dateStr = item.dateStr;
+  const cleanSummary = item.summary;
+  const pid = escapeHtml(item.id);
 
   return `
-<article class="rounded-xl bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] p-5 flex flex-col gap-3.5 transition-colors group cursor-pointer" data-protocol-card="${pid}" data-protocol-href="${detailLink}" data-category="${escapeHtml(protocol.category)}" data-created-at="${escapeHtml(protocol.createdAt || '')}" data-views="0" data-likes="0" data-comments="0">
+<article class="rounded-xl bg-[#181b20] border border-[#262b33] hover:border-[#3f4754] p-5 flex flex-col gap-3.5 transition-colors group cursor-pointer" data-protocol-card="${pid}" data-protocol-href="${detailLink}" data-category="${escapeHtml(item.category)}" data-created-at="${escapeHtml(item.createdAt)}" data-views="0" data-likes="0" data-comments="0">
   <div class="flex items-start gap-4">
     ${iconBoxHtml}
     <div class="flex-1 min-w-0 space-y-2">

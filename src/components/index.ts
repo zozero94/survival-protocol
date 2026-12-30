@@ -20,5 +20,6 @@ export * from './feed/FeedHeader.ts';
 export * from './feed/QuickScenarioHub.ts';
 export * from './feed/ProtocolCard.ts';
 export * from './feed/Pagination.ts';
+export * from './feed/SortControl.ts';
 
 
