@@ -39,9 +39,21 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-          CHANGED_FILES=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename')
+          MAX_RETRIES=5
+          CHANGED_FILES=""
+          for attempt in $(seq 1 "$MAX_RETRIES"); do
+            if CHANGED_FILES=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename') && [ -n "$CHANGED_FILES" ]; then
+              break
+            fi
+            CHANGED_FILES=""
+            if [ "$attempt" -lt "$MAX_RETRIES" ]; then
+              WAIT_SECONDS=$((attempt * 5))
+              echo "Attempt ${attempt}/${MAX_RETRIES}: failed to list changed files for PR #${PR_NUMBER}; retrying in ${WAIT_SECONDS}s..."
+              sleep "$WAIT_SECONDS"
+            fi
+          done
           if [ -z "$CHANGED_FILES" ]; then
-            echo "::error::Auto-merge blocked: failed to list changed files for PR #${PR_NUMBER}."
+            echo "::error::Auto-merge blocked: failed to list changed files for PR #${PR_NUMBER} after ${MAX_RETRIES} attempts."
             exit 1
           fi
           if printf '%s\n' "$CHANGED_FILES" | grep -Eq '^\.github/'; then
@@ -83,8 +95,12 @@ jobs:
           SLEEP_SECONDS=15
 
           for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-            RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/check-runs?per_page=100" \
-              --jq "[.check_runs[] | select(.name == \"${CHECK_NAME}\")] | sort_by(.id) | last // empty")
+            if ! RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/check-runs?per_page=100" \
+              --jq "[.check_runs[] | select(.name == \"${CHECK_NAME}\")] | sort_by(.id) | last // empty"); then
+              echo "[${attempt}/${MAX_ATTEMPTS}] Transient GitHub API error while querying '${CHECK_NAME}' check-run; retrying in ${SLEEP_SECONDS}s..."
+              sleep "$SLEEP_SECONDS"
+              continue
+            fi
 
             if [ -z "$RUN_JSON" ]; then
               echo "[${attempt}/${MAX_ATTEMPTS}] Waiting for '${CHECK_NAME}' check-run on ${HEAD_SHA}..."
@@ -120,7 +136,24 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          PR_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")
+          MAX_RETRIES=5
+          PR_JSON=""
+          for attempt in $(seq 1 "$MAX_RETRIES"); do
+            if PR_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}") && [ -n "$PR_JSON" ]; then
+              break
+            fi
+            PR_JSON=""
+            if [ "$attempt" -lt "$MAX_RETRIES" ]; then
+              WAIT_SECONDS=$((attempt * 5))
+              echo "Attempt ${attempt}/${MAX_RETRIES}: failed to fetch PR #${PR_NUMBER} metadata; retrying in ${WAIT_SECONDS}s..."
+              sleep "$WAIT_SECONDS"
+            fi
+          done
+          if [ -z "$PR_JSON" ]; then
+            echo "::error::Pre-merge check failed: could not fetch PR #${PR_NUMBER} metadata after ${MAX_RETRIES} attempts."
+            exit 1
+          fi
+
           PR_STATE=$(printf '%s' "$PR_JSON" | jq -r '.state')
           PR_DRAFT=$(printf '%s' "$PR_JSON" | jq -r '.draft')
           PR_AUTHOR=$(printf '%s' "$PR_JSON" | jq -r '.user.login')
@@ -135,8 +168,27 @@ jobs:
             exit 1
           fi
 
-          gh pr merge "${PR_NUMBER}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --squash \
-            --delete-branch \
-            --match-head-commit "${HEAD_SHA}"
+          for attempt in $(seq 1 "$MAX_RETRIES"); do
+            if gh pr merge "${PR_NUMBER}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --squash \
+              --delete-branch \
+              --match-head-commit "${HEAD_SHA}"; then
+              exit 0
+            fi
+
+            MERGED=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.merged' 2>/dev/null || echo "false")
+            if [ "$MERGED" = "true" ]; then
+              echo "PR #${PR_NUMBER} is already merged on GitHub."
+              exit 0
+            fi
+
+            if [ "$attempt" -lt "$MAX_RETRIES" ]; then
+              WAIT_SECONDS=$((attempt * 5))
+              echo "Attempt ${attempt}/${MAX_RETRIES}: gh pr merge failed for PR #${PR_NUMBER}; retrying in ${WAIT_SECONDS}s..."
+              sleep "$WAIT_SECONDS"
+            fi
+          done
+
+          echo "::error::Failed to merge PR #${PR_NUMBER} after ${MAX_RETRIES} attempts."
+          exit 1
