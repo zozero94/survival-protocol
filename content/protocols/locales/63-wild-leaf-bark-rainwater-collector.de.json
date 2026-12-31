@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-63",
+  "category": "FOOD",
+  "title": "Regenwasser draußen mit Blättern und Rinde sammeln",
+  "iconFileName": "pr63-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Regenwasser im Wald ohne Schlammspritzer auffangen und sicher trinken",
+  "summary": "Wenn es draußen regnet, ist direkt vom Himmel fallendes Regenwasser deutlich sauberer als Pfützen am Boden mit Erde und Tierkot. Sind Regenponcho, saubere Wasserflasche oder Plane vorhanden, nutze diese immer zuerst.\n\nBist du ganz ohne Ausrüstung im Wald unterwegs, lässt sich eine einfache Regenrinne nur aus breiten ungiftigen Grünen Blättern, einem unterarmlangen gebogenen Rindenstück, zwei kurzen Y-Astgabeln, Steinen und einer ausgehöhlten Holz- oder Steinschale bauen. Folge diesen vier Schritten: saubere Blätter und Rinde wählen, Rinne knotenfrei schräg abstützen, Kiesel gegen Schlammspritzer auslegen und Klarheit sowie Geruch prüfen, absetzen lassen und bei Bedarf filtern oder abkochen.",
+  "timeRequired": "Etwa 10–15 Minuten Aufbau (eine Schale füllt sich je nach Regen in mehreren zehn Minuten)",
+  "successRate": "Erfordert saubere ungiftige Blätter und Rinde, Meiden von Blitzkämmen, Kieselschutz und Absetzen oder Abkochen",
+  "difficulty": "Einfach (nur breite Blätter, gebogene Rinde, Y-Äste, Steine und Naturschale nötig)",
+  "outputPerHour": "Stetige kleine Trinkwassermenge in einer Holz- oder Steinschale bei leichtem bis mäßigem Regen",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Mehrere saubere, breite, ungiftige grüne Blätter",
+      "desc": "Unbeschädigte Blätter breiter als eine Handfläche ohne Vogelkot, Kokons oder weißen Milchsaft vergrößern die Sammelfläche."
+    },
+    {
+      "id": "mat-02",
+      "name": "Unterarmlanges, natürlich gebogenes trockenes Rindenstück",
+      "desc": "Fest, nicht verrottet und innen glatt gewölbt, damit der Regen sauber in einem Strahl zusammenläuft."
+    },
+    {
+      "id": "mat-03",
+      "name": "Zwei kurze Y-Astgabeln sowie faustgroße Steine und Kiesel",
+      "desc": "Stützen die Rindenrinne ganz ohne Knoten schräg ab und decken den Boden unter der Schale gegen Schlammspritzer ab."
+    },
+    {
+      "id": "mat-04",
+      "name": "Saubere ausgehöhlte Holzschale oder gewölbter Stein",
+      "desc": "Fängt das Wasser auf, lässt Schwebstoffe sinken und lässt sich sauber mit einem großen Blatt abdecken."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Breite ungiftige Blätter und gebogene Rinde wählen",
+      "description": "1. Sammle auf einer freien Lichtung unbeschädigte grüne Blätter breiter als eine Handfläche und ein unterarmlanges gebogenes Stück Rinde. Meide Blätter mit Vogelkot, Kokons, weißem Milchsaft oder unbekannte Pflanzen, die giftig sein könnten.\n2. Lass den ersten Regen Staub und Pollen von Blättern und Rindeninnenseite abspülen. Wenn du den ersten Ablauf verwirfst, wird das gesammelte Wasser deutlich klarer.\n3. Meide ungeschützte Höhenkämme und einzelne hohe Bäume wegen Blitzgefahr und wähle eine tiefere Lichtung zwischen niedrigeren Bäumen. Bei Donner oder Blitz sofort aufhören und tiefen Schutz suchen.",
+      "actionNote": "Unbekannte Pflanzen oder Blätter mit klebrigem weißen Saft können Hautreizungen und starke Bauchschmerzen auslösen. Auch bei sauberem Aussehen immer zuerst vom Anfangsregen abwaschen lassen.",
+      "svgFileName": "pr63-step-01.svg",
+      "svgLabels": [
+        "Saubere Blätter und gebogene Rinde wählen",
+        "1. Handbreites Blatt und gebogene Rinde",
+        "2. Erster Regen spült Staub und Pollen ab",
+        "3. Blitzkämme und Einzelbäume meiden",
+        "Kern: Kein Milchsaft oder fremde Blätter"
+      ],
+      "deepDive": {
+        "badge": "Auswahl",
+        "title": "Warum der erste Regen Rinde und Blätter abspülen muss",
+        "text": "Bei trockenem Wetter sammeln sich Staub, Blütenpollen und feine Insektenreste auf Blättern und Rinde. Lässt man die ersten Tropfen darüber abfließen, sinkt der Schmutzanteil im Gefäß stark. Das Meiden hoher Kämme und einzelner Bäume senkt zudem das größte Blitzrisiko.",
+        "fieldSpecs": [
+          {
+            "name": "Abspülen eines großen grünen Blatts und einer gebogenen Rinde im ersten Regen",
+            "categoryTag": "Materialwahl",
+            "imageFileName": "id-rainwater-select-clean-leaf-bark.jpg",
+            "traits": [
+              {
+                "label": "Größe & Form",
+                "value": "Unbeschädigte Blätter breiter als eine Handfläche und feste, unterarmlang gebogene Rinde."
+              },
+              {
+                "label": "Ablehnen",
+                "value": "Vogelkot, Schimmel, weißer Milchsaft oder nicht eindeutig erkennbare Blätter sind tabu."
+              },
+              {
+                "label": "Sicherer Ort",
+                "value": "Keine offenen Grate oder einzelne hohe Bäume bei Gewitter; tiefere Lichtung wählen."
+              }
+            ],
+            "fieldUse": "Erster Sicherheitsschritt gegen Giftstoffe, Anfangsschmutz und Blitzgefahr"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-01-diagram.webp",
+      "diagramLegend": [
+        "Saubere breite Blätter und gebogene Baumrinde auswählen",
+        "Unbeschädigtes handbreites grünes Blatt und unterarmlange gebogene Rindenrinne",
+        "Detail: erste Regentropfen spülen Staub und Pollen sanft aus der Rindeninnenseite",
+        "Bei Blitzgefahr hohe Kämme und einzelne hohe Bäume meiden und tieferen Ort wählen",
+        "Keine Blätter mit Vogelkot, Milchsaft oder von unbekannten Pflanzen verwenden."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Rinne schräg auf Ästen und Steinen abstützen",
+      "description": "1. Stecke ganz ohne Knoten zwei kurze Y-Astgabeln fest in die Erde und sichere ihre Füße mit faustgroßen Steinen, damit die Rindenrinne schräg liegt. Ein Höhenunterschied von etwa einer Handhöhe genügt, damit Wasser ruhig abfließt.\n2. Lege breite grüne Blätter wie Dachziegel oben und seitlich auf die Rinde, um mehr Regen einzufangen. Jede obere Blattspitze liegt leicht im unteren Blatt, sodass nichts seitlich heraustropft.\n3. Klopfe leicht mit dem Finger gegen den Rand und prüfe, ob bei Wind oder starkem Regen alles fest steht. Wackelt etwas, klemme einen flachen Stein fest an den Astfuß.",
+      "actionNote": "Ist die Rinne zu flach, läuft Wasser seitlich über; ist sie zu steil, spritzt es an der Schale vorbei. Plane eine sanfte Handhöhe Gefälle und schichte Blätter von oben nach unten.",
+      "svgFileName": "pr63-step-02.svg",
+      "svgLabels": [
+        "Rinne knotenfrei schräg abstützen",
+        "1. Zwei Y-Äste fest mit Steinen sichern",
+        "2. Blätter dachziegelartig überlappen",
+        "3. Klopftest und flachen Stein verklemmen",
+        "Kern: Ohne Knoten stabil aufstellen"
+      ],
+      "deepDive": {
+        "badge": "Aufbau",
+        "title": "Warum Blätter überlappen und die Rinde erhöht liegt",
+        "text": "Liegt die Rinde direkt im Dreck, strömen Matschwasser und Käfer einfach hinein. Durch die Y-Äste sammelst du ausschließlich Regen direkt von oben. Dachziegelartig überlappte Blätter leiten jeden Tropfen ohne seitliche Verluste in die Rinne.",
+        "fieldSpecs": [
+          {
+            "name": "Schräg auf zwei Y-Ästen und Steinen ruhende Rinde mit dachziegelartigen Blättern",
+            "categoryTag": "Stützen",
+            "imageFileName": "id-rainwater-prop-sloped-bark-trough.jpg",
+            "traits": [
+              {
+                "label": "Gefälle",
+                "value": "Rund eine Handhöhe Unterschied zwischen oben und unten für gleichmäßigen Fluss."
+              },
+              {
+                "label": "Überlappung",
+                "value": "Obere Blattspitzen leicht in untere Blätter legen, damit kein Wasser seitlich abrinnt."
+              },
+              {
+                "label": "Standfestigkeit",
+                "value": "Ganz ohne Seil oder Knoten; mit Fingerklopfen auf absolut festen Sitz prüfen."
+              }
+            ],
+            "fieldUse": "Knotenfreie natürliche Regenrinne sauber über schlammigem Waldboden"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-02-diagram.webp",
+      "diagramLegend": [
+        "Schräge Rindenrinne ganz ohne Knoten abstützen",
+        "Zwei senkrechte Y-Astgabeln mit faustgroßen Steinen als Stütze der schrägen Rinde",
+        "Breite grüne Blätter dachziegelartig am oberen Rand für größere Auffangfläche",
+        "Detail: zwei flache Steine beidseitig fest an den geraden Astfuß klemmen",
+        "Nur mit Steinen und Y-Ästen sichern und durch leichtes Klopfen auf Wackelfreiheit prüfen."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Kiesel gegen Spritzer auslegen und Schale platzieren",
+      "description": "1. Decke den Boden unter dem Schalenplatz etwa zwei Handbreiten weit mit faustgroßen oder kleineren runden Kieseln und flachen trockenen Rindenstücken ab. So prallen Regentropfen ab, ohne Schlamm in die Schale zu spritzen.\n2. Stelle eine saubere Holz- oder Steinschale auf das Kiesbett, sodass das untere Rindenende knapp über den Rand hineinragt. Kontrolliere mit dem Auge, ob ein ruhiger Strahl sicher innen landet.\n3. Lege eine lockere Handvoll saubere Grashalme mit zwei kleinen Kieseln beschwert auf die Auslaufkante, um Laub und kleine Käfer abzuhalten. Leere die Schale rechtzeitig vor dem Überlaufen in ein sauberes Gefäß.",
+      "actionNote": "Bei Starkregen spritzt offener Erdboden schnell knöchelhoch Schlamm auf. Eine breite Kies- und Rindenschicht hält das aufgefangene Regenwasser dauerhaft sauber.",
+      "svgFileName": "pr63-step-03.svg",
+      "svgLabels": [
+        "Spritzschutz auslegen und Schale setzen",
+        "1. Zwei Handbreiten Kiesel und Rindenstücke",
+        "2. Rindenende leicht in Schalenöffnung",
+        "3. Gras mit Steinchen hält Laub und Käfer ab",
+        "Kern: Vor Überlaufen sauber umfüllen"
+      ],
+      "deepDive": {
+        "badge": "Spritzschutz",
+        "title": "Warum Kiesel unter der Schale so wichtig sind",
+        "text": "Auch bei sauberer Rinne schlagen dicke Tropfen rundherum auf bloße Erde und schleudern Dreck ins Wasser. Glatte Kiesel und trockene Rindenstücke brechen die Tropfenkraft zuverlässig. Das saubere Gras an der Spitze hält gleichzeitig Blätter und Insekten zurück.",
+        "fieldSpecs": [
+          {
+            "name": "Holzschale auf einem Kiesbett fängt durch Grashalme gesiebtes Regenwasser auf",
+            "categoryTag": "Auffangbecken",
+            "imageFileName": "id-rainwater-stone-splash-guard-bowl.jpg",
+            "traits": [
+              {
+                "label": "Kiesfläche",
+                "value": "Mindestens zwei Handbreiten rund um die Schale mit Kieseln und Rinde abdecken."
+              },
+              {
+                "label": "Ausrichtung",
+                "value": "Unteres Rindenende knapp innerhalb des Schalenrands ausrichten."
+              },
+              {
+                "label": "Grobsieb",
+                "value": "Saubere Grashalme leicht mit Steinchen am Auslauf fixieren."
+              }
+            ],
+            "fieldUse": "Mindert Schlammspritzer und hält Insekten beim Auffangen fern"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-03-diagram.webp",
+      "diagramLegend": [
+        "Kiesel gegen Schlammspritzer auslegen und Schale platzieren",
+        "Breite Schutzschicht aus runden Flusskieseln und flacher Rinde unter der Schale",
+        "Unversehrte Holzschale direkt unter dem knapp hineinragenden Rindenauslauf",
+        "Detail: kleine Kiesel halten saubere Grashalme zum Abfangen von Blättern und Insekten",
+        "Schale vor dem Überlaufen leeren und kontrollieren, dass kein Schlamm hineinspritzt."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Klarheit prüfen, absetzen lassen und sicher trinken",
+      "description": "1. Prüfe zuerst Farbe und Geruch und stelle die Schale eben ab, damit feiner Staub zu Boden sinkt. Gieße vorsichtig nur die klare obere Schicht in eine saubere Tasse; schütte alles sofort weg, wenn es fischig riecht oder dunkelbraun bzw. grünlich wirkt.\n2. Bleibt das Wasser durch feine Reste trüb, filtere es mit Kohle, Sand und Kies wie in [Trübes Wasser im Freien sicher filtern und abkochen](/protocol-01) und koche es an erlaubten sicheren Stellen ab. Nach dem Abkühlen ist das Risiko für Magen-Darm-Keime stark verringert.\n3. Nach dem Regen bald trinken oder mit einem sauberen breiten Blatt und kleinen Steinen gegen Staub und Käfer abdecken. Beim Aufbruch Äste und Steine unauffällig zurückräumen.",
+      "actionNote": "Auch Regen direkt aus der Luft trägt feinen Staub und Rindenpartikel mit sich. Beim Umfüllen den Bodensatz ruhig lassen und nur an rechtlich erlaubten Orten abkochen.",
+      "svgFileName": "pr63-step-04.svg",
+      "svgLabels": [
+        "Klarheit prüfen, absetzen und sicher trinken",
+        "1. Absetzen lassen, nur klares Wasser gießen",
+        "2. Trübes Wasser filtern und erlaubt abkochen",
+        "3. Restwasser mit sauberem Blatt abdecken",
+        "Kern: Bei Fehlgeruch oder Farbe sofort weg"
+      ],
+      "deepDive": {
+        "badge": "Endprüfung",
+        "title": "Warum auch Regenwasser ruhen und abgekocht werden sollte",
+        "text": "Fallende Tropfen nehmen Luftstaub, Rindenkrümel und kleinste Spuren auf. Kurzes Stehen auf einem flachen Stein lässt schwere Teilchen absinken, sodass das obere Wasser rasch klar wird. Filtern und erlaubtes Abkochen senken Magen-Darm-Risiken deutlich.",
+        "fieldSpecs": [
+          {
+            "name": "Klares abgesetztes Regenwasser vorsichtig in einen zweiten Holzbecher umgießen",
+            "categoryTag": "Prüfung & Schutz",
+            "imageFileName": "id-rainwater-inspect-settle-filter.jpg",
+            "traits": [
+              {
+                "label": "Farbe & Geruch",
+                "value": "Nur klares, geruchsfreies Wasser nutzen; braunes, grünes oder fischig riechendes verwerfen."
+              },
+              {
+                "label": "Vorsichtig gießen",
+                "value": "Langsam kippen, damit der Bodensatz ruhig in der ersten Schale verbleibt."
+              },
+              {
+                "label": "Abdecken",
+                "value": "Reste mit großem Blatt und Kieseln schützen und den Platz sauber verlassen."
+              }
+            ],
+            "fieldUse": "Erkennt verunreinigtes Wasser und hält Trinkvorräte sauber"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-04-diagram.webp",
+      "diagramLegend": [
+        "Regenwasser prüfen, absetzen lassen und sauber aufbewahren",
+        "Vorsichtiges Umgießen nur der klaren oberen Schicht, während Schmutz unten bleibt",
+        "Detail: trübes Wasser durch Kohle-, Sand- und Kiesschichten filtern und abkochen",
+        "Gespeichertes Wasser abgedeckt mit breitem grünen Blatt und zwei kleinen Steinen",
+        "Bei fischigem Geruch oder dunkler Färbung sofort verwerfen und den Platz ordentlich lassen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Giftblätter nutzen, ersten Ablauf trinken, Gewitter auf Graten, Pfützen trinken",
+    "description": "Unbekannte Pflanzen oder Blätter mit weißem Saft spülen Reiz- oder Giftstoffe direkt ins Wasser. Auf offenen Kämmen oder unter einzelnen hohen Bäumen bei Gewitter besteht Lebensgefahr durch Blitzschlag. Schlammige Pfützen mit Tierkot lösen schwere Krankheiten aus, und offenes Feuer außerhalb erlaubter Plätze verstößt gegen Waldbrandschutzgesetze.",
+    "consequence": "Erbrechen, starker Durchfall mit Austrocknung, tödlicher Blitzschlag, Waldbrandgefahr und rechtliche Strafen."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn ich keine gebogene abgefallene Baumrinde finde?",
+      "causeDiagnostic": "In nassen Wäldern fehlt trockene Rinde oft oder ist schwer unbeschädigt zu finden.",
+      "resolution": "Schäle niemals große Stücke von lebenden Bäumen. Lege stattdessen zwei bis drei saubere breite Blätter längs überlappend zusammen, biege sie leicht rund und stütze sie schräg auf Ästen und Steinen."
+    },
+    {
+      "question": "Darf ich Regen direkt vom Himmel ungekocht trinken?",
+      "causeDiagnostic": "Selbst klares Regenwasser nimmt Staub, Pollen und feine Spuren von der Rinde auf.",
+      "resolution": "Lass immer den ersten Regen alles abspülen. Prüfe Farbe und Geruch, lass Partikel absinken und filtere mit Kohle, Sand und Kies oder koche an erlaubter Stelle ab, wenn Zweifel bestehen."
+    },
+    {
+      "question": "Wie lange hält sich Restwasser in der Holzschale?",
+      "causeDiagnostic": "Offene Schalen ziehen draußen rasch Laub, Staub und Mücken an.",
+      "resolution": "Trinke das Wasser möglichst am selben Tag. Kurzfristig im Schatten mit sauberem Blatt und kleinen Steinen abdecken; am nächsten Tag bei verändertem Geruch oder glitschigem Rand wegkippen."
+    }
+  ],
+  "outcome": {
+    "title": "Regenwasser in 4 Schritten mit Blättern und Rinde sammeln",
+    "description": "Vollständiger Naturablauf: saubere Blätter und gebogene Rinde vom ersten Regen spülen lassen, knotenfrei schräg auf Y-Ästen und Steinen stützen, mit Kieseln gegen Schlamm und Grassieb in der Schale auffangen, dann prüfen, absetzen lassen und bei Bedarf filtern oder abkochen.",
+    "svgFileName": "pr63-outcome.svg",
+    "svgLabels": [
+      "4 Schritte Regenwassersammler",
+      "Schritt 1 · Material wählen",
+      "Saubere Blätter · Vorspülen",
+      "Schritt 2 · Schräg stützen",
+      "Y-Äste · ohne Knoten",
+      "Schritt 3 · Kiesschutz",
+      "Kein Schlamm · Grassieb",
+      "Schritt 4 · Prüfen & trinken",
+      "Absetzen · filtern/kochen",
+      "Kern: Keine Kämme · ohne Knoten · Kiesbett · absetzen"
+    ],
+    "imageFileName": "pr63-outcome-diagram.webp",
+    "diagramLegend": [
+      "Zusammenfassung in 4 Schritten zum Regenwassersammeln mit Blättern und Rinde",
+      "Schritt 1 · Saubere breite Blätter und gebogene Rinde wählen und erst abspülen lassen",
+      "Schritt 2 · Rinne knotenfrei auf Y-Ästen und Steinen stützen, Blätter überlappen",
+      "Schritt 3 · Kiesel gegen Schlammspritzer auslegen und durch Grassieb auffangen",
+      "Schritt 4 · Klarheit und Geruch prüfen, absetzen lassen, bei Bedarf filtern oder abkochen",
+      "Kämme und Einzelbäume bei Gewitter meiden und riechendes oder dunkles Wasser entsorgen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Aus Waldpfützen trinken macht dich schnell krank. So fängst du Regenwasser in vier Schritten ganz ohne Knoten sauber auf.",
+    "body": "Nutze Poncho oder Flasche immer zuerst. Nur mit Naturmaterial: Erstens breite ungiftige Blätter und unterarmlange Rinde ohne Milchsaft wählen und vom ersten Regen spülen lassen. Zweitens Blitzkämme meiden, die Rinne ohne Knoten auf zwei Y-Ästen und Steinen sanft schräg stützen und Blätter wie Ziegel legen. Drittens zwei Handbreiten Kiesel unter der Schale gegen Schlamm auslegen und sauberes Gras am Auslauf fixieren. Viertens Geruch und Farbe prüfen, Schmutz absetzen lassen und nur klares Wasser oben abgießen.",
+    "outro": "Trübes Wasser filtern oder erlaubt abkochen und alles mit Fehlgeruch sofort wegschütten."
+  },
+  "createdAt": "2026-12-31T00:03:29.507Z",
+  "contentHash": "3752b9894a3990a0"
+}
