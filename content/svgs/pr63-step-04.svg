@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg63s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid63s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg63s4)"/>
+  <rect width="400" height="400" fill="url(#grid63s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">빗물 맑기 살피고 가라앉혀 안전하게 마시기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 흙가루를 가라앉히고 위쪽 맑은 물만 따라 마시기</text>
+
+  <!-- Settling bowl with sediment -->
+  <path d="M 40 166 L 118 166 Q 114 214 79 214 Q 44 214 40 166 Z" fill="#78350f" stroke="#fdba74" stroke-width="1.5"/>
+  <path d="M 46 180 L 112 180 Q 108 202 79 202 Q 50 202 46 180 Z" fill="#0284c7"/>
+  <path d="M 55 202 L 103 202 Q 98 211 79 211 Q 60 211 55 202 Z" fill="#92400e"/>
+
+  <!-- Pouring arc to clean cup -->
+  <path d="M 118 178 Q 148 184 156 210" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 138 210 L 188 210 Q 184 246 163 246 Q 142 246 138 210 Z" fill="#78350f" stroke="#fdba74" stroke-width="1.4"/>
+  <path d="M 143 224 L 183 224 Q 180 242 163 242 Q 146 242 143 224 Z" fill="#38bdf8"/>
+
+  <!-- Bark-cone natural filter zoom inset -->
+  <circle cx="308" cy="158" r="46" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="308" cy="158" r="41" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <polygon points="282,126 334,126 312,190 304,190" fill="#78350f" stroke="#fdba74" stroke-width="1.2"/>
+  <rect x="288" y="132" width="40" height="10" fill="#94a3b8"/>
+  <rect x="293" y="144" width="30" height="12" fill="#eab308"/>
+  <rect x="298" y="158" width="20" height="12" fill="#1e293b"/>
+  <rect x="303" y="172" width="10" height="12" fill="#16a34a"/>
+
+  <!-- Covered stored bowl -->
+  <path d="M 272 232 L 344 232 Q 340 264 308 264 Q 276 264 272 232 Z" fill="#78350f" stroke="#fdba74" stroke-width="1.4"/>
+  <ellipse cx="308" cy="230" rx="40" ry="7" fill="#15803d" stroke="#86efac" stroke-width="1.2"/>
+  <circle cx="282" cy="226" r="4" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.8"/>
+  <circle cx="334" cy="226" r="4" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.8"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 뿌연 물은 숯·모래·자갈 층으로 거르고 끓여 식히기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 남은 물은 깨끗한 넓은 잎으로 덮어 벌레·먼지 차단</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 이상한 냄새나 진한 색이 도는 물은 바로 버리세요</text>
+</svg>

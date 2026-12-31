@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg63s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid63s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg63s1)"/>
+  <rect width="400" height="400" fill="url(#grid63s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">독 없는 넓은 생나뭇잎과 휜 나무껍질 고르기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 손바닥보다 넓고 찢어지지 않은 생나뭇잎과 휜 나무껍질</text>
+
+  <!-- Broad clean green leaf -->
+  <path d="M 48 192 Q 86 124 148 148 Q 162 204 94 236 Q 58 228 48 192 Z" fill="#166534" stroke="#86efac" stroke-width="1.6"/>
+  <path d="M 60 206 Q 98 178 140 156" fill="none" stroke="#bbf7d0" stroke-width="1.2"/>
+  <!-- Curved dry bark channel -->
+  <path d="M 52 248 Q 124 226 196 246 L 190 272 Q 124 256 58 274 Z" fill="#78350f" stroke="#fdba74" stroke-width="1.4"/>
+  <path d="M 56 254 Q 124 238 192 254" fill="none" stroke="#fde68a" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- First-flush raindrop rinse zoom inset -->
+  <circle cx="290" cy="156" r="44" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="290" cy="156" r="39" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <path d="M 262 172 Q 290 158 318 172 L 314 184 Q 290 174 266 184 Z" fill="#78350f" stroke="#fdba74" stroke-width="1.2"/>
+  <circle cx="276" cy="136" r="4" fill="#38bdf8"/>
+  <circle cx="292" cy="144" r="4.5" fill="#38bdf8"/>
+  <circle cx="308" cy="134" r="3.5" fill="#38bdf8"/>
+  <path d="M 276 142 L 278 164 M 292 150 L 292 166 M 308 140 L 304 166" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+  <!-- Avoid lone tall tree on ridge during lightning -->
+  <circle cx="290" cy="242" r="34" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <path d="M 264 262 Q 290 246 316 262" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="290" y1="252" x2="290" y2="232" stroke="#cbd5e1" stroke-width="2"/>
+  <polygon points="290,218 278,236 302,236" fill="#334155" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="268" y1="220" x2="312" y2="264" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="312" y1="220" x2="268" y2="264" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 첫 빗물로 잎과 나무껍질 안쪽 먼지와 꽃가루 씻어 내기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 낙뢰 위험 큰 능선·외딴 나무 피하고 낮은 터 잡기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 새 똥·흰 수액·독성 의심 잎은 절대 쓰지 마세요</text>
+</svg>

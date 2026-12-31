@@ -1,0 +1,288 @@
+{
+  "protocolId": "PR-63",
+  "category": "FOOD",
+  "title": "Cómo recoger agua de lluvia con hojas y corteza",
+  "iconFileName": "pr63-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Cómo captar agua de lluvia sin barro y beberla con seguridad en exteriores",
+  "summary": "Cuando llueve al aire libre, el agua que cae directo del cielo es mucho más limpia que los charcos del suelo mezclados con tierra y desechos de animales. Si dispones de equipo listo para usar como un poncho, una botella limpia o una lona impermeable, úsalo primero.\n\nSi estás sin equipo en el campo, todavía puedes armar un canal de lluvia solo con hojas verdes anchas sin veneno, una corteza curvada del largo del antebrazo, dos ramas cortas en forma de Y, piedras de río y un cuenco natural de madera o piedra. Sigue estos cuatro pasos: elegir hojas y corteza limpias, apoyar un canal inclinado sin nudos, cubrir el suelo con piedritas para evitar salpicaduras de barro y revisar claridad y olor antes de beber.",
+  "timeRequired": "Unos 10-15 minutos de armado (llenar un cuenco lleva decenas de minutos según la lluvia)",
+  "successRate": "Exige hojas y corteza limpias sin veneno, evitar crestas con rayos, capa de piedritas y decantado o hervido",
+  "difficulty": "Básico (solo hojas anchas verdes, corteza curva, ramas en Y, piedras y cuenco natural)",
+  "outputPerHour": "Suministro continuo y moderado de agua de lluvia en cuenco natural durante lluvia constante",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Varias hojas verdes anchas y limpias sin veneno",
+      "desc": "Elige hojas enteras más anchas que la palma adulta, sin excrementos de aves, capullos ni savia blanca, para ampliar la zona de captura."
+    },
+    {
+      "id": "mat-02",
+      "name": "Corteza seca naturalmente curvada del largo del antebrazo",
+      "desc": "Usa una corteza firme sin podredumbre y con interior liso para guiar el agua de lluvia en un solo chorro."
+    },
+    {
+      "id": "mat-03",
+      "name": "Dos ramas cortas en Y y piedras tamaño puño o piedritas",
+      "desc": "Sostienen la corteza inclinada sin cuerdas ni nudos y cubren el suelo bajo el cuenco para frenar salpicaduras de barro."
+    },
+    {
+      "id": "mat-04",
+      "name": "Cuenco limpio de madera ahuecada o piedra cóncava",
+      "desc": "Recibe la lluvia recogida, deja que el polvo se asiente en el fondo y permite cubrirla con una hoja limpia."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Elegir hojas verdes anchas y corteza curvada limpias",
+      "description": "1. En un claro abierto, junta hojas verdes enteras más anchas que tu palma y un trozo de corteza curvada del largo del antebrazo. Nunca uses hojas con excrementos de aves, capullos, savia blanca ni plantas desconocidas que puedan ser tóxicas.\n2. Deja que la primera lluvia enjuague el polvo y el polen de las hojas y del interior de la corteza. Descartar esa primera agua hace que la recolección salga mucho más clara.\n3. Aléjate de crestas altas y árboles altos solitarios donde caen los rayos primero, y busca un claro más bajo entre árboles bajos. Si escuchas truenos o ves relámpagos, detén la recolección y resguárdate en un sitio bajo.",
+      "actionNote": "Descarta cualquier hoja que suelte savia blanca lechosa o pertenezca a una planta desconocida, pues puede irritar la piel y causar dolor fuerte de estómago. Deja siempre pasar la primera lluvia para lavar la superficie antes de juntar agua.",
+      "svgFileName": "pr63-step-01.svg",
+      "svgLabels": [
+        "Elegir hojas limpias y corteza curvada",
+        "1. Hoja más ancha que la palma y corteza curva",
+        "2. Primera lluvia enjuaga polvo y polen",
+        "3. Evitar crestas y árboles altos con rayos",
+        "Clave: Sin savia blanca ni hojas desconocidas"
+      ],
+      "deepDive": {
+        "badge": "Selección",
+        "title": "Por qué lavar primero hojas y corteza con la primera lluvia",
+        "text": "Durante los días secos se acumulan polvo, polen y pequeños restos de insectos sobre hojas y cortezas. Dejar que las primeras gotas barran esa suciedad reduce mucho los sedimentos en tu cuenco. Alejarse antes de las crestas y árboles solitarios evita además el riesgo principal de rayos en tormentas.",
+        "fieldSpecs": [
+          {
+            "name": "Enjuagando con la primera lluvia una hoja verde ancha y una corteza curvada",
+            "categoryTag": "Selección",
+            "imageFileName": "id-rainwater-select-clean-leaf-bark.jpg",
+            "traits": [
+              {
+                "label": "Tamaño y forma",
+                "value": "Hojas sanas más anchas que la palma y corteza curvada firme del largo del antebrazo."
+              },
+              {
+                "label": "Descartar",
+                "value": "Excrementos de aves, moho, savia blanca pegajosa o cualquier hoja desconocida."
+              },
+              {
+                "label": "Lugar seguro",
+                "value": "Evita crestas expuestas y árboles solitarios en tormentas; trabaja en claros bajos."
+              }
+            ],
+            "fieldUse": "Primer control que evita intoxicaciones, suciedad inicial y exposición a rayos"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-01-diagram.webp",
+      "diagramLegend": [
+        "Elegir hojas verdes anchas y corteza curvada sin veneno",
+        "Hoja verde sana más ancha que la palma y canal de corteza curva del largo del antebrazo",
+        "Detalle: la primera lluvia enjuaga suavemente el polvo y el polen del interior de la corteza",
+        "Evita crestas altas y árboles altos solitarios cuando hay rayos; busca terreno más bajo",
+        "No uses jamás hojas con excremento de aves, savia blanca ni especies desconocidas."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Apoyar un canal inclinado con ramas en Y y piedras",
+      "description": "1. Sin atar cuerdas ni nudos, clava en la tierra dos ramas cortas en forma de Y y asegura su base con piedras tamaño puño para sostener la corteza inclinada. Eleva el extremo alto cerca de la altura de una mano sobre el extremo bajo para que el agua corra fluida.\n2. Coloca hojas verdes anchas superpuestas como tejas en la parte alta y los costados de la corteza para agrandar la superficie de captura. La punta superior de cada hoja debe quedar ligeramente dentro de la inferior para evitar fugas laterales.\n3. Da unos golpecitos suaves con el dedo para comprobar firmeza ante el viento y la lluvia fuerte. Si se tambalea, encaja una piedra plana junto a la base de la rama hasta que quede firme.",
+      "actionNote": "Si la pendiente queda muy plana, el agua se desborda por los lados; si queda muy empinada, salpica fuera del cuenco. Busca una caída suave de una mano de altura y superpone las hojas de arriba hacia abajo.",
+      "svgFileName": "pr63-step-02.svg",
+      "svgLabels": [
+        "Apoyar canal inclinado sin nudos",
+        "1. Dos ramas en Y afirmadas con piedras",
+        "2. Hojas como tejas sin fugas laterales",
+        "3. Probar firmeza y calzar piedra plana",
+        "Clave: Sin nudos, solo ramas y piedras"
+      ],
+      "deepDive": {
+        "badge": "Soporte",
+        "title": "Por qué elevar la corteza y superponer hojas como tejas",
+        "text": "Si la corteza toca el suelo directamente, entran agua barrosa e insectos que corren por la tierra. Elevarla sobre ramas en Y asegura recoger solo agua caída del cielo. Superponer la punta superior dentro de la hoja de abajo guía el agua igual que un tejado sin goteos laterales.",
+        "fieldSpecs": [
+          {
+            "name": "Corteza inclinada sobre dos ramas en Y afirmadas con piedras y hojas superpuestas",
+            "categoryTag": "Soporte",
+            "imageFileName": "id-rainwater-prop-sloped-bark-trough.jpg",
+            "traits": [
+              {
+                "label": "Pendiente",
+                "value": "Un desnivel de la altura de una mano entre la entrada y la salida para que el agua fluya sin estancarse."
+              },
+              {
+                "label": "Superposición",
+                "value": "Cada hoja superior se apoya levemente dentro de la inferior para impedir fugas por los bordes."
+              },
+              {
+                "label": "Estabilidad",
+                "value": "Sin cuerdas ni nudos; golpea suavemente con el dedo para confirmar que no se mueve."
+              }
+            ],
+            "fieldUse": "Construye una canaleta natural sin nudos levantada sobre la tierra húmeda"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-02-diagram.webp",
+      "diagramLegend": [
+        "Apoyar un canal inclinado de corteza sin nudos",
+        "Dos ramas en Y clavadas en tierra y aseguradas con piedras sosteniendo la corteza inclinada",
+        "Hojas verdes anchas superpuestas como tejas en la parte alta para ampliar la captura",
+        "Detalle: dos piedras planas apretadas a ambos lados de la base recta de la rama para firmeza",
+        "Sostén el canal solo con ramas y piedras y comprueba con la mano que no se balancee."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Cubrir el suelo con piedritas y colocar el cuenco",
+      "description": "1. Cubre la tierra bajo el sitio del cuenco con piedritas redondeadas del tamaño de un puño o menores y trozos secos de corteza, formando una capa de unos dos palmos de ancho. Esto reduce mucho las salpicaduras de barro provocadas por gotas pesadas.\n2. Apoya un cuenco limpio de madera ahuecada o piedra cóncava sobre las piedritas, dejando que el extremo bajo de la corteza entre ligeramente sobre el borde. Observa que el agua caiga en un chorro parejo dentro del cuenco.\n3. Coloca un puñado suelto de hierba verde limpia o tallos finos en la punta de salida, sujetos con dos piedritas pequeñas, para frenar hojas secas e insectos. Vacía el cuenco antes de que rebalse hacia otro recipiente limpio.",
+      "actionNote": "Durante lluvia intensa, las gotas sobre tierra descubierta salpican barro fácilmente por encima del tobillo. La capa amplia de piedritas y corteza evita que el agua recién recogida vuelva a enturbiarse.",
+      "svgFileName": "pr63-step-03.svg",
+      "svgLabels": [
+        "Frenar barro y ubicar cuenco bajo salida",
+        "1. Capa de piedritas y corteza de dos palmos",
+        "2. Punta de corteza apenas dentro del borde",
+        "3. Hierba con piedritas frena hojas e insectos",
+        "Clave: Vaciar antes de que rebalse"
+      ],
+      "deepDive": {
+        "badge": "Antisalpicaduras",
+        "title": "Por qué cubrir la tierra bajo el cuenco con piedritas",
+        "text": "Aunque el canal esté limpio, las gotas gruesas que golpean el barro desnudo alrededor del cuenco lanzan suciedad hacia arriba y enturbian el agua. Las piedritas duras y trozos planos de corteza rompen la fuerza del impacto y frenan casi todo el barro. La hierba limpia sujetada en la punta actúa además como colador sencillo.",
+        "fieldSpecs": [
+          {
+            "name": "Cuenco de madera sobre capa de piedritas recibiendo lluvia a través de hierba limpia",
+            "categoryTag": "Recolección",
+            "imageFileName": "id-rainwater-stone-splash-guard-bowl.jpg",
+            "traits": [
+              {
+                "label": "Área de piedras",
+                "value": "Cubre al menos dos palmos alrededor del cuenco con piedritas redondas y corteza seca."
+              },
+              {
+                "label": "Alineación",
+                "value": "Haz que la salida de la corteza avance apenas dentro del borde del cuenco."
+              },
+              {
+                "label": "Filtro simple",
+                "value": "Sujeta hierba limpia con piedritas sobre la salida para detener restos e insectos."
+              }
+            ],
+            "fieldUse": "Reduce salpicaduras de barro y entrada de bichos durante lluvias activas"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-03-diagram.webp",
+      "diagramLegend": [
+        "Cubrir con piedritas para frenar barro y colocar el cuenco",
+        "Capa protectora amplia de piedritas redondas y corteza seca bajo el cuenco",
+        "Cuenco sólido de madera colocado con la salida de corteza apenas dentro del borde",
+        "Detalle: piedritas sujetando hierba limpia en la punta para retener hojas e insectos",
+        "Vacía el cuenco antes de que rebalse y vigila que no entren salpicaduras de barro."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Revisar claridad, dejar asentar y beber con seguridad",
+      "description": "1. Revisa primero el color y el olor del agua recogida y deja reposar el cuenco en una roca plana para que el polvo se asiente al fondo. Inclina despacio para servir solo la capa superior clara en otra taza limpia; descarta todo al instante si huele raro o a pescado, o si se ve marrón o verde oscuro.\n2. Si restos finos la mantienen turbia, fíltrala con carbón, arena y grava como en [Cómo filtrar y hervir agua turbia en exteriores](/protocol-01), y hiérvela dejándola enfriar en lugares donde se permita hacer fuego. Esto baja el riesgo de microbios que causan dolor estomacal y diarrea.\n3. Cuando pare la lluvia, consume el agua pronto o cúbrela con una hoja ancha limpia sujeta con piedritas para evitar polvo y bichos. Al retirarte, desarma y dispersa ramas y piedras sin dañar el entorno.",
+      "actionNote": "Incluso el agua caída del cielo arrastra polvo del aire y restos finos de la corteza. Vierte despacio para no remover el fondo y hierve solo en sitios legales y seguros.",
+      "svgFileName": "pr63-step-04.svg",
+      "svgLabels": [
+        "Revisar claridad, asentar y beber seguro",
+        "1. Dejar reposar y verter solo agua clara",
+        "2. Filtrar agua turbia y hervir si procede",
+        "3. Cubrir el agua restante con hoja limpia",
+        "Clave: Tirar agua con mal olor o color oscuro"
+      ],
+      "deepDive": {
+        "badge": "Control final",
+        "title": "Por qué decantar y hervir también el agua de lluvia",
+        "text": "Al caer, las gotas recogen polvo ambiental, arenilla de la corteza y rastros diminutos. Reposar el cuenco sobre piedra plana permite que lo pesado baje al fondo y el agua superior quede mucho más clara. Filtrar el agua turbia y hervirla donde sea seguro y legal reduce notablemente los malestares digestivos.",
+        "fieldSpecs": [
+          {
+            "name": "Sirviendo despacio agua clara asentada en un segundo cuenco sin levantar el sedimento",
+            "categoryTag": "Claridad y uso",
+            "imageFileName": "id-rainwater-inspect-settle-filter.jpg",
+            "traits": [
+              {
+                "label": "Color y olor",
+                "value": "Usa solo agua transparente sin mal olor; desecha tonos marrones, verdes u olor raro."
+              },
+              {
+                "label": "Vertido lento",
+                "value": "Inclina con calma para dejar el sedimento quieto en el fondo del primer cuenco."
+              },
+              {
+                "label": "Cobertura",
+                "value": "Tapa lo que sobre con hoja ancha y piedritas; al partir recoge y dispersa todo."
+              }
+            ],
+            "fieldUse": "Descarta lotes contaminados y protege el agua limpia antes de beberla"
+          }
+        ]
+      },
+      "imageFileName": "pr63-step-04-diagram.webp",
+      "diagramLegend": [
+        "Revisar claridad, dejar asentar y guardar el agua limpia",
+        "Manos inclinando con calma el cuenco para verter agua clara dejando el sedimento abajo",
+        "Detalle: filtrar lotes turbios con carbón, arena y piedritas antes de hervir si está permitido",
+        "Cuenco guardado tapado con una hoja verde ancha sujeta por dos piedritas",
+        "Desecha agua con mal olor o color oscuro y deja el lugar ordenado al retirarte."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Usar hojas tóxicas, beber la primera escorrentía, trabajar bajo rayos o beber charcos",
+    "description": "Conducir lluvia sobre plantas desconocidas o con savia blanca puede arrastrar toxinas hacia el agua. Trabajar en crestas abiertas o bajo un árbol alto solitario durante tormentas eléctricas te expone a rayos mortales. Beber charcos del suelo contaminados provoca infecciones graves y encender fuego fuera de áreas permitidas infringe leyes contra incendios forestales.",
+    "consequence": "Vómitos, diarrea severa y deshidratación, descargas mortales por rayos, riesgo de incendio forestal y sanciones legales."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué hago si no encuentro una corteza caída curvada?",
+      "causeDiagnostic": "En bosques húmedos la corteza caída puede escasear o estar blanda, y no conviene dañar árboles vivos.",
+      "resolution": "No arranques tiras grandes de árboles vivos. Superpone dos o tres hojas verdes anchas sin veneno a lo largo, cúrvalas suavemente y apóyalas en pendiente con ramas y piedras para que el agua corra por dentro sin fugarse."
+    },
+    {
+      "question": "¿Es seguro beber agua de lluvia recién caída sin hervirla?",
+      "causeDiagnostic": "Incluso el agua aparentemente limpia puede traer polvo del aire, polen y residuos de la corteza.",
+      "resolution": "Deja siempre que la primera lluvia lave hojas y corteza antes de captar. Revisa color y olor, deja asentar partículas y, si está turbia o tienes dudas, fíltrala con carbón, arena y piedras o hiérvela en un sitio permitido."
+    },
+    {
+      "question": "¿Cuánto tiempo puedo dejar agua sobrante en el cuenco de madera?",
+      "causeDiagnostic": "Un recipiente abierto junta rápido hojas, polvo y mosquitos u otros insectos.",
+      "resolution": "Bébela el mismo día si es posible. Para guardarla un rato a la sombra, tápala con una hoja ancha limpia sujeta con dos piedritas y deséchala al día siguiente si cambia el olor o se siente resbalosa."
+    }
+  ],
+  "outcome": {
+    "title": "Recolección de lluvia en 4 pasos con hojas y corteza",
+    "description": "Secuencia natural completa: elegir hojas anchas y corteza curva enjuagadas por la primera lluvia, apoyar un canal inclinado sin nudos en ramas en Y y piedras, cubrir el suelo con piedritas y recibir el agua tras un colador de hierba, luego revisar claridad, dejar asentar y filtrar o hervir.",
+    "svgFileName": "pr63-outcome.svg",
+    "svgLabels": [
+      "Recolección de lluvia en 4 pasos",
+      "Paso 1 · Elegir hojas",
+      "Hoja limpia · lavado inicial",
+      "Paso 2 · Inclinar canal",
+      "Ramas en Y · sin nudos",
+      "Paso 3 · Base de piedras",
+      "Sin barro · filtro hierba",
+      "Paso 4 · Asentar y beber",
+      "Revisar olor · filtrar/hervir",
+      "Clave: Sin crestas · sin nudos · piedritas · decantar"
+    ],
+    "imageFileName": "pr63-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen en 4 pasos para recoger agua de lluvia con hojas y corteza",
+      "Paso 1 · Elegir hojas limpias y corteza curva y dejar que la primera lluvia las lave",
+      "Paso 2 · Apoyar el canal sin nudos en dos ramas en Y y piedras con hojas como tejas",
+      "Paso 3 · Cubrir con piedritas contra barro y captar agua tras un colador de hierba",
+      "Paso 4 · Revisar claridad y olor, asentar sedimento y verter agua limpia o hervir",
+      "Evita crestas y árboles solitarios con truenos, y desecha agua con mal olor o color oscuro."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Beber de un charco en un bosque lluvioso te enferma rápido. Aquí tienes cuatro pasos sin nudos para juntar agua de lluvia.",
+    "body": "Usa primero poncho o botella si los tienes. Solo con materiales naturales: primero, elige hojas verdes anchas sin savia blanca y corteza curva del largo del antebrazo y deja que la primera lluvia las lave. Segundo, evita crestas con rayos y apoya la corteza en suave pendiente con dos ramas en Y y piedras sin nudos, superponiendo hojas como tejas. Tercero, cubre el suelo bajo el cuenco con piedritas contra el barro y pon hierba limpia sujeta con piedritas en la punta. Cuarto, revisa olor y color, deja asentar y sirve solo la capa clara de arriba.",
+    "outro": "Filtra el agua turbia o hiérvela donde se permita, y tira cualquiera que huela mal o salga oscura."
+  },
+  "createdAt": "2026-12-31T00:03:29.507Z",
+  "contentHash": "3752b9894a3990a0"
+}
