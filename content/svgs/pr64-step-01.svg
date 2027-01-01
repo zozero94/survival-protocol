@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg64s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid64s1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg64s1)"/>
+  <rect width="400" height="400" fill="url(#grid64s1)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">운동화 신고 낮은 불빛과 한 손 여유 챙기기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 발뒤꿈치 잡히는 운동화와 가벼운 배낭으로 한 손 비우기</text>
+
+  <!-- Sneaker illustration -->
+  <path d="M 48 228 L 138 228 Q 144 212 126 202 L 104 190 L 92 168 L 58 168 L 48 202 Z" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/>
+  <rect x="46" y="228" width="94" height="10" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="88" y1="184" x2="108" y2="194" stroke="#fde68a" stroke-width="1.4"/>
+  <line x1="84" y1="192" x2="102" y2="202" stroke="#fde68a" stroke-width="1.4"/>
+
+  <!-- Small backpack -->
+  <rect x="156" y="146" width="54" height="72" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/>
+  <path d="M 170 146 Q 183 130 196 146" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="168" y="176" width="30" height="22" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+
+  <!-- Downward flashlight zoom inset -->
+  <circle cx="290" cy="156" r="44" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="290" cy="156" r="39" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="266" y="138" width="28" height="12" rx="3" transform="rotate(35 280 144)" fill="#475569" stroke="#e2e8f0" stroke-width="1.2"/>
+  <polygon points="288,154 316,172 302,184" fill="#fde68a" fill-opacity="0.45" stroke="#fde68a" stroke-width="1"/>
+  <line x1="274" y1="186" x2="322" y2="186" stroke="#94a3b8" stroke-width="1.6"/>
+
+  <!-- Forbidden elevator / candle circle -->
+  <circle cx="290" cy="246" r="32" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <rect x="274" y="226" width="32" height="40" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="290" y1="226" x2="290" y2="266" stroke="#64748b" stroke-width="1"/>
+  <line x1="270" y1="226" x2="310" y2="266" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="310" y1="226" x2="270" y2="266" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 낮은 밝기 손전등을 발밑 한두 걸음 앞만 비추기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 엘리베이터 버튼과 촛불 등 맨불 사용 금지</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 난간 잡을 한 손을 꼭 비우고 불빛은 아래로 향하세요</text>
+</svg>
