@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg64s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid64s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg64s3)"/>
+  <rect width="400" height="400" fill="url(#grid64s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">층참마다 잠깐 멈춰 숨 고르고 일행 위치 확인하기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 계단 꺾이는 층참에서 멈춰 층 표시와 숨 가쁨 확인</text>
+
+  <!-- Flat stair landing outline -->
+  <rect x="44" y="196" width="194" height="62" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="44" y1="196" x2="238" y2="196" stroke="#38bdf8" stroke-width="2.4"/>
+  <!-- Companion dots spaced -->
+  <circle cx="96" cy="176" r="10" fill="#cbd5e1"/>
+  <rect x="86" y="188" width="20" height="34" rx="4" fill="#334155" stroke="#e2e8f0" stroke-width="1.2"/>
+  <circle cx="176" cy="176" r="10" fill="#fde68a"/>
+  <rect x="166" y="188" width="20" height="34" rx="4" fill="#0284c7" stroke="#e2e8f0" stroke-width="1.2"/>
+  <!-- Arm spacing arrow -->
+  <line x1="112" y1="204" x2="160" y2="204" stroke="#fde68a" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Wall corner rest zoom inset -->
+  <circle cx="304" cy="186" r="50" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="304" cy="186" r="44" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="276" y1="154" x2="276" y2="212" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="276" y1="212" x2="334" y2="212" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="292" cy="178" r="8" fill="#fde68a"/>
+  <path d="M 284 188 L 304 188 L 314 206 L 284 206 Z" fill="#475569" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 어린아이·어르신 동행 시 튼튼한 쪽이 아래에서 안내</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 어지럽거나 다치면 벽 쪽 모서리에 앉아 통로 비우기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 급히 잡아당기지 말고 목소리로 다음 모양을 알리세요</text>
+</svg>

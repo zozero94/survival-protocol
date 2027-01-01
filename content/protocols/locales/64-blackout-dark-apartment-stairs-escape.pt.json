@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-64",
+  "category": "TOOLS",
+  "title": "Como descer escadas escuras durante um apagão",
+  "iconFileName": "pr64-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Como evitar quedas e choques ao descer escadas de emergência no escuro durante falta de energia",
+  "summary": "Quando um apagão apaga as luzes dos corredores e das escadas, não saia correndo imediatamente. Primeiro verifique se há lanterna, luz de emergência e tênis firme em casa. Se não houver risco urgente obrigando a sair, esperar com calma dentro do apartamento até a luz voltar costuma ser mais seguro.\n\nSe precisar descer para a rua, bastam uma lanterna (ou celular com brilho mínimo), tênis firme que prenda o calcanhar, mochila leve para deixar uma mão livre, água e um apito. Siga quatro passos: calce tênis e mire a luz baixa deixando uma mão livre, segure o corrimão e teste cada degrau com a ponta do pé, pause em cada patamar para respirar e conferir o grupo, e cheque o último degrau e a porta manual antes de ir para uma calçada aberta.",
+  "timeRequired": "Cerca de 3 a 5 minutos para preparar (o tempo de descida varia conforme o andar e o ritmo, sem pressa)",
+  "successRate": "Com tênis firme, sem velas nem elevador, mão firme no corrimão, pausas nos patamares e saída por porta manual",
+  "difficulty": "Acessível a qualquer pessoa (lanterna, tênis, mochila leve, garrafa de água e apito)",
+  "outputPerHour": "Descida segura por escadas escuras de vários andares até uma área aberta sem tropeços ou quedas em cadeia",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Tênis esportivo firme que prenda bem o calcanhar",
+      "desc": "Troque chinelos ou sapatos frouxos por calçado antiderrapante que firme o tornozelo e reduza escorregões no escuro."
+    },
+    {
+      "id": "mat-02",
+      "name": "Lanterna LED portátil ou celular com brilho no mínimo",
+      "desc": "Ilumina apenas um ou dois passos à frente (cerca de 60 a 90 cm), evitando ofuscar vizinhos e economizando bateria."
+    },
+    {
+      "id": "mat-03",
+      "name": "Mochila leve e garrafa de água",
+      "desc": "Guardar itens nas costas evita ocupar as mãos com sacolas e deixa uma mão livre para segurar o corrimão."
+    },
+    {
+      "id": "mat-04",
+      "name": "Apito de emergência e lenço de cor clara",
+      "desc": "Ajuda a sinalizar sua posição no patamar caso tontura ou torção obriguem você a esperar encostado na parede."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Use tênis, luz baixa e deixe uma mão livre",
+      "description": "1. Troque chinelos por tênis amarrado firme e guarde água, remédios essenciais e apito em uma mochila pequena. Deixe pelo menos uma mão livre para segurar o corrimão durante toda a descida.\n2. Use lanterna primeiro; se tiver apenas celular, reduza o brilho ao mínimo como em [Como economizar bateria do celular no apagão](/protocol-53) e ilumine apenas um ou dois passos à frente. Apontar luz para o rosto cega quem sobe.\n3. Nunca aperte o botão do elevador nem leve velas ou isqueiros acesos para a escada. Chamas abertas em escadas fechadas aumentam muito o risco de queimadura e incêndio.",
+      "actionNote": "Se sentir cheiro de fumaça ou calor na porta, pode ser incêndio e não apenas apagão: vede as frestas e avalie aguardar socorro. Mesmo em apagão comum, troque chamas por luz LED baixa.",
+      "svgFileName": "pr64-step-01.svg",
+      "svgLabels": [
+        "Tênis, luz baixa e mão livre",
+        "1. Tênis firme e mochila leve",
+        "2. Luz fraca apontada só ao chão",
+        "3. Sem elevador nem chamas abertas",
+        "Chave: uma mão livre e feixe baixo"
+      ],
+      "deepDive": {
+        "badge": "Preparo inicial",
+        "title": "Por que liberar uma mão e manter o feixe baixo",
+        "text": "No escuro total, um pequeno tropeço vira uma queda grave nos degraus de concreto. Com sacolas nas duas mãos, não há como agarrar o corrimão se o pé escorregar. Luz forte na altura dos olhos ainda elimina por segundos a visão noturna de todos.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa na entrada usando tênis firme, mochila leve e lanterna voltada para o chão",
+            "categoryTag": "Calçado e luz",
+            "imageFileName": "id-blackout-stairs-prep-shoes-light.jpg",
+            "traits": [
+              {
+                "label": "Calçado e bolsa",
+                "value": "Tênis amarrado e mochila leve com água e apito para deixar uma mão livre."
+              },
+              {
+                "label": "Ângulo da luz",
+                "value": "Lanterna ou tela no mínimo mirando só um ou dois passos à frente."
+              },
+              {
+                "label": "Proibições",
+                "value": "Não acione elevador nem carregue velas ou isqueiros acesos."
+              }
+            ],
+            "fieldUse": "Conferência prévia que evita escorregões, ofuscamento e queimaduras no escuro"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-01-diagram.webp",
+      "diagramLegend": [
+        "Calçar tênis, usar luz baixa e deixar uma mão livre",
+        "Tênis firme amarrado e mochila leve com água e apito para liberar uma mão",
+        "Detalhe: troque velas, isqueiros e chinelos por lanterna baixa apontada para os degraus",
+        "Evite o botão do elevador parado e siga para a porta da escada de emergência",
+        "Mantenha sempre uma mão livre para o corrimão e cheque fumaça ou calor antes de sair."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Segure o corrimão e teste cada degrau com a ponta do pé",
+      "description": "1. Segure o corrimão contínuo com uma mão e desça devagar pela direita. Assim o lado oposto fica livre para moradores ou bombeiros que estejam subindo.\n2. Mantenha o pé de trás firme no degrau superior enquanto a ponta do pé da frente sente a largura e a borda do próximo degrau antes de transferir o peso. Descer dois degraus ou correr causa quedas sérias.\n3. Fique a cerca de um braço de distância (60 a 90 cm) de quem está à frente e ilumine apenas bordas, poças ou objetos caídos. Isso evita quedas em cadeia se alguém parar de repente.",
+      "actionNote": "Descer com pressa no silêncio escuro atrapalha a noção de profundidade e faz pisar no vazio. Deslize a mão firme pelo corrimão e confie no tato da ponta do pé em cada degrau.",
+      "svgFileName": "pr64-step-02.svg",
+      "svgLabels": [
+        "Segurar corrimão e testar borda",
+        "1. Mão firme à direita no corrimão",
+        "2. Pé de trás fixo · ponta sente degrau",
+        "3. Distância de um braço e luz baixa",
+        "Chave: um degrau por vez sem correr"
+      ],
+      "deepDive": {
+        "badge": "Postura de descida",
+        "title": "Por que tatear o degrau de baixo com a ponta do pé",
+        "text": "Quando falta luz para enxergar o desnível, jogar o peso para a frente prende o calcanhar na quina e derruba o corpo. Apoiar o pé de trás enquanto a ponta testa o degrau inferior confirma piso firme e ausência de água antes do passo.",
+        "fieldSpecs": [
+          {
+            "name": "Descendo escadas escuras segurando o corrimão metálico e testando a borda com o pé",
+            "categoryTag": "Descida",
+            "imageFileName": "id-blackout-stairs-handrail-heel-step.jpg",
+            "traits": [
+              {
+                "label": "Apoio contínuo",
+                "value": "Deslize uma mão pelo corrimão mantendo-se na lateral direita da escada."
+              },
+              {
+                "label": "Teste com ponta",
+                "value": "Pé traseiro apoiado em cima enquanto a ponta confirma largura e borda abaixo."
+              },
+              {
+                "label": "Espaçamento",
+                "value": "Um braço de distância para quem vai à frente e feixe baixo só nas quinas."
+              }
+            ],
+            "fieldUse": "Técnica básica para evitar passos em falso e quedas em sequência sem luz"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-02-diagram.webp",
+      "diagramLegend": [
+        "Segurar o corrimão e testar cada degrau com a ponta do pé",
+        "Uma mão segurando firme o corrimão enquanto desce devagar pela margem direita",
+        "Detalhe: pé traseiro firme acima enquanto a ponta dianteira testa o degrau inferior",
+        "Distância de um braço entre pessoas com luz baixa voltada somente às bordas",
+        "Desça um degrau por vez; nunca pule dois degraus nem corra no escuro total."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Pause em cada patamar e confira o grupo",
+      "description": "1. Pare brevemente em cada patamar largo para ver a placa do andar, recuperar o fôlego e deixar a tontura passar. Descer muitos andares sem pausa enfraquece os joelhos rapidamente.\n2. Com crianças ou idosos, quem tem mais firmeza vai um pouco abaixo perto do corrimão e avisa com voz curta: 'mais um degrau', 'curva'. Nunca puxe o braço com força para não derrubar ambos.\n3. Se torcer o pé ou sentir tontura, não pare no meio da escada: sente-se encostado no canto da parede do patamar para liberar passagem. Avise emergência (119 ou 193/192) ou síndico informando o andar exato e sinalize com apito ou lenço claro.",
+      "actionNote": "Descer em silêncio sem pausas faz perder a conta do andar na hora de pedir socorro. Fale frases curtas a cada patamar e descanse junto à parede se alguém se sentir mal.",
+      "svgFileName": "pr64-step-03.svg",
+      "svgLabels": [
+        "Pausa nos patamares e grupo",
+        "1. Respirar e checar placa do andar",
+        "2. Guia firme vai abaixo no corrimão",
+        "3. Se lesionado, sentar junto à parede",
+        "Chave: avisar com calma sem puxar"
+      ],
+      "deepDive": {
+        "badge": "Pausa e apoio",
+        "title": "Por que parar por instantes nos patamares planos",
+        "text": "Muitas voltas no escuro reduzem o senso de direção e cansam rápido as pernas. O patamar plano permite recuperar o equilíbrio e memorizar o andar atual. Sentar encostado na parede evita bloquear quem desce atrás.",
+        "fieldSpecs": [
+          {
+            "name": "Duas pessoas com distância de um braço paradas em um patamar largo recuperando o fôlego",
+            "categoryTag": "Pausa e sinal",
+            "imageFileName": "id-blackout-stairs-landing-pause-spacing.jpg",
+            "traits": [
+              {
+                "label": "Pausa curta",
+                "value": "Pare em cada patamar plano para respirar e decorar o número do andar."
+              },
+              {
+                "label": "Orientação",
+                "value": "Quem anda firme desce um pouco abaixo no corrimão e avisa cada curva."
+              },
+              {
+                "label": "Emergência",
+                "value": "Sente-se no canto da parede liberando o caminho e informe o andar exato."
+              }
+            ],
+            "fieldUse": "Evita tontura, mantém o grupo unido e garante indicação precisa do andar ao socorro"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-03-diagram.webp",
+      "diagramLegend": [
+        "Pausar em cada patamar para respirar e conferir o grupo",
+        "Adulto parado no patamar plano recuperando o fôlego e conferindo o andar atual",
+        "Acompanhante mais firme um pouco abaixo junto ao corrimão guiando idoso ou criança",
+        "Detalhe: pessoa tonta ou machucada sentada no canto da parede fora do fluxo",
+        "Não puxe o braço com força; avise em voz curta cada próximo degrau ou curva."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Confira o degrau final no térreo e vá para área aberta",
+      "description": "1. Mesmo vendo sinais do térreo, não ache que a escada já acabou: ilumine e teste com a ponta do pé o último degrau e a soleira da porta. Tropeços bem no final são muito comuns.\n2. Se a porta automática de vidro travou sem energia, não force nem apoie peso contra o vidro. Procure a porta manual de emergência com barra de empurrar ao lado e abra devagar.\n3. Lá fora, afaste-se de estacionamentos e ruas sem iluminação indo para uma calçada larga ou praça aberta. Confira todos do grupo, economize bateria e acompanhe avisos oficiais sobre o retorno da luz.",
+      "actionNote": "O alívio de chegar ao térreo faz muitos esquecerem o último degrau. À noite sem postes ligados, motoristas mal enxergam pedestres — saia logo da pista para uma praça aberta.",
+      "svgFileName": "pr64-step-04.svg",
+      "svgLabels": [
+        "Soleira de saída e área aberta",
+        "1. Conferir último degrau e soleira",
+        "2. Usar porta manual, nunca forçar vidro",
+        "3. Evitar ruas escuras e ir à praça",
+        "Chave: conferir grupo e avisos oficiais"
+      ],
+      "deepDive": {
+        "badge": "Saída segura",
+        "title": "Por que escolher porta manual e praça aberta no final",
+        "text": "Em apagões longos, portas automáticas ficam presas fechadas. Forçá-las empena trilhos ou quebra o vidro em cacos cortantes. A saída manual abre mecanicamente sem energia. Na rua sem semáforos nem postes, calçadas largas e praças protegem melhor contra carros.",
+        "fieldSpecs": [
+          {
+            "name": "Conferindo a soleira do térreo ao sair pela porta manual de emergência",
+            "categoryTag": "Saída e rua",
+            "imageFileName": "id-blackout-stairs-exit-check-outside.jpg",
+            "traits": [
+              {
+                "label": "Último degrau",
+                "value": "Ilumine e teste o último degrau e a soleira antes de pisar no saguão."
+              },
+              {
+                "label": "Porta manual",
+                "value": "Não force porta automática de vidro; saia pela porta manual de emergência."
+              },
+              {
+                "label": "Área livre",
+                "value": "Saia de pistas e garagens escuras direto para calçada larga ou praça aberta."
+              }
+            ],
+            "fieldUse": "Reduz quedas na soleira, cortes de vidro e atropelamentos noturnos após sair"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-04-diagram.webp",
+      "diagramLegend": [
+        "Conferir a soleira do térreo e seguir para espaço aberto seguro",
+        "Feixe baixo iluminando o último degrau e a soleira da porta de saída",
+        "Detalhe: empurrar a porta manual de emergência em vez de forçar o vidro travado",
+        "Afastar-se de estacionamentos e ruas escuras rumo à calçada e praça aberta",
+        "Lá fora, confira todos do grupo e guarde bateria para avisos oficiais."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Tentar usar elevador, carregar velas, correr de chinelo e forçar porta de vidro",
+    "description": "Apertar o elevador esperando a energia piscar pode prender você em novo corte. Velas e isqueiros em escadas estreitas provocam queimaduras e incêndios. Correr de chinelo com mãos ocupadas impede agarrar o corrimão, e forçar portas automáticas pode estilhaçar o vidro.",
+    "consequence": "Aprisionamento no elevador, incêndio e queimaduras, fraturas por queda, cortes profundos de vidro e atropelamentos no escuro."
+  },
+  "faqs": [
+    {
+      "question": "O que fazer sem lanterna e com pouca bateria no celular?",
+      "causeDiagnostic": "Apagões repentinos costumam pegar as pessoas sem lanterna reserva ou com pouca carga.",
+      "resolution": "Deixar o flash traseiro no máximo descarrega rápido. Reduza o brilho da tela ao mínimo, feche apps e ilumine brevemente apenas ao apoiar o pé. Com cerca de 10% de carga, aguarde seguro em casa ou no patamar para preservar energia para emergências."
+    },
+    {
+      "question": "Como descer com criança pequena ou pessoa idosa?",
+      "causeDiagnostic": "Puxar pela mão com pressa no escuro derruba ambos facilmente se um escorregar.",
+      "resolution": "Quem anda mais firme vai um passo abaixo no corrimão, enquanto a criança ou idoso segura o corrimão com uma mão e apoia a outra levemente na alça da mochila. Pause em cada patamar e avise em voz curta cada curva ou degrau."
+    },
+    {
+      "question": "E se no térreo todas as portas estiverem trancadas?",
+      "causeDiagnostic": "Algumas travas elétricas demoram a liberar sem energia ou alavancas manuais ficam pouco visíveis no escuro.",
+      "resolution": "Não chute nem force o vidro. Ilumine ao lado do batente procurando o botão de destravamento manual ou barra antipânico. Se não abrir, aguarde junto à parede segura do térreo e ligue para emergência ou administração informando bloco e entrada."
+    }
+  ],
+  "outcome": {
+    "title": "4 passos para descer escadas escuras no apagão",
+    "description": "Sequência completa: calce tênis e mochila leve liberando uma mão com luz baixa, evite elevador e chamas, segure o corrimão testando cada borda com a ponta do pé, pause nos patamares checando o grupo e confira o último degrau saindo por porta manual para praça aberta.",
+    "svgFileName": "pr64-outcome.svg",
+    "svgLabels": [
+      "4 passos para descer escadas no apagão",
+      "Passo 1 · Tênis e luz baixa",
+      "Tênis · luz baixa · mão livre",
+      "Passo 2 · Corrimão e ponta",
+      "Corrimão · distância de braço",
+      "Passo 3 · Pausa no patamar",
+      "Ver andar · encostar na parede",
+      "Passo 4 · Soleira e praça",
+      "Porta manual · evitar pistas",
+      "Chave: sem elevador/chama · corrimão · pausas · saída manual"
+    ],
+    "imageFileName": "pr64-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em 4 passos para descer escadas escuras em um apagão",
+      "Passo 1 · Use tênis e mochila leve para liberar uma mão com luz baixa; evite elevador",
+      "Passo 2 · Segure o corrimão continuamente e teste a borda de cada degrau com a ponta do pé",
+      "Passo 3 · Pause nos patamares para respirar, notar o andar e sentar na parede se tonto",
+      "Passo 4 · Ilumine a soleira final, saia pela porta manual e evite vias escuras",
+      "Evite elevadores, velas e chinelos; confira avisos oficiais de energia ao sair."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Descer escadas escuras com vela e chinelo no apagão causa quedas graves. Siga estes quatro passos.",
+    "body": "Sem urgência, espere a luz voltar dentro de casa. Se precisar descer: primeiro, tênis firme e mochila leve para deixar uma mão livre, luz baixa só nos pés e nada de elevador ou chama. Segundo, segure o corrimão pela direita e teste cada degrau com a ponta do pé. Terceiro, pause em cada patamar para respirar e lembrar o andar; se tonto, sente-se no canto da parede. Quarto, ilumine o último degrau e saia pela porta manual até uma calçada longe de ruas escuras.",
+    "outro": "Confira todos do grupo lá fora e economize bateria para avisos oficiais."
+  },
+  "createdAt": "2027-01-01T00:03:24.004Z",
+  "updatedAt": "2027-01-01T00:10:10.743Z",
+  "contentHash": "fbff6c9a17ae8b69"
+}

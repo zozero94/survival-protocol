@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-64",
+  "category": "TOOLS",
+  "title": "Dunkle Treppenhäuser bei Stromausfall sicher hinabgehen",
+  "iconFileName": "pr64-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Stürze und Zusammenstöße beim Hinabgehen dunkler Treppenhäuser während eines Stromausfalls vermeiden",
+  "summary": "Wenn bei einem Stromausfall Flur- und Treppenhauslicht ausfallen, solltest du nicht sofort losrennen. Prüfe zuerst in der Wohnung, ob eine Taschenlampe, Notleuchte und feste Sportschuhe bereitliegen. Besteht keine akute Gefahr, ist ruhiges Abwarten in der Wohnung bis zur Rückkehr des Stroms oft sicherer als der Abstieg im Dunkeln.\n\nMusst du dennoch nach draußen, genügen eine Taschenlampe (oder ein stark abgedunkeltes Smartphone), feste Schnürschuhe, ein leichter Rucksack für eine freie Hand, Trinkwasser und eine Signalpfeife. Folge vier klaren Schritten: feste Schuhe anziehen, Licht tief halten und eine Hand freilassen, Geländer greifen und jede Stufe mit der Fußspitze prüfen, auf jedem Treppenabsatz pausieren und die Gruppe prüfen sowie im Erdgeschoss Schwelle und manuelle Tür kontrollieren.",
+  "timeRequired": "Etwa 3 bis 5 Minuten Vorbereitung (Abstiegsdauer je nach Stockwerk und Gruppe, ohne Hektik)",
+  "successRate": "Bei festen Schuhen, ohne offenes Feuer oder Aufzug, durchgehendem Geländergriff, Pausen auf Absätzen und manueller Ausgangstür",
+  "difficulty": "Für alle machbar (Taschenlampe, Sportschuhe, leichter Rucksack, Wasserflasche und Pfeife)",
+  "outputPerHour": "Sicherer Abstieg durch dunkle Mehrgeschoss-Treppenhäuser bis zu einem freien Platz ohne Stürze oder Auffahrunfälle",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Feste Sportschuhe mit sicherem Fersenhalt",
+      "desc": "Ersetze lose Hausschuhe durch rutschfeste Schnürschuhe, die Knöchel und Ferse stabilisieren und Umknicken verhindern."
+    },
+    {
+      "id": "mat-02",
+      "name": "Handtaschenlampe oder Smartphone auf niedrigster Helligkeit",
+      "desc": "Leuchte nur ein bis zwei Schritte (etwa 60 bis 90 cm) voraus auf die Stufenkante, damit niemand geblendet wird und der Akku hält."
+    },
+    {
+      "id": "mat-03",
+      "name": "Leichter Rucksack und Trinkwasserflasche",
+      "desc": "Gepäck auf dem Rücken hält mindestens eine Hand für das durchgehende Treppengeländer komplett frei."
+    },
+    {
+      "id": "mat-04",
+      "name": "Signalpfeife und helles Taschentuch",
+      "desc": "Macht dich auf einem Absatz bemerkbar, falls Schwindel oder eine Verstauchung eine Pause an der Wand nötig macht."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Feste Schuhe, tiefes Licht und eine freie Hand",
+      "description": "1. Ziehe Hausschuhe aus und feste Schnürschuhe an; verstaue Wasser, wichtige Medikamente und die Pfeife in einem kleinen Rucksack. Mindestens eine Hand muss vollständig leer bleiben, um das Geländer greifen zu können.\n2. Nutze bevorzugt eine Taschenlampe; hast du nur ein Smartphone, stelle die Helligkeit wie in [Smartphone-Akku bei Stromausfall schonen](/protocol-53) auf das Minimum und richte das Licht nur ein bis zwei Schritte vor deine Füße. Licht im Gesicht blendet entgegenkommende Personen.\n3. Drücke niemals den Aufzugknopf und nimm keine Kerzen oder Feuerzeuge ins Treppenhaus mit. Offene Flammen erhöhen in engen Schächten die Brand- und Verbrennungsgefahr erheblich.",
+      "actionNote": "Riechst du Rauch oder spürst Hitze an der Wohnungstür, könnte ein Brand vorliegen. Prüfe dann zuerst, ob Abdichten der Tür und Warten auf Rettung sicherer ist. Auch bei normalem Stromausfall ersetzt schwaches LED-Licht jede offene Flamme.",
+      "svgFileName": "pr64-step-01.svg",
+      "svgLabels": [
+        "Schuhe, tiefes Licht, freie Hand",
+        "1. Feste Schuhe & leichter Rucksack",
+        "2. Schwaches Licht nur vor die Füße",
+        "3. Kein Aufzug, kein offenes Feuer",
+        "Wichtig: eine Hand frei & Licht tief"
+      ],
+      "deepDive": {
+        "badge": "Startvorbereitung",
+        "title": "Warum eine Hand frei und das Licht niedrig bleiben muss",
+        "text": "In völliger Dunkelheit kann schon ein kleines Stolpern zu einem schweren Treppensturz führen. Sind beide Hände mit Taschen belegt, verlierst du beim Ausrutschen den sofortigen Halt am Geländer. Helles Licht auf Augenhöhe zerstört zudem die Nachtsicht von dir und Entgegenkommenden für mehrere Sekunden.",
+        "fieldSpecs": [
+          {
+            "name": "Person im Flur mit Schnürschuhen, kleinem Rucksack und tief gehaltener Taschenlampe",
+            "categoryTag": "Schuhe & Licht",
+            "imageFileName": "id-blackout-stairs-prep-shoes-light.jpg",
+            "traits": [
+              {
+                "label": "Schuhe & Gepäck",
+                "value": "Feste Schnürschuhe und leichter Rucksack mit Wasser und Pfeife für eine freie Hand."
+              },
+              {
+                "label": "Lichtwinkel",
+                "value": "Taschenlampe oder gedimmtes Display nur ein bis zwei Schritte vor den Füßen halten."
+              },
+              {
+                "label": "Verbote",
+                "value": "Keine Aufzugknöpfe drücken und keine Kerzen oder Feuerzeuge mitnehmen."
+              }
+            ],
+            "fieldUse": "Startkontrolle zur Vermeidung von Ausrutschen, Blendung und Brandrisiko im Dunkeln"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-01-diagram.webp",
+      "diagramLegend": [
+        "Feste Schuhe, tiefes Licht und eine freie Hand vorbereiten",
+        "Feste Schnürschuhe mit Fersenhalt und leichter Rucksack mit Wasser und Pfeife",
+        "Detailansicht: Kerzen, Feuerzeuge und Hausschuhe meiden und schwaches Licht tief halten",
+        "Gesperrten Aufzugknopf ignorieren und direkt zur Notfalltreppentür gehen",
+        "Immer eine Hand für das Geländer freihalten und vorher auf Rauchgeruch oder Hitze achten."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Geländer greifen und jede Stufe mit der Spitze prüfen",
+      "description": "1. Halte das feste Geländer durchgehend mit einer Hand und gehe langsam am rechten Rand hinunter. So bleibt die Gegenseite für Nachbarn oder Rettungskräfte frei.\n2. Lasse den hinteren Fuß sicher auf der oberen Stufe, während die vordere Schuhspitze Breite und Kante der nächsten Stufe abtastet, bevor du das Gewicht verlagerst. Zwei Stufen auf einmal oder Rennen führt im Dunkeln rasch zu Stürzen.\n3. Halte etwa eine Armlänge (ca. 60 bis 90 cm) Abstand zur Person vor dir und leuchte nur Stufenkanten, Nässe oder Hindernisse an. So werden Kettenstürze bei abruptem Stoppen verhindert.",
+      "actionNote": "Hektik in stiller Dunkelheit täuscht die Tiefenwahrnehmung und lässt dich ins Leere treten. Führe die Hand stetig am Geländer entlang und verlasse dich Stufe für Stufe auf das Gefühl der Schuhspitze.",
+      "svgFileName": "pr64-step-02.svg",
+      "svgLabels": [
+        "Geländer halten & Stufenkante testen",
+        "1. Mit einer Hand rechts am Geländer",
+        "2. Hinterfuß fest · Spitze prüft Kante",
+        "3. Armlänge Abstand & tiefes Licht",
+        "Wichtig: einzeln gehen, nicht rennen"
+      ],
+      "deepDive": {
+        "badge": "Abstiegshaltung",
+        "title": "Warum der vordere Fuß zuerst die Kante abtasten sollte",
+        "text": "Fehlt Licht für die Tiefenschätzung, bleibt beim Vorlehnen leicht die Ferse an der Stufenkante hängen. Bleibt der hintere Fuß fest oben stehen, prüft die Spitze Nässe und genaue Lage der nächsten Stufe gefahrlos vor der Gewichtsverlagerung.",
+        "fieldSpecs": [
+          {
+            "name": "Langsamer Abstieg mit Hand am Metallgeländer und prüfender Schuhspitze an der Stufenkante",
+            "categoryTag": "Abstieg",
+            "imageFileName": "id-blackout-stairs-handrail-heel-step.jpg",
+            "traits": [
+              {
+                "label": "Geländerhalt",
+                "value": "Eine Hand gleitet durchgehend am Geländer; am rechten Rand bleiben."
+              },
+              {
+                "label": "Spitzenprüfung",
+                "value": "Hinteren Fuß oben lassen und mit der Spitze Kante und Fläche darunter ertasten."
+              },
+              {
+                "label": "Abstand",
+                "value": "Etwa eine Armlänge Abstand halten und nur die Stufenkante ausleuchten."
+              }
+            ],
+            "fieldUse": "Grundtechnik gegen Fehltritte und Kettenstürze in unbeleuchteten Treppenhäusern"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-02-diagram.webp",
+      "diagramLegend": [
+        "Geländer greifen und jede Stufenkante mit der Spitze prüfen",
+        "Eine Hand greift durchgehend das Geländer während des langsamen Abstiegs rechts",
+        "Detailansicht: hinterer Fuß fest oben, vordere Schuhspitze prüft die untere Stufenkante",
+        "Eine Armlänge Abstand zwischen Personen; schwaches Licht nur auf die Stufenkanten",
+        "Immer eine Stufe nach der anderen nehmen und im Dunkeln niemals springen oder rennen."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Auf jedem Absatz pausieren und die Gruppe prüfen",
+      "description": "1. Bleibe auf jedem breiten Treppenabsatz kurz stehen, lies die Etagenmarkierung, hole ruhig Luft und warte ab, bis Schwindel nachlässt. Viele dunkle Stockwerke ohne Pause schwächen die Beine rasch.\n2. Gehst du mit Kindern oder Älteren, geht die sicherere Person leicht voraus auf der unteren Geländerseite und sagt kurz an: 'noch eine Stufe', 'Kurve'. Niemals ruckartig am Arm ziehen, sonst fallen beide.\n3. Bei Verstauchung oder plötzlich starkem Schwindel nicht mitten im Weg sitzen bleiben, sondern an die Wandecke des Absatzes ausweichen. Melde Notruf (119 oder 112) oder Hausverwaltung die genaue Etage und mache mit Pfeife oder hellem Tuch auf dich aufmerksam.",
+      "actionNote": "Wer wortlos durchläuft, verliert schnell den Überblick über das aktuelle Stockwerk. Melde dich auf jedem Absatz kurz bei Begleitern und raste bei Unsicherheit an der Wand.",
+      "svgFileName": "pr64-step-03.svg",
+      "svgLabels": [
+        "Pause auf Absätzen & Gruppenkontrolle",
+        "1. Kurz atmen & Etagenzahl merken",
+        "2. Stabilere Person geht unten am Geländer",
+        "3. Bei Schwindel an die Wandecke setzen",
+        "Wichtig: ruhig ansagen, nicht ziehen"
+      ],
+      "deepDive": {
+        "badge": "Absatzpause",
+        "title": "Warum kurze Pausen auf ebenen Absätzen Stürze verhindern",
+        "text": "Viele enge Wendungen im Dunkeln trüben den Orientierungssinn und ermüden die Muskulatur. Ebene Absätze erlauben sicheres Durchatmen und das Einprägen der Etagenzahl. Wer sich im Notfall an die Wandecke setzt, hält den Fluchtweg für Nachfolgende frei.",
+        "fieldSpecs": [
+          {
+            "name": "Zwei Personen mit Armlänge Abstand auf einem breiten Treppenabsatz beim Durchatmen",
+            "categoryTag": "Pause & Signal",
+            "imageFileName": "id-blackout-stairs-landing-pause-spacing.jpg",
+            "traits": [
+              {
+                "label": "Kurze Rast",
+                "value": "Auf jedem ebenen Absatz kurz anhalten, ruhig atmen und das Etagenschild merken."
+              },
+              {
+                "label": "Begleitung",
+                "value": "Sicherere Person geht etwas tiefer am Geländer und kündigt Kurven ruhig an."
+              },
+              {
+                "label": "Verletzung",
+                "value": "An die Wandecke setzen, Durchgang freilassen und die genaue Etage melden."
+              }
+            ],
+            "fieldUse": "Beugt Schwindel vor, hält die Gruppe zusammen und sichert präzise Etagenangaben"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-03-diagram.webp",
+      "diagramLegend": [
+        "Auf jedem Absatz pausieren und die Gruppe überprüfen",
+        "Erwachsener hält kurz auf dem ebenen Absatz inne, atmet ruhig und merkt sich die Etage",
+        "Stabilere Person geht leicht tiefer am Geländer neben älteren Menschen oder Kindern",
+        "Detailansicht: verletzte oder schwindelige Person sitzt abseits des Weges an der Wandecke",
+        "Begleiter niemals ruckartig ziehen; kommende Stufen oder Kurven kurz und ruhig ansagen."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Schwelle im Erdgeschoss prüfen und ins Freie gehen",
+      "description": "1. Auch bei Hinweisen auf das Erdgeschoss nicht zu früh normal ausschreiten: beleuchte und taste die allerletzte Stufe sowie die Türschwelle mit der Fußspitze ab. Stürze am letzten Tritt passieren besonders häufig.\n2. Steht die automatische Glastür ohne Strom still, nicht gewaltsam aufdrücken oder dagegen lehnen. Suche die angrenzende manuelle Notausgangstür mit Druckstange und öffne sie langsam.\n3. Gehe draußen sofort weg von unbeleuchteten Parkplätzen und Fahrbahnen auf einen breiten Gehweg oder offenen Platz. Zähle alle Begleiter durch, schone den Akku und prüfe offizielle Stromausfall- und Katastrophenmeldungen.",
+      "actionNote": "Erleichterung im Erdgeschoss führt oft dazu, dass die letzte Stufe übersehen wird. Ohne Straßenlaternen erkennen Autofahrer Fußgänger kaum — verlasse die Fahrbahn sofort Richtung freiem Platz.",
+      "svgFileName": "pr64-step-04.svg",
+      "svgLabels": [
+        "Ausgangsschwelle & freier Platz",
+        "1. Letzte Stufe & Schwelle beleuchten",
+        "2. Manuelle Tür nutzen, kein Glas zwingen",
+        "3. Dunkle Fahrbahnen meiden, Platz wählen",
+        "Wichtig: Gruppe prüfen & Meldungen lesen"
+      ],
+      "deepDive": {
+        "badge": "Ausgangssicherheit",
+        "title": "Warum manuelle Türen und freie Plätze am Ende zählen",
+        "text": "Bei längeren Ausfällen bleiben elektrische Schiebetüren oft geschlossen. Gewalt verbiegt Schienen oder lässt Glas splittern. Mechanische Panik-Drucktüren öffnen ohne Strom. Draußen bieten breite Gehwege und Plätze deutlich besseren Schutz vor unbeleuchtetem Verkehr.",
+        "fieldSpecs": [
+          {
+            "name": "Ausleuchten der Erdgeschoss-Schwelle beim Öffnen einer manuellen Notausgangstür",
+            "categoryTag": "Ausgang & Platz",
+            "imageFileName": "id-blackout-stairs-exit-check-outside.jpg",
+            "traits": [
+              {
+                "label": "Letzte Stufe",
+                "value": "Letzte Treppenstufe und Türschwelle vor dem Flachboden genau beleuchten und prüfen."
+              },
+              {
+                "label": "Manuelle Tür",
+                "value": "Blockierte Automatiktür meiden und durch die manuelle Notausgangstür gehen."
+              },
+              {
+                "label": "Freie Fläche",
+                "value": "Dunkle Parkplätze und Straßen zügig gegen breiten Gehweg oder Platz tauschen."
+              }
+            ],
+            "fieldUse": "Verhindert Schwellenstürze, Glasverletzungen und nächtliche Verkehrsunfälle am Ausgang"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-04-diagram.webp",
+      "diagramLegend": [
+        "Schwelle im Erdgeschoss prüfen und ins Freie ausweichen",
+        "Schwaches Taschenlampenlicht zeigt die letzte Stufe und erhöhte Ausgangsschwelle",
+        "Detailansicht: manuelle Notausgangstür öffnen statt blockierte Glastüren aufzuzwingen",
+        "Dunkle Parkplätze und Straßen meiden und auf breiten Gehweg oder Platz wechseln",
+        "Draußen Vollzähligkeit der Gruppe prüfen und Akku für offizielle Infos schonen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Aufzug nutzen, Kerzen tragen, in Hausschuhen rennen, blockierte Glastür aufbrechen",
+    "description": "Wer auf kurzfristigen Strom hoffend den Aufzug drückt, riskiert bei erneutem Ausfall eingeschlossen zu werden. Kerzen oder Feuerzeuge in engen dunklen Treppen erhöhen die Brand- und Verbrennungsgefahr. Rennen in Hausschuhen mit vollen Händen verhindert den Geländergriff, und Gewalt an Automatiktüren kann Glas splittern lassen.",
+    "consequence": "Einschließen im Aufzug, Treppenhausbrand und Verbrennungen, Brüche durch Stürze, tiefe Glasschnitte sowie Verkehrsunfälle im Dunkeln."
+  },
+  "faqs": [
+    {
+      "question": "Was tun ohne Taschenlampe, wenn der Handyakku fast leer ist?",
+      "causeDiagnostic": "Bei plötzlichen Ausfällen fehlt oft eine Ersatzlampe oder der Akku reicht kaum für viele Etagen.",
+      "resolution": "Der helle Kamerablitz leert den Akku rasch. Stelle die Displayhelligkeit ganz herunter, schließe unnötige Apps und beleuchte nur beim Auftreten kurz die Stufen. Bei rund 10 % Restladung besser sicher in der Wohnung oder auf einem Absatz warten und Energie für Notrufe sparen."
+    },
+    {
+      "question": "Worauf achte ich beim Abstieg mit kleinen Kindern oder älteren Personen?",
+      "causeDiagnostic": "Festes Händchenhalten in Eile zieht bei einem Ausrutscher leicht beide Personen zu Boden.",
+      "resolution": "Die sicherere Person geht leicht voraus am unteren Geländer, während Kind oder ältere Begleitung mit einer Hand das Geländer greift und die andere locker am Rucksackriemen hält. Auf jedem Absatz pausieren und nächste Stufen oder Kurven kurz ansagen."
+    },
+    {
+      "question": "Was tun, wenn im Erdgeschoss alle Ausgangstüren verschlossen sind?",
+      "causeDiagnostic": "Manche elektrischen Türschlösser lösen sich nicht sofort oder manuelle Hebel sind im Dunkeln schwer zu sehen.",
+      "resolution": "Nicht gegen Glas treten oder hebeln. Leuchte den Rahmen ruhig nach einem manuellen Entriegelungsknopf oder der Notstange ab. Bleibt die Tür zu, warte sicher an der Flurwand im Erdgeschoss und melde Notruf oder Hausverwaltung Block und Eingang."
+    }
+  ],
+  "outcome": {
+    "title": "4 Schritte: Dunkles Treppenhaus bei Stromausfall hinabgehen",
+    "description": "Gesamtablauf: feste Schuhe und leichten Rucksack für eine freie Hand mit tiefem Licht nutzen, Aufzüge und Flammen meiden, am Geländer jede Kante mit der Fußspitze prüfen, auf Absätzen pausieren und die Gruppe sichern, zuletzt Schwelle prüfen und per manueller Tür ins Freie gehen.",
+    "svgFileName": "pr64-outcome.svg",
+    "svgLabels": [
+      "4 Schritte bei dunklem Treppenhaus",
+      "Schritt 1 · Schuhe & Licht",
+      "Schuhe · tiefes Licht · Hand frei",
+      "Schritt 2 · Geländer & Spitze",
+      "Geländer · Armlänge Abstand",
+      "Schritt 3 · Absatzpause",
+      "Etage merken · Wand warten",
+      "Schritt 4 · Schwelle & Platz",
+      "Manuelle Tür · Straße meiden",
+      "Wichtig: kein Aufzug/Feuer · Geländer · Pausen · manuelle Tür"
+    ],
+    "imageFileName": "pr64-outcome-diagram.webp",
+    "diagramLegend": [
+      "4-Schritte-Überblick für dunkle Treppenhäuser bei Stromausfall",
+      "Schritt 1 · Feste Schuhe und Rucksack für eine freie Hand mit tiefem Licht; kein Aufzug",
+      "Schritt 2 · Geländer durchgehend halten und jede nächste Stufenkante mit der Spitze prüfen",
+      "Schritt 3 · Auf Absätzen atmen, Etagenzahl merken und bei Schwindel an der Wand rasten",
+      "Schritt 4 · Letzte Schwelle prüfen, manuelle Tür nutzen und dunkle Straßen meiden",
+      "Aufzüge, Kerzen und Hausschuhe meiden; draußen offizielle Stromausfall-Infos prüfen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Mit Kerze und Hausschuhen durch ein dunkles Treppenhaus zu laufen endet oft mit Stürzen. Folge diesen vier Schritten.",
+    "body": "Ohne akute Gefahr warte besser in der Wohnung. Musst du raus: Erstens feste Schnürschuhe und kleinen Rucksack für eine freie Hand, schwaches Licht nur vor die Füße, kein Aufzug und kein Feuer. Zweitens rechts am Geländer bleiben und mit der vorderen Spitze jede Stufe prüfen. Drittens auf jedem Absatz pausieren und die Etage merken; bei Schwindel an die Wandecke setzen. Viertens letzte Stufe beleuchten und durch die manuelle Tür auf einen freien Gehweg fern dunkler Straßen gehen.",
+    "outro": "Prüfe draußen alle Begleiter und schone den Akku für offizielle Meldungen."
+  },
+  "createdAt": "2027-01-01T00:03:24.004Z",
+  "updatedAt": "2027-01-01T00:10:10.743Z",
+  "contentHash": "fbff6c9a17ae8b69"
+}

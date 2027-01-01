@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-64",
+  "category": "TOOLS",
+  "title": "Cómo bajar escaleras oscuras durante un apagón",
+  "iconFileName": "pr64-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Cómo evitar caídas y choques al bajar por escaleras de emergencia a oscuras durante un corte eléctrico",
+  "summary": "Cuando un apagón deja a oscuras pasillos y escaleras, no salgas corriendo de inmediato. Primero comprueba si tienes una linterna, luz de emergencia y calzado deportivo firme en casa. Si no existe una urgencia real que te obligue a salir, esperar con calma dentro de la vivienda hasta que vuelva la luz suele ser más seguro.\n\nSi necesitas bajar al exterior, bastan una linterna (o el teléfono con brillo mínimo), zapatillas firmes que sujeten el talón, una mochila ligera para dejar una mano libre, agua y un silbato. Sigue estos cuatro pasos: ponte zapatillas y apunta la luz baja dejando una mano libre, sujeta el pasamanos y tantea cada escalón con la punta del pie, haz pausas en cada descanso para respirar y revisar al grupo, y comprueba el último escalón y la puerta manual antes de pasar a una acera despejada.",
+  "timeRequired": "Unos 3 a 5 minutos de preparación (el descenso depende del piso y del ritmo del grupo, sin prisas)",
+  "successRate": "Usando zapatillas firmes, sin llamas abiertas ni ascensores, sujetando el pasamanos, descansando en rellanos y saliendo por puerta manual",
+  "difficulty": "Apto para cualquier persona (linterna, zapatillas, mochila ligera, agua y silbato)",
+  "outputPerHour": "Descenso seguro por escaleras oscuras de varios pisos hasta una zona abierta sin tropiezos ni empujones",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Zapatillas deportivas firmes que sujeten el talón",
+      "desc": "Sustituye pantuflas o zapatos sueltos por calzado antideslizante que afirme el tobillo y evite resbalones en escalones oscuros."
+    },
+    {
+      "id": "mat-02",
+      "name": "Linterna LED portátil o teléfono con pantalla al mínimo",
+      "desc": "Alumbra solo uno o dos pasos por delante (unos 60 a 90 cm) para ver el borde del peldaño sin deslumbrar ni agotar la batería."
+    },
+    {
+      "id": "mat-03",
+      "name": "Mochila ligera y botella de agua",
+      "desc": "Llevar lo esencial en la espalda evita ocupar las manos con bolsas y mantiene una mano libre para el pasamanos."
+    },
+    {
+      "id": "mat-04",
+      "name": "Silbato de emergencia y pañuelo de color claro",
+      "desc": "Permite señalar tu ubicación en un descanso si sufres mareo o una torcedura y debes esperar junto a la pared."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Usa zapatillas, luz baja y deja una mano libre",
+      "description": "1. Cambia las pantuflas por zapatillas firmes atadas y guarda el agua, medicación esencial y el silbato en una mochila pequeña. Deja al menos una mano vacía para sujetar el pasamanos en todo momento.\n2. Prefiere una linterna; si solo tienes teléfono, baja el brillo al mínimo tal como en [Cómo ahorrar batería del móvil en un apagón](/protocol-53) y apunta solo uno o dos pasos delante de tus pies. Alumbrar a la cara de otros encandila y oculta el borde del escalón.\n3. No pulses jamás el botón del ascensor ni lleves velas o encendedores encendidos. Las llamas abiertas en escaleras cerradas elevan mucho el riesgo de quemaduras e incendio.",
+      "actionNote": "Si percibes olor a humo o calor en la puerta, podría tratarse de un incendio y no de un simple apagón: sella las rendijas y evalúa esperar rescate. Aun sin incendio, sustituye cualquier llama abierta por luz LED baja.",
+      "svgFileName": "pr64-step-01.svg",
+      "svgLabels": [
+        "Zapatillas, luz baja y mano libre",
+        "1. Zapatillas firmes y mochila ligera",
+        "2. Luz tenue dirigida solo al suelo",
+        "3. Sin ascensor ni velas encendidas",
+        "Clave: una mano libre y haz hacia abajo"
+      ],
+      "deepDive": {
+        "badge": "Preparación inicial",
+        "title": "Por qué liberar una mano y bajar el haz de luz",
+        "text": "A oscuras, un tropiezo mínimo puede convertirse en una caída grave por el concreto. Si llevas bolsas en ambas manos no podrás aferrarte al pasamanos ante un resbalón. Además, una luz dirigida a los ojos anula la adaptación visual de quienes suben y borra durante segundos el borde de cada escalón.",
+        "fieldSpecs": [
+          {
+            "name": "Persona en la entrada con zapatillas firmes, mochila ligera y linterna orientada al suelo",
+            "categoryTag": "Calzado y luz",
+            "imageFileName": "id-blackout-stairs-prep-shoes-light.jpg",
+            "traits": [
+              {
+                "label": "Calzado y bolso",
+                "value": "Zapatillas atadas y mochila pequeña con agua y silbato para liberar una mano."
+              },
+              {
+                "label": "Dirección de luz",
+                "value": "Linterna o pantalla al mínimo apuntando solo uno o dos pasos delante."
+              },
+              {
+                "label": "Prohibiciones",
+                "value": "No uses el ascensor ni transportes velas o mecheros encendidos."
+              }
+            ],
+            "fieldUse": "Revisión previa para evitar resbalones, deslumbramiento y quemaduras en pasillos oscuros"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-01-diagram.webp",
+      "diagramLegend": [
+        "Usar zapatillas, luz baja y dejar una mano libre",
+        "Zapatillas firmes atadas y mochila ligera con agua y silbato para liberar una mano",
+        "Acercamiento: cambia velas, encendedores y pantuflas por una linterna baja dirigida al suelo",
+        "Evita el botón del ascensor detenido y dirígete hacia la puerta de la escalera de emergencia",
+        "Deja siempre una mano libre para el pasamanos y revisa si hay humo o calor antes de salir."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Sujeta el pasamanos y tantea cada escalón con la punta",
+      "description": "1. Agarra firmemente el pasamanos continuo con una mano y desciende despacio por el lado derecho. Así dejas libre el carril opuesto para vecinos o bomberos que suban.\n2. Mantén el pie trasero firme en el peldaño superior mientras la punta del pie delantero tantea el ancho y borde del siguiente escalón antes de pasar el peso. Bajar de dos en dos o correr a oscuras provoca caídas graves.\n3. Guarda aproximadamente la distancia de un brazo (unos 60 a 90 cm) respecto a quien va delante y alumbra solo el borde del peldaño, charcos u objetos caídos. Eso evita choques en cadena si alguien frena de golpe.",
+      "actionNote": "Bajar con prisa y en silencio distorsiona el cálculo de profundidad y te hace pisar al vacío. Desliza la mano sin soltar el pasamanos y confía en el tacto del pie peldaño a peldaño.",
+      "svgFileName": "pr64-step-02.svg",
+      "svgLabels": [
+        "Pasamanos firme y tanteo de punta",
+        "1. Sujeta el riel por el lado derecho",
+        "2. Pie trasero fijo · punta tantea borde",
+        "3. Distancia de un brazo y luz baja",
+        "Clave: un peldaño a la vez sin correr"
+      ],
+      "deepDive": {
+        "badge": "Postura de descenso",
+        "title": "Por qué tantear el siguiente escalón con la punta del pie",
+        "text": "Cuando falta luz para calcular profundidades, lanzar el cuerpo hacia delante engancha el talón en el borde y te hace caer de bruces. Mantener el pie de atrás apoyado mientras la punta reconoce el peldaño inferior confirma si hay agua o desnivel antes de cargar todo tu peso.",
+        "fieldSpecs": [
+          {
+            "name": "Bajando escaleras oscuras sujetando el pasamanos y probando el borde del peldaño con el pie",
+            "categoryTag": "Descenso",
+            "imageFileName": "id-blackout-stairs-handrail-heel-step.jpg",
+            "traits": [
+              {
+                "label": "Agarre continuo",
+                "value": "Desliza una mano por el pasamanos manteniéndote pegado al lado derecho."
+              },
+              {
+                "label": "Prueba de punta",
+                "value": "Deja el pie trasero arriba y comprueba con la punta la firmeza del peldaño inferior."
+              },
+              {
+                "label": "Espacio seguro",
+                "value": "Deja el largo de un brazo con quien precede e ilumina solo el borde."
+              }
+            ],
+            "fieldUse": "Técnica base para impedir pasos en falso y caídas en cadena en escaleras sin luz"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-02-diagram.webp",
+      "diagramLegend": [
+        "Sujetar el pasamanos y tantear el borde con la punta del pie",
+        "Una mano aferrada al pasamanos mientras avanzas despacio por el borde derecho",
+        "Acercamiento: pie trasero firme arriba mientras la punta delantera tantea el siguiente escalón",
+        "Separación de un brazo entre personas y haz bajo orientado solo al borde del peldaño",
+        "Avanza de un escalón en uno; nunca saltes dos peldaños ni corras en total oscuridad."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Haz pausas en cada descanso y revisa al grupo",
+      "description": "1. Detente brevemente en cada descanso amplio para leer el cartel del piso, recuperar el aliento y esperar si sientes mareo. Bajar decenas de pisos sin parar agota las piernas y provoca vértigo.\n2. Si bajas con niños o mayores, la persona más estable va un poco más abajo junto al pasamanos y avisa con voz tranquila: 'un escalón más', 'giro'. Nunca tires fuerte del brazo porque ambos pueden caer.\n3. Si te tuerces el tobillo o te mareas, no te sientes en medio del paso: apóyate en la esquina de la pared del descanso para dejar pasar a los demás. Avisa a emergencias (119 o 911) o administración indicando el piso exacto y usa tu silbato o pañuelo claro.",
+      "actionNote": "Bajar en silencio y sin descansos hace fácil perder la cuenta del piso si necesitas pedir ayuda. Comunica cada tramo en voz corta y descansa contra la pared cuando alguien flaquee.",
+      "svgFileName": "pr64-step-03.svg",
+      "svgLabels": [
+        "Pausa en descansos y control del grupo",
+        "1. Detente en rellano y mira el piso",
+        "2. Quien es más firme va abajo junto al riel",
+        "3. Si hay lesión, siéntate junto a la pared",
+        "Clave: avisa con calma sin jalar brazos"
+      ],
+      "deepDive": {
+        "badge": "Descanso y guía",
+        "title": "Por qué detenerse brevemente en los rellanos planos",
+        "text": "Encadenar muchos giros a oscuras desorienta y fatiga rápido las rodillas. Los descansos planos permiten recuperar equilibrio y recordar en qué piso vas. Sentarte pegado a la pared en caso de lesión mantiene libre la ruta para que nadie tropiece contigo desde arriba.",
+        "fieldSpecs": [
+          {
+            "name": "Dos personas detenidas con un brazo de distancia en un descanso amplio tomando aire",
+            "categoryTag": "Descanso y aviso",
+            "imageFileName": "id-blackout-stairs-landing-pause-spacing.jpg",
+            "traits": [
+              {
+                "label": "Pausa breve",
+                "value": "Detente en cada rellano plano para respirar hondo y memorizar el número de piso."
+              },
+              {
+                "label": "Guía calmada",
+                "value": "El acompañante firme baja un poco delante junto al riel y avisa cada giro."
+              },
+              {
+                "label": "Si hay lesión",
+                "value": "Apóyate en la esquina de la pared dejando el paso libre y comunica tu piso."
+              }
+            ],
+            "fieldUse": "Evita mareos y extravíos y facilita dar tu ubicación exacta a los rescatistas"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-03-diagram.webp",
+      "diagramLegend": [
+        "Hacer pausas en cada descanso y comprobar al grupo",
+        "Adulto detenido brevemente en el relleno plano para respirar y ubicar el número de piso",
+        "Persona más estable un poco más abajo junto al pasamanos acompañando a un mayor o niño",
+        "Acercamiento: persona mareada o lesionada descansando en la esquina lejos del paso",
+        "No jales con fuerza a tu acompañante; avisa con voz breve el siguiente escalón o giro."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Revisa el umbral de planta baja y sal a espacio abierto",
+      "description": "1. Aunque veas señales de planta baja, no des por terminada la escalera antes de tiempo: ilumina y tantea con la punta el último escalón y el umbral de la puerta. Los tropiezos justo al final son muy frecuentes.\n2. Si la puerta automática de cristal quedó detenida sin luz, no la fuerces ni te apoyes fuerte en el vidrio. Busca la salida manual de emergencia o puerta abatible contigua y ábrela despacio.\n3. Una vez afuera, aléjate de estacionamientos y calzadas sin farolas hacia una acera ancha o plaza abierta. Verifica que todo tu grupo esté a salvo, cuida la batería y revisa avisos oficiales de restablecimiento eléctrico.",
+      "actionNote": "El alivio de llegar abajo hace que mucha gente pase por alto el último escalón. En la calle a oscuras los conductores no ven bien a los peatones, así que sal de la calzada de inmediato.",
+      "svgFileName": "pr64-step-04.svg",
+      "svgLabels": [
+        "Umbral de salida y plaza segura",
+        "1. Revisa con luz el último escalón",
+        "2. Usa puerta manual, no fuerces vidrio",
+        "3. Aléjate de calles oscuras hacia plaza",
+        "Clave: confirma al grupo y avisos oficiales"
+      ],
+      "deepDive": {
+        "badge": "Salida segura",
+        "title": "Por qué preferir puertas manuales y plazas abiertas",
+        "text": "En apagones prolongados, las puertas corredizas eléctricas suelen quedar bloqueadas. Forzarlas puede doblar rieles o romper el cristal en fragmentos cortantes. En cambio, la salida manual abre sin corriente. Afuera, sin semáforos ni farolas, las plazas y aceras anchas te protegen mejor del tráfico.",
+        "fieldSpecs": [
+          {
+            "name": "Persona iluminando el umbral de salida mientras abre una puerta manual de emergencia",
+            "categoryTag": "Salida y calle",
+            "imageFileName": "id-blackout-stairs-exit-check-outside.jpg",
+            "traits": [
+              {
+                "label": "Último escalón",
+                "value": "Alumbra y tantea el último peldaño y el umbral antes de pisar el vestíbulo."
+              },
+              {
+                "label": "Puerta manual",
+                "value": "No fuerces la puerta automática de vidrio; sal por la puerta manual de empuje."
+              },
+              {
+                "label": "Zona abierta",
+                "value": "Evita calzadas y aparcamientos oscuros; reúnete en una acera o plaza despejada."
+              }
+            ],
+            "fieldUse": "Evita caídas en el umbral, cortes con vidrio y atropellos nocturnos al salir"
+          }
+        ]
+      },
+      "imageFileName": "pr64-step-04-diagram.webp",
+      "diagramLegend": [
+        "Revisar el umbral de planta baja y salir a espacio abierto",
+        "Linterna baja iluminando el último escalón y el umbral de la puerta de salida",
+        "Acercamiento: empujar suavemente la puerta manual en lugar de forzar el vidrio detenido",
+        "Evitar estacionamientos y calzadas sin luz y avanzar hacia una acera o plaza amplia",
+        "Una vez afuera, verifica que todos estén bien y ahorra batería para avisos oficiales."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Intentar usar el ascensor, llevar velas encendidas, correr en pantuflas y forzar puertas de vidrio",
+    "description": "Pulsar el ascensor esperando que regrese la luz puede dejarte encerrado ante un nuevo corte. Llevar velas o encendedores en escaleras estrechas favorece quemaduras o incendios. Correr de dos en dos con pantuflas y manos llenas impide sujetar el riel, y forzar puertas automáticas detenidas puede quebrar el vidrio.",
+    "consequence": "Atrapamiento en ascensor, incendio y quemaduras en escaleras, fracturas por caídas, cortes profundos con vidrio y accidentes de tráfico nocturnos."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué hago si no tengo linterna y al teléfono le queda poca batería?",
+      "causeDiagnostic": "Un apagón repentino suele sorprender sin linterna de repuesto o con poca carga para iluminar varios pisos.",
+      "resolution": "Dejar el flash trasero al máximo agota la batería rápido. Baja el brillo de pantalla al mínimo, cierra aplicaciones y alumbra brevemente solo al apoyar el pie. Si queda cerca de 10%, espera seguro en casa o en un descanso para reservar energía a llamadas de emergencia."
+    },
+    {
+      "question": "¿Qué cuidado especial debo tener al bajar con un niño o una persona mayor?",
+      "causeDiagnostic": "Ir de la mano con prisa en la oscuridad hace que un resbalón tire al suelo a ambas personas.",
+      "resolution": "Quien camina más firme baja un paso delante junto al pasamanos mientras el niño o mayor sujeta el riel con una mano y apoya suavemente la otra en la correa de la mochila. Haz pausa en cada descanso y anuncia con voz corta cada escalón o giro."
+    },
+    {
+      "question": "¿Y si al llegar a planta baja todas las puertas están cerradas?",
+      "causeDiagnostic": "Algunos edificios usan cerraduras eléctricas que tardan en soltarse o tienen pestillos manuales difíciles de distinguir a oscuras.",
+      "resolution": "No patees ni fuerces el vidrio. Busca con tu luz baja junto al marco el botón de apertura manual o la barra antipánico. Si sigue cerrado, espera junto a una pared segura del vestíbulo y llama a emergencias o administración dando tu bloque y acceso."
+    }
+  ],
+  "outcome": {
+    "title": "4 pasos para bajar escaleras oscuras durante un apagón",
+    "description": "Secuencia completa: ponte zapatillas y mochila ligera para dejar una mano libre con luz baja, evita ascensores y llamas, sujeta el pasamanos tanteando cada escalón con la punta, haz pausas en rellanos revisando al grupo, y confirma el último umbral saliendo por puerta manual hacia una plaza despejada.",
+    "svgFileName": "pr64-outcome.svg",
+    "svgLabels": [
+      "4 pasos para bajar escaleras en un apagón",
+      "Paso 1 · Calzado y luz baja",
+      "Zapatillas · luz baja · mano libre",
+      "Paso 2 · Riel y punta",
+      "Pasamanos · espacio de brazo",
+      "Paso 3 · Pausa en rellanos",
+      "Ver piso · descansar en pared",
+      "Paso 4 · Umbral y plaza",
+      "Puerta manual · evitar calzada",
+      "Clave: sin ascensor ni llamas · riel · pausas · salida manual"
+    ],
+    "imageFileName": "pr64-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen de 4 pasos para bajar escaleras oscuras en un apagón",
+      "Paso 1 · Usa zapatillas y mochila ligera para liberar una mano con luz baja y evita el ascensor",
+      "Paso 2 · Sujeta el pasamanos y tantea el borde del siguiente escalón con la punta del pie",
+      "Paso 3 · Pausa en cada rellano para respirar, ubicar el piso y descansar junto a la pared si te mareas",
+      "Paso 4 · Alumbra el umbral final, sal por la puerta manual y aléjate de calzadas oscuras",
+      "Evita ascensores, velas y pantuflas; revisa los avisos oficiales de apagón al llegar afuera."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Bajar escaleras a oscuras con velas y pantuflas durante un apagón causa caídas graves. Sigue estos cuatro pasos.",
+    "body": "Si no es urgente, espera en casa hasta que vuelva la luz. Si debes bajar: primero, usa zapatillas firmes y mochila ligera para dejar una mano libre, apunta una linterna baja al suelo y evita ascensores y llamas. Segundo, agarra el pasamanos por la derecha y tantea cada peldaño con la punta del pie. Tercero, detente en cada descanso para respirar y recordar el piso; si te mareas, siéntate pegado a la pared. Cuarto, alumbra el último escalón y sal por la puerta manual hacia una acera lejos de coches oscuros.",
+    "outro": "Cuenta a todo tu grupo afuera y ahorra batería para avisos oficiales del corte."
+  },
+  "createdAt": "2027-01-01T00:03:24.004Z",
+  "updatedAt": "2027-01-01T00:10:10.743Z",
+  "contentHash": "fbff6c9a17ae8b69"
+}

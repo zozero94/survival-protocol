@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg64s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid64s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg64s4)"/>
+  <rect width="400" height="400" fill="url(#grid64s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">1층 출입문과 바깥길 턱·차량을 살피며 나가기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 마지막 한 단과 문 앞 턱을 불빛과 발끝으로 확인</text>
+
+  <!-- Stopped automatic glass door (red X) -->
+  <rect x="44" y="144" width="84" height="106" fill="#0f172a" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="86" y1="144" x2="86" y2="250" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="56" y1="166" x2="116" y2="226" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="116" y1="166" x2="56" y2="226" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Manual push-bar exit door -->
+  <rect x="146" y="144" width="66" height="106" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="158" y="194" width="42" height="8" rx="2" fill="#fde68a"/>
+  <line x1="138" y1="250" x2="222" y2="250" stroke="#cbd5e1" stroke-width="3"/>
+
+  <!-- Safe outdoor plaza zoom inset -->
+  <circle cx="304" cy="188" r="50" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <circle cx="304" cy="188" r="44" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="272" y="198" width="64" height="14" rx="2" fill="#334155" stroke="#10b981" stroke-width="1.4"/>
+  <circle cx="294" cy="176" r="6" fill="#fde68a"/>
+  <rect x="288" y="182" width="12" height="16" rx="2" fill="#10b981"/>
+  <circle cx="314" cy="176" r="6" fill="#cbd5e1"/>
+  <rect x="308" y="182" width="12" height="16" rx="2" fill="#38bdf8"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 멈춘 자동문 말고 옆의 수동 비상문으로 밀고 나가기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 어두운 주차장·차도 피해 인도와 넓은 공터로 이동</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 밖에 나온 뒤 일행을 확인하고 공식 안내를 살피세요</text>
+</svg>
