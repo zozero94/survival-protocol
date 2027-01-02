@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg65s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid65s3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg65s3)"/>
+  <rect width="400" height="400" fill="url(#grid65s3)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">두꺼운 상자와 신문지로 싸서 안전하게 버리기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 유리 조각과 젖은 종이를 신문지 여러 겹으로 두껍게 감싸기</text>
+
+  <!-- Newspaper bundle -->
+  <rect x="44" y="160" width="90" height="62" rx="8" fill="#64748b" stroke="#e2e8f0" stroke-width="1.5"/>
+  <path d="M 52 178 Q 88 168 124 180 M 52 198 Q 92 208 124 196" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="89" y1="160" x2="89" y2="222" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="44" y1="191" x2="134" y2="191" stroke="#f59e0b" stroke-width="3"/>
+
+  <!-- Arrow -->
+  <line x1="146" y1="191" x2="176" y2="191" stroke="#22d3ee" stroke-width="2.4"/>
+  <polygon points="172,185 184,191 172,197" fill="#22d3ee"/>
+
+  <!-- Zoom inset: cardboard box packed & taped -->
+  <rect x="194" y="136" width="108" height="86" rx="4" fill="#92400e" fill-opacity="0.45" stroke="#fde68a" stroke-width="1.8"/>
+  <rect x="218" y="156" width="60" height="46" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="194" y="132" width="108" height="10" fill="#d97706" stroke="#fde68a" stroke-width="1"/>
+  <line x1="248" y1="132" x2="248" y2="222" stroke="#fde68a" stroke-width="4" stroke-opacity="0.7"/>
+  <polygon points="248,168 260,188 236,188" fill="#ef4444" stroke="#fef08a" stroke-width="1.2"/>
+  <line x1="248" y1="175" x2="248" y2="182" stroke="#fef08a" stroke-width="2"/>
+  <circle cx="248" cy="185" r="1.2" fill="#fef08a"/>
+
+  <!-- Disposal sack -->
+  <path d="M 322 222 L 328 164 L 366 164 L 372 222 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="1.6"/>
+  <line x1="326" y1="178" x2="368" y2="178" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 골판지 상자에 넣어 빈틈 채우고 테이프로 단단히 막기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 불연성 마대 배출·장갑과 빗자루 솔의 잔가루 털어 내기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 깨진 유리 표시를 적고 병 재활용함에 섞지 마세요</text>
+</svg>

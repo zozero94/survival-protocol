@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-65",
+  "category": "MATERIALS",
+  "title": "Cómo limpiar vidrios rotos y sellar una ventana dañada",
+  "iconFileName": "pr65-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Pasos seguros para retirar hasta las astillas mínimas de una ventana rota y frenar lluvia, viento y polvo",
+  "summary": "Cuando el viento fuerte o un golpe rompe una ventana en casa, nunca te acerques descalzo ni sin guantes. Primero ponte zapatillas de suela gruesa y guantes resistentes, y lleva a niños y mascotas a otra habitación cerrando la puerta. Si el marco está agrietado o quedan trozos grandes sueltos arriba, no los fuerces: llama primero a administración, un vidriero o emergencias.\n\nSi es seguro limpiar y cubrir temporalmente desde adentro, solo necesitas zapatillas firmes, guantes gruesos, escoba y recogedor, papel de cocina húmedo (o periódico), una caja de cartón corrugado, lámina gruesa impermeable y cinta ancha. Sigue cuatro pasos en orden: recoger trozos grandes bien protegido, detectar y presionar el polvo fino con luz rasante y papel húmedo, sellar todo en cartón para botarlo sin riesgo y tapar el marco seco de forma provisional.",
+  "timeRequired": "Unos 20-30 min de limpieza y 15 min de sellado temporal (según tamaño del daño)",
+  "successRate": "Con calzado y guantes gruesos, sin aspiradora, papel húmedo repetido, caja sellada y marco bien seco",
+  "difficulty": "Apto para cualquier persona (zapatillas, guantes, escoba, papel húmedo, cartón, lámina y cinta)",
+  "outputPerHour": "Elimina polvo de vidrio peligroso del piso y frena viento, lluvia y suciedad hasta la reparación final",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Zapatillas de suela gruesa y guantes de trabajo",
+      "desc": "Las pantuflas y guantes finos se perforan con facilidad. Usa calzado cerrado firme y guantes resistentes (o doble guante de goma)."
+    },
+    {
+      "id": "mat-02",
+      "name": "Pinzas, escoba, recogedor y papel humedecido",
+      "desc": "Levanta trozos grandes con pinzas o cartón doblado, barre restos medianos y presiona el polvo fino con papel húmedo o pan blanco."
+    },
+    {
+      "id": "mat-03",
+      "name": "Linterna LED, caja de cartón y papel periódico",
+      "desc": "Coloca la linterna al ras del suelo para ver partículas brillantes y envuelve todo en periódico dentro de una caja rígida antes de desechar."
+    },
+    {
+      "id": "mat-04",
+      "name": "Cartón grande, lámina gruesa impermeable y cinta ancha",
+      "desc": "Corta el cartón un palmo (15-20 cm) más grande por cada lado y añade una lámina gruesa con cinta ancha para frenar humedad y viento."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Usa calzado y guantes y retira los trozos grandes",
+      "description": "1. Ponte zapatillas gruesas y guantes de trabajo (o doble guante de goma), y traslada a niños y mascotas a un cuarto libre de vidrio cerrando la puerta. Las pantuflas o guantes desechables finos no frenan los filos.\n2. Revisa de lejos si hay trozos grandes flojos en el marco y recoge primero los del suelo mayores a un dedo con pinzas o cartón doblado grueso. Deja los vidrios colgados en el marco para un técnico.\n3. Cuando quites lo grande, barre despacio desde el marco hacia el centro del piso con escoba y recogedor. Nunca uses aspiradora al instante: el vidrio corta la manguera y el polvo fino vuelve al aire por la salida.",
+      "actionNote": "Correr descalzo al oír el estallido causa cortes profundos. Si el viento sigue moviendo vidrios sueltos, aléjate primero a una habitación segura antes de limpiar.",
+      "svgFileName": "pr65-step-01.svg",
+      "svgLabels": [
+        "Usa calzado y guantes y retira los trozos grandes",
+        "1. Zapatillas y guantes gruesos · familia en otro cuarto",
+        "2. Recoge trozos grandes con pinzas o cartón doblado",
+        "3. Barre desde el marco al centro con escoba",
+        "Clave: Sin aspiradora ni manos descubiertas"
+      ],
+      "deepDive": {
+        "badge": "Protección inicial",
+        "title": "Por qué usar pinzas y escoba en vez de aspiradora",
+        "text": "La succión potente empuja puntas afiladas contra la manguera y el depósito hasta rajarlos. Además, el polvo microscópico atraviesa filtros comunes y vuelve al aire que respiras. Recoger piezas grandes con pinzas y barrer despacio es mucho más seguro.",
+        "fieldSpecs": [
+          {
+            "name": "Persona con zapatillas y guantes gruesos levantando trozos grandes de vidrio con pinzas",
+            "categoryTag": "Protección y recojo",
+            "imageFileName": "id-broken-glass-wear-gloves-clear-shards.jpg",
+            "traits": [
+              {
+                "label": "Calzado y guantes",
+                "value": "Zapatillas firmes y guantes gruesos; mantén lejos a niños y mascotas."
+              },
+              {
+                "label": "Trozos grandes",
+                "value": "Retira piezas mayores a un dedo usando pinzas o papel grueso doblado."
+              },
+              {
+                "label": "Sin aspiradora",
+                "value": "Evita dañar mangueras y esparcir polvo; usa escoba y recogedor."
+              }
+            ],
+            "fieldUse": "Primer paso para impedir cortes profundos y dispersión de polvo vítreo"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-01-diagram.webp",
+      "diagramLegend": [
+        "Usa calzado y guantes y retira los trozos grandes",
+        "Zapatillas firmes y guantes gruesos (niños, mascotas y pies descalzos fuera)",
+        "Detalle ampliado: recogiendo trozos grandes del piso con pinzas y cartón doblado",
+        "Barriendo restos medianos desde el borde hacia el centro con escoba (sin aspiradora)",
+        "No tires de vidrios sueltos en el marco; pide ayuda a un vidriero o emergencias."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Ilumina al ras y presiona el polvo fino con papel húmedo",
+      "description": "1. Baja la luz del techo y apoya una linterna LED casi horizontal sobre el suelo. Las astillas diminutas que se pierden desde arriba brillan con fuerza y proyectan sombras bajo luz lateral baja.\n2. Humedece ligeramente papel de cocina o periódico, escúrrelo y dóblalo en varias capas. Presiona recto hacia abajo en una sola dirección sin frotar adelante y atrás, para no rayar el suelo ni atravesar el papel mojado.\n3. Dobla cada papel usado hacia adentro atrapando los cristales y deséchalo en una caja al instante. Repite con papel nuevo dos o tres veces hasta que no quede ningún brillo. Si cayó vidrio en alfombras o mantas, no las sacudas: mételas directo en una bolsa gruesa.",
+      "actionNote": "La luz de arriba esconde el vidrio transparente entre las vetas del piso. Revisa siempre al ras del suelo y nunca sacudas ropa ni tapetes contaminados dentro de casa.",
+      "svgFileName": "pr65-step-02.svg",
+      "svgLabels": [
+        "Ilumina al ras y presiona el polvo fino con papel húmedo",
+        "1. Apoya la linterna horizontal para ver destellos",
+        "2. Presiona papel húmedo doblado solo hacia abajo",
+        "3. Dobla hacia adentro y repite con papel limpio",
+        "Clave: Sin frotar · repite dos o tres veces"
+      ],
+      "deepDive": {
+        "badge": "Polvo fino",
+        "title": "Por qué presionar en lugar de frotar el papel húmedo",
+        "text": "Las fibras húmedas atrapan partículas muy finas al primer contacto. Frotar de un lado a otro raya el suelo, rasga el papel y puede clavar astillas en tus dedos. Presionar recto hacia abajo y cambiar cada hoja usada resulta más limpio y seguro.",
+        "fieldSpecs": [
+          {
+            "name": "Linterna horizontal iluminando astillas mientras mano con guante presiona papel húmedo",
+            "categoryTag": "Inspección fina",
+            "imageFileName": "id-broken-glass-flashlight-damp-paper-wipe.jpg",
+            "traits": [
+              {
+                "label": "Luz lateral",
+                "value": "Linterna casi pegada al piso para descubrir polvo por brillo y sombra."
+              },
+              {
+                "label": "Presión recta",
+                "value": "Aprieta papel húmedo doblado en una sola dirección sin restregar."
+              },
+              {
+                "label": "Hoja nueva",
+                "value": "Dobla hacia adentro el papel usado y repite hasta eliminar todo brillo."
+              }
+            ],
+            "fieldUse": "Localización visual y retiro seguro de microastillas invisibles a simple vista"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-02-diagram.webp",
+      "diagramLegend": [
+        "Ilumina al ras y presiona el polvo fino con papel húmedo",
+        "Linterna LED casi horizontal revelando astillas brillantes y sombras en el piso",
+        "Detalle ampliado: mano enguantada presionando papel húmedo doblado recto hacia abajo",
+        "Hojas usadas dobladas hacia adentro en bandeja junto a papel limpio para repetir",
+        "No frotes ni sacudas alfombras; guarda tela contaminada en bolsa aparte al instante."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Envuelve en periódico y sella en una caja rígida",
+      "description": "1. Nunca tires vidrios sueltos ni papeles húmedos directo en una bolsa fina. Envuelve todo en varias capas de periódico seco para evitar cortes propios o al personal de recolección.\n2. Mete el paquete en una caja de cartón corrugado o envase grueso de cartón y rellena los huecos con papel arrugado hasta que no suene al moverla. Sella todas las uniones con cinta ancha y escribe en el exterior una advertencia grande de vidrio roto.\n3. Según las normas locales, deposita cantidades pequeñas como residuo no reciclable especial; jamás mezcles vidrio plano de ventana con el reciclaje de botellas. Termina sacudiendo el polvo de la escoba y los guantes sobre papel.",
+      "actionNote": "Si al levantar la caja suena algo suelto, todavía queda espacio para que los bordes rompan las paredes. Añade más papel arrugado y rodea la base con cinta extra.",
+      "svgFileName": "pr65-step-03.svg",
+      "svgLabels": [
+        "Envuelve en periódico y sella en una caja rígida",
+        "1. Envuelve trozos y papel húmedo en periódico",
+        "2. Rellena caja de cartón y cierra con cinta ancha",
+        "3. Desecha aparte y sacude polvo de escoba",
+        "Clave: Señala vidrio roto · no mezclar con botellas"
+      ],
+      "deepDive": {
+        "badge": "Empaque seguro",
+        "title": "Por qué no mezclar ventana rota con botellas reciclables",
+        "text": "El vidrio de ventana se funde a otra temperatura y contamina lotes enteros de envases reciclados. Además, rasga sacos finos y hiere a los recolectores. Doble empaque en periódico y caja acolchada protege a todos.",
+        "fieldSpecs": [
+          {
+            "name": "Manos enguantadas poniendo paquete de vidrio en caja de cartón acolchada",
+            "categoryTag": "Empaque y descarte",
+            "imageFileName": "id-broken-glass-pack-cardboard-label.jpg",
+            "traits": [
+              {
+                "label": "Doble capa",
+                "value": "Envuelve en periódico grueso antes de meter el bulto en cartón rígido."
+              },
+              {
+                "label": "Sin ruido",
+                "value": "Rellena con papel arrugado para inmovilizar y sella firme con cinta."
+              },
+              {
+                "label": "Descarte",
+                "value": "Marca aviso visible y bota aparte, nunca en reciclaje de botellas."
+              }
+            ],
+            "fieldUse": "Evita roturas de bolsas y cortaduras graves durante traslado y recolección"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-03-diagram.webp",
+      "diagramLegend": [
+        "Envuelve en periódico y sella en una caja rígida",
+        "Vidrios y papel húmedo envueltos en periódico grueso (sin bolsas finas directas)",
+        "Detalle ampliado: corte de caja de cartón acolchada con papel y sellada con cinta",
+        "Saco resistente no reciclable y limpieza de polvo en escoba y guantes sobre papel",
+        "Escribe aviso visible de vidrio roto y nunca mezcles con envases reciclables."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Sella el marco seco con cartón y lámina gruesa",
+      "description": "1. Seca por completo la humedad y el polvo de vidrio del marco interior con un paño seco. Cualquier gota o polvillo debilita el pegamento y despega la cinta durante la noche.\n2. Corta cartón rígido un palmo (15-20 cm) más grande por cada lado, colócalo cubriendo todo el hueco y superpón una lámina gruesa impermeable para frenar lluvia y humedad. Si regresa viento fuerte, refuerza cruzando cinta por el marco como en [Cómo proteger ventanas y crear zona segura](/protocol-31).\n3. Presiona los cuatro bordes con la palma y acerca el dorso de la mano para comprobar que no entren corrientes. Mantén camas y objetos pesados lejos de la ventana hasta instalar un vidrio nuevo.",
+      "actionNote": "Una lámina delgada sola se rasga con ráfagas fuertes y hace mucho ruido. Combina cartón firme por dentro con lámina impermeable y pega bien cada esquina.",
+      "svgFileName": "pr65-step-04.svg",
+      "svgLabels": [
+        "Sella el marco seco con cartón y lámina gruesa",
+        "1. Limpia agua y polvo fino del marco interior",
+        "2. Superpón cartón grande y lámina impermeable",
+        "3. Presiona cinta · revisa viento · despeja piso",
+        "Clave: Solicita reemplazo definitivo al mejorar clima"
+      ],
+      "deepDive": {
+        "badge": "Sellado provisional",
+        "title": "Por qué secar el marco y superponer cartón con lámina",
+        "text": "El adhesivo falla en cuanto toca humedad o polvo. Secar bien y dejar un palmo extra de solape impide filtraciones laterales. Como el cartón se ablanda al mojarse, protegerlo con una lámina impermeable y cinta cruzada mantiene el parche firme toda la noche.",
+        "fieldSpecs": [
+          {
+            "name": "Ventana sellada temporalmente con cartón grande, lámina gruesa y cinta en cruz",
+            "categoryTag": "Cierre temporal",
+            "imageFileName": "id-broken-glass-cardboard-vinyl-tape-seal.jpg",
+            "traits": [
+              {
+                "label": "Marco seco",
+                "value": "Retira gotas y polvo con trapo seco antes de pegar la cinta ancha."
+              },
+              {
+                "label": "Doble barrera",
+                "value": "Cartón grande más lámina impermeable asegurados por bordes y en cruz."
+              },
+              {
+                "label": "Espacio libre",
+                "value": "Comprueba filtraciones con el dorso y aparta camas hasta reparar."
+              }
+            ],
+            "fieldUse": "Bloqueo provisional de lluvia, corrientes y polvo mientras llega el técnico"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-04-diagram.webp",
+      "diagramLegend": [
+        "Sella el marco seco con cartón y lámina gruesa",
+        "Secando humedad y polvo del borde limpio del marco con un paño seco",
+        "Detalle ampliado: cartón grande cubierto por lámina impermeable y cinta ancha",
+        "Presionando bordes con la mano, frenando viento externo y dejando el piso libre",
+        "Es solo una barrera provisional: gestiona la reparación definitiva al mejorar el clima."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Acercarse descalzo, arrancar vidrios flojos, aspirar al instante o usar bolsas finas",
+    "description": "Pisar o tocar vidrio sin protección causa cortes graves. Jalar piezas colgadas en el marco puede derrumbar paneles superiores sobre tu cabeza. Aspirar de inmediato rompe mangueras y levanta polvo fino al aire, y tirar vidrios en bolsas delgadas hiere a quienes recolectan la basura.",
+    "consequence": "Cortes profundos y sangrado, accidentes por caída de vidrio, polvo nocivo en el aire y lesiones a recolectores."
+  },
+  "faqs": [
+    {
+      "question": "¿Qué uso si no tengo papel de cocina ni periódico para el polvo fino?",
+      "causeDiagnostic": "En emergencias nocturnas puede haberse acabado el papel absorbente en casa.",
+      "resolution": "Sirve una rebanada de pan suave, toallitas húmedas sin usar o un trapo viejo de algodón húmedo y doblado. Envuelve y desecha ese material de inmediato junto con el vidrio para evitar que queden astillas sueltas."
+    },
+    {
+      "question": "¿Cómo limpio vidrio molido que cayó en alfombras o sofás?",
+      "causeDiagnostic": "Las fibras blandas esconden esquirlas finas difíciles de detectar con escoba o linterna.",
+      "resolution": "Nunca sacudas ni golpees la tela. Pasa cinta adhesiva ancha o rodillo quitapelusas varias veces para levantar restos. Si un tapete o manta pequeña queda muy contaminada, guárdala directo en una bolsa gruesa para desecharla."
+    },
+    {
+      "question": "¿Y si solo tengo lámina impermeable y nada de cartón para tapar el hueco?",
+      "causeDiagnostic": "Justo tras la rotura tal vez no haya cajas disponibles en el hogar.",
+      "resolution": "Una capa delgada se rompe con viento fuerte. Dobla dos o tres capas de bolsa gruesa resistente, pliega los cuatro bordes y refuerza con varias líneas de cinta ancha. Cierra esa puerta y descansa en otro cuarto hasta el día siguiente."
+    }
+  ],
+  "outcome": {
+    "title": "4 pasos para limpiar vidrios rotos y sellar la ventana",
+    "description": "Secuencia completa: calza zapatillas y guantes gruesos para retirar trozos grandes con pinzas y escoba, revela y presiona el polvo fino con linterna rasante y papel húmedo, empaqueta en periódico y caja rígida sin ruido y sella el marco seco con cartón grande, lámina impermeable y cinta.",
+    "svgFileName": "pr65-outcome.svg",
+    "svgLabels": [
+      "4 pasos para limpiar vidrios rotos y sellar la ventana",
+      "Paso 1 · Trozos grandes",
+      "Calzado · guantes · pinzas",
+      "Paso 2 · Polvo fino",
+      "Luz baja · papel húmedo",
+      "Paso 3 · Caja sellada",
+      "Periódico · caja cartón",
+      "Paso 4 · Sellar marco",
+      "Cartón · lámina gruesa",
+      "Clave: Sin aspiradora · luz baja · caja · sellado"
+    ],
+    "imageFileName": "pr65-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumen de 4 pasos para limpiar vidrios rotos y sellar la ventana",
+      "Paso 1 · Calzado y guantes gruesos; recoger trozos del piso con pinzas y escoba",
+      "Paso 2 · Linterna al ras para ver polvo y presionar hacia abajo con papel húmedo",
+      "Paso 3 · Doble envoltura en periódico y sellado firme dentro de caja de cartón",
+      "Paso 4 · Marco seco tapado con cartón grande, lámina gruesa impermeable y cinta",
+      "Sin aspiradora, manos desnudas ni bolsas finas; pide reemplazo definitivo pronto."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Acercarse descalzo a un vidrio roto o pasar la aspiradora enseguida causa accidentes graves. Sigue estos cuatro pasos.",
+    "body": "No tires de vidrios flojos en el marco: llama primero a un técnico o emergencias. Si es seguro limpiar: primero, ponte zapatillas y guantes gruesos, saca a niños y mascotas, levanta trozos grandes del piso con pinzas y barre suave. Segundo, apoya una linterna horizontal al piso y presiona papel húmedo doblado una sola vez desechando cada hoja. Tercero, envuelve todo en periódico dentro de una caja de cartón firme sin ruidos y marca el peligro. Cuarto, seca el marco y pega cartón grande con lámina impermeable y cinta ancha.",
+    "outro": "Deja libre el espacio junto a la ventana y solicita reparación definitiva en cuanto pase el mal tiempo."
+  },
+  "createdAt": "2027-01-01T16:03:00.000Z",
+  "updatedAt": "2027-01-02T00:04:25.965Z",
+  "contentHash": "c9d98d9612a46303"
+}

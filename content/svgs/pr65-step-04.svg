@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg65s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid65s4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg65s4)"/>
+  <rect width="400" height="400" fill="url(#grid65s4)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">골판지와 두꺼운 방수 시트로 깨진 창틀 임시 막기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 마른 걸레로 창틀 물기와 유리 먼지 깨끗이 닦아 내기</text>
+
+  <!-- Window frame covered with oversized cardboard + waterproof sheet + X tape -->
+  <rect x="64" y="108" width="144" height="150" rx="2" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="52" y="96" width="168" height="174" rx="3" fill="#92400e" fill-opacity="0.48" stroke="#fde68a" stroke-width="1.6"/>
+  <rect x="56" y="100" width="160" height="166" rx="2" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Cross tape -->
+  <line x1="52" y1="96" x2="220" y2="270" stroke="#e2e8f0" stroke-width="6" stroke-opacity="0.72"/>
+  <line x1="220" y1="96" x2="52" y2="270" stroke="#e2e8f0" stroke-width="6" stroke-opacity="0.72"/>
+  <rect x="48" y="92" width="176" height="8" fill="#cbd5e1" fill-opacity="0.85"/>
+  <rect x="48" y="266" width="176" height="8" fill="#cbd5e1" fill-opacity="0.85"/>
+
+  <!-- Zoom inset cutaway layers -->
+  <circle cx="308" cy="182" r="50" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="308" cy="182" r="45" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="278" y="148" width="14" height="68" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="294" y="152" width="16" height="60" fill="#b45309" stroke="#fde68a" stroke-width="1"/>
+  <rect x="312" y="152" width="10" height="60" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1"/>
+  <rect x="324" y="144" width="10" height="76" fill="#e2e8f0" fill-opacity="0.85"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 손바닥 한 뼘 큰 골판지와 방수 시트를 겹쳐 붙이기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 테이프 끝을 꾹 눌러 틈바람 확인·창 앞 공간 비워 두기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 임시 보수 뒤 날씨가 개는 대로 정식 수리를 받으세요</text>
+</svg>

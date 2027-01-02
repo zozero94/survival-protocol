@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg65s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#15171c"/>
+    </linearGradient>
+    <pattern id="grid65s2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#22252a" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg65s2)"/>
+  <rect width="400" height="400" fill="url(#grid65s2)"/>
+  <rect x="6" y="6" width="388" height="388" fill="none" stroke="#3f3f46" stroke-width="1"/>
+
+  <rect x="14" y="14" width="372" height="28" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="32" fill="#f4f4f5" font-family="sans-serif" font-size="10" font-weight="bold">낮은 불빛 비추고 젖은 종이로 잔파편 닦아 내기</text>
+
+  <rect x="16" y="48" width="368" height="24" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="24" y="64" fill="#38bdf8" font-family="sans-serif" font-size="8.5">1. 손전등을 바닥에 수평으로 눕혀 반짝이는 가루 찾기</text>
+
+  <!-- Floor line & low horizontal flashlight -->
+  <line x1="28" y1="238" x2="372" y2="238" stroke="#64748b" stroke-width="2"/>
+  <rect x="42" y="218" width="54" height="16" rx="3" fill="#475569" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="92" y="215" width="12" height="22" rx="2" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.2"/>
+  <polygon points="104,218 228,196 228,238 104,234" fill="#fde68a" fill-opacity="0.28" stroke="#fde68a" stroke-width="1"/>
+
+  <!-- Glittering tiny glass specks -->
+  <polygon points="148,234 154,230 156,236" fill="#e0f2fe"/>
+  <polygon points="174,235 181,229 183,237" fill="#bae6fd"/>
+  <polygon points="200,234 206,231 208,237" fill="#e0f2fe"/>
+
+  <!-- Zoom inset: damp folded paper towel pressing down -->
+  <circle cx="272" cy="148" r="46" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="272" cy="148" r="41" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="238" y1="168" x2="306" y2="168" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="248" y="146" width="48" height="20" rx="3" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.4"/>
+  <line x1="272" y1="116" x2="272" y2="140" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="265,134 279,134 272,144" fill="#f59e0b"/>
+  <circle cx="260" cy="166" r="2" fill="#38bdf8"/>
+  <circle cx="278" cy="166" r="2" fill="#38bdf8"/>
+
+  <!-- Folded used towel drop box -->
+  <rect x="268" y="210" width="76" height="28" rx="3" fill="#334155" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="282" y="198" width="48" height="12" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <line x1="290" y1="204" x2="322" y2="204" stroke="#38bdf8" stroke-width="1.2"/>
+
+  <rect x="16" y="294" width="368" height="24" rx="2" fill="#18181b" stroke="#334155" stroke-width="1"/>
+  <text x="24" y="310" fill="#cbd5e1" font-family="sans-serif" font-size="8.5">2. 젖은 종이를 여러 겹 접어 한 방향으로만 눌러 찍기</text>
+
+  <rect x="16" y="324" width="368" height="24" rx="2" fill="#1e1b18" stroke="#d97706" stroke-width="1"/>
+  <text x="24" y="340" fill="#fed7aa" font-family="sans-serif" font-size="8.5">3. 한 번 쓴 종이는 접어 버리고 새 종이로 되풀이하기</text>
+
+  <rect x="14" y="356" width="372" height="30" rx="2" fill="#18181b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="24" y="375" fill="#fde68a" font-family="sans-serif" font-size="8.5" font-weight="bold">핵심: 앞뒤로 문지르지 말고 새 종이로 두세 번 반복하세요</text>
+</svg>

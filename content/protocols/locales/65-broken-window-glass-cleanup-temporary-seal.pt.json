@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-65",
+  "category": "MATERIALS",
+  "title": "Como limpar vidro quebrado e vedar a janela provisoriamente",
+  "iconFileName": "pr65-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Como recolher até cacos invisíveis de janela quebrada e barrar chuva, vento e poeira até o conserto",
+  "summary": "Quando o vento forte ou um impacto quebra uma janela em casa, nunca chegue perto descalço nem sem luvas. Primeiro calce tênis de sola grossa e luvas resistentes, depois leve crianças e animais para outro cômodo e feche a porta. Se o caixilho estiver rachado ou restarem pedaços soltos pendurados, não force: acione primeiro a administração, um vidraceiro ou os bombeiros.\n\nSe for seguro limpar e fechar por dentro, bastam tênis firmes, luvas grossas, vassoura e pá, papel-toalha úmido (ou jornal), caixa de papelão, lona ou filme grosso impermeável e fita larga. Siga quatro etapas: retirar cacos grandes protegido, achar e pressionar o pó fino com luz baixa e papel úmido, embalar tudo em caixa rígida e vedar o caixilho seco provisoriamente.",
+  "timeRequired": "Cerca de 20-30 min de limpeza e 15 min de vedação (varia conforme a área)",
+  "successRate": "Com tênis e luvas grossas, sem aspirador, papel úmido repetido, caixa lacrada e caixilho bem seco",
+  "difficulty": "Acessível a qualquer pessoa (tênis, luvas, vassoura, papel úmido, papelão, filme grosso e fita)",
+  "outputPerHour": "Remove microcacos perigosos do piso e impede vento, chuva e poeira até a troca definitiva",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Tênis de sola grossa e luvas de trabalho",
+      "desc": "Chinelos e luvas descartáveis finas são furados com facilidade. Use calçado fechado firme e luvas resistentes (ou duas camadas de luva de borracha)."
+    },
+    {
+      "id": "mat-02",
+      "name": "Pegador, vassoura, pá e papel umedecido",
+      "desc": "Pegue cacos grandes com pinça ou papelão dobrado, varra pedaços médios e absorva o pó fino com papel úmido ou fatia de pão."
+    },
+    {
+      "id": "mat-03",
+      "name": "Lanterna LED, caixa de papelão e jornal",
+      "desc": "Deite a lanterna no piso para revelar cacos invisíveis e embrulhe tudo em jornal dentro de caixa rígida para não rasgar sacos."
+    },
+    {
+      "id": "mat-04",
+      "name": "Papelão grande, filme impermeável grosso e fita larga",
+      "desc": "Corte o papelão um palmo (15-20 cm) maior em cada lado e sobreponha filme grosso impermeável preso com fita larga."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Calce tênis e luvas e recolha os cacos grandes primeiro",
+      "description": "1. Vista tênis de sola firme e luvas grossas (ou luva dupla de borracha), levando crianças e animais para um quarto sem vidro com a porta fechada.\n2. Observe de longe se há vidros balançando no caixilho e retire primeiro os cacos do piso maiores que um dedo usando pegador ou papel grosso dobrado. Deixe pedaços presos na moldura para o profissional.\n3. Depois varra devagar do batente em direção ao centro com vassoura e pá. Jamais use aspirador de imediato: o vidro rasga a mangueira e o pó fino volta ao ar pela saída de ar.",
+      "actionNote": "Correr descalço ao ouvir o barulho provoca cortes fundos nos pés. Se o vento seguir balançando vidro solto, proteja-se primeiro em outro quarto.",
+      "svgFileName": "pr65-step-01.svg",
+      "svgLabels": [
+        "Calce tênis e luvas e recolha os cacos grandes primeiro",
+        "1. Tênis e luvas grossas · família em outro quarto",
+        "2. Pegue cacos grandes com pinça ou papelão dobrado",
+        "3. Varra do batente ao centro com vassoura e pá",
+        "Dica: Nunca aspire logo nem toque sem luvas"
+      ],
+      "deepDive": {
+        "badge": "Proteção inicial",
+        "title": "Por que usar pegador e vassoura em vez do aspirador",
+        "text": "A sucção forte puxa pontas cortantes contra a mangueira fina e abre furos facilmente. Além disso, o pó de vidro atravessa filtros comuns e se espalha no ar. Pegar o grosso com pinça e varrer devagar evita riscos maiores.",
+        "fieldSpecs": [
+          {
+            "name": "Pessoa com tênis e luvas grossas pegando cacos grandes no piso com pegador metálico",
+            "categoryTag": "Proteção e coleta",
+            "imageFileName": "id-broken-glass-wear-gloves-clear-shards.jpg",
+            "traits": [
+              {
+                "label": "Calçado e luvas",
+                "value": "Use tênis firme e luvas grossas, mantendo crianças e animais fora da sala."
+              },
+              {
+                "label": "Cacos grandes",
+                "value": "Levante pedaços maiores que um dedo com pegador ou papelão dobrado."
+              },
+              {
+                "label": "Sem aspirador",
+                "value": "Evite rasgar mangueira e espalhar pó fino; prefira vassoura e pá."
+              }
+            ],
+            "fieldUse": "Primeira etapa para evitar cortes graves e dispersão de pó cortante"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-01-diagram.webp",
+      "diagramLegend": [
+        "Calce tênis e luvas e recolha os cacos grandes primeiro",
+        "Tênis de sola grossa e luvas resistentes (mantenha crianças, animais e pés descalços longe)",
+        "Ampliação: pegando cacos grandes do piso com pinça e papelão dobrado",
+        "Varrendo cacos médios do batente para o centro com vassoura (sem aspirador)",
+        "Não puxe vidros soltos na moldura — chame vidraceiro ou serviço de emergência."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Use luz baixa e pressione o pó fino com papel úmido",
+      "description": "1. Reduza a luz do teto e deite uma lanterna LED quase horizontal no piso. Farpas minúsculas transparentes somem vistas de cima, mas brilham e fazem sombra sob luz lateral rasteira.\n2. Umedeça levemente papel-toalha ou jornal, torça o excesso e dobre em várias camadas grossas. Pressione reto para baixo em um único sentido — não esfregue para frente e para trás.\n3. Dobre cada folha usada para dentro, jogue logo em uma caixa e repita duas ou três vezes com folhas limpas até sumir todo brilho. Se cair vidro em tapetes ou lençóis, nunca sacuda: ensaque imediatamente.",
+      "actionNote": "Luz forte do teto esconde vidro transparente no desenho do piso. Confira sempre no nível do chão e jamais sacuda panos ou roupas contaminados.",
+      "svgFileName": "pr65-step-02.svg",
+      "svgLabels": [
+        "Use luz baixa e pressione o pó fino com papel úmido",
+        "1. Apoie a lanterna deitada para achar o brilho",
+        "2. Pressione papel úmido dobrado só para baixo",
+        "3. Dobre para dentro e repita com papel limpo",
+        "Dica: Sem esfregar · repita duas ou três vezes"
+      ],
+      "deepDive": {
+        "badge": "Microcacos",
+        "title": "Por que pressionar em vez de esfregar o papel úmido",
+        "text": "As fibras úmidas prendem pó fino logo no toque. Esfregar risca o piso, rasga o papel molhado e empurra lascas contra os dedos. Apertar verticalmente e trocar cada folha garante segurança real.",
+        "fieldSpecs": [
+          {
+            "name": "Lanterna baixa iluminando pó brilhante enquanto mão enluvada pressiona papel úmido",
+            "categoryTag": "Checagem fina",
+            "imageFileName": "id-broken-glass-flashlight-damp-paper-wipe.jpg",
+            "traits": [
+              {
+                "label": "Luz lateral",
+                "value": "Lanterna quase deitada no piso revela cacos pelo brilho e sombra."
+              },
+              {
+                "label": "Pressão reta",
+                "value": "Apoie papel úmido grosso em direção única sem esfregar."
+              },
+              {
+                "label": "Troca constante",
+                "value": "Dobre para dentro a folha usada e repita até não restar reflexo."
+              }
+            ],
+            "fieldUse": "Localização visual e retirada segura de lascas que perfuram pés descalços"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-02-diagram.webp",
+      "diagramLegend": [
+        "Use luz baixa e pressione o pó fino com papel úmido",
+        "Lanterna deitada no chão destacando microcacos brilhantes e sombras",
+        "Ampliação: mão de luva pressionando papel úmido dobrado reto para baixo",
+        "Folhas usadas dobradas para dentro ao lado de papel novo para repetir",
+        "Não esfregue nem sacuda tapetes; embale tecidos atingidos em saco separado."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Embrulhe bem em jornal e lacre dentro de caixa firme",
+      "description": "1. Não coloque cacos soltos nem papel úmido direto em sacos finos. Embrulhe tudo em várias voltas de jornal seco para que as pontas não cortem você nem coletores.\n2. Ponha o embrulho em uma caixa de papelão ou embalagem firme, preenchendo os vãos com papel amassado até não chacoalhar. Feche todas as abas com fita larga e escreva bem grande um aviso de vidro quebrado.\n3. Seguindo as regras locais, descarte pequenas quantidades como resíduo especial não reciclável; nunca misture vidro plano de janela na reciclagem de garrafas. Ao final, bata o pó da vassoura e das luvas sobre jornal.",
+      "actionNote": "Se fizer barulho ao erguer a caixa, ainda há folga para os cacos rasgarem a parede. Coloque mais papel amassado e passe outra volta de fita no fundo.",
+      "svgFileName": "pr65-step-03.svg",
+      "svgLabels": [
+        "Embrulhe bem em jornal e lacre dentro de caixa firme",
+        "1. Embrulhe cacos e papel úmido em muito jornal",
+        "2. Preencha caixa de papelão e feche com fita larga",
+        "3. Descarte correto e bata o pó da vassoura",
+        "Dica: Avise vidro quebrado · não misture garrafas"
+      ],
+      "deepDive": {
+        "badge": "Descarte seguro",
+        "title": "Por que não jogar vidro de janela junto com garrafas",
+        "text": "O vidro de janela derrete em temperatura diferente e estraga lotes inteiros de reciclagem. Pontas soltas também furam sacos e machucam trabalhadores. Jornal mais caixa acolchoada protegem todos.",
+        "fieldSpecs": [
+          {
+            "name": "Mãos enluvadas pondo pacote de jornal em caixa de papelão acolchoada",
+            "categoryTag": "Embalagem",
+            "imageFileName": "id-broken-glass-pack-cardboard-label.jpg",
+            "traits": [
+              {
+                "label": "Dupla camada",
+                "value": "Envolva em bastante jornal antes de colocar na caixa rígida."
+              },
+              {
+                "label": "Sem barulho",
+                "value": "Encha espaços com papel amassado e sele tudo firme com fita larga."
+              },
+              {
+                "label": "Separação",
+                "value": "Identifique bem vidro quebrado e descarte fora do lixo de garrafas."
+              }
+            ],
+            "fieldUse": "Impede rasgos em sacolas e cortes graves no transporte e na coleta"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-03-diagram.webp",
+      "diagramLegend": [
+        "Embrulhe bem em jornal e lacre dentro de caixa firme",
+        "Cacos e papel úmido envolvidos em jornal grosso (sem sacolas finas)",
+        "Ampliação: corte da caixa acolchoada com papel e fechada com fita larga",
+        "Saco reforçado não reciclável e limpeza do pó da vassoura sobre jornal",
+        "Escreva alerta de vidro quebrado e nunca misture com reciclagem de garrafas."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Vede o caixilho seco com papelão e filme grosso",
+      "description": "1. Enxugue bem água e poeira de vidro do caixilho interno com pano seco. Qualquer umidade enfraquece a cola e solta a fita durante a noite.\n2. Corte papelão um palmo (15-20 cm) maior em cada lado do vão, encoste sobre a moldura e cubra com filme impermeável grosso contra chuva. Se houver rajadas fortes, reforce cruzando fita como em [Como proteger janelas e criar área segura](/protocol-31).\n3. Aperte toda a fita com a palma da mão e aproxime as costas da mão para testar se passa vento. Deixe camas e itens pesados longe da janela até trocar o vidro.",
+      "actionNote": "Folha fina sozinha rasga fácil na ventania. Combine papelão firme por dentro com camada impermeável e pressione bem todos os cantos.",
+      "svgFileName": "pr65-step-04.svg",
+      "svgLabels": [
+        "Vede o caixilho seco com papelão e filme grosso",
+        "1. Seque água e pó fino de todo o caixilho",
+        "2. Sobreponha papelão grande e filme impermeável",
+        "3. Aperte fita · teste vento · libere o espaço",
+        "Dica: Providencie reparo definitivo quando acalmar"
+      ],
+      "deepDive": {
+        "badge": "Vedação rápida",
+        "title": "Por que secar a moldura e usar papelão com filme",
+        "text": "A fita perde cola assim que toca umidade ou pó fino. Um palmo extra de sobra impede frestas laterais, enquanto o filme grosso protege o papelão para não amolecer na chuva.",
+        "fieldSpecs": [
+          {
+            "name": "Janela vedada com papelão grande, filme impermeável grosso e fita em X",
+            "categoryTag": "Fecho temporário",
+            "imageFileName": "id-broken-glass-cardboard-vinyl-tape-seal.jpg",
+            "traits": [
+              {
+                "label": "Caixilho seco",
+                "value": "Limpe água e pó com pano seco antes de passar fita larga."
+              },
+              {
+                "label": "Camada dupla",
+                "value": "Papelão grande com filme impermeável preso nos lados e em cruz."
+              },
+              {
+                "label": "Área livre",
+                "value": "Confira vazamento com as costas da mão e afaste móveis até o reparo."
+              }
+            ],
+            "fieldUse": "Bloqueio provisório contra chuva, frio e poeira até chegar o vidraceiro"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-04-diagram.webp",
+      "diagramLegend": [
+        "Vede o caixilho seco com papelão e filme grosso",
+        "Secando água e pó fino na borda limpa do caixilho com pano seco",
+        "Ampliação: papelão grande sob filme impermeável fixado firme com fita larga",
+        "Pressionando a borda; vento fica para fora e o chão permanece livre",
+        "Vedação provisória — providencie a troca definitiva assim que o tempo abrir."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Ir descalço, puxar vidro preso, aspirar na hora ou jogar em saco fino",
+    "description": "Chegar sem proteção corta fundo mãos e pés. Arrancar cacos pendurados pode derrubar pedaços pesados de cima. Aspirar cedo estraga mangueiras e espalha pó fino no ar; sacos finos ferem coletores.",
+    "consequence": "Cortes profundos, queda de vidro, poeira cortante no ambiente e acidentes com trabalhadores de limpeza."
+  },
+  "faqs": [
+    {
+      "question": "O que usar se não houver papel-toalha nem jornal para o pó fino?",
+      "causeDiagnostic": "De madrugada pode faltar papel absorvente em casa.",
+      "resolution": "Uma fatia de pão macio, lenço umedecido novo ou pano de algodão velho dobrado e úmido servem do mesmo jeito. Embale tudo em papel grosso e descarte logo junto com o vidro."
+    },
+    {
+      "question": "Como limpar pó de vidro que caiu no tapete ou sofá?",
+      "causeDiagnostic": "Tecidos prendem lascas transparentes onde a vassoura e a lanterna não alcançam.",
+      "resolution": "Nunca sacuda nem bata. Passe fita larga ou rolo adesivo várias vezes na superfície. Se um tapete pequeno ou manta ficar muito cheio de cacos, descarte embalado direto em saco grosso."
+    },
+    {
+      "question": "Como fechar a janela tendo apenas lona ou saco grosso sem papelão?",
+      "causeDiagnostic": "Logo após a quebra pode não haver caixas livres em casa.",
+      "resolution": "Uma camada fina rasga no vento. Use duas ou três camadas de saco resistente, dobre as quatro bordas e reforce com várias fitas largas. Feche a porta e fique em outro quarto até amanhecer."
+    }
+  ],
+  "outcome": {
+    "title": "4 passos para limpar vidro quebrado e vedar a janela",
+    "description": "Sequência completa: calce tênis e luvas grossas para colher cacos grandes do piso com pinça e vassoura, revele e pressione pó fino com lanterna baixa e papel úmido, embale firme em jornal e caixa rígida e feche o caixilho seco com papelão grande, filme e fita.",
+    "svgFileName": "pr65-outcome.svg",
+    "svgLabels": [
+      "4 passos para limpar vidro quebrado e vedar a janela",
+      "Passo 1 · Cacos grandes",
+      "Tênis · luvas · pinça",
+      "Passo 2 · Pó fino",
+      "Luz baixa · papel úmido",
+      "Passo 3 · Caixa lacrada",
+      "Jornal · caixa papelão",
+      "Passo 4 · Vedar janela",
+      "Papelão · filme grosso",
+      "Dica: Sem aspirador · luz baixa · caixa · vedação"
+    ],
+    "imageFileName": "pr65-outcome-diagram.webp",
+    "diagramLegend": [
+      "Resumo em 4 passos para limpar vidro quebrado e vedar a janela",
+      "Passo 1 · Calçado e luvas grossas; recolher cacos do chão com pinça e vassoura",
+      "Passo 2 · Lanterna baixa no piso e papel úmido dobrado pressionado para baixo",
+      "Passo 3 · Envolver em jornal e lacrar sem folga dentro de caixa de papelão",
+      "Passo 4 · Caixilho seco fechado com papelão grande, filme grosso e fita larga",
+      "Sem aspirador, mãos nuas ou saco fino — solicite vidro novo assim que puder."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Chegar descalço ao vidro quebrado ou ligar o aspirador direto provoca ferimentos graves. Siga estes quatro passos.",
+    "body": "Não puxe vidro solto na moldura — chame vidraceiro ou emergência. Se for seguro limpar: primeiro, tênis e luvas grossas, família longe, pegue cacos grandes no piso com pinça e varra suave. Segundo, deite a lanterna no chão e pressione papel úmido dobrado uma só vez descartando cada folha. Terceiro, embale em jornal dentro de caixa rígida sem barulho e identifique o perigo. Quarto, seque o caixilho e fixe papelão grande com filme grosso e fita larga.",
+    "outro": "Mantenha a área sob a janela livre e agende o conserto definitivo quando o clima melhorar."
+  },
+  "createdAt": "2027-01-01T16:03:00.000Z",
+  "updatedAt": "2027-01-02T00:04:25.965Z",
+  "contentHash": "c9d98d9612a46303"
+}

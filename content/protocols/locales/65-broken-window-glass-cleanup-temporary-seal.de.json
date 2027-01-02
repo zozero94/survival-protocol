@@ -1,0 +1,289 @@
+{
+  "protocolId": "PR-65",
+  "category": "MATERIALS",
+  "title": "Zerbrochenes Fensterglas sicher beseitigen und abdichten",
+  "iconFileName": "pr65-icon.webp",
+  "threatLevel": "HIGH",
+  "threatLevelText": "Selbst feinste Splitter sicher aufnehmen und Wind, Regen sowie Staub vorläufig vom Fenster fernhalten",
+  "summary": "Wenn starker Wind oder ein Schlag eine Fensterscheibe zertrümmert, gehen Sie niemals barfuß oder ohne Handschuhe hin. Ziehen Sie zuerst feste Turnschuhe und dicke Arbeitshandschuhe an und bringen Sie Kinder sowie Haustiere hinter eine geschlossene Tür in einen sicheren Raum. Stecken noch lose, wackelnde Großteile im Rahmen oder hat der Rahmen Risse, ziehen Sie nichts heraus — verständigen Sie zuerst Hausverwaltung, Glaser oder Notruf.\n\nIst die Lage drinnen sicher, genügen feste Turnschuhe, dicke Handschuhe, Handfeger und Schaufel, feuchte Küchentücher (oder Zeitungspapier), ein stabiler Karton, dicke Folie und breites Klebeband. Folgen Sie vier Schritten: Großteile geschützt einsammeln, feinen Glasstaub bei tiefem Licht mit feuchtem Papier abtupfen, bruchsicher im Karton verpacken und den trockenen Rahmen provisorisch abdichten.",
+  "timeRequired": "Etwa 20-30 Min. Reinigung und 15 Min. provisorisches Abdichten (je nach Fläche)",
+  "successRate": "Mit festen Schuhen und Handschuhen, ohne Staubsauger, wiederholtem Abtupfen, Kartonverpackung und trockenem Rahmen",
+  "difficulty": "Für jeden umsetzbar (Turnschuhe, Arbeitshandschuhe, Feger, feuchtes Papier, Karton, Folie und Klebeband)",
+  "outputPerHour": "Entfernt selbst unsichtbaren Glasstaub vom Boden und hält Wind, Regen und Staub bis zur Reparatur ab",
+  "materials": [
+    {
+      "id": "mat-01",
+      "name": "Turnschuhe mit dicker Sohle und Arbeitshandschuhe",
+      "desc": "Hausschuhe und dünne Einweghandschuhe werden sofort durchstochen. Nutzen Sie feste Schuhe und dicke Arbeitshandschuhe (oder doppelte Gummihandschuhe)."
+    },
+    {
+      "id": "mat-02",
+      "name": "Zange, Handfeger, Kehrschaufel und feuchtes Papier",
+      "desc": "Große Stücke mit Zange oder gefaltetem Karton heben, mittlere zusammenkehren und feinen Staub mit feuchtem Papier oder Brot aufnehmen."
+    },
+    {
+      "id": "mat-03",
+      "name": "LED-Taschenlampe, Versandkarton und Zeitungspapier",
+      "desc": "Taschenlampe flach auf den Boden legen, um Splitter zu sehen; alles dick in Zeitung einwickeln und sicher im Karton verschließen."
+    },
+    {
+      "id": "mat-04",
+      "name": "Große Wellpappe, dicke Schutzfolie und breites Band",
+      "desc": "Pappe rundum eine Handspanne (15-20 cm) größer zuschneiden, mit dicker wasserdichter Folie überdecken und mit breitem Band fixieren."
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": "01",
+      "title": "Schuhe und Handschuhe anziehen und Großteile entfernen",
+      "description": "1. Ziehen Sie feste Turnschuhe und dicke Arbeitshandschuhe (oder doppelte Gummihandschuhe) an. Bringen Sie Kinder und Haustiere in einen glasfreien Nebenraum und schließen Sie die Tür.\n2. Prüfen Sie aus sicherer Entfernung, ob spitze Scheibenreste im Rahmen wackeln. Heben Sie nur am Boden liegende Stücke ab Fingergröße mit Zange oder dick gefaltetem Karton auf; lose Rahmenteile überlassen Sie Fachleuten.\n3. Danach kehren Sie mit Handfeger und Schaufel langsam vom Fenster nach innen in die Raummitte. Schalten Sie niemals sofort einen Staubsauger ein — Scherben schlitzen den Schlauch auf und Feinstaub tritt über die Abluft wieder aus.",
+      "actionNote": "Barfuß zum Fenster zu laufen führt zu tiefen Schnitten. Wenn starker Wind weitere Glassplitter löst, warten Sie zunächst in einem geschützten Raum.",
+      "svgFileName": "pr65-step-01.svg",
+      "svgLabels": [
+        "Schuhe und Handschuhe anziehen und Großteile entfernen",
+        "1. Turnschuhe und Handschuhe · Familie nebenan sichern",
+        "2. Große Scherben mit Zange oder Karton aufheben",
+        "3. Mit Feger und Schaufel vom Rahmen nach innen kehren",
+        "Kern: Kein Staubsauger und niemals bloße Hände"
+      ],
+      "deepDive": {
+        "badge": "Erstschutz",
+        "title": "Warum Zange und Feger sicherer als ein Staubsauger sind",
+        "text": "Die starke Saugkraft zieht scharfe Kanten direkt durch dünne Saugschläuche und Staubbehälter. Zudem gelangen winzige Glaspartikel durch einfache Filter zurück in die Raumluft. Zange und Handfeger halten das Risiko gering.",
+        "fieldSpecs": [
+          {
+            "name": "Person mit Turnschuhen und blauen Arbeitshandschuhen hebt große Scherben mit Zange auf",
+            "categoryTag": "Schutz & Aufnahme",
+            "imageFileName": "id-broken-glass-wear-gloves-clear-shards.jpg",
+            "traits": [
+              {
+                "label": "Schutzkleidung",
+                "value": "Feste Schuhe und dicke Handschuhe tragen; Kinder und Tiere fernhalten."
+              },
+              {
+                "label": "Großstücke",
+                "value": "Scherben ab Fingergröße behutsam mit Zange oder dickem Karton heben."
+              },
+              {
+                "label": "Kein Sauger",
+                "value": "Schlauchschäden und Staubwolken vermeiden — ruhig zusammenkehren."
+              }
+            ],
+            "fieldUse": "Erster Schritt gegen tiefe Schnittwunden und weitere Ausbreitung von Glasstaub"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-01-diagram.webp",
+      "diagramLegend": [
+        "Schuhe und Handschuhe anziehen und Großteile entfernen",
+        "Turnschuhe mit dicker Sohle und Arbeitshandschuhe (Kinder, Tiere und Barfuß fernhalten)",
+        "Zoom: große Bodenscherben sicher mit Metallzange und gefalteter Pappe aufnehmen",
+        "Mittlere Reste mit Handfeger und Schaufel nach innen kehren (kein Staubsauger)",
+        "Lose Teile im Fensterrahmen nie gewaltsam ziehen — Glaser oder Notruf rufen."
+      ]
+    },
+    {
+      "stepNumber": "02",
+      "title": "Flaches Licht nutzen und Glasstaub feucht abtupfen",
+      "description": "1. Dimmen Sie das Deckenlicht und legen Sie eine LED-Taschenlampe fast waagerecht auf den Boden. Transparente Mikrosplitter blitzen im flachen Seitenlicht deutlich auf und werfen lange Schatten.\n2. Feuchten Sie Küchenpapier oder Zeitung leicht an, wringen Sie es aus und falten Sie es mehrlagig dick. Drücken Sie es in einer geraden Bewegung nach unten auf die Funkelstellen — niemals hin und her reiben.\n3. Falten Sie jedes benutzte Tuch sofort nach innen zusammen und entsorgen es in einer Schachtel. Wiederholen Sie dies zwei- bis dreimal mit frischen Tüchern, bis nichts mehr glitzert. Teppiche oder Decken niemals ausschütteln, sondern direkt eintüten.",
+      "actionNote": "Grelles Deckenlicht verschluckt feine Splitter auf Holz- oder Fliesenmustern. Prüfen Sie stets flach über dem Boden und schütteln Sie keine verunreinigten Textilien aus.",
+      "svgFileName": "pr65-step-02.svg",
+      "svgLabels": [
+        "Flaches Licht nutzen und Glasstaub feucht abtupfen",
+        "1. Lampe flach auf den Boden legen und Glitzer suchen",
+        "2. Dick gefaltetes feuchtes Papier gerade aufdrücken",
+        "3. Nach innen falten und mit frischem Papier wiederholen",
+        "Kern: Nie reiben — Vorgang zwei- bis dreimal wiederholen"
+      ],
+      "deepDive": {
+        "badge": "Feinstaub",
+        "title": "Warum Abtupfen besser als Wischen ist",
+        "text": "Feuchte Papierfasern binden leichten Glasstaub sofort bei Kontakt. Reiben zerkratzt den Boden, zerreißt nasses Papier und drückt Splitter in die Finger. Kurzes gerades Drücken und sofortiges Wechseln ist am sichersten.",
+        "fieldSpecs": [
+          {
+            "name": "Flach liegende Taschenlampe zeigt Mikrosplitter unter feuchtem Küchenpapier mit Handschuh",
+            "categoryTag": "Staubkontrolle",
+            "imageFileName": "id-broken-glass-flashlight-damp-paper-wipe.jpg",
+            "traits": [
+              {
+                "label": "Streiflicht",
+                "value": "Taschenlampe waagerecht anlegen, um unsichtbaren Staub per Glanz zu finden."
+              },
+              {
+                "label": "Aufdrücken",
+                "value": "Mehrlagig feuchtes Papier nur gerade nach unten drücken, nicht scheuern."
+              },
+              {
+                "label": "Neu wechseln",
+                "value": "Gebrauchtes Papier innen falten und bis zum völligen Glanzverlust wiederholen."
+              }
+            ],
+            "fieldUse": "Sichtbare Kontrolle und Beseitigung kleinster Splitter gegen Fußverletzungen"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-02-diagram.webp",
+      "diagramLegend": [
+        "Flaches Licht nutzen und Glasstaub feucht abtupfen",
+        "Fast flach liegende Taschenlampe zeigt winzige glitzernde Splitter und Schatten",
+        "Zoom: Handschuh drückt dick gefaltetes feuchtes Papier gerade nach unten",
+        "Benutzte Tücher nach innen gefaltet neben frischem Stapel für 2-3 Durchgänge",
+        "Nicht reiben und Teppiche nicht schütteln — betroffene Stoffe sofort eintüten."
+      ]
+    },
+    {
+      "stepNumber": "03",
+      "title": "Dick in Zeitung wickeln und im Karton versiegeln",
+      "description": "1. Werfen Sie lose Scherben oder feuchte Tücher niemals direkt in dünne Müllbeutel. Wickeln Sie alles dick in mehrere Lagen trockenes Zeitungspapier, damit keine Spitzen durchstechen.\n2. Legen Sie das Paket in einen stabilen Versandkarton oder leeren Getränkekarton und stopfen Sie alle Hohlräume mit geknülltem Papier aus, bis nichts mehr klappert. Kleben Sie alle Nähte mit breitem Band zu und vermerken Sie außen groß eine Glaswarnung.\n3. Entsorgen Sie kleine Mengen je nach Gemeinde als nicht brennbaren Sondermüll und niemals im Flaschencontainer. Klopfen Sie abschließend Besenborsten und Handschuhe über Papier aus.",
+      "actionNote": "Klappert es beim Anheben im Karton, können sich Scherben bewegen und die Wand durchstoßen. Stopfen Sie mehr Papier nach und sichern Sie zusätzlich den Kartonboden mit Band.",
+      "svgFileName": "pr65-step-03.svg",
+      "svgLabels": [
+        "Dick in Zeitung wickeln und im Karton versiegeln",
+        "1. Scherben und Tücher dick in Zeitung einwickeln",
+        "2. Fest in Karton polstern und mit Band verkleben",
+        "3. Sondermüll nutzen · Feger und Handschuhe abklopfen",
+        "Kern: Warnhinweis notieren · nicht ins Altglas geben"
+      ],
+      "deepDive": {
+        "badge": "Sichere Entsorgung",
+        "title": "Warum Fensterglas nicht ins Flaschen-Altglas darf",
+        "text": "Flachglas schmilzt anders als Getränkeflaschen und stört die gesamte Wiederverwertung. Zudem schneidet es dünne Säcke auf und verletzt Müllwerker. Doppelverpackung aus Zeitung und gepolstertem Karton schützt alle Beteiligten.",
+        "fieldSpecs": [
+          {
+            "name": "Behandschuhte Hände legen Zeitungspaket mit Glas in gepolsterten leeren Karton",
+            "categoryTag": "Verpackung",
+            "imageFileName": "id-broken-glass-pack-cardboard-label.jpg",
+            "traits": [
+              {
+                "label": "Doppelschutz",
+                "value": "Erst mehrfach in Zeitung wickeln, dann in stabile Wellpappe setzen."
+              },
+              {
+                "label": "Kein Klappern",
+                "value": "Hohlräume mit Papier füllen und Öffnungen dicht mit breitem Band schließen."
+              },
+              {
+                "label": "Trennung",
+                "value": "Deutlich als Glasbruch markieren und nicht ins Flaschenrecycling werfen."
+              }
+            ],
+            "fieldUse": "Verhindert aufgerissene Säcke und schwere Schnittunfälle bei der Abfuhr"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-03-diagram.webp",
+      "diagramLegend": [
+        "Dick in Zeitung wickeln und im Karton versiegeln",
+        "Scherben und feuchte Tücher mehrlagig in Zeitung wickeln (keine dünnen Beutel)",
+        "Zoom: aufgeschnittener Karton mit Papierpolster und breitem Paketklebeband",
+        "Robustes Entsorgungssäckchen sowie Abklopfen von Besen und Handschuhen auf Papier",
+        "Außen groß vor Glasbruch warnen und niemals in Altglas-Flaschencontainer geben."
+      ]
+    },
+    {
+      "stepNumber": "04",
+      "title": "Trockenen Rahmen mit Pappe und dicker Folie schließen",
+      "description": "1. Wischen Sie Feuchtigkeit und feinen Glasstaub mit einem trockenen Tuch restlos vom inneren Fensterrahmen. Schon leichte Nässe schwächt den Kleber, sodass sich die Abdeckung über Nacht löst.\n2. Schneiden Sie stabile Pappe rundum eine Handspanne (15-20 cm) größer als die Öffnung zu, legen Sie sie plan auf den Rahmen und decken Sie sie gegen Regen mit dicker wasserdichter Folie ab. Bei erneutem Starkwind verstärken Sie das Band kreuzweise wie in [Fenster vor Splittern schützen und Schutzzone einrichten](/protocol-31).\n3. Drücken Sie alle vier Klebestreifen mit der Handfläche fest und prüfen Sie mit dem Handrücken auf Zugluft. Halten Sie Betten und schwere Möbel bis zum endgültigen Scheibentausch fern.",
+      "actionNote": "Dünne Folie allein reißt im Wind lautstark ab. Verbinden Sie steife Pappe innen mit robuster Folie und drücken Sie jede Kante glatt fest.",
+      "svgFileName": "pr65-step-04.svg",
+      "svgLabels": [
+        "Trockenen Rahmen mit Pappe und dicker Folie schließen",
+        "1. Nässe und Staub komplett vom Rahmen wischen",
+        "2. Große Pappe und wasserdichte Folie überlappen",
+        "3. Band festdrücken · Zugluft prüfen · Bereich frei",
+        "Kern: Bei gutem Wetter rasch Fachreparatur beauftragen"
+      ],
+      "deepDive": {
+        "badge": "Übergangslösung",
+        "title": "Warum Rahmen trocknen und Pappe + Folie kombinieren",
+        "text": "Klebeband verliert auf feuchtem oder staubigem Grund sofort Halt. Eine Handspanne Überstand schützt die Fugen vor Seitenwind, und die wasserdichte Folie hindert Regen daran, die Pappe aufzuweichen.",
+        "fieldSpecs": [
+          {
+            "name": "Fensterrahmen rundum mit großer Pappe, dicker Folie und gekreuztem Band abgedichtet",
+            "categoryTag": "Notabdichtung",
+            "imageFileName": "id-broken-glass-cardboard-vinyl-tape-seal.jpg",
+            "traits": [
+              {
+                "label": "Trockener Rahmen",
+                "value": "Wassertropfen und Staub vor dem Kleben vollständig abwischen."
+              },
+              {
+                "label": "Doppelschicht",
+                "value": "Große Pappe plus wasserdichte Folie umlaufend und kreuzweise abkleben."
+              },
+              {
+                "label": "Abstand halten",
+                "value": "Zugluft per Handrücken prüfen und bis zur Reparatur Betten wegrücken."
+              }
+            ],
+            "fieldUse": "Vorläufiger Schutz vor Regen, Zugluft und Staub bis zur neuen Fensterscheibe"
+          }
+        ]
+      },
+      "imageFileName": "pr65-step-04-diagram.webp",
+      "diagramLegend": [
+        "Trockenen Rahmen mit Pappe und dicker Folie schließen",
+        "Abwischen von Nässe und Staub am sauberen freien Rahmenrand mit trockenem Tuch",
+        "Zoom: überlappende Pappe unter wasserdichter Folie, plan mit breitem Band fixiert",
+        "Randband fest andrücken; Außenwind bleibt draußen und der Boden bleibt frei",
+        "Nur vorläufige Sicherung — bei ruhigem Wetter zeitnah neue Scheibe einsetzen lassen."
+      ]
+    }
+  ],
+  "fatalMistake": {
+    "title": "Barfuß hingehen, lose Rahmenreste ziehen, sofort saugen oder dünne Beutel nutzen",
+    "description": "Unbeaufsichtigtes Betreten ohne Schutz führt zu tiefen Schnitten. Am Rahmen hängende Teile können plötzlich herabstürzen. Staubsaugen zerschneidet den Schlauch und verteilt Glasstaub in der Raumluft; dünne Tüten verletzen die Müllabfuhr.",
+    "consequence": "Schwere Schnittverletzungen, herabstürzende Scheiben, Glasstaub in der Atemluft und Verletzungen bei Entsorgern."
+  },
+  "faqs": [
+    {
+      "question": "Was tun, wenn weder Küchenpapier noch Zeitung zum Abtupfen da ist?",
+      "causeDiagnostic": "Nachts fehlen manchmal saugfähige Papiertücher im Haushalt.",
+      "resolution": "Eine Scheibe weiches Brot, frische Feuchttücher oder ein mehrfach gefalteter, feuchter Baumwollappen funktionieren ähnlich. Wickeln Sie das benutzte Stück sofort dick ein und entsorgen Sie es gemeinsam mit dem Glas."
+    },
+    {
+      "question": "Wie entferne ich feine Glassplitter aus Teppich oder Sofa?",
+      "causeDiagnostic": "Weiche Gewebefasern halten klare Splitter tief fest, wo Besen und Lampe kaum wirken.",
+      "resolution": "Niemals ausschütteln oder abklopfen. Drücken Sie breites Klebeband oder eine Fusselrolle wiederholt auf die Fläche. Stark betroffene kleine Teppiche oder Decken gehören sicher verpackt in den Abfall."
+    },
+    {
+      "question": "Wie dichte ich ab, wenn ich nur Folie und keine Pappe habe?",
+      "causeDiagnostic": "Direkt nach dem Bruch liegen nicht immer stabile Kartons griffbereit.",
+      "resolution": "Eine einzelne dünne Lage reißt im Wind sofort ein. Nehmen Sie zwei bis drei Lagen kräftiger Säcke, falten Sie alle vier Ränder um und kleben Sie mehrere Bahnen breites Band auf. Schließen Sie die Zimmertür bis zum Tageslicht."
+    }
+  ],
+  "outcome": {
+    "title": "4 Schritte: Glasbruch beseitigen und Fenster abdichten",
+    "description": "Gesamtablauf: mit Turnschuhen und Handschuhen große Bodenscherben per Zange und Feger aufnehmen, feinen Staub bei flacher Lampe feucht abtupfen, klapperfrei in Zeitung und Karton versiegeln und den trockenen Rahmen mit großer Pappe, Folie und Band schließen.",
+    "svgFileName": "pr65-outcome.svg",
+    "svgLabels": [
+      "4 Schritte: Glasbruch beseitigen und Fenster abdichten",
+      "Schritt 1 · Großteile weg",
+      "Schuhe · Handschuhe · Zange",
+      "Schritt 2 · Feinstaub weg",
+      "Flachlicht · feuchtes Papier",
+      "Schritt 3 · Karton dicht",
+      "Zeitung · Versandkarton",
+      "Schritt 4 · Rahmen dicht",
+      "Pappe · Schutzfolie",
+      "Kern: Kein Sauger · Flachlicht · Karton · Abdichten"
+    ],
+    "imageFileName": "pr65-outcome-diagram.webp",
+    "diagramLegend": [
+      "4-Schritte-Überblick zum sicheren Beseitigen und Abdichten von Fensterglas",
+      "Schritt 1 · Mit Turnschuhen und Handschuhen Bodenscherben per Zange und Feger holen",
+      "Schritt 2 · Taschenlampe flach auflegen und Glasstaub feucht nach unten abtupfen",
+      "Schritt 3 · Mehrlagig in Zeitung wickeln und fest im gepolsterten Karton versiegeln",
+      "Schritt 4 · Trockenen Rahmen mit großer Pappe, dicker Folie und Band schließen",
+      "Kein Staubsauger, keine bloßen Hände, keine dünnen Säcke — baldig reparieren lassen."
+    ]
+  },
+  "shortsScript": {
+    "hook": "Barfuß zu einer kaputten Scheibe zu laufen oder sofort zu saugen führt zu schweren Verletzungen. Diese vier Schritte schützen.",
+    "body": "Ziehen Sie keine losen Stücke aus dem Rahmen — erst Glaser oder Notruf kontaktieren. Ist es sicher: Erstens, Turnschuhe und dicke Handschuhe anziehen, Familie nebenan sichern, große Bodenscherben mit Zange heben und ruhig kehren. Zweitens, Taschenlampe flach hinlegen und feuchtes Papier gerade nach unten abtupfen. Drittens, alles in Zeitung und Karton klapperfrei verkleben, warnend beschriften und getrennt entsorgen. Viertens, Rahmen trocknen und große Pappe samt dicker Folie rundum mit Band fixieren.",
+    "outro": "Halten Sie den Platz vor dem Fenster frei und lassen Sie die Scheibe bei ruhigem Wetter ersetzen."
+  },
+  "createdAt": "2027-01-01T16:03:00.000Z",
+  "updatedAt": "2027-01-02T00:04:25.965Z",
+  "contentHash": "c9d98d9612a46303"
+}
